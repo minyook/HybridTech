@@ -50,6 +50,57 @@ class MainActivity : ComponentActivity() {
         notificationPermissionContinuation?.invoke(granted)
         notificationPermissionContinuation = null
     }
+    private val actions by lazy(LazyThreadSafetyMode.NONE) {
+        FieldGuardActions(
+            onNavigate = viewModel::navigate,
+            onNewChat = {
+                voiceController.stopQuestion()
+                viewModel.newChat()
+            },
+            onLoadChat = { id ->
+                voiceController.stopQuestion()
+                viewModel.loadChat(id)
+            },
+            onInputChange = viewModel::changeInput,
+            onSubmit = {
+                voiceController.stopQuestion()
+                viewModel.submitQuestion()
+            },
+            onPreset = { question ->
+                voiceController.stopQuestion()
+                viewModel.askPreset(question)
+            },
+            onDownloadModel = { requestNotificationPermission { viewModel.downloadModel() } },
+            onDownloadWithToken = { token -> requestNotificationPermission { viewModel.downloadModel(token) } },
+            onContextTokens = viewModel::updateContextTokens,
+            onResponseTokens = viewModel::updateResponseTokens,
+            onAutomaticAnswerLength = viewModel::updateAutomaticAnswerLength,
+            onSaveSettings = viewModel::saveSettings,
+            onStartAp = ::requestApStart,
+            onSelectMeter = viewModel::selectMeter,
+            onStopAp = viewModel::stopAp,
+            onVoiceClick = {
+                if (viewModel.uiState.value.isAnswering) {
+                    viewModel.showInputError("답변이 끝난 뒤 음성 대화를 시작해 주세요.")
+                } else {
+                    voiceController.startQuestion()
+                }
+            },
+            onVoiceLongClick = { if (!viewModel.uiState.value.isAnswering) voiceController.toggleWakeWord() },
+            onStopVoice = voiceController::stopQuestion,
+            onPrepareVoice = voiceController::prepareLocalLanguage,
+            onVoiceReadAnswers = voiceController::setReadAnswers,
+            onCompleteOnboarding = viewModel::completeOnboarding,
+            onOpenSource = viewModel::openSource,
+            onOpenDocument = viewModel::openDocument,
+            onAdjacentSource = viewModel::adjacentSource,
+            onLibraryQuery = viewModel::changeLibraryQuery,
+            onToggleChecklist = viewModel::toggleChecklist,
+            onSaveChecklist = viewModel::saveChecklist,
+            onClearChatHistory = viewModel::clearChatHistory,
+        )
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -61,48 +112,14 @@ class MainActivity : ComponentActivity() {
             onQuestion = { spoken, answer, failure -> viewModel.submitVoiceQuestion(spoken, answer, failure) },
             onError = viewModel::showInputError,
         )
-        // UI는 상태만 읽고 이벤트를 돌려준다. 기능별 콜백의 실제 소유자는 아래 actions에서 확인한다.
         setContent {
             val state by viewModel.uiState.collectAsStateWithLifecycle()
             val voice by voiceController.state.collectAsStateWithLifecycle()
-            LaunchedEffect(state.destination) { voiceController.onScreenVisibility(state.destination in setOf(AppDestination.CHAT, AppDestination.VOICE)) }
+            LaunchedEffect(state.destination) { voiceController.onScreenVisibility(state.destination.allowsVoice()) }
             TossFieldGuardApp(
                 state = state,
                 voice = voice,
-                actions = FieldGuardActions(
-                    onNavigate = viewModel::navigate,
-                    onNewChat = { voiceController.stopQuestion(); viewModel.newChat() },
-                    onLoadChat = { id -> voiceController.stopQuestion(); viewModel.loadChat(id) },
-                    onInputChange = viewModel::changeInput,
-                    onSubmit = { voiceController.stopQuestion(); viewModel.submitQuestion() },
-                    onPreset = { question -> voiceController.stopQuestion(); viewModel.askPreset(question) },
-                    onDownloadModel = { requestNotificationPermission { viewModel.downloadModel() } },
-                    onDownloadWithToken = { token -> requestNotificationPermission { viewModel.downloadModel(token) } },
-                    onBackend = viewModel::updateBackend,
-                    onContextTokens = viewModel::updateContextTokens,
-                    onResponseTokens = viewModel::updateResponseTokens,
-                    onAutomaticAnswerLength = viewModel::updateAutomaticAnswerLength,
-                    onSaveSettings = viewModel::saveSettings,
-                    onStartAp = {
-                        if (hasWifiPermissions()) requestNotificationPermission { viewModel.startAp() }
-                        else wifiPermissions.launch(wifiPermissionList())
-                    },
-                    onSelectMeter = viewModel::selectMeter,
-                    onStopAp = viewModel::stopAp,
-                    onVoiceClick = { if (state.isAnswering) viewModel.showInputError("답변이 끝난 뒤 음성 대화를 시작해 주세요.") else voiceController.startQuestion() },
-                    onVoiceLongClick = { if (!state.isAnswering) voiceController.toggleWakeWord() },
-                    onStopVoice = voiceController::stopQuestion,
-                    onPrepareVoice = voiceController::prepareLocalLanguage,
-                    onVoiceReadAnswers = voiceController::setReadAnswers,
-                    onCompleteOnboarding = viewModel::completeOnboarding,
-                    onOpenSource = viewModel::openSource,
-                    onOpenDocument = viewModel::openDocument,
-                    onAdjacentSource = viewModel::adjacentSource,
-                    onLibraryQuery = viewModel::changeLibraryQuery,
-                    onToggleChecklist = viewModel::toggleChecklist,
-                    onSaveChecklist = viewModel::saveChecklist,
-                    onClearChatHistory = viewModel::clearChatHistory,
-                ),
+                actions = actions,
             )
         }
     }
@@ -122,7 +139,7 @@ class MainActivity : ComponentActivity() {
         super.onResume()
         viewModel.onAppForeground()
         hideSystemNavigationBar()
-        voiceController.onResume(viewModel.uiState.value.destination in setOf(AppDestination.CHAT, AppDestination.VOICE))
+        voiceController.onResume(viewModel.uiState.value.destination.allowsVoice())
     }
 
     override fun onWindowFocusChanged(hasFocus: Boolean) {
@@ -145,6 +162,12 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun hasWifiPermissions(): Boolean = wifiPermissionList().all(::hasPermission)
+
+    private fun requestApStart() {
+        if (hasWifiPermissions()) requestNotificationPermission { viewModel.startAp() }
+        else wifiPermissions.launch(wifiPermissionList())
+    }
+
     /** AP 생성 권한과 로컬 소켓 접근 권한은 OS 버전에 따라 달라 한 곳에서 계산한다. */
     private fun wifiPermissionList(): Array<String> = buildList {
         if (Build.VERSION.SDK_INT >= 33) add(Manifest.permission.NEARBY_WIFI_DEVICES)
@@ -154,6 +177,8 @@ class MainActivity : ComponentActivity() {
 
     private fun hasPermission(permission: String): Boolean =
         ContextCompat.checkSelfPermission(this, permission) == PackageManager.PERMISSION_GRANTED
+
+    private fun AppDestination.allowsVoice() = this == AppDestination.CHAT || this == AppDestination.VOICE
 
     private fun hideSystemNavigationBar() {
         WindowCompat.getInsetsController(window, window.decorView).apply {

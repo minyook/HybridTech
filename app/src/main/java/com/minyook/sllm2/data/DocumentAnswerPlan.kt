@@ -14,7 +14,7 @@ data class PlannedPassage(val id: String, val sourceId: Long, val text: String, 
  * generationContext는 선택된 근거를 답변 생성용 입력으로 제공한다.
  * 근거 선택과 일반 생성 허용은 앞단 SearchResolution의 책임이며 이 계획 자체가 현장 승인 판단은 아니다.
  */
-data class DocumentAnswerPlan(val question: String, val body: String, val evidence: List<PlannedPassage>, val sources: List<RetrievedChunk>, val directAnswer: Boolean = false) {
+data class DocumentAnswerPlan(val question: String, val body: String, val evidence: List<PlannedPassage>, val sources: List<RetrievedChunk>, val directAnswer: Boolean = false, val requirements: List<DocumentRequirement> = emptyList()) {
     // Source answers finish immediately. A reason/comparison question already
     // answered by the document must not spend seconds regenerating the same text.
     val supplementRequested = !directAnswer && evidence.isNotEmpty() && Regex("쉽게|풀어|AI\\s*(?:로|가)\\s*(?:설명|보충)",RegexOption.IGNORE_CASE).containsMatchIn(question) && !Regex("승인|작업\\s*가능|들어가도|출입해도").containsMatchIn(question)
@@ -25,15 +25,47 @@ data class DocumentAnswerPlan(val question: String, val body: String, val eviden
         val title=sources.firstOrNull { it.chunk.id==passage.sourceId }?.chunk?.documentTitle.orEmpty()
         "[${passage.id}] $title · ${passage.section}\n${passage.text}"
     }
-    fun generationContext(): String = evidence.groupBy { it.sourceId to it.section }.values.joinToString("\n\n") { passages ->
-        val section = passages.first().section
-        passages.joinToString("\n", prefix = if (section.isBlank()) "" else "$section\n") { it.text }
+    fun generationContext(): String {
+        val unique = evidence.distinctBy { it.section to it.text }
+        val grouped = unique.groupBy { it.sourceId to it.section }.values.toList()
+        if (requirements.isEmpty()) return grouped.joinToString("\n\n") { passages ->
+            val section = passages.first().section
+            passages.joinToString("\n", prefix = if (section.isBlank()) "" else "$section\n") { it.text }
+        }
+        val referenceIds = grouped.flatMapIndexed { index, passages -> passages.map { (it.section to it.text) to (index + 1) } }.toMap()
+        val mapping = requirements.mapNotNull { requirement ->
+            val ids = requirement.sources.flatMap(FocusedEvidence::selected).mapNotNull { referenceIds[it.section to it.text] }.distinct()
+            ids.takeIf { it.isNotEmpty() }?.let { "- ${requirement.question} → ${it.joinToString { id -> "근거 $id" }}" }
+        }.joinToString("\n")
+        val passages = grouped.mapIndexed { index, group ->
+            "[근거 ${index + 1}] ${group.first().section}\n${group.joinToString("\n") { it.text }}"
+        }.joinToString("\n\n")
+        return "[질문별 근거]\n$mapping\n\n$passages"
     }
+
+    internal fun canAnswerWithoutGeneration(resolution: SearchResolution, request: ConversationRequest): Boolean =
+        request.kind == FollowUpKind.NEW && resolution.status == "answered" && resolution.generalQuestion == null &&
+            evidence.isNotEmpty() && body.isNotBlank() &&
+            !requestForExplanation.containsMatchIn(request.asked) && GeneralKnowledgeAnswer.numberedItemCount(request.asked) == null &&
+            (resolution.hasCompleteDirectEvidence() ||
+                (resolution.requirements.isNotEmpty() && resolution.requirements.all { it.direct }))
+
     companion object {
+        private val requestForExplanation = Regex("자세|상세|쉽게|풀어|이유|왜|비교|차이|보충|예시|예외|전부|모두|각각")
+
         fun create(question: String, resolution: SearchResolution, knowledgeReady: Boolean = true): DocumentAnswerPlan {
             val plan = create(question, resolution.sources, knowledgeReady)
-            return if (knowledgeReady && resolution.answerBody != null) plan.copy(body = resolution.answerBody, directAnswer = true) else plan
+            if (!knowledgeReady) return plan
+            if (resolution.answerBody != null) return plan.copy(body = resolution.answerBody, directAnswer = true)
+            val supported = resolution.requirements.filter { it.sources.isNotEmpty() }
+            if (supported.isEmpty()) return plan
+            return plan.copy(body = requirementBody(supported), requirements = supported)
         }
+
+        internal fun requirementBody(requirements: List<DocumentRequirement>): String = requirements
+            .map { it.question to (it.answerBody ?: FocusedEvidence.format(it.sources)) }
+            .distinctBy { (_, body) -> body }
+            .joinToString("\n\n") { (question, body) -> "**${question.trimEnd('.', '?', '？')}**\n\n$body" }
         fun create(question: String, sources: List<RetrievedChunk>, knowledgeReady: Boolean = true): DocumentAnswerPlan {
             val evidence = sources.flatMap { source -> FocusedEvidence.selected(source).map { unit -> PlannedPassage("e${source.chunk.id}-${unit.order}", source.chunk.id, unit.text, unit.section) } }
             val body = if (!knowledgeReady) "문서 검색 데이터를 준비하고 있어요. 준비가 끝난 뒤 다시 질문해 주세요." else FocusedEvidence.format(sources)

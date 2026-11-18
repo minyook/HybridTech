@@ -17,6 +17,15 @@ def snapdragonHash = 'bc2743c5370947d8524554b7d6dd5da1a87b95620556fe762403136330
 def acceleratorLibs = layout.buildDirectory.dir('generated/llama-accelerator/jniLibs')
 def acceleratorAssets = layout.buildDirectory.dir('generated/llama-accelerator/assets')
 def testSupervisor = providers.gradleProperty('testSupervisor').orNull == 'true'
+def workServerUrl = providers.gradleProperty('workServerUrl').getOrElse('').trim().replaceAll('/+$', '')
+if (workServerUrl) {
+    def address = new URI(workServerUrl)
+    if (!address.host || address.userInfo || address.query != null || address.fragment != null || address.path ||
+        !(address.scheme == 'https' || (address.scheme == 'http' && address.host in ['localhost', '127.0.0.1']))) {
+        throw new GradleException('workServerUrl must be an HTTPS origin or an HTTP loopback origin for USB testing.')
+    }
+}
+def workServerLiteral = groovy.json.JsonOutput.toJson(workServerUrl)
 
 android {
     namespace 'com.minyook.sllm2'
@@ -25,7 +34,8 @@ android {
     defaultConfig {
         applicationId "com.minyook.sllm2"
         buildConfigField 'boolean', 'SUPERVISOR_APP', 'false'
-        manifestPlaceholders = [workerEnabled: 'true', supervisorEnabled: 'false']
+        buildConfigField 'String', 'WORK_SERVER_URL', '""'
+        manifestPlaceholders = [workerEnabled: 'true']
         minSdk 26
         targetSdk 37
         versionCode 2
@@ -69,6 +79,7 @@ android {
 
     buildTypes {
         debug {
+            buildConfigField 'String', 'WORK_SERVER_URL', workServerLiteral
             if (providers.gradleProperty('designPreview').orNull == 'true') {
                 applicationIdSuffix '.designpreview'
                 versionNameSuffix '-design'
@@ -82,13 +93,13 @@ android {
             versionNameSuffix '-supervisor'
             resValue 'string', 'app_name', 'Field Guard 감독관'
             buildConfigField 'boolean', 'SUPERVISOR_APP', 'true'
-            manifestPlaceholders = [workerEnabled: 'false', supervisorEnabled: 'true']
+            manifestPlaceholders = [workerEnabled: 'false']
         }
         release {
             minifyEnabled false
         }
     }
-    sourceSets.supervisor.java.srcDir 'src/debug/java'
+    sourceSets.supervisor.java.srcDirs = ['src/supervisor/java', 'src/debug/java']
     if (testSupervisor) testBuildType = 'supervisor'
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_11
@@ -173,6 +184,7 @@ dependencies {
     implementation libs.androidx.compose.material3
     implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0'
     implementation 'com.microsoft.onnxruntime:onnxruntime-android:1.22.0'
+    implementation 'com.google.code.gson:gson:2.14.0'
     testImplementation libs.junit
     testImplementation 'org.json:json:20250517'
     androidTestImplementation libs.androidx.espresso.core

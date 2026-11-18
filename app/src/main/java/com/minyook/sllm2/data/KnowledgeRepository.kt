@@ -31,14 +31,19 @@ class KnowledgeRepository {
     private var hybridJson: String? = null
     @Synchronized private fun retriever(): FocusedRetriever {
         val chunks = box.all
-        val unchanged = chunks.size == indexedChunks.size && chunks.zip(indexedChunks).all { (fresh, old) -> fresh.id == old.id && fresh.body == old.body && fresh.heading == old.heading && fresh.documentId == old.documentId && fresh.documentTitle == old.documentTitle && fresh.sourceKind == old.sourceKind && fresh.pageNumber == old.pageNumber }
+        val unchanged = chunks.size == indexedChunks.size && chunks.indices.all { position ->
+            val fresh = chunks[position]
+            val old = indexedChunks[position]
+            fresh.id == old.id && fresh.body == old.body && fresh.heading == old.heading && fresh.documentId == old.documentId &&
+                fresh.documentTitle == old.documentTitle && fresh.sourceKind == old.sourceKind && fresh.pageNumber == old.pageNumber && fresh.chunkIndex == old.chunkIndex
+        }
         if (index == null || !unchanged) { indexedChunks = chunks; index = FocusedRetriever(chunks); hybrid=null }
         return index!!
     }
     fun retrieveForQuestion(question: String): List<RetrievedChunk> = if (question.isBlank()) emptyList() else retriever().retrieve(question)
     @Synchronized private fun questionIndex(json: String): HybridRetrieval {
-        retriever()
-        if(hybrid==null||hybridJson!=json){hybrid=HybridRetrieval(indexedChunks,json);hybridJson=json}
+        val lexical = retriever()
+        if(hybrid==null||hybridJson!=json){hybrid=HybridRetrieval(indexedChunks,json,lexical);hybridJson=json}
         return hybrid!!
     }
     fun prepareQuestionIndex(semanticIndex:String) { questionIndex(semanticIndex) }

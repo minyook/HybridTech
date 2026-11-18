@@ -52,7 +52,7 @@ class LocalModelRuntime(
     suspend fun generate(
         question: String,
         evidence: String,
-        compactVoiceAnswer: Boolean = false,
+        voiceQuestion: Boolean = false,
         supplementOnly: Boolean = false,
         onPartialAnswer: ((String) -> Unit)? = null,
         generalKnowledge: Boolean = false,
@@ -77,7 +77,7 @@ class LocalModelRuntime(
                 GeneralKnowledgeAnswer.prompt(question, evidence, briefGeneral) +
                     "\n최대 $outputLimit 토큰 안에서 답변을 완결하세요."
             } else {
-                buildPrompt(question, evidence, compactVoiceAnswer, supplementOnly, numberedItems)
+                buildPrompt(question, evidence, voiceQuestion, supplementOnly, numberedItems)
             }
             val prompt = ConversationContext.generationPrompt(
                 basePrompt, recentConversation, latestQuestion, settings.contextTokens,
@@ -277,7 +277,7 @@ class LocalModelRuntime(
     private fun buildPrompt(
         question: String,
         context: String,
-        compactVoiceAnswer: Boolean,
+        voiceQuestion: Boolean,
         supplementOnly: Boolean,
         numberedItems: Int,
     ): String {
@@ -311,11 +311,7 @@ class LocalModelRuntime(
             각 항목은 ‘확인합니다.’, ‘보류합니다.’처럼 서술어와 마침표로 끝나는 완전한 한 문장입니다.
             명사형 메모로 줄이거나 줄 끝에 다음 항목 번호를 붙이지 마세요.
         """.trimIndent()
-        val answerStyle = if (compactVoiceAnswer) {
-            "음성 질문입니다. 직접적인 답을 먼저 말하고, 질문한 범위에서 필요한 조건과 절차를 짧게 설명하세요."
-        } else {
-            "질문에 직접 답하는 완전한 문장부터 쓰세요. 관련 절차, 조건, 예외가 여러 개면 빠뜨리지 말고 각각 설명하세요."
-        }
+        val voiceStyle = if (voiceQuestion) "소리 내어 읽었을 때 이해하기 쉬운 문장으로 설명하세요." else ""
         val conclusion = if (Regex("""(?:해야|되는지|필요)(?:\s*(?:하나요|합니까|해요|한가요)|\?)""").containsMatchIn(question)) {
             "첫 문장은 근거에 따라 ‘예, …해야 합니다’ 또는 ‘아니요, …’처럼 질문에 직접 답하세요."
         } else "첫 문장부터 질문에 대한 결론을 쓰세요."
@@ -327,8 +323,10 @@ class LocalModelRuntime(
         문서에 없는 시기, 이유, 조건, 수치를 추가하지 마세요.
         질문이 시기를 묻는다면 먼저 언제 무엇을 해야 하는지 완전한 문장으로 설명하세요. 근거 문장을 제목이나 문장 조각으로만 옮기지 마세요.
         질문에 주제가 둘 이상 있으면 각 주제를 별도 제목으로 나누어 모두 답하세요. 한 주제의 근거만 보고 다른 주제가 문서에 없다고 판단하지 마세요.
-        $answerStyle
-        답변 본문만 쓰세요. 문서명, 쪽수, 근거 ID는 앱에서 별도로 표시합니다.
+        결론을 먼저 쓰고, 질문에 필요한 절차, 조건, 예외, 금지사항을 각각 완전한 문장으로 설명하세요.
+        근거로 설명할 수 있는 내용을 모두 다루면 답변을 마치세요. 같은 설명을 반복하지 마세요.
+        $voiceStyle
+        첫 줄부터 질문에 직접 답하는 문장을 쓰세요. 설명이 여러 부분이면 내용에 맞는 Markdown 소제목과 목록을 쓰세요. 여러 조건을 비교할 때는 필요한 경우 표를 쓰세요. 문서 출처는 앱에서 표시합니다.
 
         [검색된 문서 근거]
         $context
@@ -337,8 +335,6 @@ class LocalModelRuntime(
         $question
 
         $conclusion
-        제목, 인용 구절이나 근거 목록으로 답변을 시작하지 마세요.
-        답변:
     """.trimIndent()
     }
 

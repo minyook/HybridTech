@@ -9,8 +9,24 @@ import kotlin.math.sqrt
 
 /** 이전 대화 기록의 선택 메타데이터 읽기 호환용. 새 답변에는 주제 선택지를 생성하지 않는다. */
 data class SearchSuggestion(val label: String, val question: String)
-data class SearchResolution(val question: String, val sources: List<RetrievedChunk> = emptyList(), val status: String = "unconfirmed", val message: String = "질문에 직접 답할 근거를 아직 확인하지 못했어요. 궁금한 대상과 알고 싶은 내용을 함께 알려 주세요.", val suggestions: List<SearchSuggestion> = emptyList(), val semantic: Boolean = false, val method: String = "", val searchComplete: Boolean = false, val generalQuestion: String? = null, val answerBody: String? = null)
-internal data class SemanticPassage(val id:String,val documentId:String,val page:Int,val chunkIndex:Int,val section:String,val text:String,val orders:List<Int>,val units:List<EvidencePassage>,val searchText:String,val sourceBody:String,val vector:FloatArray)
+data class SearchResolution(val question: String, val sources: List<RetrievedChunk> = emptyList(), val status: String = "unconfirmed", val message: String = "질문에 직접 답할 근거를 아직 확인하지 못했어요. 궁금한 대상과 알고 싶은 내용을 함께 알려 주세요.", val suggestions: List<SearchSuggestion> = emptyList(), val semantic: Boolean = false, val method: String = "", val searchComplete: Boolean = false, val generalQuestion: String? = null, val answerBody: String? = null, val requirements: List<DocumentRequirement> = emptyList())
+data class DocumentRequirement(val question: String, val sources: List<RetrievedChunk>, val answerBody: String?, val direct: Boolean = false)
+
+internal fun SearchResolution.hasCompleteDirectEvidence(): Boolean =
+    status == "answered" && generalQuestion == null && sources.isNotEmpty() &&
+        (method == "heading" || (method == "measurement-restart-timing" && !answerBody.isNullOrBlank()))
+private data class SemanticPassage(
+    val chunk: KnowledgeChunk,
+    val section: String,
+    val text: String,
+    val units: List<EvidencePassage>,
+    val searchText: String,
+    val vector: FloatArray,
+) {
+    val documentId get() = chunk.documentId
+    val page get() = chunk.pageNumber
+    val chunkIndex get() = chunk.chunkIndex
+}
 /**
  * 원문 문단의 어휘 점수와 사전 계산된 768차원 의미 벡터의 순위를 결합하는 검색 엔진.
  * Coordinator가 질문 벡터를 공급하며 이 클래스는 모델을 직접 실행하지 않는다.
@@ -19,24 +35,51 @@ internal data class SemanticPassage(val id:String,val documentId:String,val page
  * 선택한 문단과 결과 상태를 SearchResolution으로 반환한다. 후보가 비슷해도 주제 선택 메뉴를 만들지 않으며
  * 직접 근거를 확정하지 못한 구체적인 질문은 일반 설명 경로에 원문 그대로 전달한다.
  */
-internal class HybridRetrieval(private val chunks:List<KnowledgeChunk>, json:String) {
-    private val root = JSONObject(json)
-    init { require(root.getInt("dimensions")==768 && root.getString("modelRevision")=="5090578d9565bb06545b4552f76e6bc2c93e4a66") }
-    private val passages = root.getJSONArray("passages").let { rows -> (0 until rows.length()).map { i ->
-        val p=rows.getJSONObject(i);val orders=p.getJSONArray("orders");val v=p.getJSONArray("vector");val units=p.getJSONArray("units")
-        SemanticPassage(p.getString("id"),p.getString("documentId"),p.getInt("page"),p.getInt("chunkIndex"),p.getString("section"),p.getString("text"),(0 until orders.length()).map{orders.getInt(it)},(0 until units.length()).map{j->val u=units.getJSONObject(j);EvidencePassage(u.getString("text"),u.getString("section"),10000+u.getInt("order"),u.optInt("group",j))},p.getString("searchText"),p.getString("sourceBody"),FloatArray(v.length()){v.getDouble(it).toFloat()})
-    }.filter { p -> chunks.any { it.documentId==p.documentId && it.pageNumber==p.page && it.chunkIndex==p.chunkIndex && it.body==p.sourceBody } } }
-    private val lexical = FocusedRetriever(chunks)
+internal class HybridRetrieval(
+    private val chunks: List<KnowledgeChunk>,
+    json: String,
+    private val lexical: FocusedRetriever = FocusedRetriever(chunks),
+) {
+    private val passageCount: Int
+    private val passages: List<SemanticPassage>
+
+    init {
+        val root = JSONObject(json)
+        require(root.getInt("dimensions") == 768 && root.getString("modelRevision") == "5090578d9565bb06545b4552f76e6bc2c93e4a66")
+        val rows = root.getJSONArray("passages")
+        passageCount = rows.length()
+        val chunksByAddress = chunks.groupBy { Triple(it.documentId, it.pageNumber, it.chunkIndex) }
+        passages = (0 until passageCount).mapNotNull { index ->
+            val row = rows.getJSONObject(index)
+            val address = Triple(row.getString("documentId"), row.getInt("page"), row.getInt("chunkIndex"))
+            val sourceBody = row.getString("sourceBody")
+            val chunk = chunksByAddress[address]?.firstOrNull { it.body == sourceBody } ?: return@mapNotNull null
+            val vector = row.getJSONArray("vector")
+            val units = row.getJSONArray("units")
+            SemanticPassage(
+                chunk = chunk,
+                section = row.getString("section"),
+                text = row.getString("text"),
+                units = List(units.length()) { position ->
+                    val unit = units.getJSONObject(position)
+                    EvidencePassage(unit.getString("text"), unit.getString("section"), 10000 + unit.getInt("order"), unit.optInt("group", position))
+                },
+                searchText = row.getString("searchText"),
+                vector = FloatArray(vector.length()) { vector.getDouble(it).toFloat() },
+            )
+        }
+    }
     private val equipment = EquipmentOverview(chunks)
     private val equipmentDetail = EquipmentDetailAnswer(chunks)
     private val gasDescription by lazy { GasDescriptionAnswer(chunks) }
+    private val measurementTiming by lazy { MeasurementTimingAnswer(chunks) }
     private val passageTexts = passages.map{EvidenceLanguage.aliases(it.searchText)}
     private val pageUnits = chunks.associate{it.id to FocusedEvidence.units(it)}
     private val pageTexts = chunks.associate{it.id to EvidenceLanguage.aliases(it.body)}
     private val pageTitles = chunks.associate{it.id to EvidenceLanguage.aliases(FocusedEvidence.pageBody(it).substringBefore('▶').substringBefore('•').substringBefore("산업안전보건기준").take(160))}
     private val sectionKeys=passages.map{it.section}.plus(pageUnits.values.flatten().map{it.section}).distinct().associateWith{EvidenceLanguage.compact(it)}
     private val caseText=passages.map{Regex("사망\\s*\\d+명|\\[답변|┃사례").containsMatchIn(it.text)}
-    private val caseBody=passages.map{Regex("┃사례|확인\\s*부탁|문의드립니다|\\[답변").containsMatchIn(it.sourceBody)}
+    private val caseBody=passages.map{Regex("┃사례|확인\\s*부탁|문의드립니다|\\[답변").containsMatchIn(it.chunk.body)}
     private val prefaces=passages.map{it.units.size<=2&&Regex("다음.*조치.*하여야").containsMatchIn(it.text)&&!Regex("유지할|착용|지급|설치할|측정하고").containsMatchIn(it.text)}
     private val tokenFrequency = java.util.concurrent.ConcurrentHashMap<String,Int>()
     private val specification = Regex("방수|IP\\s*등급|배터리|전압|볼트|가격|구매|무게|제조사|모델명|충전|유효기간|유효\\s*기간",RegexOption.IGNORE_CASE)
@@ -57,6 +100,7 @@ internal class HybridRetrieval(private val chunks:List<KnowledgeChunk>, json:Str
         }
         val tokenQuestion=if(review)question.replace(Regex("(?<=[가-힣])(?:과|와)\\s+")," ") else question
         val tokens=EvidenceLanguage.terms(tokenQuestion).filterNot{Regex("^(그거|그건|그것|그러면|그럼|후속|질문)").containsMatchIn(it)}
+        measurementTiming.resolve(question)?.let { return it }
         gasDescription.resolve(question)?.let { return it }
         equipmentDetail.resolve(question)?.let { return it }
         equipment.resolve(question)?.let { return it }
@@ -66,8 +110,12 @@ internal class HybridRetrieval(private val chunks:List<KnowledgeChunk>, json:Str
         val heading=EvidenceLanguage.compact(question.replace(Regex("(?:에\\s*대해|관련|내용|알려줘|알려주세요|설명해줘|설명해주세요|정리해줘|주세요|좀|\\?)"),""))
         val exact=passages.filter{heading.isNotBlank()&&sectionKeys.getValue(it.section)==heading}
         if(unknown.isEmpty()&&exact.isNotEmpty()&&exact.map{it.documentId to it.page}.distinct().size<=2){
-            val selected=exact.groupBy{it.documentId to it.page}.values.map{group->group.maxBy{it.orders.size}}
-            return result.copy(status="answered",message="",semantic=false,method="heading",sources=selected.map{p->val chunk=chunks.first{it.documentId==p.documentId&&it.pageNumber==p.page&&it.chunkIndex==p.chunkIndex};RetrievedChunk(chunk,1.0,completeScope(p,chunk))})
+            val selected = exact.groupBy { Triple(it.documentId, it.page, it.chunkIndex) }.values.map { matches ->
+                val chunk = matches.first().chunk
+                val evidence = matches.flatMap { completeScope(it, chunk) }.distinctBy { it.section to it.text }
+                RetrievedChunk(chunk, 1.0, evidence)
+            }
+            return result.copy(status = "answered", message = "", semantic = false, method = "heading", sources = selected)
         }
         if(vector==null||vector.size!=768||vector.any{!it.isFinite()}){
             if(sources.isNotEmpty()&&unknown.isEmpty()&&!vague)return result.copy(sources=sources,status="answered",message="",semantic=false,method="lexical")
@@ -98,7 +146,7 @@ internal class HybridRetrieval(private val chunks:List<KnowledgeChunk>, json:Str
         val semanticClear=top!=null&&top.dense>=.40&&dense.indexOf(top)<5&&top.dense-(dense.firstOrNull{it.p.page!=top.p.page||it.p.documentId!=top.p.documentId}?.dense?:top.dense)>=(if(top.dense>=.5).04 else .06)
         if(review){
             result=result.copy(searchComplete=true,method="reviewed-semantic")
-            if(passages.isEmpty()||passages.size!=root.getJSONArray("passages").length())return result.copy(status="search-error",searchComplete=false,message="현재 문서와 검색 인덱스를 함께 확인하지 못했어요. 문서를 준비한 뒤 다시 질문해 주세요.",suggestions=emptyList())
+            if(passages.isEmpty()||passages.size!=passageCount)return result.copy(status="search-error",searchComplete=false,message="현재 문서와 검색 인덱스를 함께 확인하지 못했어요. 문서를 준비한 뒤 다시 질문해 주세요.",suggestions=emptyList())
             if(vague)return result.copy(status="clarify",message="궁금한 대상과 내용을 알려 주세요.")
             if(unknown.isNotEmpty() || (sources.isEmpty()&&(lead?.dense?:0.0)<.40))return result.copy(status="no-evidence",message="제공 문서 전체 검색에서 질문에 직접 답할 근거를 확인하지 못했어요.",suggestions=emptyList(),generalQuestion=question)
             val attributes=tokens.filter{it in setOf("방법","시기","자격","직무","절차")}
@@ -138,7 +186,7 @@ internal class HybridRetrieval(private val chunks:List<KnowledgeChunk>, json:Str
         if(sources.isEmpty()&&!semanticClear)return result.copy(status="clarify",message="궁금한 대상과 내용을 알려 주세요.")
         if(sources.isNotEmpty()&&!review)return result.copy(sources=sources,status="answered",message="",suggestions=emptyList())
         if(top==null)return result
-        val p=top.p;val chunk=chunks.first{it.documentId==p.documentId&&it.pageNumber==p.page&&it.chunkIndex==p.chunkIndex}
+        val p=top.p;val chunk=p.chunk
         val units=pageUnits.getValue(chunk.id)
         val selected=completeScope(p,chunk)
         val context=units.filter{(it.section==p.section||Regex("반드시|금지|없다면").containsMatchIn(it.text))&&EvidenceLanguage.compact(it.text) !in EvidenceLanguage.compact(p.text)}
@@ -155,7 +203,7 @@ internal class HybridRetrieval(private val chunks:List<KnowledgeChunk>, json:Str
         if (anchors.isEmpty()) return emptyList() // An unscoped 'more' must not pull unrelated safety procedures.
         val ranked = passages.mapIndexedNotNull { position, p ->
             val text = EvidenceLanguage.aliases(p.section + " " + p.text)
-            val pageTitle = chunks.firstOrNull { it.documentId == p.documentId && it.pageNumber == p.page && it.chunkIndex == p.chunkIndex }?.let { pageTitles[it.id] }.orEmpty()
+            val pageTitle = pageTitles[p.chunk.id].orEmpty()
             if (attributes.any { it !in text && it !in pageTitle }) return@mapIndexedNotNull null
             if (anchors.none { it in text } || caseBody[position] || prefaces[position]) return@mapIndexedNotNull null
             val score = vector.indices.sumOf { vector[it].toDouble() * p.vector[it] }
@@ -163,7 +211,7 @@ internal class HybridRetrieval(private val chunks:List<KnowledgeChunk>, json:Str
         }.sortedByDescending { it.second }
         val best = ranked.firstOrNull()?.second ?: return emptyList()
         val candidates = ranked.filter { it.second >= best - .06 }.mapNotNull { (p, score) ->
-            val chunk = chunks.firstOrNull { it.documentId == p.documentId && it.pageNumber == p.page && it.chunkIndex == p.chunkIndex } ?: return@mapNotNull null
+            val chunk = p.chunk
             val source = completeSafety(listOf(RetrievedChunk(chunk, score, completeScope(p, chunk))), question)
             if (source.flatMap { FocusedEvidence.selected(it) }.none { EvidenceLanguage.compact(it.text).let { key -> key.isNotBlank() && key !in seen } }) null else source
         }.take(2).flatten()

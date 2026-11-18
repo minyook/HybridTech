@@ -27,6 +27,7 @@ internal enum class WorkspaceSymbol(val resource: Int) {
     HOME(R.drawable.workspace_icon_home),
     CHAT(R.drawable.workspace_icon_chat),
     BOOK(R.drawable.workspace_icon_book),
+    COPY(R.drawable.workspace_icon_copy),
     CHECK(R.drawable.workspace_icon_check),
     SETTINGS(R.drawable.workspace_icon_settings),
     HISTORY(R.drawable.workspace_icon_history),

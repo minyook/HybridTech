@@ -15,16 +15,59 @@ object AnswerMarkdown {
     private val checklistHeader = Regex("^밀폐공간\\s*작업\\s*시\\s*준수사항\\s*\\(산업안전보건기준에\\s*관한\\s*규칙\\)\\s*항\\s*목\\s*[○×]*\\s*위\\s*반\\s*사\\s*항\\s*및\\s*조\\s*치\\s*")
     private val brokenEnding = Regex("(하십시|하십|있습|없습|습니|합니|됩니)\\s+(오|시오|니다|다)(?=[.?!,\\s]|$)")
     private val measurement = Regex("\\d+(?:\\.\\d+)?(?:\\s*[~～]\\s*\\d+(?:\\.\\d+)?)?\\s*(?:%|ppm|cm|mmAq|m3/min|미터|센티미터|초|분|시간|회|개소)(?:\\s*(?:이상|미만|이하|초과))?", RegexOption.IGNORE_CASE)
+    private const val responseLabel = "(?:답변|(?:검색된\\s+)?(?:문서\\s*)?근거)"
+    private val standaloneResponseLabel = Regex("""^(?:#{1,6}\s+)?(?:\*\*|__)?(?:\[\s*$responseLabel\s*]|$responseLabel)[:：]?(?:\*\*|__)?\s*[:：]?$""")
+    private val responseLabelPrefix = Regex("""^(?:#{1,6}\s+)?(?:\*\*|__)?(?:\[\s*$responseLabel\s*](?![(\[])|$responseLabel(?:\*\*|__)?\s*[:：])(?:\*\*|__)?\s*[:：]?\s*""")
+
+    /** Removes the model's presentation labels while leaving sentences, links, and literal code intact. */
+    fun withoutResponseLabels(raw: String): String {
+        if ("답변" !in raw && "근거" !in raw) return raw
+        var fence: String? = null
+        var changed = false
+        var firstContentSeen = false
+        var startsWithEvidence = false
+        var answerStart = -1
+        val lines = raw.lines().mapIndexed { index, original ->
+            val marker = fenceMarker(original)
+            val activeFence = fence
+            if (marker != null) {
+                firstContentSeen = true
+                fence = nextFence(activeFence, marker)
+                original
+            } else if (activeFence != null) original
+            else {
+                val trimmed = original.trimStart()
+                val label = standaloneResponseLabel.matchEntire(trimmed.trimEnd()) ?: responseLabelPrefix.find(trimmed)
+                if (trimmed.isNotBlank() && !firstContentSeen) {
+                    startsWithEvidence = label?.value?.contains("근거") == true
+                    firstContentSeen = true
+                }
+                if (label == null) original else {
+                    if (startsWithEvidence && answerStart < 0 && "답변" in label.value) answerStart = index
+                    changed = true
+                    trimmed.drop(label.value.length)
+                }
+            }
+        }
+        if (!changed) return raw
+        if (answerStart > 0) {
+            val answer = lines.drop(answerStart).joinToString("\n").trim()
+            val evidence = lines.take(answerStart).joinToString("\n").trim()
+            if (answer.isNotEmpty() && evidence.isNotEmpty()) return "$answer\n\n$evidence"
+        }
+        return lines.joinToString("\n").trim()
+    }
 
     fun normalize(raw: String): String {
         var text = raw.replace("\r\n", "\n").replace('\r', '\n').replace('\u00a0', ' ').replace("\u200b", "").trim()
         if (wrapper.containsMatchIn(text)) text = text.replaceFirst(wrapper, "").removeSuffix("```").trim()
+        text = withoutResponseLabels(text)
         var fence: String? = null
         val lines = text.lines().map { original ->
             val line = original.trimEnd()
             val marker = fenceMarker(line)
             if (marker != null) {
-                if (fence == null) fence = marker else if (marker.first() == fence!!.first() && marker.length >= fence!!.length) fence = null
+                fence = nextFence(fence, marker)
                 line
             } else if (fence != null) line
             else line.replace(bullet, "$1- ").replace(ordered, "$1$2. ")
@@ -33,12 +76,12 @@ object AnswerMarkdown {
         val output = mutableListOf<String>(); fence = null
         for (line in lines) {
             val marker = fenceMarker(line)
-            if (marker != null) { if (fence == null) fence = marker else if (marker.first() == fence!!.first() && marker.length >= fence!!.length) fence = null }
+            if (marker != null) fence = nextFence(fence, marker)
             if (line.isBlank() && fence == null && output.lastOrNull()?.isBlank() == true) continue
             output += line
         }
         // A stopped generation must not leave all following UI text inside a code block.
-        if (fence != null) output += fence!!
+        fence?.let(output::add)
         val formatted = output.joinToString("\n").trim()
         return formatted + closingInlineMarkers(formatted)
     }
@@ -53,7 +96,8 @@ object AnswerMarkdown {
         for (line in text.split('\n')) {
             val marker = fenceMarker(line)
             if (marker != null) {
-                if (fence == null) fence = marker else if (marker.first() == fence!!.first() && marker.length >= fence!!.length) { fence = null; boundary = offset + line.length }
+                fence = nextFence(fence, marker)
+                if (fence == null) boundary = offset + line.length
             } else if (fence == null) {
                 if (line.isBlank()) boundary = offset
                 else if (!line.trimStart().startsWith('#') && !line.contains('|')) {
@@ -95,7 +139,10 @@ object AnswerMarkdown {
         val stack = mutableListOf<String>(); var fence: String? = null
         for (line in text.lines()) {
             val marker = fenceMarker(line)
-            if (marker != null) { if (fence == null) fence = marker else if (marker.first() == fence!!.first() && marker.length >= fence!!.length) fence = null; continue }
+            if (marker != null) {
+                fence = nextFence(fence, marker)
+                continue
+            }
             if (fence != null) continue
             var index = 0
             while (index < line.length) {
@@ -126,5 +173,11 @@ object AnswerMarkdown {
         if (first != '`' && first != '~') return null
         val run = trimmed.takeWhile { it == first }
         return run.takeIf { it.length >= 3 }
+    }
+
+    private fun nextFence(open: String?, marker: String): String? = when {
+        open == null -> marker
+        open.first() == marker.first() && marker.length >= open.length -> null
+        else -> open
     }
 }

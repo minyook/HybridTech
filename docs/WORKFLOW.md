@@ -1,4 +1,53 @@
-# 기기 내 작업 시연
+# 작업 시연
+
+## 휴대폰에서 요청하고 태블릿에서 승인하기
+
+PC에서 기존 작업 서버를 실행하고 두 기기를 USB로 연결합니다. 각 기기가 자기 로컬 주소에서 같은 PC 서버에 접속하도록 USB 포트를 연결합니다. 시연용 빌드에 주소를 넣으므로 앱에서 서버 주소를 입력할 필요가 없습니다.
+
+### 1. PC에서 시연 서버 시작
+
+프로젝트 루트의 PowerShell에서 아래 명령을 실행한 뒤 터미널을 열어 둡니다. 시연 데이터는 `tmp/work-demo/workflow.sqlite`에 저장됩니다.
+
+```powershell
+$env:FIELDGUARD_WORK_DB = Join-Path (Get-Location).Path 'tmp/work-demo/workflow.sqlite'
+$env:FIELDGUARD_WORK_HOST = '127.0.0.1'
+$env:FIELDGUARD_WORK_PORT = '5174'
+npm.cmd run work:server
+```
+
+다른 PowerShell에서도 같은 DB 경로를 설정하고 오늘의 감독관 코드를 확인합니다. 코드는 감독관 앱에서 입력합니다.
+
+```powershell
+$env:FIELDGUARD_WORK_DB = Join-Path (Get-Location).Path 'tmp/work-demo/workflow.sqlite'
+npm.cmd run supervisor -- today
+```
+
+### 2. USB 포트 연결 및 앱 설치
+
+두 기기에서 USB 디버깅을 켜고 이 PC를 허용합니다. 다음 명령의 `<휴대폰_ID>`, `<태블릿_ID>`를 `adb devices -l` 출력의 각 기기 일련번호로 바꿉니다. `adb`를 찾지 못하면 Android SDK의 `platform-tools` 폴더에 있는 `adb.exe`를 사용합니다.
+
+```powershell
+adb devices -l
+adb -s <휴대폰_ID> reverse tcp:5174 tcp:5174
+adb -s <태블릿_ID> reverse tcp:5174 tcp:5174
+.\gradlew.bat :app:assembleDebug :app:assembleSupervisor -PworkServerUrl=http://127.0.0.1:5174
+adb -s <휴대폰_ID> install -r app/build/outputs/apk/debug/app-debug.apk
+adb -s <태블릿_ID> install -r app/build/outputs/apk/supervisor/app-supervisor.apk
+```
+
+Android Studio의 ▶로 빌드하려면 위 명령 대신 프로젝트의 `gradle.properties`에 `workServerUrl=http://127.0.0.1:5174`를 추가하고 Gradle Sync를 실행합니다. 휴대폰에는 `debug`, 태블릿에는 `supervisor` 변형을 각각 실행합니다. USB 포트 연결은 두 방법 모두 필요합니다. USB를 다시 연결했다면 해당 기기의 `adb reverse`를 다시 실행합니다.
+
+### 3. 요청과 승인 확인
+
+1. 휴대폰에서 **O₂ Field Guard → 홈 → 음성으로 작업 요청** 또는 **직접 입력**을 열고 **시연 요청 등록**을 누릅니다.
+2. 태블릿에서 **Field Guard 감독관**을 열어 오늘의 코드를 입력합니다. 같은 요청이 목록에 표시됩니다.
+3. 요청을 열고 점검 항목 5개, 가스 측정값 4개, 측정 장비, 측정 시각, 시연 유효기한, 감시인, 연락 방법을 입력합니다. 측정 시각은 현재 시각 또는 그 이전으로, 유효기한은 이후로 설정합니다. **점검 내용 저장 → 점검 완료 · 투입 승인 기록**을 누릅니다. 서버가 누락 항목과 시각 등을 검사합니다.
+4. 휴대폰 화면에서 승인 결과를 확인하고 **현장 투입 확인**을 진행합니다. 앱이 전면에 있는 동안 3초 간격으로 갱신하며 **작업 상태 새로고침**도 사용할 수 있습니다.
+5. 시연을 마치면 태블릿의 **감독관 화면 잠그기**를 누르고, PC 터미널에서 `Ctrl+C`로 서버를 종료합니다.
+
+두 기기 모드의 기록은 PC DB에, 같은 기기 모드의 기록은 작업자 앱에 저장됩니다. 모드 간 자동 이관은 없습니다. 기본 빌드로 돌아가려면 `workServerUrl` 설정을 빼고 다시 빌드합니다.
+
+## 같은 기기에서 작업 시연
 
 같은 프로젝트에서 작업자 앱 **O₂ Field Guard**와 별도 감독관 앱 **Field Guard 감독관**을 빌드합니다. 두 앱을 같은 기기에 설치하면 작업자 앱에 저장된 시연 작업을 감독관 앱에서 읽을 수 있습니다. 작업자 앱은 요청과 현장 기록을, 감독관 앱은 점검·승인·종료를 담당합니다. 화면의 **기기 내 시연** 표시는 작업 요청, 승인, 탈출 기록이 시연에 사용된다는 뜻입니다.
 
@@ -17,7 +66,7 @@
 
 `HomeWorkScenario.kt`가 작업자 홈을 표시하고 `SupervisorActivity.kt`가 별도 감독관 앱을 시작합니다. `LocalWorkScenario.kt`가 기기 내 시연 기록과 상태 전이를 관리합니다. `SupervisorWorkProvider.kt`는 같은 키로 서명된 감독관 앱 패키지만 받습니다. 앱을 설치할 수 있는 사람의 범위와 운영자 인증은 별도 운영 환경에서 정해야 합니다.
 
-기존 HTTP 서버와 SQLite 기록은 별도로 보관되어 있습니다. 현재 Android 시연은 그 서버에 접속하거나 과거 서버 기록을 가져오지 않습니다. 여러 기기에서 작업과 권한을 공유하려면 운영 환경에서 별도의 인증·동기화가 필요합니다.
+기기 내 시연과 두 기기 시연은 별도 기록을 사용합니다.
 
 ## Android Studio에서 실행
 

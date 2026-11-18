@@ -1,6 +1,6 @@
 /* 소스 안내
  * 단말 검색/답변의 문항별 처리 지연을 검증하는 Android 계측 검사다.
- * 검사 예: restoreBackendFromArgument, measureCurrentProductionQuestionPath, publish
+ * 검사 예: measureCurrentProductionQuestionPath, publish
  * 실행: 연결된 Android 기기/에뮬레이터의 AndroidJUnitRunner. opt-in 인자는 본문 assume/arguments 조건을 확인한다.
  */
 package com.minyook.sllm2
@@ -18,16 +18,8 @@ import org.junit.Assert.assertEquals
 import org.junit.Test
 import java.io.File
 
-/** Real-device measurement. No chat/history writes; optional backend override is restored. */
+/** Real-device measurement with an optional backend override scoped to the benchmark. */
 class AndroidQuestionLatencyEvaluationTest {
-    @Test fun restoreBackendFromArgument() {
-        val args=InstrumentationRegistry.getArguments()
-        org.junit.Assume.assumeTrue(args.containsKey("restoreBackend"))
-        val context=InstrumentationRegistry.getInstrumentation().targetContext
-        val backend=InferenceBackend.valueOf(args.getString("restoreBackend")!!)
-        check(context.getSharedPreferences("inference_settings",android.content.Context.MODE_PRIVATE).edit().putString("execution_order",backend.name).commit())
-        assertEquals(backend,InferenceSettingsPreferences(context).load().backend)
-    }
     @Test fun measureCurrentProductionQuestionPath() = runBlocking {
         val instrumentation=InstrumentationRegistry.getInstrumentation()
         val context=instrumentation.targetContext
@@ -35,8 +27,7 @@ class AndroidQuestionLatencyEvaluationTest {
         val label=args.getString("runLabel")?:"after"
         val includeGeneration=args.getString("includeGeneration")=="true"
         val numbers=args.getString("numbers")?.split(',')?.map{it.toInt()}?.toSet()
-        val preferences=InferenceSettingsPreferences(context)
-        val original=preferences.load()
+        val original=InferenceSettingsPreferences(context).load()
         val override=args.getString("backendOverride")?.let{InferenceBackend.valueOf(it)}
         val cases=JSONObject(instrumentation.context.assets.open("rag-evaluation/evaluation-150.json").bufferedReader().use{it.readText()}).getJSONArray("cases")
         KnowledgeSeeder(context).seedIfNeeded()
@@ -44,7 +35,8 @@ class AndroidQuestionLatencyEvaluationTest {
         val json=context.assets.open("knowledge/semantic-index-v1.json").bufferedReader().use{it.readText()}
         val prepareStart=SystemClock.elapsedRealtimeNanos()
         repository.prepareQuestionIndex(json)
-        val encoder=SemanticEncoder(context);val runtime=LocalModelRuntime(context)
+        val encoder=SemanticEncoder(context)
+        val runtime=LocalModelRuntime(context) { original.copy(backend=override ?: original.backend) }
         val rows=JSONArray()
         val report=JSONObject().put("platform","${android.os.Build.MANUFACTURER} ${android.os.Build.MODEL} / Android ${android.os.Build.VERSION.RELEASE}")
             .put("label",label).put("scope","Real Android repository, query encoder and answer assembly; optional real Gemma generation. First-body state timing, not rendered UI frame timing. No audio/history writes.")
@@ -53,7 +45,6 @@ class AndroidQuestionLatencyEvaluationTest {
         val out=File(context.getExternalFilesDir(null),"rag-checks").apply{mkdirs()}.resolve("device-$label.json")
         fun publish(){out.writeText(report.toString(2))}
         try {
-            if(override!=null)preferences.save(original.copy(backend=override))
             for(i in 0 until cases.length()){
                 if(numbers!=null&&i+1 !in numbers)continue
                 val c=cases.getJSONObject(i);val question=c.getString("question")
@@ -105,11 +96,6 @@ class AndroidQuestionLatencyEvaluationTest {
             }
         }finally{
             encoder.release();runtime.release()
-            if(override!=null){
-                preferences.save(original)
-                // Instrumentation can end its process before apply() reaches disk.
-                check(context.getSharedPreferences("inference_settings",android.content.Context.MODE_PRIVATE).edit().putString("execution_order",original.backend.name).commit())
-            }
         }
         report.put("phase","complete");publish()
         assertEquals(numbers?.size?:150,rows.length())

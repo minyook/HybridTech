@@ -73,11 +73,6 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-        <activity
-            android:name=".SupervisorActivity"
-            android:enabled="${supervisorEnabled}"
-            android:exported="true"
-            android:windowSoftInputMode="adjustResize" />
         <provider
             android:name=".ui.SupervisorWorkProvider"
             android:authorities="${applicationId}.work"

@@ -8,6 +8,32 @@ package com.minyook.sllm2.data
  * 사용자가 입력한 UI/기록 원문은 보존하고, 질문 문장을 특정 정답이나 페이지 번호에 직접 연결하지 않는다.
  */
 internal object QuestionUnderstanding {
+    private val measurementTiming = Regex("(?:측정|재측정)\\s*시기")
+    private val measurementRole = Regex("(?:측정\\s*)?(?:담당자|측정자|측정자의\\s*자격|누가(?:\\s*측정해야\\s*하는지)?)")
+    private val measurementException = Regex("(?:농도\\s*)?기준(?:을|이|에서)?\\s*(?:벗어났을|벗어날|벗어난|초과했을|초과할)\\s*(?:때|경우)(?:의)?\\s*(?:조치|대응)(?:\\s*방법)?")
+    private val requirementSuffix = Regex("(?:을|를|는|은)?\\s*(?:각각\\s*)?(?:알려|설명해|정리해)(?:\\s*(?:줘|주세요|줄래|주실래요))?[.!?？]*$")
+    private val standardGasSubject = Regex("(?:산소(?:와|·| 및)?\\s*)?(?:유해)?가스(?:의)?\\s*(?:농도)?")
+
+    /** Separates an explicit list of measurement attributes while keeping its measurement context. */
+    fun measurementRequirements(question: String): List<String>? {
+        val pieces = question.trim().split(Regex("[,，]\\s*|\\s+(?:그리고|및)\\s+"))
+        if (pieces.size < 2) return null
+        val timing = measurementTiming.find(pieces.first()) ?: return null
+        if (timing.range.last != pieces.first().trimEnd().lastIndex) return null
+        val context = pieces.first().substring(0, timing.range.first).trim()
+        if (!Regex("산소|가스|밀폐공간|작업").containsMatchIn(context)) return null
+        val requirements = pieces.drop(1).map { part ->
+            val text = part.replace(requirementSuffix, "").trim().trimEnd('.', '?', '？')
+            when {
+                measurementRole.matches(text) -> if (standardGasSubject.matches(context))
+                    "산소 유해가스 농도 측정자의 자격" else "$context 측정자 자격"
+                measurementException.matches(text) -> "$context 측정 $text"
+                else -> return null
+            }
+        }
+        return listOf(pieces.first().trim()) + requirements.distinct()
+    }
+
     private val numberedPresentation = Regex(
         """\s*(?:핵심\s*)?\d+\s*(?:개|가지|항목)(?:로|를)?\s*(?:정리|설명|알려)(?:해\s*)?(?:줘|주세요|해요)?[.!?]?\s*각\s*(?:항목|단계|조건|사항)[^.?!]*[.?!]?$""",
     )

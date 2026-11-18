@@ -20,9 +20,65 @@ internal object DocumentGeneration {
     private val afterWork = Regex("""작업\s*(?:전\s*[·ㆍ/,]\s*중\s*[·ㆍ/,]\s*후|(?:완료|종료)\s*후|후)(?!속)""")
     private val permitChanges = Regex("""갱신|재발급|재승인""")
     private val answerEnding = Regex("""(?:합니다|됩니다|입니다|습니다|세요|십시오|해야\s*해요|해야\s*돼요)(?=[.!?。！？\s*]|$)""")
+    private val documentListItem = Regex("""^([①-⑳])\s*(.+)""")
+    private val listPrefix = Regex("""^(?:\d+[.)]|[①-⑳]|[-*+])\s+""")
+    private val headingPrefix = Regex("""^#{1,6}\s+""")
+    private val sentenceSpace = Regex("""(?<=[.!?。！？])\s+""")
+    private val whitespace = Regex("""\s+""")
+    private val actionEnding = Regex("""(확인|점검|설치|배치|유지|중단|준비|실시|사용|착용|기록|보류|측정|통보)합니다$""")
+
+    /** Publishes only complete statements that retain the selected passage's wording and qualifiers. */
+    internal class StreamingPreview(plan: DocumentAnswerPlan) {
+        private val reference = plan.evidence.mapTo(mutableSetOf()) { statementKey(it.text) }
+        private val headings = plan.evidence.mapTo(mutableSetOf()) { it.section.trim() }
+        private val requestedCount = GeneralKnowledgeAnswer.numberedItemCount(plan.question)
+        private var lastPrefix: String? = null
+        private var published: String? = null
+
+        fun next(raw: String): String? {
+            val prefix = AnswerMarkdown.previewPrefix(raw) ?: return null
+            if (prefix == lastPrefix) return null
+            lastPrefix = prefix
+            val body = AnswerMarkdown.formatPreview(prefix) ?: return null
+            val display = AnswerMarkdown.withoutResponseLabels(prefix).trim()
+            if (published?.let { it == display || !display.startsWith(it) } == true ||
+                unsafeConclusion.containsMatchIn(body) || internalCitation.containsMatchIn(body)
+            ) return null
+
+            val lines = body.lines().map(String::trim).filter(String::isNotEmpty)
+            if (requestedCount != null) {
+                if (lines.size > requestedCount) return null
+                for ((index, line) in lines.withIndex()) {
+                    val match = numbered.matchEntire(line) ?: return null
+                    val sentence = match.groupValues[2]
+                    if (match.groupValues[1].toIntOrNull() != index + 1 || !isSingleCompleteSentence(sentence)) return null
+                }
+            }
+            var hasStatement = false
+            for (line in lines) {
+                val heading = headingPrefix.find(line)
+                if (heading != null) {
+                    if (line.drop(heading.value.length).trim() !in headings) return null
+                    continue
+                }
+                val statement = line.replaceFirst(listPrefix, "")
+                if (statementKey(statement) !in reference &&
+                    statement.split(sentenceSpace).any { statementKey(it) !in reference }
+                ) return null
+                hasStatement = true
+            }
+            if (!hasStatement) return null
+            published = display
+            return display
+        }
+    }
+
+    private fun statementKey(text: String): String = text.trim().replaceFirst(listPrefix, "")
+        .replace("**", "").trimEnd('.', '。').replace(whitespace, " ").trim()
+        .replace(actionEnding, "$1")
 
     fun accept(raw: String, plan: DocumentAnswerPlan, limitReached: Boolean): String? {
-        val answer = raw.trim()
+        val answer = AnswerMarkdown.withoutResponseLabels(raw).trim()
         if (limitReached || answer.isBlank() || unsafeConclusion.containsMatchIn(answer) || internalCitation.containsMatchIn(answer) ||
             QuestionAnswerVerifier.contradictsSources(plan.question, answer, plan.sources)
         ) return null
@@ -36,7 +92,14 @@ internal object DocumentGeneration {
 
         val count = GeneralKnowledgeAnswer.numberedItemCount(plan.question)
         if (count == null) {
-            return answer.takeIf { answerEnding.containsMatchIn(answer) && overlaps(answer, reference) }
+            if (!answerEnding.containsMatchIn(answer) || !overlaps(answer, reference)) return null
+            val directLists = plan.requirements.associateWith(::directListItems).filterValues { it.isNotEmpty() }
+            val normalized = EvidenceLanguage.compact(answer)
+            if (directLists.values.flatten().any { EvidenceLanguage.compact(it) !in normalized }) return null
+            val missing = missingRequirements(answer, plan.requirements.filterNot(directLists::containsKey))
+            if (missing.isEmpty()) return answer
+            if (missing.size == plan.requirements.size) return null
+            return "$answer\n\n${DocumentAnswerPlan.requirementBody(missing)}"
         }
 
         val rows = answer.lines().map(String::trim).filter(String::isNotEmpty)
@@ -46,8 +109,8 @@ internal object DocumentGeneration {
         for ((index, row) in rows.withIndex()) {
             val match = numbered.matchEntire(row) ?: return null
             val sentence = match.groupValues[2]
-            if (match.groupValues[1].toIntOrNull() != index + 1 || sentenceEnd.findAll(sentence).count() != 1 ||
-                sentence.last() !in ".!?。！？" || !seen.add(EvidenceLanguage.compact(sentence))
+            if (match.groupValues[1].toIntOrNull() != index + 1 || !isSingleCompleteSentence(sentence) ||
+                !seen.add(EvidenceLanguage.compact(sentence))
             ) return null
             val expected = reviewedRows.getOrNull(index)
             if (!overlaps(sentence, expected ?: reference) ||
@@ -55,6 +118,36 @@ internal object DocumentGeneration {
             ) return null
         }
         return rows.joinToString("\n")
+    }
+
+    private fun isSingleCompleteSentence(sentence: String): Boolean =
+        sentence.isNotEmpty() && sentence.last() in ".!?。！？" && sentenceEnd.findAll(sentence).count() == 1
+
+    private fun directListItems(requirement: DocumentRequirement): List<String> {
+        if (!requirement.direct || requirement.answerBody != null) return emptyList()
+        return requirement.sources.flatMap(FocusedEvidence::selected).groupBy { it.section }.values.flatMap { section ->
+            val items = section.mapNotNull { documentListItem.matchEntire(it.text) }
+            if (items.size >= 2 && items.first().groupValues[1] == "①") items.map { it.groupValues[2] } else emptyList()
+        }
+    }
+
+    private fun missingRequirements(answer: String, requirements: List<DocumentRequirement>): List<DocumentRequirement> {
+        if (requirements.isEmpty()) return emptyList()
+        val units = requirements.map { requirement ->
+            listOfNotNull(requirement.answerBody).ifEmpty {
+                requirement.sources.flatMap(FocusedEvidence::selected).map { it.text }.distinct()
+            }
+        }
+        val sentences = answer.split(Regex("(?<=[.!?。！？])\\s+|\\n+")).filter(answerEnding::containsMatchIn)
+        return requirements.filterIndexed { index, _ ->
+            val otherUnits = units.filterIndexed { other, _ -> index != other }.flatten().toSet()
+            val specific = units[index].filterNot { it in otherUnits }.ifEmpty { units[index] }
+            specific.none { passage ->
+                sentences.any { sentence ->
+                    overlaps(sentence, passage) && (!condition.containsMatchIn(passage) || condition.containsMatchIn(sentence))
+                }
+            }
+        }
     }
 
     private fun quantitiesIn(text: String): Set<String> = quantities.findAll(text.replace("*", "")).map { match ->

@@ -3,8 +3,10 @@
  */
 package com.minyook.sllm2.ui
 
+import com.minyook.sllm2.data.AnswerMarkdown
+
 /**
- * WorkspaceChat이 사용하는 질문·답변 헤더·Markdown 본문·푸터의 lazy 목록 모델.
+ * WorkspaceChat이 사용하는 질문·Markdown 본문·답변 진행 상태·푸터의 lazy 목록 모델.
  * 메시지 ID와 블록 인덱스의 안정적인 키로 뒤쪽 글자/문단 추가가 앞쪽 항목 재생성으로 번지지 않게 한다.
  * 실제 파싱/본문별 캐시는 아래 ChatTimelineBuilder가 맡고 각 블록 표시는 MarkdownBlockText로 이어진다.
  */
@@ -16,9 +18,9 @@ internal sealed interface ChatTimelineRow {
         override val key = "${message.id}:question"
         override val contentType = "question"
     }
-    data class Header(val message: ChatMessageUi) : ChatTimelineRow {
-        override val key = "${message.id}:header"
-        override val contentType = "answerHeader"
+    data class Progress(val stage: AnswerProgress, val messageId: String, val startedAt: Long) : ChatTimelineRow {
+        override val key = "$messageId:progress"
+        override val contentType = "answerProgress"
     }
     data class Body(val messageId: String, val index: Int, val block: MarkdownBlock) : ChatTimelineRow {
         override val key = "$messageId:body:$index"
@@ -46,11 +48,10 @@ internal class ChatTimelineBuilder(private val parse: (String) -> List<MarkdownB
             messages.forEach { message ->
                 if (message.fromWorker) add(ChatTimelineRow.Question(message))
                 else {
-                    add(ChatTimelineRow.Header(message))
                     if (message.text.isNotBlank()) {
                         val previous = parsed[message.id]
                         val cached = previous?.takeIf { it.text == message.text } ?: run {
-                            val rows = parse(message.text).mapIndexed { index, block ->
+                            val rows = parse(AnswerMarkdown.withoutResponseLabels(message.text)).mapIndexed { index, block ->
                                 previous?.rows?.getOrNull(index)?.takeIf { it.block == block }
                                     ?: ChatTimelineRow.Body(message.id, index, block)
                             }
@@ -58,7 +59,10 @@ internal class ChatTimelineBuilder(private val parse: (String) -> List<MarkdownB
                         }
                         addAll(cached.rows)
                     } else parsed.remove(message.id)
-                    add(ChatTimelineRow.Footer(message))
+                    if (message.pending && message.progress != null) {
+                        add(ChatTimelineRow.Progress(message.progress, message.id, message.startedAtElapsedRealtime))
+                    }
+                    if (!message.pending && message.text.isNotBlank()) add(ChatTimelineRow.Footer(message))
                 }
             }
         }

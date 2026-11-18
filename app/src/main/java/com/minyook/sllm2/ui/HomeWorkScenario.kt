@@ -36,7 +36,9 @@ internal fun HomeWorkScenario(state: FieldGuardUiState, work: WorkScenarioState,
     }
     WorkspaceCard(Modifier.testTag("homeWorkScenario")) {
         Text("현장 작업", style = MaterialTheme.typography.headlineSmall)
-        WorkspaceBadge("기기 내 시연 · 작업자", blue = true)
+        WorkspaceBadge(if (work.networked) "두 기기 시연 · 작업자" else "기기 내 시연 · 작업자", blue = true)
+        work.actionError?.let { WorkspaceNotice(it, warning = true) }
+        if (work.networked) TextButton(onClick = { work.refresh() }, enabled = !work.busy) { Text("작업 상태 새로고침") }
         if (order != null) {
             Text(order.task, style = MaterialTheme.typography.titleMedium)
             Text("${order.site} · ${order.location}", color = WorkspaceDesign.Muted)

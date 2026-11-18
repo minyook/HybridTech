@@ -3,16 +3,12 @@
  */
 package com.minyook.sllm2.ui
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.width
@@ -36,6 +32,7 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
@@ -68,17 +65,17 @@ fun MarkdownText(markdown: String, modifier: Modifier = Modifier) {
             val list = markdownListEntry(original)
             val heading = Regex("^(#{1,6})\\s+(.+?)(?:\\s+#+)?$").find(line)
             when {
-                line.isBlank() -> Spacer(Modifier.padding(vertical = 3.dp))
+                line.isBlank() -> Spacer(Modifier.height(9.dp))
                 line.startsWith(">") || line.startsWith("※") -> Text(
                     inlineMarkdown(if (line.startsWith(">")) line.removePrefix(">").trim() else line),
-                    modifier = Modifier.fillMaxWidth().background(Color(0xFFEEF5FF)).padding(horizontal = 17.dp, vertical = 12.dp),
-                    style = MaterialTheme.typography.bodyMedium.copy(color = Color(0xFF5A7294)),
+                    modifier = Modifier.fillMaxWidth().padding(vertical = 5.dp),
+                    style = MaterialTheme.typography.bodyMedium.copy(color = WorkspaceDesign.Muted),
                 )
                 heading != null -> {
                     val level = heading.groupValues[1].length
-                    Text(inlineMarkdown(heading.groupValues[2]), fontSize = (if(level == 1) 21 else if(level == 2) 18 else 15).sp,
-                        lineHeight = 28.sp, fontWeight = FontWeight.Bold, color = Color(0xFF24344B),
-                        modifier = Modifier.padding(top = 12.dp, bottom = 5.dp))
+                    Text(inlineMarkdown(heading.groupValues[2]), fontSize = (if(level == 1) 19 else if(level == 2) 17 else 15).sp,
+                        lineHeight = 25.sp, fontWeight = FontWeight.Bold, color = WorkspaceDesign.Ink,
+                        modifier = Modifier.padding(top = 7.dp, bottom = 4.dp))
                 }
                 list != null -> MarkdownListItem(list)
                 else -> Text(inlineMarkdown(line), style = MaterialTheme.typography.bodyLarge.copy(fontSize = 15.sp, lineHeight = 26.sp), modifier = Modifier.padding(vertical = 1.dp))
@@ -93,46 +90,47 @@ fun MarkdownText(markdown: String, modifier: Modifier = Modifier) {
         val widths=markdownTableWidths(columns,maxWidth.value-2)
         val wide=widths.sum()+columns-1>maxWidth.value+1
         Column {
-            Surface(color=Color.White,shape=RoundedCornerShape(12.dp),border=BorderStroke(1.dp,Color(0xFFDCE5F0)),modifier=Modifier.fillMaxWidth()) {
-                Column {
-                    block.rows.forEachIndexed { rowIndex,row ->
-                        Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min).background(if(rowIndex==0)Color(0xFFEDF4FF) else if(rowIndex%2==0)Color(0xFFF8FAFD) else Color.White)) {
-                            if(wide) {
-                                MarkdownTableCell(row.getOrElse(0){""},widths[0],rowIndex,0,key)
-                                Box(Modifier.width(1.dp).fillMaxHeight().background(Color(0xFFE1E8F2)))
-                                Row(Modifier.weight(1f).horizontalScroll(scroll).testTag("tableScroll:$key:$rowIndex")) {
-                                    for(column in 1 until columns) {
-                                        MarkdownTableCell(row.getOrElse(column){""},widths[column],rowIndex,column,key)
-                                        if(column<columns-1)Box(Modifier.width(1.dp).fillMaxHeight().background(Color(0xFFE1E8F2)))
-                                    }
-                                }
-                            }else{
-                                for(column in 0 until columns) {
-                                    MarkdownTableCell(row.getOrElse(column){""},widths[column],rowIndex,column,key)
-                                    if(column<columns-1)Box(Modifier.width(1.dp).fillMaxHeight().background(Color(0xFFE1E8F2)))
-                                }
+            block.rows.forEachIndexed { rowIndex, row ->
+                Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min)) {
+                    if (wide) {
+                        MarkdownTableCell(row[0], widths[0], rowIndex, 0, key, block.alignment[0])
+                        Spacer(Modifier.width(1.dp))
+                        Row(Modifier.weight(1f).horizontalScroll(scroll).testTag("tableScroll:$key:$rowIndex")) {
+                            for (column in 1 until columns) {
+                                MarkdownTableCell(row[column], widths[column], rowIndex, column, key, block.alignment[column])
+                                if (column < columns - 1) Spacer(Modifier.width(1.dp))
                             }
                         }
-                        if(rowIndex<block.rows.lastIndex)HorizontalDivider(color=Color(0xFFE1E8F2))
+                    } else {
+                        for (column in 0 until columns) {
+                            MarkdownTableCell(row[column], widths[column], rowIndex, column, key, block.alignment[column])
+                            if (column < columns - 1) Spacer(Modifier.width(1.dp))
+                        }
                     }
                 }
+                if (rowIndex < block.rows.lastIndex) HorizontalDivider(color = WorkspaceDesign.Border)
             }
             if(wide)Text("표를 좌우로 밀어 다른 열을 확인하세요",fontSize=11.sp,color=Color(0xFF758397),modifier=Modifier.padding(top=7.dp))
         }
     }
 }
 
-@Composable private fun MarkdownTableCell(value:String,width:Float,row:Int,column:Int,key:Int) {
-    Box(Modifier.width(width.dp).fillMaxHeight().padding(horizontal=10.dp,vertical=10.dp),contentAlignment=Alignment.CenterStart) {
-        Text(inlineMarkdown(value),fontSize=13.sp,lineHeight=21.sp,fontWeight=if(row==0||column==0)FontWeight.SemiBold else FontWeight.Normal,
-            color=if(row==0)Color(0xFF35587F) else Color(0xFF38485B),modifier=Modifier.testTag("tableCell:$key:$row:$column"))
+@Composable private fun MarkdownTableCell(value: String, width: Float, row: Int, column: Int, key: Int, alignment: MarkdownColumnAlignment) {
+    val align = when (alignment) {
+        MarkdownColumnAlignment.START -> TextAlign.Start
+        MarkdownColumnAlignment.CENTER -> TextAlign.Center
+        MarkdownColumnAlignment.END -> TextAlign.End
     }
+    Text(inlineMarkdown(value), fontSize = 13.sp, lineHeight = 21.sp,
+        fontWeight = if (row == 0) FontWeight.SemiBold else FontWeight.Normal, color = WorkspaceDesign.Ink, textAlign = align,
+        modifier = Modifier.width(width.dp).padding(start = if (column == 0) 0.dp else 8.dp, end = 8.dp, top = 10.dp, bottom = 10.dp)
+            .testTag("tableCell:$key:$row:$column"))
 }
 
 @Composable private fun MarkdownListItem(item: MarkdownListEntry) {
     Row(Modifier.fillMaxWidth().padding(start = (item.depth * 12).dp).padding(vertical = 3.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text(item.marker, fontSize = 13.sp, lineHeight = 26.sp, color = Color(0xFF6B7F98), modifier = Modifier.width(maxOf(22, item.marker.length * 8).dp))
-        Text(inlineMarkdown(item.body), fontSize = 15.sp, lineHeight = 26.sp, color = Color(0xFF38485B), modifier = Modifier.weight(1f))
+        Text(item.marker, fontSize = 14.sp, lineHeight = 25.sp, color = WorkspaceDesign.Ink, modifier = Modifier.width(maxOf(20, item.marker.length * 8).dp))
+        Text(inlineMarkdown(item.body), fontSize = 15.sp, lineHeight = 25.sp, color = WorkspaceDesign.Ink, modifier = Modifier.weight(1f))
     }
 }
 
@@ -145,7 +143,7 @@ fun MarkdownText(markdown: String, modifier: Modifier = Modifier) {
             fontStyle = if(run.italic) FontStyle.Italic else null,
             fontFamily = if(run.code) FontFamily.Monospace else null,
             background = if(run.code) Color(0xFFEDF2F9) else Color.Unspecified,
-            color = if(run.code) Color(0xFF315C91) else if(run.bold) Color(0xFF243E62) else Color.Unspecified,
+            color = if(run.code) Color(0xFF315C91) else Color.Unspecified,
         ), start, length)
     }
 } }

@@ -107,7 +107,7 @@ internal fun workspaceSection(destination: AppDestination) = when(destination) {
         state.wifiAp.phase == ApPhase.ERROR -> "측정기 연결 오류"
         state.gasReading.isFresh(now) ->
             if (state.wifiAp.selected?.test == true) "테스트 데이터 수신 중" else "측정값 수신 중"
-        state.sensorConnectionLost || state.gasReading.hasValues -> "측정값 수신 끊김"
+        state.gasReading.hasValues -> "측정값 수신 끊김"
         state.wifiAp.phase == ApPhase.STARTING -> "연결 준비 중"
         state.wifiAp.phase == ApPhase.RUNNING -> "측정기 연결 대기"
         else -> "측정기 미연결"
@@ -204,8 +204,8 @@ private fun workspaceDocumentStatus(state: FieldGuardUiState): String =
         Surface(color = WorkspaceDesign.Canvas, shape = RoundedCornerShape(12.dp)) {
             WorkspaceActionRow(
                 WorkspaceSymbol.SETTINGS,
-                "실행 방식 및 토큰",
-                "${state.settings.backend.label} · 문맥 ${state.settings.contextTokens} 토큰",
+                "실행 순서 및 토큰",
+                "${InferenceBackend.AUTO.label} · 문맥 ${state.settings.contextTokens} 토큰",
                 Modifier.testTag("modelInferenceSettings"),
             ) { actions.onNavigate(AppDestination.INFERENCE) }
         }
@@ -223,10 +223,8 @@ private fun workspaceDocumentStatus(state: FieldGuardUiState): String =
         Text("최대 답변 토큰",fontSize=12.sp,fontWeight=FontWeight.SemiBold)
         Text("문맥의 남은 토큰 전체 사용",fontSize=13.sp)
         WorkspaceSelect("문맥 토큰 한도","${state.settings.contextTokens} 토큰",(listOf(2048,4096,8192,16384,24576,32768)+state.settings.contextTokens).distinct().sorted().filter{it<=limit}.map{"$it 토큰"}){actions.onContextTokens(it.substringBefore(' ').toInt())}
-        WorkspaceSelect("실행 방식", state.settings.backend.label, InferenceBackend.entries.map { it.label },
-            enabled = !state.isAnswering) { label ->
-            actions.onBackend(InferenceBackend.entries.first { it.label == label })
-        }
+        Text("실행 순서",fontSize=12.sp,fontWeight=FontWeight.SemiBold)
+        Text(InferenceBackend.AUTO.label,fontSize=13.sp)
         WorkspaceButton(if(state.settingsSaved)"토큰 설정 저장됨" else "토큰 설정 저장",actions.onSaveSettings,enabled=!state.isAnswering)
         Text("저장한 설정은 다음 질문부터 적용돼요. 기기 내 실행이므로 토큰별 API 요금은 없어요.",fontSize=11.sp,lineHeight=19.sp,color=Color(0xFF8B95A1))
     }

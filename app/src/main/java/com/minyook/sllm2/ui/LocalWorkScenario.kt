@@ -75,6 +75,8 @@ internal val scenarioInspectionItems = listOf(
 internal interface WorkScenarioStore {
     fun read(): List<ScenarioOrder>
     fun advance(order: ScenarioOrder, type: String, payload: JSONObject): ScenarioOrder
+    fun create(name: String, site: String, location: String, task: String): ScenarioOrder =
+        throw UnsupportedOperationException()
 }
 
 internal class LocalWorkScenario(context: Context, preferencesName: String = "field_guard_worker_work") : WorkScenarioStore {
@@ -89,7 +91,7 @@ internal class LocalWorkScenario(context: Context, preferencesName: String = "fi
         check(preferences.edit().putString("orders", JSONArray(orders.map(ScenarioOrder::toJson)).toString()).commit())
     }
 
-    fun create(name: String, site: String, location: String, task: String): ScenarioOrder = synchronized(lock) {
+    override fun create(name: String, site: String, location: String, task: String): ScenarioOrder = synchronized(lock) {
         require(listOf(name, site, location, task).all(String::isNotBlank)) { "작업자, 현장, 위치, 작업 내용을 입력해 주세요." }
         val order = ScenarioOrder(UUID.randomUUID().toString(), 0, site, location, task, name)
         save(listOf(order) + read())

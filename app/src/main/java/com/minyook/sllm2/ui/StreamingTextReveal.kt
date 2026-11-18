@@ -12,7 +12,7 @@ import kotlin.math.max
 /**
  * 검사기가 승인한 생성 본문만 작은 글자 묶음으로 표시하는 UI 버퍼.
  * ViewModel이 갱신한 전체 본문인 target과 화면에서 보이는 접두부인 visible을 분리한다.
- * 문서 본문·복원 기록·정정은 즉시 반영하고 생성 완료 시 남은 표시를 짧은 시간 안에 따라잡는다.
+ * 원문 대체 답변·복원 기록·정정은 즉시 반영하고 생성 완료 시 남은 표시를 짧은 시간 안에 따라잡는다.
  * 모델의 미검증 토큰을 공개하거나 저장 기록·최종 복사 본문을 바꾸지 않는다.
  */
 internal class StreamingTextReveal(initial: String) {
@@ -124,5 +124,6 @@ internal class StreamingTextReveal(initial: String) {
     }
     if (shown == message.text && !running) return message
     val formatted = remember(shown) { AnswerMarkdown.normalize(shown) }
-    return message.copy(text = formatted, pending = message.pending || running)
+    // Keep the copy button hidden until the visible text catches up to the final body.
+    return message.copy(text = formatted, pending = true)
 }

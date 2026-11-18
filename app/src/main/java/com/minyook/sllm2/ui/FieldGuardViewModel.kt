@@ -1,6 +1,5 @@
 /* 소스 안내
  * 화면 이벤트를 문맥·검색·생성·기록·다운로드·AP로 조정하고 Compose용 StateFlow를 제공한다.
- * 연결 모듈: com.minyook.sllm2.data.ChatHistoryStore, com.minyook.sllm2.data.KnowledgeRepository, com.minyook.sllm2.data.KnowledgeSeeder, com.minyook.sllm2.data.KnowledgeChunk, com.minyook.sllm2.data.DocumentAnswerPlan 등.
  */
 package com.minyook.sllm2.ui
 
@@ -16,21 +15,15 @@ import androidx.work.WorkManager
 import com.minyook.sllm2.data.ChatHistoryStore
 import com.minyook.sllm2.data.KnowledgeRepository
 import com.minyook.sllm2.data.KnowledgeSeeder
+import com.minyook.sllm2.data.QuestionAnswerPipeline
 import com.minyook.sllm2.data.KnowledgeChunk
-import com.minyook.sllm2.data.DocumentAnswerPlan
-import com.minyook.sllm2.data.DocumentGeneration
-import com.minyook.sllm2.data.HybridRetrieval
 import com.minyook.sllm2.data.SemanticEncoder
-import com.minyook.sllm2.data.SearchSuggestion
 import com.minyook.sllm2.data.ConversationContext
 import com.minyook.sllm2.data.ConversationTurn
-import com.minyook.sllm2.data.GeneralKnowledgeAnswer
 import com.minyook.sllm2.gas.WifiApHub
-import com.minyook.sllm2.gas.WifiApUiState
 import com.minyook.sllm2.gas.ApPhase
 import com.minyook.sllm2.gas.GasMonitoringService
 import com.minyook.sllm2.gas.GasReading
-import com.minyook.sllm2.gas.GasReadingSource
 import com.minyook.sllm2.gas.GasReadingStore
 import com.minyook.sllm2.model.ContextTokenPolicy
 import com.minyook.sllm2.model.DeviceProfile
@@ -51,92 +44,16 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
-import kotlinx.coroutines.channels.Channel
-import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
-import java.text.DateFormat
-import java.util.Date
-import java.util.Locale
-import java.util.UUID
-
-enum class AppDestination {
-    HOME, CHAT, HISTORY, SOURCE, VOICE, SENSOR, SENSOR_DISCONNECTED,
-    CHECKLIST, LIBRARY, MODEL, INFERENCE, DATA, SETTINGS, SYSTEM, LOCAL_CHECKLIST, SUPERVISOR,
-}
-
-data class SourceUi(
-    val id: Long,
-    val documentId: String,
-    val documentTitle: String,
-    val pageNumber: Int,
-    val heading: String,
-    val body: String,
-)
-
-data class DocumentUi(val id: String, val title: String, val chunkCount: Int)
 
 private fun KnowledgeChunk.toSourceUi() = SourceUi(id, documentId, documentTitle, pageNumber, heading, body)
 
-data class ChatMessageUi(
-    val id: String = UUID.randomUUID().toString(),
-    val text: String,
-    val fromWorker: Boolean,
-    val pending: Boolean = false,
-    val startedAtElapsedRealtime: Long = 0L,
-    val sourceIds: List<Long> = emptyList(),
-    val sourceLabels: Map<Long, String> = emptyMap(),
-    val suggestions: List<SearchSuggestion> = emptyList(),
-    val resolvedQuestion: String? = null,
-    val topicQuestion: String? = null,
-    val answerStatus: String? = null,
-    val animateAnswer: Boolean = false,
-)
-
-data class FieldGuardUiState(
-    val destination: AppDestination = AppDestination.CHAT,
-    val activeChatId: String? = null,
-    val messages: List<ChatMessageUi> = listOf(
-        ChatMessageUi(
-            text = "안녕하세요. 밀폐공간 안전작업 가이드와 점검표를 근거로 답변합니다.\n\n무엇을 확인해 드릴까요?",
-            fromWorker = false,
-        ),
-    ),
-    val histories: List<ChatHistoryStore.Session> = emptyList(),
-    val input: String = "",
-    val inputError: String? = null,
-    val isAnswering: Boolean = false,
-    val knowledgeStatus: String = "제공 문서를 준비하는 중입니다…",
-    val modelStatus: ModelStatus = ModelStatus(ModelPhase.NOT_INSTALLED, 0),
-    val modelProgress: Int? = null,
-    val lastInference: GenerationMetrics? = null,
-    val deviceProfile: DeviceProfile? = null,
-    val settings: InferenceSettings = InferenceSettings(),
-    val settingsSaved: Boolean = false,
-    val gasReading: GasReading = GasReading(),
-    val gasStatus: String = "센서 연결 대기 · 실제 측정값만 표시",
-    val wifiAp: WifiApUiState = WifiApUiState(),
-    val onboardingComplete: Boolean = true,
-    val documents: List<DocumentUi> = emptyList(),
-    val selectedSource: SourceUi? = null,
-    val sourceReturnDestination: AppDestination = AppDestination.CHAT,
-    val libraryQuery: String = "",
-    val libraryResults: List<SourceUi> = emptyList(),
-    val checklistChecked: Set<Int> = emptySet(),
-    val checklistSaved: Boolean = false,
-    val sensorConnectionLost: Boolean = false,
-    val lastGasReading: GasReading = GasReading(),
-)
-
 /**
- * 화면 이벤트를 문서 검색·로컬 생성·기록·다운로드·AP 기능으로 연결하는 조정 계층.
- *
- * MainActivity의 FieldGuardActions가 진입점이며 Compose에는 읽기 전용 [uiState]를 제공한다.
- * 질문은 ConversationContext → KnowledgeRepository.searchQuestion → DocumentAnswerPlan 순으로 처리한다.
- * 문서 본문은 먼저 표시하고, 필요한 일반 설명만 LocalModelRuntime으로 생성해 검사 후 추가한다.
- * 최종 Markdown과 출처/대화 문맥은 ChatHistoryStore에 저장한다. AP의 실제 수명은 foreground service가,
- * 음성 장치의 수명은 Activity의 VoiceConversationController가 소유한다.
+ * 화면 상태와 기록, 앱 생명주기를 관리한다. 질문의 검색·생성 정책은 [QuestionAnswerPipeline]이 맡는다.
+ * 음성 입력도 같은 요청 경로를 사용하며, 음성 컨트롤러에는 저장된 최종 본문을 전달한다.
  */
 class FieldGuardViewModel(application: Application) : AndroidViewModel(application) {
     private val appContext = application.applicationContext
@@ -150,6 +67,15 @@ class FieldGuardViewModel(application: Application) : AndroidViewModel(applicati
     @Volatile private var appForeground = true
     private val semanticEncoder = SemanticEncoder(appContext)
     private val questionSearchIndex by lazy { appContext.assets.open("knowledge/semantic-index-v1.json").bufferedReader().use { it.readText() } }
+    private val answerPipeline = QuestionAnswerPipeline(
+        repository = repository,
+        runtime = runtime,
+        searchIndex = { questionSearchIndex },
+        embed = ::embedQuestion,
+        isModelReady = { modelPreferences.status().phase == ModelPhase.READY },
+        beforeGeneration = { if (!canKeepSearchSession()) semanticEncoder.release() },
+        onMetrics = ::recordInferenceMetrics,
+    )
     private val history = ChatHistoryStore(appContext)
     private val uiPreferences = appContext.getSharedPreferences("field_guard_ui", Context.MODE_PRIVATE)
 
@@ -164,8 +90,6 @@ class FieldGuardViewModel(application: Application) : AndroidViewModel(applicati
             settings = inferencePreferences.load(),
             histories = history.list(),
             gasReading = GasReadingStore.current(appContext),
-            lastGasReading = GasReadingStore.current(appContext),
-            gasStatus = gasStatusFor(GasReadingStore.current(appContext)),
         ),
     )
     val uiState: kotlinx.coroutines.flow.StateFlow<FieldGuardUiState> = _uiState
@@ -246,9 +170,7 @@ class FieldGuardViewModel(application: Application) : AndroidViewModel(applicati
         viewModelScope.launch {
             WifiApHub.state.collect { ap ->
                 val reading = ap.selected?.reading() ?: GasReading()
-                updateState { it.copy(wifiAp = ap, gasReading = reading,
-                    gasStatus = if(reading.isFresh()) gasStatusFor(reading) else "현재 측정값 없음 · ${ap.status}",
-                    lastGasReading = if(reading.hasValues) reading else it.lastGasReading) }
+                updateState { it.copy(wifiAp = ap, gasReading = reading) }
             }
         }
     }
@@ -309,7 +231,7 @@ class FieldGuardViewModel(application: Application) : AndroidViewModel(applicati
         if (_uiState.value.isAnswering) { onFailure?.invoke("진행 중인 답변이 끝난 뒤 다시 시작해 주세요."); return }
         if (_uiState.value.destination != AppDestination.VOICE) navigate(AppDestination.CHAT)
         changeInput(normalizeVoiceQuestion(question))
-        submitQuestion(compactVoiceAnswer = true, speakAnswer = true, onAnswer = onAnswer, onFailure = onFailure)
+        submitQuestion(voiceQuestion = true, speakAnswer = true, onAnswer = onAnswer, onFailure = onFailure)
     }
 
     fun showInputError(message: String) = updateState { it.copy(inputError = message) }
@@ -371,18 +293,8 @@ class FieldGuardViewModel(application: Application) : AndroidViewModel(applicati
         updateState { it.copy(histories = emptyList(), activeChatId = null, messages = listOf(ChatMessageUi(text = WELCOME, fromWorker = false))) }
     }
 
-    /**
-     * 텍스트·프리셋·음성 질문의 공통 처리 파이프라인.
-     *
-     * 1. 중복 전송을 막고 완료된 이전 턴으로 후속 질문의 대상/초점을 복원한다.
-     * 2. IO 코루틴에서 검색하고 문서 본문·실제 출처를 먼저 uiState에 반영한다. 주제 선택 메뉴는 만들지 않는다.
-     * 3. 검색이 완료된 미확인 주제만 일반 생성으로 연결한다. 검색 오류를 문서 부재로 취급하지 않는다.
-     * 4. 일반 생성의 검증된 중간 본문을 갱신하거나, 명시적으로 요청한 문서 보충을 별도 검사한다.
-     * 5. 최종 본문과 문맥을 저장하고 pending을 해제한다. 음성이면 완료 본문을 onAnswer로 돌려준다.
-     *
-     * UI의 글자 표시 버퍼는 별도 StreamingTextReveal이 담당한다. 이 함수는 최종 답변을 자르지 않는다.
-     */
-    fun submitQuestion(compactVoiceAnswer: Boolean = false, speakAnswer: Boolean = false, onAnswer: ((String) -> Unit)? = null, onFailure: ((String) -> Unit)? = null) {
+    /** 텍스트와 음성 질문을 같은 기록 및 응답 상태로 연결한다. */
+    fun submitQuestion(voiceQuestion: Boolean = false, speakAnswer: Boolean = false, onAnswer: ((String) -> Unit)? = null, onFailure: ((String) -> Unit)? = null) {
         if (_uiState.value.isAnswering) return
         val asked = _uiState.value.input.trim()
         if (asked.isBlank()) {
@@ -413,133 +325,83 @@ class FieldGuardViewModel(application: Application) : AndroidViewModel(applicati
         }
         viewModelScope.launch(Dispatchers.IO) {
             try {
-            val firstBodyRecorded=java.util.concurrent.atomic.AtomicBoolean(false)
-            fun recordFirstBody(origin:String){if(firstBodyRecorded.compareAndSet(false,true))android.util.Log.i("FieldGuardAnswerLatency","firstBodyStateMs=${SystemClock.elapsedRealtime()-pending.startedAtElapsedRealtime} origin=$origin")}
-            history.append(chatId, ChatHistoryStore.Role.USER, asked, resolvedQuestion=resolved, topicQuestion=request.topic)
-            val searchStarted=SystemClock.elapsedRealtime()
-            var embeddingWorkMs = 0L
-            // 정확한 제목/대상은 빠른 경로를 사용한다. 의미 벡터가 필요할 때만 인코더와 추론 메모리를 조정한다.
-            val resolution = repository.searchQuestion(request,questionSearchIndex){query->
-                semanticEncoder.cachedVector(query) ?: run {
-                    // 이 동기 콜백은 IO에서 실행한다. 의미 벡터가 필요할 때만 native 준비 종료를
-                    // 기다린다. 제목/직접 문서 응답은 모델 준비가 진행 중이어도 바로 반환한다.
-                    val embeddingStarted = SystemClock.elapsedRealtime()
-                    try {
-                        kotlinx.coroutines.runBlocking { idlePreparation?.cancelAndJoin() }
-                        runtime.prepareForSemanticSearch()
-                        semanticEncoder.encode(query)
-                    } finally {
-                        embeddingWorkMs += SystemClock.elapsedRealtime() - embeddingStarted
-                    }
-                }
-            }
-            val searchMs = SystemClock.elapsedRealtime() - searchStarted
-            android.util.Log.i("FieldGuardAnswerLatency","searchMs=$searchMs embeddingWorkMs=$embeddingWorkMs retrievalMs=${searchMs - embeddingWorkMs} method=${resolution.method} status=${resolution.status} complete=${resolution.searchComplete}")
-            val sources = resolution.sources
-            val basePlan = DocumentAnswerPlan.create(request.answerQuestion, resolution, repository.documentCount() > 0)
-            val plan = if(sources.isEmpty()) basePlan.copy(body=resolution.message) else if(resolution.message.isNotBlank())basePlan.copy(body=basePlan.body+"\n\n"+resolution.message) else basePlan
-            val sourceIds = plan.sourceIds
-            var documentLimitReached = false
-            val generatedDocument = if (resolution.status == "answered" && plan.evidence.isNotEmpty() &&
-                modelPreferences.status().phase == ModelPhase.READY
-            ) {
-                try {
-                    if (!canKeepSearchSession()) semanticEncoder.release()
-                    val raw = runtime.generate(
-                        request.answerQuestion, basePlan.generationContext(), compactVoiceAnswer,
-                        recentConversation = request.turns, latestUserQuestion = request.asked,
-                        onMetrics = ::recordInferenceMetrics,
-                        onOutputLimit = { documentLimitReached = it },
-                    )
-                    DocumentGeneration.accept(raw, basePlan, documentLimitReached)
-                } catch (cancelled: CancellationException) {
-                    throw cancelled
-                } catch (error: Exception) {
-                    android.util.Log.w("FieldGuardAnswerLatency", "Document generation failed", error)
-                    null
-                }
-            } else null
-            val documentBody = generatedDocument?.let { body ->
-                listOf(body, resolution.message).filter(String::isNotBlank).joinToString("\n\n")
-            } ?: if (documentLimitReached) {
-                plan.body + "\n\n> 생성이 문맥 토큰 한도에 도달해 문서 근거를 표시했어요."
-            } else plan.body
-            val documentOrigin = if (generatedDocument == null) "document-fallback" else "document-generated"
-            withContext(Dispatchers.Main) {
-                updateState { state -> state.copy(messages = state.messages.map { message -> if (message.id == pending.id) message.copy(text = documentBody, sourceIds = sourceIds, sourceLabels = plan.sourceLabels, suggestions = resolution.suggestions, topicQuestion = request.topic, answerStatus = resolution.status) else message }) }
-                if (sources.isNotEmpty()) recordFirstBody(documentOrigin)
-            }
-            // generalQuestion은 검색 조정기가 허용한 주제다. 단순히 sources가 비었다는 이유로 생성하지 않는다.
-            val generalQuestion=resolution.generalQuestion.takeIf{resolution.searchComplete}?.let { if(sources.isEmpty() && request.answerQuestion != request.query) request.answerQuestion else it }
-            val general = if(generalQuestion!=null){
-                if(modelPreferences.status().phase!=ModelPhase.READY)GeneralKnowledgeAnswer.NOTICE+"\n\n일반 지식 답변에 사용할 로컬 AI 모델이 필요해요. 설정에서 모델을 다운로드해 주세요."
-                else {
-                var lastGeneralBody: String? = null
-                var outputLimitReached = false
-                try{
-                    if (!canKeepSearchSession()) semanticEncoder.release()
-                    val raw = coroutineScope {
-                        // Snapshots contain the entire prefix. A newer one can replace any
-                        // waiting preview without losing tokens from the final answer.
-                        val previews = Channel<String>(Channel.CONFLATED)
-                        launch(Dispatchers.Default) {
-                            val preview = GeneralKnowledgeAnswer.StreamingPreview(generalQuestion)
-                            for (partial in previews) {
-                                val body = preview.next(partial) ?: continue
-                                lastGeneralBody = body
-                                val combined = if (sources.isEmpty()) body else documentBody + "\n\n" + body
-                                updateState { state ->
-                                    state.copy(messages = state.messages.map {
-                                        if (it.id == pending.id) it.copy(text = combined, animateAnswer = true) else it
-                                    })
-                                }
-                                recordFirstBody("general")
-                            }
-                        }
-                        try {
-                            runtime.generate(
-                                generalQuestion, plan.context(), compactVoiceAnswer,
-                                generalKnowledge = true,
-                                recentConversation = request.turns,
-                                latestUserQuestion = request.asked,
-                                onMetrics = ::recordInferenceMetrics,
-                                onOutputLimit = { outputLimitReached = it },
-                                onPartialAnswer = { previews.trySend(it) },
+                history.append(chatId, ChatHistoryStore.Role.USER, asked, resolvedQuestion = resolved, topicQuestion = request.topic)
+                val result = answerPipeline.answer(request, voiceQuestion, pending.startedAtElapsedRealtime) { draft ->
+                    updateState { state ->
+                        state.updateMessage(pending.id) { message ->
+                            message.copy(
+                                text = draft.text,
+                                progress = when (draft.stage) {
+                                    QuestionAnswerPipeline.GenerationStage.DOCUMENT -> AnswerProgress.GENERATING_DOCUMENT
+                                    QuestionAnswerPipeline.GenerationStage.GENERAL -> AnswerProgress.GENERATING_GENERAL
+                                    null -> message.progress
+                                },
+                                animateAnswer = draft.animate,
                             )
-                        } finally {
-                            previews.close()
                         }
                     }
-                    GeneralKnowledgeAnswer.finish(raw,generalQuestion,outputLimitReached)
-                }catch(cancelled:CancellationException){throw cancelled}catch(_:Exception){(lastGeneralBody ?: GeneralKnowledgeAnswer.NOTICE)+"\n\n> 답변 생성이 중단됐어요. 위 내용은 완료된 답변의 일부예요. 모델 상태를 확인한 뒤 다시 질문해 주세요."}
                 }
-            }else ""
-            val response = if(general.isNotBlank()){if(sources.isEmpty())general else documentBody+"\n\n"+general} else documentBody
-            android.util.Log.i("FieldGuardAnswerLatency","answerMs=${SystemClock.elapsedRealtime()-searchStarted} origin=${if(general.isNotBlank())"general-or-mixed" else documentOrigin}")
-            // 저장·복사·TTS가 같은 최종 본문을 쓰도록 애니메이션용 일부 텍스트 대신 완성된 response를 저장한다.
-            history.append(chatId, ChatHistoryStore.Role.ASSISTANT, response, sourceIds, suggestions=resolution.suggestions, topicQuestion=request.topic, answerStatus=resolution.status)
-            val savedHistories = history.list()
-            withContext(Dispatchers.Main) {
-                updateState { state ->
-                    state.copy(
-                        messages = state.messages.map { if (it.id == pending.id) it.copy(text = response, pending = false, sourceIds = sourceIds, sourceLabels = plan.sourceLabels, suggestions = resolution.suggestions, topicQuestion = request.topic, answerStatus = resolution.status) else it },
-                        isAnswering = false,
-                        histories = savedHistories,
-                    )
+                val resolution = result.resolution
+                val sourceIds = result.plan.sourceIds
+                history.append(
+                    chatId, ChatHistoryStore.Role.ASSISTANT, result.text, sourceIds,
+                    suggestions = resolution.suggestions, topicQuestion = request.topic, answerStatus = resolution.status,
+                )
+                val savedHistories = history.list()
+                withContext(Dispatchers.Main) {
+                    val completedInMillis = SystemClock.elapsedRealtime() - pending.startedAtElapsedRealtime
+                    updateState { state ->
+                        state.updateMessage(pending.id) { message ->
+                            message.copy(
+                                text = result.text,
+                                pending = false,
+                                progress = null,
+                                completedInMillis = completedInMillis,
+                                sourceIds = sourceIds,
+                                sourceLabels = result.plan.sourceLabels,
+                                suggestions = resolution.suggestions,
+                                topicQuestion = request.topic,
+                                answerStatus = resolution.status,
+                            )
+                        }.copy(isAnswering = false, histories = savedHistories)
+                    }
+                    if (speakAnswer) onAnswer?.invoke(result.text)
+                    prepareIdleModel()
                 }
-                if (speakAnswer) onAnswer?.invoke(response)
-                prepareIdleModel()
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                withContext(Dispatchers.Main) {
+                    val error = "문서 답변 처리에 실패했어요. 다시 시작해 주세요."
+                    updateState { state ->
+                        state.updateMessage(pending.id) { message ->
+                            message.copy(text = error, pending = false, progress = null, animateAnswer = false)
+                        }.copy(isAnswering = false, inputError = error)
+                    }
+                    onFailure?.invoke(error)
+                }
+            } finally {
+                if (!appForeground) {
+                    semanticEncoder.release()
+                    runtime.release()
+                }
             }
-            } catch (cancelled: CancellationException) { throw cancelled }
-            catch (_: Exception) { withContext(Dispatchers.Main) {
-                val message = "문서 답변 처리에 실패했어요. 다시 시작해 주세요."
-                updateState { state -> state.copy(isAnswering = false, inputError = message, messages = state.messages.map { if (it.id == pending.id) it.copy(text = message, pending = false) else it }) }
-                onFailure?.invoke(message)
-            } } finally { if(!appForeground) { semanticEncoder.release();runtime.release() } }
         }
     }
 
-    fun updateBackend(backend: InferenceBackend) = updateSettings { it.copy(backend = backend) }
+    private fun FieldGuardUiState.updateMessage(
+        id: String,
+        transform: (ChatMessageUi) -> ChatMessageUi,
+    ): FieldGuardUiState = copy(messages = messages.map { if (it.id == id) transform(it) else it })
+
+    private fun embedQuestion(query: String): FloatArray {
+        semanticEncoder.cachedVector(query)?.let { return it }
+        // Release any idle engine preparation before loading the ONNX session.
+        runBlocking { idlePreparation?.cancelAndJoin() }
+        runtime.prepareForSemanticSearch()
+        return semanticEncoder.encode(query)
+    }
+
 
     fun updateContextTokens(tokens: Int) = updateSettings { current ->
         val limit = ContextTokenPolicy.deviceLimit(appContext)
@@ -652,12 +514,6 @@ class FieldGuardViewModel(application: Application) : AndroidViewModel(applicati
         semanticEncoder.release()
         runtime.release()
         super.onCleared()
-    }
-
-    private fun gasStatusFor(reading: GasReading): String = when {
-        reading.source == GasReadingSource.SIMULATION -> "테스트 송신기 · 실제 측정값 아님"
-        reading.receivedAtMillis > 0L -> "${reading.deviceName ?: "Wi-Fi 감지기"} · ${DateFormat.getTimeInstance(DateFormat.MEDIUM, Locale.KOREA).format(Date(reading.receivedAtMillis))}"
-        else -> "센서 연결 대기 · 실제 측정값만 표시"
     }
 
     private fun normalizeVoiceQuestion(spoken: String): String = spoken

@@ -15,7 +15,7 @@ import java.security.MessageDigest
 import java.text.Normalizer
 import java.time.Instant
 
-/** Opt-in measurement, not a replacement for device/Gemma/UI tests or an unseen holdout. */
+/** Opt-in measurement, not a replacement for device/EXAONE/UI tests or an unseen holdout. */
 class LiveQuestionEvaluationTest {
     /** 실제 사용자 문장과 고정 검색 모델로 주제 선택 메뉴가 되살아나지 않는지 확인한다. */
     @Test fun originalSupervisorQuestionDoesNotOfferTopicChoicesWithRealEmbeddings() {
@@ -62,7 +62,7 @@ class LiveQuestionEvaluationTest {
                 .put("pages",JSONArray(result.sources.map{it.chunk.pageNumber})).put("documentBody",plan.body)
                 .put("modelContext", plan.generationContext()))
         }
-        File(out,"results.json").writeText(JSONObject().put("scope","PC production Kotlin routing with actual pinned ONNX query embeddings; no device UI or Gemma generation").put("results",results).toString(2))
+        File(out,"results.json").writeText(JSONObject().put("scope","PC production Kotlin routing with actual pinned ONNX query embeddings; no device UI or EXAONE generation").put("results",results).toString(2))
     }
 
     @Test fun evaluateOriginal150WithProductionCoordinatorAndRealQueryEmbeddings() {
@@ -96,7 +96,7 @@ class LiveQuestionEvaluationTest {
         }
         val rows = JSONArray()
         val report = JSONObject().put("startedAt", Instant.now().toString()).put("phase", "tokenizing").put("total", total).put("completed", 0).put("encoded", 0)
-            .put("scope", "PC JVM: current Android QuestionSearchCoordinator + DocumentAnswerPlan; actual pinned query model on PC ONNX CPU. No Android device, UI, STT/TTS, or Gemma generation execution.")
+            .put("scope", "PC JVM: current Android QuestionSearchCoordinator + DocumentAnswerPlan; actual pinned query model on PC ONNX CPU. No Android device, UI, STT/TTS, or EXAONE generation execution.")
             .put("rubricStatus", rubric.getString("rubricStatus")).put("originalQuestionFileVerified",verifyQuestionFile).put("hashes", JSONObject().put("questions",if(verifyQuestionFile)sha(questionFile) else JSONObject.NULL).put("rubric",sha(rubricFile)).put("corpus",sha(corpusFile)).put("semanticIndex",sha(semanticFile)))
             .put("questions",JSONArray(questionList)).put("results", rows)
         fun publish() {
@@ -160,7 +160,7 @@ class LiveQuestionEvaluationTest {
                 .put("failures",JSONArray(failures)).put("required",c.optJSONArray("required")?:JSONArray()).put("forbidden",c.optJSONArray("forbidden")?:JSONArray())
                 .put("answerMarkdown",body).put("suggestions",JSONArray(result.suggestions.map{it.question})).put("encoderQueries",JSONArray(calls))
                 .put("kotlinSearchAndCompositionMs",kotlinMs).put("pcModelInferenceSumMs",embeddingMs).put("pcMeasuredWorkSumMs",kotlinMs+embeddingMs)
-                .put("generation",if(pendingGeneral)"not-run: general knowledge requires Android Gemma" else if(base.supplementRequested&&result.status=="answered")"not-run: optional document supplement" else "not-needed")
+                .put("generation",if(pendingGeneral)"not-run: general knowledge requires Android EXAONE" else if(base.supplementRequested&&result.status=="answered")"not-run: optional document supplement" else "not-needed")
                 .put("generalQuestion",result.generalQuestion?:JSONObject.NULL)
                 .put("sources",JSONArray(result.sources.map { JSONObject().put("documentId",it.chunk.documentId).put("title",it.chunk.documentTitle).put("page",it.chunk.pageNumber) }))
             rows.put(row)
@@ -176,7 +176,7 @@ class LiveQuestionEvaluationTest {
         File(out,"results.json").writeText(report.toString(2))
         val markdown=buildString {
             append("# Android ${total}개 질문 평가 · 2026-11-03\n\n")
-            append("- 실행: PC JVM의 현재 Android 검색·답변 조립 코드 + 실제 검색 모델 CPU 추론\n- 범위: $total 개 개발 질문, 정답 페이지·필수/금지 내용 자동 검사\n- 제외: Android 기기·UI·Gemma 일반 지식/보충 생성·음성·실기기 응답 시간\n")
+            append("- 실행: PC JVM의 현재 Android 검색·답변 조립 코드 + 실제 검색 모델 CPU 추론\n- 범위: $total 개 개발 질문, 정답 페이지·필수/금지 내용 자동 검사\n- 제외: Android 기기·UI·EXAONE 일반 지식/보충 생성·음성·실기기 응답 시간\n")
             append("- 통과: $passed / $total, 실패: ${total-passed} / $total\n- 문서 밖 질문의 통과는 관련 없는 문서 미반환 검사이며 AI 답변 생성 성공을 뜻하지 않음\n- PC 추론은 미리 계산한 실제 질문 벡터를 사용하며, 검색 시간과 모델 시간의 합은 앱 전송부터 표시까지의 실측 시간이 아님\n\n")
             for(i in 0 until rows.length()) {val r=rows.getJSONObject(i)
                 append("## %03d. %s\n\n".format(i+1,r.getString("question")))
@@ -190,7 +190,7 @@ class LiveQuestionEvaluationTest {
         // Execution assertions only. Quality failures remain visible instead of being tuned away.
         assertEquals(total,rows.length())
         assertTrue(rows.toString(),(0 until rows.length()).none{rows.getJSONObject(it).getString("status")=="search-error"})
-        println("EVALUATION COMPLETE: $passed/$total rubric passes. This is not an Android/Gemma end-to-end pass.")
+        println("EVALUATION COMPLETE: $passed/$total rubric passes. This is not an Android/EXAONE end-to-end pass.")
     }
     private fun strings(a:JSONArray?)=if(a==null)emptyList() else (0 until a.length()).map{a.getString(it)}
     private fun norm(s:String)=Normalizer.normalize(s,Normalizer.Form.NFKC).lowercase().replace(Regex("[\\s\\\\*_`#]"),"")

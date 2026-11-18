@@ -60,10 +60,12 @@ class TossNavigationTest {
     @Test
     fun onboardingOpensHomeAndMainTabs() {
         var state by mutableStateOf(FieldGuardUiState(onboardingComplete = false, destination = AppDestination.HOME))
+        var apRequested = false
         compose.setContent {
             TossFieldGuardApp(state, VoiceUiState(available = true), actions(
                 onNavigate = { state = state.copy(destination = it) },
                 onCompleteOnboarding = { state = state.copy(onboardingComplete = true) },
+                onStartAp = { apRequested = true },
             ))
         }
 
@@ -72,7 +74,8 @@ class TossNavigationTest {
         navigateWorkspace(AppDestination.CHAT)
         compose.onNodeWithTag("chatInput").assertIsDisplayed()
         navigateWorkspace(AppDestination.SENSOR)
-        compose.onNodeWithTag("startWifiAp").assertIsDisplayed()
+        compose.onNodeWithTag("startWifiAp").assertIsDisplayed().performClick()
+        compose.runOnIdle { org.junit.Assert.assertTrue(apRequested) }
         navigateWorkspace(AppDestination.SETTINGS)
         compose.onNodeWithText("기기 내 EXAONE").assertIsDisplayed()
     }
@@ -229,6 +232,8 @@ class TossNavigationTest {
             ))
         }
         compose.onNodeWithText("문맥의 남은 토큰 전체 사용").assertIsDisplayed()
+        compose.onNodeWithText("NPU → GPU → CPU").assertIsDisplayed()
+        compose.onNodeWithTag("select-실행 방식").assertDoesNotExist()
         compose.onNodeWithTag("select-문맥 토큰 한도").performClick()
         compose.onNodeWithText("2048 토큰").performClick()
         compose.onNodeWithText("토큰 설정 저장").performClick()
@@ -245,12 +250,13 @@ class TossNavigationTest {
         onCompleteOnboarding: () -> Unit = {},
         onToggleChecklist: (Int) -> Unit = {},
         onStopVoice: () -> Unit = {},
+        onStartAp: () -> Unit = {},
     ) = FieldGuardActions(
         onNavigate = onNavigate,
         onNewChat = {}, onLoadChat = {}, onInputChange = onInputChange,
         onSubmit = onSubmit, onPreset = {}, onDownloadModel = {},
         onContextTokens = {}, onResponseTokens = {}, onSaveSettings = {},
-        onStartAp = {}, onSelectMeter = {}, onStopAp = {},
+        onStartAp = onStartAp, onSelectMeter = {}, onStopAp = {},
         onVoiceClick = {}, onVoiceLongClick = {},
         onCompleteOnboarding = onCompleteOnboarding,
         onToggleChecklist = onToggleChecklist,

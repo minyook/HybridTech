@@ -33,7 +33,8 @@ internal fun NativeWorkPage(
     val order = work.currentOrder
     WorkspacePage {
         WorkspaceHeading(step?.title ?: "작업 진행", step?.instruction)
-        WorkspaceBadge("기기 내 시연 · 작업자", blue = true)
+        WorkspaceBadge(if (work.networked) "두 기기 시연 · 작업자" else "기기 내 시연 · 작업자", blue = true)
+        if (work.networked) TextButton(onClick = { work.refresh() }, enabled = !work.busy) { Text("작업 상태 새로고침") }
         if (step == ScenarioStep.ALARM) {
             WorkspaceButton("측정값·장비 경보 보기", { actions.onNavigate(AppDestination.SENSOR) }, icon = WorkspaceSymbol.WIFI)
         }
@@ -98,7 +99,8 @@ private fun WorkRequestForm(work: WorkScenarioState, onCreated: () -> Unit) {
     WorkspaceCard {
         Text("작업 점검 요청", style = MaterialTheme.typography.titleLarge)
         Text("현장, 위치, 작업 내용을 말한 뒤 입력 내용을 확인해 주세요.")
-        Text("같은 기기의 감독관 앱에서 이 요청을 확인할 수 있어요.", style = MaterialTheme.typography.bodySmall)
+        Text(if (work.networked) "같은 작업 서버에 연결된 감독관 앱으로 요청을 보냅니다."
+        else "같은 기기의 감독관 앱에서 이 요청을 확인할 수 있어요.", style = MaterialTheme.typography.bodySmall)
         WorkRequestVoice(work.startRequestMic, { work.startRequestMic = false }) { transcript ->
             val draft = parseSpokenWorkDraft(transcript)
             draft.site?.let { site = it.take(100) }
@@ -170,7 +172,8 @@ private fun WorkerActions(
             }
             if (step == null || step == ScenarioStep.ASSISTANCE) {
                 WorkspaceButton("음성 문서 지원 열기", {
-                    if (supporting) openVoice() else work.advance(view, order, "start-ai", onSaved = openVoice)
+                    if (supporting) openVoice() else work.advance(view, order, "start-ai",
+                        JSONObject().put("aiReady", aiReady), onSaved = openVoice)
                 }, Modifier.testTag("workOpenAssistance"))
                 if (!aiReady) TextButton(onClick = { actions.onNavigate(AppDestination.MODEL) }) { Text("EXAONE 모델 준비") }
                 WorkspaceButton("가스 측정 열기", { openStep(ScenarioStep.MONITORING) },
@@ -199,11 +202,24 @@ private fun WorkerActions(
 internal fun SupervisorWorkspace(work: WorkScenarioState) {
     val order = work.currentOrder
     WorkspacePage {
-        WorkspaceHeading("감독관 작업 관리", "같은 기기에 있는 작업자의 요청을 확인하고 점검과 종료를 기록해요.")
-        WorkspaceBadge("기기 내 시연 · 감독관", blue = true)
+        WorkspaceHeading("감독관 작업 관리", if (work.networked) "서버에 등록된 요청을 확인하고 점검과 종료를 기록해요."
+        else "같은 기기에 있는 작업자의 요청을 확인하고 점검과 종료를 기록해요.")
+        WorkspaceBadge(if (work.networked) "두 기기 시연 · 감독관" else "기기 내 시연 · 감독관", blue = true)
         if (work.busy) LinearProgressIndicator(Modifier.fillMaxWidth())
         work.actionError?.let { WorkspaceNotice(it, warning = true) }
-        WorkspaceButton("작업 목록 새로고침", work::refresh, primary = false, enabled = !work.busy)
+        if (work.needsCode) {
+            var code by remember { mutableStateOf("") }
+            WorkspaceCard {
+                OutlinedTextField(code, { code = it.filter { digit -> digit in '0'..'9' }.take(6) },
+                    Modifier.fillMaxWidth().testTag("workSupervisorCode"), label = { Text("오늘의 감독관 코드") },
+                    singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword),
+                    visualTransformation = androidx.compose.ui.text.input.PasswordVisualTransformation())
+                WorkspaceButton("감독관 인증", { work.authenticate(code); code = "" }, enabled = code.length == 6 && !work.busy)
+            }
+            return@WorkspacePage
+        }
+        WorkspaceButton("작업 목록 새로고침", { work.refresh() }, primary = false, enabled = !work.busy)
+        if (work.networked) TextButton(onClick = work::lock, enabled = !work.busy) { Text("감독관 화면 잠그기") }
         if (work.orders.isNotEmpty()) WorkspaceListGroup("작업 목록") {
             work.orders.forEach { item ->
                 WorkspaceActionRow(WorkspaceSymbol.CHECK, item.task, "${item.site} · ${item.status.label}") {
@@ -234,7 +250,7 @@ private fun SupervisorActions(order: ScenarioOrder, work: WorkScenarioState) {
         WorkStatus.REQUESTED, WorkStatus.REVIEWING -> {
             var dirty by rememberSaveable(order.revision) { mutableStateOf(false) }
             key(order.revision) {
-                InspectionForm(order.inspection, { dirty = true }) {
+                InspectionForm(order.inspection, work.networked, { dirty = true }) {
                     work.advance(view, order, "save-inspection", JSONObject().put("inspection", it))
                 }
             }
@@ -283,7 +299,7 @@ private val inspectionGases = listOf("o2" to "O₂ (%)", "h2s" to "H₂S (ppm)",
 private val workTimeFormat = DateTimeFormatter.ofPattern("uuuu-MM-dd HH:mm")
 
 @Composable
-private fun InspectionForm(initial: JSONObject, onEdit: () -> Unit, save: (JSONObject) -> Unit) {
+private fun InspectionForm(initial: JSONObject, networked: Boolean, onEdit: () -> Unit, save: (JSONObject) -> Unit) {
     val initialChecks = initial.optJSONArray("checked") ?: JSONArray()
     val checks = remember { mutableStateListOf(*Array(initialChecks.length()) { initialChecks.getString(it) }) }
     val gas = initial.optJSONObject("gas")
@@ -301,8 +317,8 @@ private fun InspectionForm(initial: JSONObject, onEdit: () -> Unit, save: (JSONO
     scenarioInspectionItems.forEach { (key, label) ->
         WorkCheck(label, key in checks) { if (it) checks.add(key) else checks.remove(key); onEdit() }
     }
-    var showDetails by rememberSaveable { mutableStateOf(false) }
-    TextButton(onClick = { showDetails = !showDetails }) {
+    var showDetails by rememberSaveable { mutableStateOf(networked) }
+    if (!networked) TextButton(onClick = { showDetails = !showDetails }) {
         Text(if (showDetails) "측정·감시인 항목 접기" else "측정·감시인 정보 입력 (선택)")
     }
     if (showDetails) {
