@@ -1,0 +1,4 @@
+# Keep generated evidence bytes unchanged for checksum comparisons.
+# Source files retain Git's normal whitespace checks.
+docs/validation/sis-device-20261207/figures/*.svg whitespace=-blank-at-eol
+docs/validation/local-work-20261208/*.txt whitespace=-blank-at-eof

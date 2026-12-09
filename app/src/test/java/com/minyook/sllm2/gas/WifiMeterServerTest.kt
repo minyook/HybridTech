@@ -16,6 +16,22 @@ import java.util.concurrent.TimeUnit
 
 /** Real TCP sockets on loopback: exercises transport, not Wi-Fi radio/AP firmware. */
 class WifiMeterServerTest {
+    @Test fun everyAcceptedFrameReachesEvaluatorIncludingOneFrameDangerBeforeRecovery() {
+        val policy = GasRiskPolicy.fromDocuments(
+            java.io.File("src/main/assets/knowledge/seed_chunks_v1.json").readText(),
+            java.io.File("src/main/assets/knowledge/gas-monitoring-policy-v1.json").readText())
+        val levels = java.util.concurrent.CopyOnWriteArrayList<GasRiskLevel>()
+        WifiMeterServer(loopback, 0, "test-token", onReading = { levels += policy.evaluate(it).level }).use { server ->
+            Sender(server.localPort).use { sender ->
+                sender.hello("test-burst")
+                for ((seq, oxygen) in listOf(1 to 20.9, 2 to 17.5, 3 to 20.9)) {
+                    sender.send(sender.reading(seq, oxygen).put("h2sPpm",0).put("coPpm",2).put("co2Percent",0.04).put("lelPercent",0))
+                }
+                repeat(3) { assertTrue(sender.next().getBoolean("accepted")) }
+                assertEquals(listOf(GasRiskLevel.WITHIN,GasRiskLevel.DANGER,GasRiskLevel.WITHIN), levels.toList())
+            }
+        }
+    }
     private val loopback = InetAddress.getByName("127.0.0.1")
     private class Sender(port: Int) : AutoCloseable {
         val socket = Socket("127.0.0.1", port).apply { soTimeout = 8000; tcpNoDelay = true }

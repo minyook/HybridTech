@@ -98,6 +98,15 @@ class MainActivity : ComponentActivity() {
             onToggleChecklist = viewModel::toggleChecklist,
             onSaveChecklist = viewModel::saveChecklist,
             onClearChatHistory = viewModel::clearChatHistory,
+            onBindGasWork = viewModel::bindGasWork,
+            onAcknowledgeGas = viewModel::acknowledgeGasEvent,
+            onExplainGas = viewModel::explainCurrentGas,
+            onOpenGasEvidence = viewModel::openGasEvidence,
+            onSensorTrialValue = viewModel::changeSensorTrialValue,
+            onSensorTrialQuestion = viewModel::changeSensorTrialQuestion,
+            onSensorTrialPreset = viewModel::selectSensorTrialPreset,
+            onRunSensorTrial = viewModel::runSensorTrial,
+            onCancelSensorTrial = viewModel::cancelSensorTrial,
         )
     }
 
@@ -116,6 +125,10 @@ class MainActivity : ComponentActivity() {
             val state by viewModel.uiState.collectAsStateWithLifecycle()
             val voice by voiceController.state.collectAsStateWithLifecycle()
             LaunchedEffect(state.destination) { voiceController.onScreenVisibility(state.destination.allowsVoice()) }
+            val pendingGasAlarm = state.gasMonitoring.events.firstOrNull { it.assessment.urgent && !it.acknowledged }
+            LaunchedEffect(pendingGasAlarm?.id) {
+                if (pendingGasAlarm != null) voiceController.stopQuestion()
+            }
             TossFieldGuardApp(
                 state = state,
                 voice = voice,
@@ -131,7 +144,7 @@ class MainActivity : ComponentActivity() {
     }
 
     override fun onStop() {
-        viewModel.releaseQuestionSearchMemory()
+        viewModel.onAppBackground()
         super.onStop()
     }
 

@@ -13,7 +13,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import com.minyook.sllm2.ui.FieldGuardTossTheme
-import com.minyook.sllm2.ui.NetworkWorkScenario
 import com.minyook.sllm2.ui.WorkScenarioStore
 import com.minyook.sllm2.ui.RefreshWorkOnResume
 import com.minyook.sllm2.ui.SupervisorWorkScenario
@@ -26,9 +25,7 @@ class SupervisorActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        val store = if (BuildConfig.WORK_SERVER_URL.isBlank()) SupervisorWorkScenario(contentResolver)
-        else NetworkWorkScenario(applicationContext, BuildConfig.WORK_SERVER_URL, WorkView.SUPERVISOR)
-        setContent { SupervisorScreen(store) }
+        setContent { SupervisorScreen(SupervisorWorkScenario(contentResolver)) }
     }
 }
 

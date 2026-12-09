@@ -65,20 +65,36 @@ bool send_piece(JNIEnv *env, jobject stream, jmethodID accept, std::string &pend
 
 using Sampler = std::unique_ptr<llama_sampler, decltype(&llama_sampler_free)>;
 
-Sampler create_sampler(const llama_vocab *vocab, int numbered_items) {
-    if (numbered_items < 2 || numbered_items > 12) {
+Sampler create_sampler(const llama_vocab *vocab, int output_format) {
+    constexpr int sensor_decision_format = -1; // Matches LlamaNative.SENSOR_DECISION_FORMAT.
+    constexpr int sensor_action_format = -2; // Matches LlamaNative.SENSOR_ACTION_FORMAT.
+    if (output_format != sensor_decision_format && output_format != sensor_action_format && (output_format < 2 || output_format > 12)) {
         return Sampler(llama_sampler_init_greedy(), llama_sampler_free);
     }
-    std::string grammar = "root ::=";
-    for (int item = 1; item <= numbered_items; ++item) {
-        grammar += item == 1 ? " \"" : " \"\\n";
-        grammar += std::to_string(item) + ". \" sentence";
+    std::string grammar;
+    if (output_format == sensor_decision_format || output_format == sensor_action_format) {
+        // Require a verdict/action (and a reason in detailed mode), never a particular verdict or token cap.
+        // Reasons may contain several sentences; decimals retain the same rule as numbered answers.
+        grammar = output_format == sensor_action_format
+            ? R"(root ::= verdict "\n" sentence "\n"?
+)"
+            : R"(root ::= verdict "\n" sentence "\n" sentence (" " sentence)* "\n"?
+)";
+        grammar += R"(verdict ::= "기준 이내 — 경보 없음" | "주의 — 경보 필요" | "위험 — 경보 필요" | "확인 필요 — 경보 확인 필요"
+)";
+    } else {
+        grammar = "root ::=";
+        for (int item = 1; item <= output_format; ++item) {
+            grammar += item == 1 ? " \"" : " \"\\n";
+            grammar += std::to_string(item) + ". \" sentence";
+        }
+        grammar += R"( "\n"?
+)";
     }
-    grammar += R"( "\n"?
-sentence ::= [^ \t\r\n.!?。！？] ([^\r\n.!?。！？] | "." [0-9])* [.!?。！？]
+    grammar += R"(sentence ::= [^ \t\r\n.!?。！？] ([^\r\n.!?。！？] | "." [0-9])* [.!?。！？]
 )";
     Sampler format(llama_sampler_init_grammar(vocab, grammar.c_str(), "root"), llama_sampler_free);
-    if (!format) throw std::runtime_error("Could not prepare the numbered answer format.");
+    if (!format) throw std::runtime_error("Could not prepare the requested answer format.");
     Sampler sampler(llama_sampler_chain_init(llama_sampler_chain_default_params()), llama_sampler_free);
     llama_sampler_chain_add(sampler.get(), format.release());
     llama_sampler_chain_add(sampler.get(), llama_sampler_init_greedy());
@@ -225,7 +241,7 @@ Java_com_minyook_sllm2_model_LlamaNative_close(JNIEnv *, jobject, jlong handle) 
 
 extern "C" JNIEXPORT jlongArray JNICALL
 Java_com_minyook_sllm2_model_LlamaNative_generate(
-    JNIEnv *env, jobject, jlong handle, jbyteArray input, jint output_limit, jobject stream, jint numbered_items
+    JNIEnv *env, jobject, jlong handle, jbyteArray input, jint output_limit, jobject stream, jint output_format
 ) {
     try {
         auto &engine = *reinterpret_cast<Engine *>(handle);
@@ -253,7 +269,7 @@ Java_com_minyook_sllm2_model_LlamaNative_generate(
             }
         }
 
-        auto sampler = create_sampler(vocab, numbered_items);
+        auto sampler = create_sampler(vocab, output_format);
         const auto decode_start = std::chrono::steady_clock::now();
         int generated = 0;
         std::string pending;

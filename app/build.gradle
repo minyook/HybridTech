@@ -17,16 +17,6 @@ def snapdragonHash = 'bc2743c5370947d8524554b7d6dd5da1a87b95620556fe762403136330
 def acceleratorLibs = layout.buildDirectory.dir('generated/llama-accelerator/jniLibs')
 def acceleratorAssets = layout.buildDirectory.dir('generated/llama-accelerator/assets')
 def testSupervisor = providers.gradleProperty('testSupervisor').orNull == 'true'
-def workServerUrl = providers.gradleProperty('workServerUrl').getOrElse('').trim().replaceAll('/+$', '')
-if (workServerUrl) {
-    def address = new URI(workServerUrl)
-    if (!address.host || address.userInfo || address.query != null || address.fragment != null || address.path ||
-        !(address.scheme == 'https' || (address.scheme == 'http' && address.host in ['localhost', '127.0.0.1']))) {
-        throw new GradleException('workServerUrl must be an HTTPS origin or an HTTP loopback origin for USB testing.')
-    }
-}
-def workServerLiteral = groovy.json.JsonOutput.toJson(workServerUrl)
-
 android {
     namespace 'com.minyook.sllm2'
     compileSdkVersion 37
@@ -34,7 +24,6 @@ android {
     defaultConfig {
         applicationId "com.minyook.sllm2"
         buildConfigField 'boolean', 'SUPERVISOR_APP', 'false'
-        buildConfigField 'String', 'WORK_SERVER_URL', '""'
         manifestPlaceholders = [workerEnabled: 'true']
         minSdk 26
         targetSdk 37
@@ -79,7 +68,6 @@ android {
 
     buildTypes {
         debug {
-            buildConfigField 'String', 'WORK_SERVER_URL', workServerLiteral
             if (providers.gradleProperty('designPreview').orNull == 'true') {
                 applicationIdSuffix '.designpreview'
                 versionNameSuffix '-design'

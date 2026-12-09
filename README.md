@@ -1,6 +1,14 @@
 # Field Guard · Sllm2
 
-밀폐공간 안전 문서를 기기에서 검색하고 원문 PDF를 열 수 있는 Android 앱입니다. 한국어 음성 질문·답변 읽기, Wi-Fi 가스 측정기 연결, 작업자·감독관의 기기 내 작업 시연을 제공합니다. 앱 ID는 `com.minyook.sllm2`, 버전은 `1.1`(코드 2)입니다. 같은 서명 키로 만든 APK를 덮어 설치하면 기존 앱 데이터를 계속 사용합니다.
+스마트교차로(SIS) 성능평가 기준과 밀폐공간 안전 문서를 기기에서 검색하고 원문 PDF를 열 수 있는 Android 앱입니다. 한국어 음성 질문·답변 읽기, Wi-Fi 가스 측정기 연결, 작업자·감독관의 기기 내 작업 시연을 제공합니다. 앱 ID는 `com.minyook.sllm2`, 버전은 `1.1`(코드 2)입니다. 같은 서명 키로 만든 APK를 덮어 설치하면 기존 앱 데이터를 계속 사용합니다.
+
+추가한 9쪽 스마트교차로 문서와 재생성·검증 절차는 [스마트교차로 RAG 문서](docs/SMART_INTERSECTION_RAG.md)를 참고하세요.
+
+다운로드 후 첫 질문 전에 모델을 적재·예열하고, 짧은 앱 전환에는 재사용하며 메모리 부족·백그라운드 장기 대기에는 해제합니다. 허용 조건, 60초 대기 정책, 구현 이유와 검사 범위는 [모델 사전 적재·자원 관리](docs/MODEL_STANDBY.md)에 정리했습니다.
+
+교수님이 제안한 첫 센싱 검증은 **가스 측정 → 센싱 상황 시연**에서 기기 연결 없이 진행합니다. 임의의 5종 가스값으로 실제 RAG 검색과 EXAONE 판단을 실행합니다. 기본은 판정·즉시 행동이며 자세한 이유는 요청할 때 생성합니다. 사전 준비·문서 검색·첫 조치·전체 시간과 실제 백엔드를 구분하고 문서 대체 안내는 SLM 성공으로 집계하지 않습니다. [직접 입력 시연·구현 이유·시간 정의](docs/SENSOR_TRIAL.md)
+
+센싱 데이터 중심의 **작업 요청 → 감독관 점검·승인 → 투입 → 현장 지원 → 실시간 감시 → 경보 → 대피·종료** 시연을 추가했습니다. 임의 AP/TCP 데이터의 농도를 번들 문서 기준과 비교하고, 화면·알림·오프라인 음성으로 먼저 안내한 뒤 EXAONE이 문서 설명을 생성합니다. 시연용 사전주의 설정은 문서 위험 기준과 구분합니다. 송신 명령, 파일 구조, 판정 이유, 두 앱 설치와 검증 범위는 [센싱 시나리오 시연 안내](docs/SENSOR_SCENARIO_DEMO.md)에 정리했습니다.
 
 ## 빌드 및 실행
 
@@ -34,7 +42,7 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 | JNI와 취소 | [llama_bridge.cpp](app/src/main/cpp/llama_bridge.cpp)가 토큰화, 디코딩, UTF-8 스트리밍을 담당합니다. Kotlin 런타임은 추론 요청을 직렬화하고 설정이 같은 엔진을 재사용합니다. JNI 콜백은 취소를 확인합니다. 채팅·음성 화면이 대기 중일 때 ONNX를 준비하고, 메모리에 여유가 있으면 생성 중에도 검색 세션을 유지합니다. 메모리 여유가 부족하면 생성 전에 세션을 해제합니다. |
 | 출력 토큰 | 앱은 별도의 답변 상한 없이 설정된 문맥에서 실제 질문·근거·대화 토큰을 뺀 나머지 전부를 출력에 사용할 수 있게 합니다. 모델은 답변을 마치면 종료할 수 있습니다. 실제 문맥 한도에 도달하면 안내를 표시합니다. 총 문맥 크기는 기기 메모리 한도 안에서 설정합니다. |
 
-## Android 기능과 작업 서버
+## Android 기능과 기기 내 작업
 
 - **화면과 기록** — [MainActivity.kt](app/src/main/java/com/minyook/sllm2/MainActivity.kt)가 [TossFieldGuardApp.kt](app/src/main/java/com/minyook/sllm2/ui/TossFieldGuardApp.kt)에 상태와 이벤트를 연결합니다. [ChatHistoryStore.kt](app/src/main/java/com/minyook/sllm2/data/ChatHistoryStore.kt)가 대화와 PDF 출처 ID를 기기에 저장합니다.
 - **PDF** — [SourcePdfRepository.kt](app/src/main/java/com/minyook/sllm2/data/SourcePdfRepository.kt)가 번들 원문을 열고 지정된 쪽을 Android PdfRenderer로 렌더링합니다. 같은 화면에서 검색용 추출 텍스트도 확인할 수 있습니다.
@@ -45,7 +53,7 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 ## 파일 구조
 
 - Android 진입점에서부터 읽으려면 `MainActivity → FieldGuardActions → FieldGuardViewModel → QuestionAnswerPipeline` 순으로 확인하세요. [FieldGuardUiState.kt](app/src/main/java/com/minyook/sllm2/ui/FieldGuardUiState.kt)는 Compose가 읽는 상태를 정의합니다. ViewModel은 진행 상태와 기록을 관리하고, 파이프라인은 검색·생성·검증을 한 요청으로 묶습니다.
-- 작업 시연은 `WorkScenarioState → WorkScenarioStore`로 이어집니다. 같은 기기에서는 로컬 저장소나 감독관용 ContentProvider를 사용하고, 서버 주소를 지정해 빌드하면 서버 연결을 사용합니다. 화면은 같은 저장소 계약으로 작업 상태를 읽고 갱신합니다. [코드 지도](docs/CODE_MAP.md)
+- 작업 시연은 `WorkScenarioState → LocalWorkScenario`와 같은 휴대폰의 감독관용 `SupervisorWorkScenario/ContentProvider`로 이어집니다. Android 앱의 작업 서버 주소·HTTP 연결·감독관 서버 코드 화면을 제거했으며, 두 앱은 같은 키로 서명해 한 휴대폰에 설치합니다. 센싱 기록도 작업자 앱 내부에 저장합니다. [한 휴대폰 시연 방법](docs/WORKFLOW.md)
 
 ```text
 app/
@@ -65,7 +73,7 @@ app/
   src/test/                         JVM 단위 및 검색 회귀 테스트
   src/androidTest/                  앱 화면, 실기기 검색·생성 및 PDF 테스트
   src/supervisor/                   감독관 APK의 Activity와 별도 런처 등록
-server/                             두 기기 시연용 작업 API, SQLite, 감독관 코드 CLI
+server/                             이전 두 기기 실험용 도구 보관, 현재 Android 앱에서 사용하지 않음
 tools/                              모델 자산 준비, PC 검색 평가, 가스 테스트 도구
 docs/                               기능 설명과 이전 실험 기록
 datasets/                           질문 평가와 분석용 자료
@@ -82,9 +90,11 @@ gradle/                             Wrapper, JDK 기준, 의존성 버전
 | 검색할 문서 원문 | 번들 자산에서 초기 적재한 앱 내부 ObjectBox |
 | EXAONE GGUF 및 다운로드 임시 파일 | 앱의 `noBackupFilesDir/models/` |
 | PDF 렌더링용 원문 사본 | 앱의 `noBackupFilesDir/source-pdfs/` |
-| 서버 작업·승인·세션 | 작업 서버의 SQLite와 별도 `.daily-key` 파일 |
+| 현재 작업·승인·센싱 기록 | 작업자 앱의 로컬 저장소, 동일 서명 감독관 앱이 ContentProvider로 조회 |
 
 ## 검증 방법과 범위
+
+2026-12-09 최신 소스는 작업자·감독관 APK와 계측 테스트 APK 빌드, JVM 테스트 **258개 중 247개 통과·조건부 제외 11개·실패 0개**, lint **오류 0개·기존 경고 42개**를 확인했습니다. PC 가스 송신·작업 이벤트 도구의 Node 회귀 테스트 3개도 통과했습니다. 새 복합 위험 프롬프트와 생성문 검증 상세 UI는 APK 기준으로 검사했으며, 검증을 통과한 실제 EXAONE 답변의 시간과 기기 화면은 재확인이 필요합니다. [최신 변경·APK 검사 기록](docs/validation/sensor-action-review-20261209/README.md)
 
 - `.\gradlew.bat :app:testDebugUnitTest`로 검색·근거 규칙·답변 검증·가스 프로토콜을 검사합니다. Android 테스트 자산의 검색 평가 문항은 웹앱 없이 실행됩니다.
 - PC에서 실제 ONNX 검색을 검증하려면 루트에서 `npm ci`를 실행하고 `FIELDGUARD_DIRECT_QUESTION=1`을 설정한 뒤 `LiveQuestionEvaluationTest`의 대표 질문 테스트를 실행합니다.

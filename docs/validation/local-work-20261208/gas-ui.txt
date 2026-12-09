@@ -1,0 +1,8 @@
+
+com.minyook.sllm2.GasScenarioUiTest:..
+
+Time: 1.844
+
+OK (2 tests)
+
+

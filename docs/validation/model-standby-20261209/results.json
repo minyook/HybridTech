@@ -1,0 +1,45 @@
+{
+  "build": "SUCCESSFUL",
+  "unit": {
+    "tests": 251,
+    "skipped": 11,
+    "failures": 0,
+    "errors": 0,
+    "passed": 240
+  },
+  "lint": {
+    "Fatal": 0,
+    "Error": 0,
+    "Warning": 42,
+    "Information": 0
+  },
+  "selectedSuites": {
+    "com.minyook.sllm2.data.SensorAnswerPipelineTest": {
+      "tests": 18,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    "com.minyook.sllm2.data.SensorRagRetrievalTest": {
+      "tests": 1,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    "com.minyook.sllm2.model.EngineReusePolicyTest": {
+      "tests": 5,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    "com.minyook.sllm2.model.ModelStandbyPolicyTest": {
+      "tests": 4,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    }
+  },
+  "deviceValidation": "Not run: user requested APK-only validation.",
+  "modelSpeed": "Not measured; no timing improvement claim.",
+  "buildLog": "tmp/model-standby-final-build.log"
+}

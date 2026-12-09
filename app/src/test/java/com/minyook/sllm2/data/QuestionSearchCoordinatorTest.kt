@@ -12,6 +12,16 @@ import org.junit.Test
 import java.io.File
 
 class QuestionSearchCoordinatorTest {
+    @Test fun explanationPresentationDoesNotChangeTheSearchSubjectOrItsConditions() {
+        val question = "작업 중 환기가 멈추면 어떻게 하나요?"
+        val expanded = "$question 내용을 빠뜨리지 말고 자세히 설명해줘."
+        assertEquals(QuestionUnderstanding.normalize(question), QuestionUnderstanding.normalize(expanded))
+        assertTrue(QuestionUnderstanding.normalize(expanded).contains("환기"))
+        assertTrue(QuestionUnderstanding.normalize(expanded).contains("중단"))
+        assertEquals("작업 재개 전 산소 기준이 23.5% 이하인가요?",
+            QuestionUnderstanding.normalize("작업 재개 전 산소 기준이 23.5% 이하인가요?"))
+    }
+
     @Test fun domainNormalizationIsIdempotentAndDoesNotRewriteAccidentOrMeasurementHoses() {
         for(q in listOf("산소 가스를 잴 때 위아래랑 가로로 어디까지 재야 돼요","송기마스크로 숨 쉬는 중 전기가 나가거나 호스가 꺾이면 어떻게 대비해","점심 먹느라 맨홀 밖에 있다 다시 내려가요 가스는 다시 재나요")){
             val normalized=QuestionUnderstanding.normalize(q)
@@ -116,6 +126,12 @@ class QuestionSearchCoordinatorTest {
             assertTrue(combinedPlan.body.contains(qualification))
         }
         assertTrue(combinedPlan.canAnswerWithoutGeneration(combined, ConversationContext.resolve(combined.question, emptyList())))
+        val followUp = ConversationContext.resolve("그럼 언제 측정해야 해?", listOf(
+            ConversationTurn(true, "산소 유해가스 측정방법 알려줘"),
+            ConversationTurn(false, "측정 방법을 확인합니다.", topicQuestion = "산소 유해가스 측정방법"),
+        ))
+        val directFollowUp = combined.copy(question = followUp.query, method = "title-semantic", requirements = emptyList())
+        assertTrue(DocumentAnswerPlan.create(followUp.query, directFollowUp).canAnswerWithoutGeneration(directFollowUp, followUp))
         val mixed = combined.copy(requirements = listOf(combined.requirements.first(), combined.requirements.last().copy(direct = false)))
         assertFalse(DocumentAnswerPlan.create(mixed.question, mixed).canAnswerWithoutGeneration(mixed, ConversationContext.resolve(mixed.question, emptyList())))
     }

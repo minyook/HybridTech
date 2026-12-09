@@ -75,7 +75,6 @@ import androidx.compose.ui.geometry.Size
 import com.minyook.sllm2.gas.GasReading
 import com.minyook.sllm2.gas.*
 import com.minyook.sllm2.gas.GasReadingSource
-import com.minyook.sllm2.BuildConfig
 import java.text.DateFormat
 import java.util.Date
 import java.util.Locale
@@ -142,11 +141,10 @@ fun TossFieldGuardApp(state: FieldGuardUiState, voice: VoiceUiState, actions: Fi
         val workspaceScope = rememberCoroutineScope()
         val context = LocalContext.current.applicationContext
         val work = remember(context) {
-            val store = if (BuildConfig.WORK_SERVER_URL.isBlank()) LocalWorkScenario(context)
-            else NetworkWorkScenario(context, BuildConfig.WORK_SERVER_URL, WorkView.WORKER)
-            WorkScenarioState(store, WorkView.WORKER, workspaceScope)
+            WorkScenarioState(LocalWorkScenario(context), WorkView.WORKER, workspaceScope)
         }
         RefreshWorkOnResume(work)
+        GasAlarmDialog(state, actions)
         var workStep by rememberSaveable { mutableStateOf<ScenarioStep?>(null) }
         val openWorkStep: (ScenarioStep?) -> Unit = { step ->
             val accessible = step?.takeUnless { it.destination == AppDestination.SUPERVISOR }
@@ -179,7 +177,7 @@ fun TossFieldGuardApp(state: FieldGuardUiState, voice: VoiceUiState, actions: Fi
             else navigateBack()
         }
         val imeVisible = WindowInsets.ime.getBottom(LocalDensity.current) > 0
-        val hasTextEntry = destination == AppDestination.CHAT || destination == AppDestination.CHECKLIST
+        val hasTextEntry = destination in setOf(AppDestination.CHAT, AppDestination.CHECKLIST, AppDestination.SENSOR, AppDestination.SENSOR_DISCONNECTED)
         val navigateFromTab: (AppDestination) -> Unit = { target ->
             if (destination == AppDestination.VOICE && target != AppDestination.VOICE) actions.onStopVoice()
             workStep = null
@@ -374,8 +372,8 @@ private fun TossOnboarding(onStart: () -> Unit) {
         Text("O₂ Field Guard", color = TossBlue, fontWeight = FontWeight.Bold, fontSize = 17.sp)
         WorkspaceHeading("앱 사용 안내")
         WorkspaceCard {
-            Text("안전 문서 2개", style = MaterialTheme.typography.titleMedium)
-            Text("안전작업 가이드와 자율점검표를 열 수 있습니다.", style = MaterialTheme.typography.bodySmall)
+            Text("기술·안전 문서 3개", style = MaterialTheme.typography.titleMedium)
+            Text("스마트교차로 성능평가 기준, 안전작업 가이드와 자율점검표를 열 수 있습니다.", style = MaterialTheme.typography.bodySmall)
             HorizontalDivider(color = TossBorder)
             Text("로컬 AI 모델", style = MaterialTheme.typography.titleMedium)
             Text("설치 후 인터넷 없이 문서 근거로 답해요.", style = MaterialTheme.typography.bodySmall)
@@ -438,7 +436,7 @@ internal fun TossMicrophoneIcon() {
     }
 }
 
-private fun Double.gasNumber(): String = if (this % 1.0 == 0.0) toInt().toString() else String.format(Locale.US, "%.1f", this)
+private fun Double.gasNumber(): String = com.minyook.sllm2.gas.number(this)
 private fun Long.localTime(): String = if (this <= 0L) "—" else DateFormat.getTimeInstance(DateFormat.SHORT, Locale.KOREA).format(Date(this))
 
 @Composable
@@ -484,6 +482,9 @@ private fun TossGasMetrics(reading: GasReading) {
         Row(horizontalArrangement = Arrangement.spacedBy(9.dp)) {
             TossGasMetric("일산화탄소 · CO", reading.carbonMonoxidePpm, "ppm", Modifier.weight(1f))
             TossGasMetric("가연성 · LEL", reading.lelPercent, "%LEL", Modifier.weight(1f))
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(9.dp)) {
+            TossGasMetric("이산화탄소 · CO₂", reading.carbonDioxidePercent, "%", Modifier.weight(1f))
         }
     }
 }
@@ -598,6 +599,7 @@ internal fun WifiApSensorScreen(
     val ap = state.wifiAp
     val now = currentTimeTick()
     WorkspacePage {
+        if (ap.phase != ApPhase.RUNNING) SensorTrialPanel(state, actions)
         WorkspaceStatusHeading("측정기 연결", ap.status)
         if (activeWork != null) WorkspaceListGroup("진행 중인 작업") {
             val evacuating = activeWork.status == WorkStatus.ALARM
@@ -607,6 +609,13 @@ internal fun WifiApSensorScreen(
                 "${activeWork.site} · ${activeWork.location}",
                 onClick = onOpenActiveWork,
             )
+            val selected = ap.selected
+            if (selected != null) {
+                val linked = state.gasMonitoring.binding?.let { it.orderId == activeWork.id && it.deviceId == selected.deviceId } == true
+                WorkspaceButton(if (linked) "이 작업에 감지기 연결됨" else "이 작업에 선택 감지기 연결", {
+                    actions.onBindGasWork(activeWork.id, selected.deviceId)
+                }, modifier = Modifier.testTag("bindGasWork"), enabled = !linked, primary = false)
+            }
         }
         WorkspaceCard {
             TossStatusPill(when(ap.phase) { ApPhase.OFF -> "AP 꺼짐"; ApPhase.STARTING -> "준비 중"; ApPhase.RUNNING -> "AP 켜짐 · 인터넷 불필요"; ApPhase.ERROR -> "시작 확인 필요" }, TossBlueWeak, TossBlue)
@@ -617,6 +626,8 @@ internal fun WifiApSensorScreen(
             }
             Text("감지기를 휴대폰 Wi-Fi에 연결해 값을 받아요. 통신 규격은 장비 연동 전 시험 버전이에요.", style = MaterialTheme.typography.bodySmall)
         }
+        GasRiskPanel(state, actions)
+        if (ap.phase == ApPhase.RUNNING) SensorTrialPanel(state, actions)
         if(ap.phase == ApPhase.RUNNING) {
             WorkspaceCard {
                 Text("감지기에 입력할 연결 정보", style = MaterialTheme.typography.titleMedium)

@@ -27,6 +27,7 @@ class LiveQuestionEvaluationTest {
             "밀폐공간 작업을 중단했다가 다시 시작할 때 감독관이 확인할 사항을 핵심 5개로 정리해줘. 각 항목은 한 문장으로 설명해줘.",
             "밀폐공간 작업을 일시 중단했다가 다시 시작하기 전에 산소와 유해가스 농도를 측정해야 하나요?",
             "산소 및 유해가스 측정방법 알려줘",
+            "자율점검표에 있는 밀폐공간 작업 전 확인사항을 알려줘.",
         )
         val tokenizer = SemanticTokenizer(File(app,"src/main/assets/semantic-model/tokenizer.json").readText())
         val queries = questions.flatMap { listOf(it, QuestionUnderstanding.normalize(it)) }.distinct()
@@ -57,6 +58,12 @@ class LiveQuestionEvaluationTest {
             assertFalse(q,result.message.contains("선택"))
             if(result.generalQuestion!=null)assertEquals(q,result.generalQuestion)
             val plan=DocumentAnswerPlan.create(q,result)
+            if (q.startsWith("자율점검표")) {
+                assertEquals("answered", result.status)
+                assertTrue(result.sources.all { it.chunk.documentId == "confined_space_checklist_2026" })
+                assertTrue(result.sources.any { it.chunk.pageNumber == 2 })
+                for (term in listOf("산소", "유해가스", "환기")) assertTrue(term, plan.body.contains(term))
+            }
             results.put(JSONObject().put("question",q).put("status",result.status).put("method",result.method)
                 .put("suggestions",result.suggestions.size).put("generalQuestion",result.generalQuestion?:JSONObject.NULL)
                 .put("pages",JSONArray(result.sources.map{it.chunk.pageNumber})).put("documentBody",plan.body)

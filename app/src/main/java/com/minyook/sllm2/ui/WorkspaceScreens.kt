@@ -384,6 +384,7 @@ private fun VoiceControls(
                 Text("${formatAnswerDuration(millis)} 소요", color = WorkspaceDesign.Muted, fontSize = 12.sp)
             }
         }
+        message.sensorAnswer?.let { SensorAnswerMeasurements(it) }
     }
 }
 

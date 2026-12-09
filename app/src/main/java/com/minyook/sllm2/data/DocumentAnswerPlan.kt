@@ -44,7 +44,8 @@ data class DocumentAnswerPlan(val question: String, val body: String, val eviden
     }
 
     internal fun canAnswerWithoutGeneration(resolution: SearchResolution, request: ConversationRequest): Boolean =
-        request.kind == FollowUpKind.NEW && resolution.status == "answered" && resolution.generalQuestion == null &&
+        request.kind in setOf(FollowUpKind.NEW, FollowUpKind.FOLLOW_UP, FollowUpKind.SHOW_CHOICES, FollowUpKind.CHOICE) &&
+            resolution.status == "answered" && resolution.generalQuestion == null &&
             evidence.isNotEmpty() && body.isNotBlank() &&
             !requestForExplanation.containsMatchIn(request.asked) && GeneralKnowledgeAnswer.numberedItemCount(request.asked) == null &&
             (resolution.hasCompleteDirectEvidence() ||

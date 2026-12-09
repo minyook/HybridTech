@@ -56,6 +56,21 @@ class GasDescriptionAnswerTest {
         assertEquals(listOf(11),effects.sources.map{it.chunk.pageNumber})
         assertFalse(effects.answerBody!!.contains("21%"));assertTrue(effects.answerBody.contains("16%"))
     }
+    @Test fun combinedCriteriaReuseOnlyTheNamedGasesSourceRows() {
+        val question = "산소와 이산화탄소 일산화탄소 황화수소 농도 기준 알려줘"
+        val result = requireNotNull(GasDescriptionAnswer(chunks).resolve(question))
+        val plan = DocumentAnswerPlan.create(question, result)
+        for (clause in listOf("18% 이상", "23.5% 미만", "1.5% 미만", "30 ppm 미만", "10 ppm 미만")) {
+            assertTrue(clause, plan.body.replace("*", "").contains(clause))
+        }
+        assertEquals(listOf(24), result.sources.map { it.chunk.pageNumber })
+        assertFalse(plan.body.contains("측정 시기"))
+        assertFalse(plan.body.contains("작업허가"))
+        assertTrue(plan.canAnswerWithoutGeneration(result, ConversationContext.resolve(question, emptyList())))
+        val explanation = "$question 자세히 설명해줘"
+        assertFalse(plan.canAnswerWithoutGeneration(result, ConversationContext.resolve(explanation, emptyList())))
+        assertNull(GasDescriptionAnswer(chunks).resolve("산소와 이산화탄소를 혼합하면 농도 기준이 어떻게 바뀌나요?"))
+    }
     @Test fun gasRowsAreFilteredByNameAndHydrogenSulfideSmellWarningSurvives() {
         val answers=GasDescriptionAnswer(chunks)
         val co2=answers.resolve("이산화탄소 냄새 알려줘")!!

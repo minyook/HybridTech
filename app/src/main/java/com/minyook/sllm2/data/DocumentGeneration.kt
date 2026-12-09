@@ -26,11 +26,14 @@ internal object DocumentGeneration {
     private val sentenceSpace = Regex("""(?<=[.!?。！？])\s+""")
     private val whitespace = Regex("""\s+""")
     private val actionEnding = Regex("""(확인|점검|설치|배치|유지|중단|준비|실시|사용|착용|기록|보류|측정|통보)합니다$""")
+    private val mandatoryEvidence = Regex("""반드시|하여야|해야|하십시오|하십시|없다면|없거나|확인할\s*수\s*없|금지""")
+    private val proceduralQuestion = Regex("절차|방법|조치|직무|자격|시기|주의")
+    private val listQuestion = Regex("자격|직무|목록|종류|누가|담당자|측정자|항목|준비물")
 
     /** Publishes only complete statements that retain the selected passage's wording and qualifiers. */
     internal class StreamingPreview(plan: DocumentAnswerPlan) {
         private val reference = plan.evidence.mapTo(mutableSetOf()) { statementKey(it.text) }
-        private val headings = plan.evidence.mapTo(mutableSetOf()) { it.section.trim() }
+        private val headings = plan.evidence.mapTo(mutableSetOf()) { statementKey(it.section) }
         private val requestedCount = GeneralKnowledgeAnswer.numberedItemCount(plan.question)
         private var lastPrefix: String? = null
         private var published: String? = null
@@ -58,7 +61,7 @@ internal object DocumentGeneration {
             for (line in lines) {
                 val heading = headingPrefix.find(line)
                 if (heading != null) {
-                    if (line.drop(heading.value.length).trim() !in headings) return null
+                    if (statementKey(line.drop(heading.value.length)) !in headings) return null
                     continue
                 }
                 val statement = line.replaceFirst(listPrefix, "")
@@ -74,7 +77,7 @@ internal object DocumentGeneration {
     }
 
     private fun statementKey(text: String): String = text.trim().replaceFirst(listPrefix, "")
-        .replace("**", "").trimEnd('.', '。').replace(whitespace, " ").trim()
+        .replace("**", "").trimEnd('.', '。').replace(whitespace, "")
         .replace(actionEnding, "$1")
 
     fun accept(raw: String, plan: DocumentAnswerPlan, limitReached: Boolean): String? {
@@ -93,13 +96,27 @@ internal object DocumentGeneration {
         val count = GeneralKnowledgeAnswer.numberedItemCount(plan.question)
         if (count == null) {
             if (!answerEnding.containsMatchIn(answer) || !overlaps(answer, reference)) return null
-            val directLists = plan.requirements.associateWith(::directListItems).filterValues { it.isNotEmpty() }
+            // A shared title is insufficient support for a procedure. Its mandatory source
+            // statements must also survive summarization, including their original conditions.
+            val mandatory = if (proceduralQuestion.containsMatchIn(plan.question)) {
+                plan.evidence.flatMap { it.text.split(sentenceSpace) }.filter(mandatoryEvidence::containsMatchIn).distinct()
+            } else emptyList()
+            val missingMandatory = mandatory.filter { !overlaps(it, answer) ||
+                (condition.containsMatchIn(it) && !condition.containsMatchIn(answer)) }
+            if (mandatory.isNotEmpty() && missingMandatory.size == mandatory.size) return null
+            val requirements = plan.requirements.ifEmpty {
+                if (listQuestion.containsMatchIn(plan.question)) listOf(DocumentRequirement(plan.question, plan.sources, null, direct = true))
+                else emptyList()
+            }
+            val directLists = requirements.associateWith(::directListItems).filterValues { it.isNotEmpty() }
             val normalized = EvidenceLanguage.compact(answer)
             if (directLists.values.flatten().any { EvidenceLanguage.compact(it) !in normalized }) return null
-            val missing = missingRequirements(answer, plan.requirements.filterNot(directLists::containsKey))
-            if (missing.isEmpty()) return answer
+            val completed = if (missingMandatory.isEmpty()) answer else answer +
+                "\n\n### 함께 확인할 사항\n\n" + missingMandatory.flatMap(AnswerMarkdown::evidenceLines).joinToString("\n\n")
+            val missing = missingRequirements(completed, plan.requirements.filterNot(directLists::containsKey))
+            if (missing.isEmpty()) return completed
             if (missing.size == plan.requirements.size) return null
-            return "$answer\n\n${DocumentAnswerPlan.requirementBody(missing)}"
+            return "$completed\n\n${DocumentAnswerPlan.requirementBody(missing)}"
         }
 
         val rows = answer.lines().map(String::trim).filter(String::isNotEmpty)

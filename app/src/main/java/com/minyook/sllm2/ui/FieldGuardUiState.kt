@@ -2,8 +2,11 @@ package com.minyook.sllm2.ui
 
 import com.minyook.sllm2.data.ChatHistoryStore
 import com.minyook.sllm2.data.SearchSuggestion
+import com.minyook.sllm2.data.SensorTrialInput
+import com.minyook.sllm2.data.SensorAnswerResult
 import com.minyook.sllm2.gas.WifiApUiState
 import com.minyook.sllm2.gas.GasReading
+import com.minyook.sllm2.gas.GasMonitoringState
 import com.minyook.sllm2.model.DeviceProfile
 import com.minyook.sllm2.model.InferenceSettings
 import com.minyook.sllm2.model.ModelPhase
@@ -48,6 +51,7 @@ data class ChatMessageUi(
     val animateAnswer: Boolean = false,
     val progress: AnswerProgress? = if (pending) AnswerProgress.SEARCHING else null,
     val completedInMillis: Long? = null,
+    val sensorAnswer: SensorAnswerResult? = null,
 )
 
 data class FieldGuardUiState(
@@ -55,7 +59,7 @@ data class FieldGuardUiState(
     val activeChatId: String? = null,
     val messages: List<ChatMessageUi> = listOf(
         ChatMessageUi(
-            text = "안녕하세요. 밀폐공간 안전작업 가이드와 점검표를 근거로 답변합니다.\n\n무엇을 확인해 드릴까요?",
+            text = "안녕하세요. 스마트교차로(SIS) 성능평가 기준, 안전작업 가이드와 점검표를 근거로 답변합니다.\n\n무엇을 확인해 드릴까요?",
             fromWorker = false,
         ),
     ),
@@ -72,6 +76,10 @@ data class FieldGuardUiState(
     val settingsSaved: Boolean = false,
     val gasReading: GasReading = GasReading(),
     val wifiAp: WifiApUiState = WifiApUiState(),
+    val gasMonitoring: GasMonitoringState = GasMonitoringState(),
+    val sensorExplanation: SensorExplanationUi = SensorExplanationUi(),
+    val sensorTrial: SensorTrialUi = SensorTrialUi(),
+    val sensorPreparation: SensorPreparationUi = SensorPreparationUi(),
     val onboardingComplete: Boolean = true,
     val documents: List<DocumentUi> = emptyList(),
     val selectedSource: SourceUi? = null,
@@ -80,4 +88,25 @@ data class FieldGuardUiState(
     val libraryResults: List<SourceUi> = emptyList(),
     val checklistChecked: Set<Int> = emptySet(),
     val checklistSaved: Boolean = false,
+)
+
+data class SensorExplanationUi(
+    val eventId: String? = null, val text: String = "", val pending: Boolean = false,
+    val startedAtMillis: Long = 0L, val elapsedMillis: Long? = null, val status: String = "",
+    val result: SensorAnswerResult? = null,
+)
+
+data class SensorTrialUi(
+    val input: SensorTrialInput = SensorTrialInput(),
+    val question: String = "경보가 필요한가요? 대피 여부와 지금 해야 할 행동을 알려 주세요.",
+    val pending: Boolean = false, val runId: Long = 0,
+    val startedAtMillis: Long = 0, val status: String = "", val preview: String = "",
+    val error: String? = null, val result: SensorAnswerResult? = null,
+    val runs: List<SensorAnswerResult> = emptyList(),
+)
+
+data class SensorPreparationUi(
+    val pending: Boolean = false, val status: String = "문서·모델 사전 준비 대기",
+    val startedAtMillis: Long = 0, val elapsedMillis: Long? = null,
+    val ready: Boolean = false, val backend: String? = null, val fallbackReason: String = "",
 )

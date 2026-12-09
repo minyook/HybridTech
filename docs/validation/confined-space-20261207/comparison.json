@@ -1,0 +1,41 @@
+{
+  "before": {
+    "runs": 40,
+    "rubricPasses": 32,
+    "pagePasses": 36,
+    "completionMedianMs": 6386.0,
+    "firstBodyMedianMs": 5812.0,
+    "searchMedianMs": 88.0,
+    "maxCompletionMs": 16761,
+    "generationCalls": 38,
+    "thermalStatus": [
+      0,
+      1,
+      2
+    ],
+    "historyRestored": true,
+    "settingsUnchanged": true
+  },
+  "measuredCandidate": {
+    "runs": 40,
+    "rubricPasses": 38,
+    "pagePasses": 40,
+    "completionMedianMs": 3761.0,
+    "firstBodyMedianMs": 3738.0,
+    "searchMedianMs": 64.5,
+    "maxCompletionMs": 10363,
+    "generationCalls": 36,
+    "thermalStatus": [
+      0,
+      1
+    ],
+    "historyRestored": true,
+    "settingsUnchanged": true
+  },
+  "finalApkDeviceMeasurementPending": true,
+  "scope": "Twenty fixed confined-space development questions, two immediate repetitions per question. App-state timing, author-written source/required-term rubric. These are sequential device runs with default caches, engine reuse and observed thermal variation.",
+  "fixtureSha256": "70e1e3e6013a1142de66b3464ea33d7066a69eae5ad85f7648aabbd961da8466",
+  "corpusSha256": "29dae77fa035bcf1386f4f12c6b6eec6679ad76e60b82143cf93944b62d67e11",
+  "finalApkSha256": "b80784b23eaaa6543565c4f3b4155b76915e49f3f53942b08819b5b8c5637e6c",
+  "timingDefinition": "firstBodyStateMs is the first nonempty answer state published by the pipeline. appCompletionMs is question submission to completed answer state, including search, generation, validation and history. Neither value is a rendered frame timestamp."
+}

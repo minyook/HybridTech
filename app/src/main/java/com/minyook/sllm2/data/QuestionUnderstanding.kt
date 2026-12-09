@@ -37,10 +37,14 @@ internal object QuestionUnderstanding {
     private val numberedPresentation = Regex(
         """\s*(?:핵심\s*)?\d+\s*(?:개|가지|항목)(?:로|를)?\s*(?:정리|설명|알려)(?:해\s*)?(?:줘|주세요|해요)?[.!?]?\s*각\s*(?:항목|단계|조건|사항)[^.?!]*[.?!]?$""",
     )
+    private val presentationSuffix = Regex(
+        """\s+(?:(?:내용(?:을)?\s*)?(?:빠뜨리지|누락하지)\s*말고\s*)?(?:자세히|자세하게|상세히|상세하게|쉽게|간단히)\s*(?:설명해|알려|정리해)(?:\s*(?:줘|주세요|줄래|주실래요))?[.!?？]*$""",
+    )
 
     fun normalize(question:String):String {
         var q=question
             .let(QuestionFocus::requestText)
+            .replace(presentationSuffix, "")
             .replace(Regex("(?<![가-힣])먼데(?=[?？\\s]|$)"),"뭔데")
             .replace(Regex("(?<![가-힣])(?:잴|잰|재는|재야|재나요|재면|재고|재볼|재지)(?:\\s|[?？]|$)")," 측정 ")
             .replace(Regex("위아래(?:랑|로|를)?"),"수직")

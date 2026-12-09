@@ -33,4 +33,13 @@ data class FieldGuardActions(
     val onSaveChecklist: () -> Unit = {},
     val onClearChatHistory: () -> Unit = {},
     val onDownloadWithToken: (String) -> Unit = {},
+    val onBindGasWork: (String, String) -> Unit = { _, _ -> },
+    val onAcknowledgeGas: (String) -> Unit = {},
+    val onExplainGas: () -> Unit = {},
+    val onOpenGasEvidence: (String, Int) -> Unit = { _, _ -> },
+    val onSensorTrialValue: (com.minyook.sllm2.gas.GasChannel, String) -> Unit = { _, _ -> },
+    val onSensorTrialQuestion: (String) -> Unit = {},
+    val onSensorTrialPreset: (String) -> Unit = {},
+    val onRunSensorTrial: () -> Unit = {},
+    val onCancelSensorTrial: () -> Unit = {},
 )

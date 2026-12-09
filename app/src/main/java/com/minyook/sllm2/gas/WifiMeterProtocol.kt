@@ -11,7 +11,7 @@ import java.nio.charset.CodingErrorAction
 import java.security.MessageDigest
 
 data class MeterHello(val deviceId:String,val name:String,val test:Boolean,val intervalMs:Long)
-data class MeterSample(val sequence:Long,val ageMs:Long,val oxygen:Double?,val h2s:Double?,val co:Double?,val lel:Double?,val healthy:Boolean,val alarm:String)
+data class MeterSample(val sequence:Long,val ageMs:Long,val oxygen:Double?,val h2s:Double?,val co:Double?,val lel:Double?,val healthy:Boolean,val alarm:String,val co2:Double?=null)
 class MeterProtocolException(message:String):Exception(message)
 
 /**
@@ -52,7 +52,7 @@ object WifiMeterProtocol {
         return MeterHello(id,name,test,interval)
     }
     fun sample(json:JSONObject):MeterSample {
-        keys(json,setOf("type","seq","sampleAgeMs","o2Percent","h2sPpm","coPpm","lelPercent","status","alarm"))
+        keys(json,setOf("type","seq","sampleAgeMs","o2Percent","h2sPpm","coPpm","co2Percent","lelPercent","status","alarm"))
         if(json.optString("type")!="reading")throw MeterProtocolException("측정 프레임 필요")
         val sequence=integer(json,"seq");val age=integer(json,"sampleAgeMs")
         if(sequence !in 0..9_007_199_254_740_991L||age !in 0..300_000)throw MeterProtocolException("순번/측정 경과시간 오류")
@@ -64,8 +64,8 @@ object WifiMeterProtocol {
             if(!value.isFinite()||value<0||value>max)throw MeterProtocolException("센서값 범위 오류")
             return value
         }
-        val result=MeterSample(sequence,age,channel("o2Percent",100.0),channel("h2sPpm",1000.0),channel("coPpm",10000.0),channel("lelPercent",100.0),status=="ok",alarm)
-        if(result.healthy&&listOf(result.oxygen,result.h2s,result.co,result.lel).all{it==null})throw MeterProtocolException("측정 채널 없음")
+        val result=MeterSample(sequence,age,channel("o2Percent",100.0),channel("h2sPpm",1000.0),channel("coPpm",10000.0),channel("lelPercent",100.0),status=="ok",alarm,channel("co2Percent",100.0))
+        if(result.healthy&&listOf(result.oxygen,result.h2s,result.co,result.lel,result.co2).all{it==null})throw MeterProtocolException("측정 채널 없음")
         return result
     }
     fun integer(json:JSONObject,key:String):Long {
@@ -80,7 +80,7 @@ enum class MeterLink { WAITING, RECEIVING, STALE, FAULT, DISCONNECTED }
 data class WifiMeterView(val deviceId:String,val name:String,val test:Boolean,val intervalMs:Long,val link:MeterLink,val sample:MeterSample?=null,val receivedAtMillis:Long=0,val rejected:Long=0,val missed:Long=0,val rttMs:Double?=null,val reason:String="") {
     val hasRecentSample get()=sample!=null&&link in setOf(MeterLink.RECEIVING,MeterLink.FAULT)
     val current get()=link==MeterLink.RECEIVING&&sample?.healthy==true
-    fun reading()=GasReading(oxygenPercent=sample?.oxygen,h2sPpm=sample?.h2s,carbonMonoxidePpm=sample?.co,lelPercent=sample?.lel,receivedAtMillis=receivedAtMillis-(sample?.ageMs?:0L),deviceName="$name · $deviceId",source=if(test)GasReadingSource.SIMULATION else GasReadingSource.WIFI_AP,sessionActive=current,freshnessMs=maxOf(3000,intervalMs*3))
+    fun reading()=GasReading(oxygenPercent=sample?.oxygen,h2sPpm=sample?.h2s,carbonMonoxidePpm=sample?.co,lelPercent=sample?.lel,carbonDioxidePercent=sample?.co2,receivedAtMillis=receivedAtMillis-(sample?.ageMs?:0L),deviceName="$name · $deviceId",source=if(test)GasReadingSource.SIMULATION else GasReadingSource.WIFI_AP,sessionActive=current,freshnessMs=maxOf(3000,intervalMs*3))
 }
 
 /** Per-connection ownership prevents one socket from overwriting another meter. */

@@ -1,0 +1,66 @@
+{
+  "date": "2026-12-08",
+  "mode": "same-phone local worker store and signature-protected supervisor ContentProvider",
+  "device": {
+    "model": "SM-S928N",
+    "android": 17,
+    "tests": 6,
+    "passed": 6,
+    "failed": 0,
+    "run": "local-work-20261208-phone6",
+    "transport": "on-device synthetic TCP client -> actual AP-bound production service",
+    "externalRadioOrDetectorTested": false,
+    "audibleTtsConfirmed": false
+  },
+  "jvm": {
+    "tests": 228,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 11,
+    "passed": 217
+  },
+  "lint": {
+    "errors": 0,
+    "warnings": 42
+  },
+  "artifacts": [
+    {
+      "app": "worker",
+      "applicationId": "com.minyook.sllm2",
+      "versionCode": 2,
+      "path": "app/build/outputs/apk/debug/app-debug.apk",
+      "frozenPath": "tmp/local-work-20261208/worker-debug.apk",
+      "bytes": 220069799,
+      "sha256": "51a6bcffc994e5aafdf02f3fce6368d866571a238f2a97c4354e7b2f42df960f",
+      "installedSha256Matches": true,
+      "removedFromDex": {
+        "NetworkWorkScenario": true,
+        "WORK_SERVER_URL": true,
+        "127.0.0.1:5174": true
+      }
+    },
+    {
+      "app": "supervisor",
+      "applicationId": "com.minyook.sllm2.supervisor",
+      "versionCode": 2,
+      "path": "app/build/outputs/apk/supervisor/app-supervisor.apk",
+      "frozenPath": "tmp/local-work-20261208/supervisor.apk",
+      "bytes": 221999267,
+      "sha256": "355916be02e49d3602f8bceea099bfba73cde425f3487bbfacd1592c0bdf08fa",
+      "installedSha256Matches": true,
+      "removedFromDex": {
+        "NetworkWorkScenario": true,
+        "WORK_SERVER_URL": true,
+        "127.0.0.1:5174": true
+      }
+    }
+  ],
+  "signatureCertificateSha256": "1f0702b54e9ede30e833c2732a20590c55b5664b7955a8b644c295035a2152b9",
+  "deviceDetails": "device-results.json",
+  "limitations": [
+    "External PC Wi-Fi transmission and physical meter untested in this run",
+    "Screen-lock audio requires direct listening",
+    "No validated future risk prediction or automatic physical evacuation navigation",
+    "Conditional JVM tests are recorded as skipped, not passed"
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "date": "2026-12-08",
+  "objective": "manual gas values -> actual RAG -> EXAONE verdict/action/reason -> independently validated answer and timings",
+  "finalBuild": "BUILD SUCCESSFUL",
+  "jvm": {
+    "tests": 241,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 11,
+    "passed": 230
+  },
+  "lint": {
+    "errors": 0,
+    "warnings": 42
+  },
+  "retrieval": {
+    "queries": 3,
+    "actualPinnedOnnxVectors": true,
+    "modelRevision": "5090578d9565bb06545b4552f76e6bc2c93e4a66",
+    "productionCoordinator": true,
+    "requiredCriteriaMissing": [],
+    "report": "retrieval.json",
+    "deviceLatencyClaim": false
+  },
+  "apk": [
+    {
+      "path": "app/build/outputs/apk/debug/app-debug.apk",
+      "bytes": 222663974,
+      "sha256": "8df2d2cdadbd5b77c1ad3238ba5e32a0fab142896f4cbc8285902250073cfeac",
+      "checks": {
+        "sensorPipelineInDex": true,
+        "manualInputUiInDex": true,
+        "sensorFormatInArm64Jni": true,
+        "oldServerRemoved": true
+      },
+      "applicationId": "com.minyook.sllm2",
+      "versionCode": 2,
+      "frozenPath": "tmp/sensor-trial-20261208/worker-debug.apk",
+      "signatureVerified": true
+    },
+    {
+      "path": "app/build/outputs/apk/supervisor/app-supervisor.apk",
+      "bytes": 221520768,
+      "sha256": "ded0adaebb73b484019796396d654fff16d10b484ee358f4fdb4f2c772ab19e4",
+      "checks": {
+        "sensorPipelineInDex": true,
+        "manualInputUiInDex": true,
+        "sensorFormatInArm64Jni": true,
+        "oldServerRemoved": true
+      },
+      "applicationId": "com.minyook.sllm2.supervisor",
+      "versionCode": 2,
+      "frozenPath": "tmp/sensor-trial-20261208/supervisor.apk",
+      "signatureVerified": true
+    }
+  ],
+  "signingCertificateSha256": "1f0702b54e9ede30e833c2732a20590c55b5664b7955a8b644c295035a2152b9",
+  "nativeSensorGrammar": {
+    "compiled": true,
+    "packagedArm64": true,
+    "runtimeRecheckedAfterFinalChange": false
+  },
+  "finalDeviceTest": {
+    "status": "not_run",
+    "reason": "User requested APK-only testing after preliminary device diagnostics",
+    "slmSuccessfulLatency": null
+  },
+  "preliminaryDeviceFinding": "Before final prompt/grammar changes, EXAONE copied output choices or stopped before completing action/reason. Validation rejected these; they were not counted as successful model answers.",
+  "limitations": [
+    "Final actual EXAONE classification/action quality and latency need device rerun",
+    "Final six-case Compose/inference/PDF test is built but not executed",
+    "11 conditional JVM checks skipped",
+    "42 Android Lint warnings remain"
+  ],
+  "git": "No commit or push; existing uncommitted SIS/RAG work preserved"
+}

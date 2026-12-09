@@ -1,0 +1,11 @@
+{
+  "version": "confined-demo-20261208-v1",
+  "note": "Only test:true transmitters use these demonstration early-warning bands. These are application demonstration settings, not document hazard thresholds or a validated prediction model. Danger limits are extracted from the bundled guide with source pages.",
+  "simulatedEarlyWarning": {
+    "OXYGEN": { "below": 19.5, "atOrAbove": 23.0 },
+    "H2S": { "atOrAbove": 5.0 },
+    "CO": { "atOrAbove": 20.0 },
+    "CO2": { "atOrAbove": 0.5 },
+    "LEL": { "atOrAbove": 5.0 }
+  }
+}

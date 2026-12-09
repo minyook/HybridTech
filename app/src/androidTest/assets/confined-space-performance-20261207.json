@@ -1,0 +1,634 @@
+{
+  "scope": "Fixed confined-space development regression questions. Page, qualifier and required-term checks with actual app latency, not a held-out generated-answer accuracy benchmark.",
+  "documentIds": [
+    "confined_space_safety_guide_2022",
+    "confined_space_checklist_2026"
+  ],
+  "cases": [
+    {
+      "id": "cs01",
+      "category": "single",
+      "question": "산소와 이산화탄소 일산화탄소 황화수소 농도 기준 알려줘",
+      "pages": [
+        [
+          24
+        ]
+      ],
+      "required": [
+        [
+          "18% 이상"
+        ],
+        [
+          "23.5% 미만"
+        ],
+        [
+          "1.5% 미만"
+        ],
+        [
+          "30 ppm 미만"
+        ],
+        [
+          "10 ppm 미만"
+        ]
+      ],
+      "forbidden": [
+        "23.5% 이하"
+      ],
+      "capture": false,
+      "openPdf": false
+    },
+    {
+      "id": "cs02",
+      "category": "single",
+      "question": "적정공기에서 산소 상한은 23.5% 미만이야 이하야?",
+      "pages": [
+        [
+          24
+        ]
+      ],
+      "required": [
+        [
+          "23.5%미만"
+        ]
+      ],
+      "forbidden": [
+        "23.5% 이하"
+      ],
+      "capture": true,
+      "openPdf": true
+    },
+    {
+      "id": "cs03",
+      "category": "single",
+      "question": "산소 유해가스 농도 측정자의 자격",
+      "pages": [
+        [
+          25
+        ]
+      ],
+      "required": [
+        [
+          "올바른해석"
+        ],
+        [
+          "관리감독자"
+        ],
+        [
+          "안전관리자"
+        ],
+        [
+          "보건관리자"
+        ],
+        [
+          "안전관리전문기관"
+        ],
+        [
+          "보건관리전문기관"
+        ],
+        [
+          "건설재해예방전문지도기관"
+        ],
+        [
+          "작업환경측정기관"
+        ],
+        [
+          "교육이수자"
+        ]
+      ],
+      "forbidden": [],
+      "capture": false,
+      "openPdf": false
+    },
+    {
+      "id": "cs04",
+      "category": "paraphrase",
+      "question": "밀폐공간 작업장과 외부 감시인 연락 방법",
+      "pages": [
+        [
+          35
+        ]
+      ],
+      "required": [
+        [
+          "연락"
+        ],
+        [
+          "설비"
+        ]
+      ],
+      "forbidden": [],
+      "capture": false,
+      "openPdf": false
+    },
+    {
+      "id": "cs05",
+      "category": "single",
+      "question": "송기마스크 송기라인과 정전 주의사항",
+      "pages": [
+        [
+          36
+        ]
+      ],
+      "required": [
+        [
+          "송기라인"
+        ],
+        [
+          "정전"
+        ],
+        [
+          "중단"
+        ]
+      ],
+      "forbidden": [],
+      "capture": false,
+      "openPdf": false
+    },
+    {
+      "id": "cs06",
+      "category": "single",
+      "question": "밀폐공간 재해자 구조 절차",
+      "pages": [
+        [
+          44
+        ]
+      ],
+      "required": [
+        [
+          "119"
+        ],
+        [
+          "공기호흡기"
+        ],
+        [
+          "확인할수없",
+          "알수없",
+          "확인되지않"
+        ],
+        [
+          "밖에서"
+        ],
+        [
+          "기다리"
+        ]
+      ],
+      "forbidden": [],
+      "capture": true,
+      "openPdf": false
+    },
+    {
+      "id": "cs07",
+      "category": "compound",
+      "question": "적정 공기 산소농도 기준 그리고 산소 유해가스 측정 시기",
+      "pages": [
+        [
+          24
+        ],
+        [
+          25
+        ]
+      ],
+      "required": [
+        [
+          "18% 이상"
+        ],
+        [
+          "23.5% 미만"
+        ],
+        [
+          "1.5% 미만"
+        ],
+        [
+          "30 ppm 미만"
+        ],
+        [
+          "10 ppm 미만"
+        ],
+        [
+          "작업허가를 받기 전"
+        ],
+        [
+          "점심시간"
+        ],
+        [
+          "수시"
+        ]
+      ],
+      "forbidden": [
+        "23.5% 이하"
+      ],
+      "capture": false,
+      "openPdf": false
+    },
+    {
+      "id": "cs08",
+      "category": "compound",
+      "question": "산소 유해가스 측정 사전준비 그리고 산소 유해가스 측정시 주의사항",
+      "pages": [
+        [
+          27
+        ],
+        [
+          27
+        ]
+      ],
+      "required": [
+        [
+          "20.9%"
+        ],
+        [
+          "교정"
+        ],
+        [
+          "표준가스"
+        ],
+        [
+          "개구면"
+        ],
+        [
+          "공기호흡기"
+        ],
+        [
+          "방폭"
+        ],
+        [
+          "감시인"
+        ]
+      ],
+      "forbidden": [],
+      "capture": false,
+      "openPdf": false
+    },
+    {
+      "id": "cs09",
+      "category": "compound",
+      "question": "관리감독자 점검 직무 그리고 밀폐공간 출입 인원 점검",
+      "pages": [
+        [
+          34
+        ],
+        [
+          35
+        ]
+      ],
+      "required": [
+        [
+          "작업방법"
+        ],
+        [
+          "작업시작전",
+          "작업시작하기전",
+          "작업시작전에"
+        ],
+        [
+          "착용상황"
+        ],
+        [
+          "입장",
+          "들어갈"
+        ],
+        [
+          "퇴장",
+          "나올"
+        ]
+      ],
+      "forbidden": [],
+      "capture": true,
+      "openPdf": true
+    },
+    {
+      "id": "cs10",
+      "category": "compound",
+      "question": "작업 전 환기 시기 그리고 환기 중단 응급상황 조치",
+      "pages": [
+        [
+          28
+        ],
+        [
+          29
+        ]
+      ],
+      "required": [
+        [
+          "15분 이상"
+        ],
+        [
+          "10배 이상"
+        ],
+        [
+          "즉시 밀폐공간 외부로 대피"
+        ],
+        [
+          "추가적인 보호조치"
+        ]
+      ],
+      "forbidden": [],
+      "capture": false,
+      "openPdf": false
+    },
+    {
+      "id": "cs11",
+      "category": "explanation",
+      "question": "산소와 이산화탄소 일산화탄소 황화수소 농도 기준 알려줘 내용을 빠뜨리지 말고 자세히 설명해줘.",
+      "pages": [
+        [
+          24
+        ]
+      ],
+      "required": [
+        [
+          "18% 이상"
+        ],
+        [
+          "23.5% 미만"
+        ],
+        [
+          "1.5% 미만"
+        ],
+        [
+          "30 ppm 미만"
+        ],
+        [
+          "10 ppm 미만"
+        ]
+      ],
+      "forbidden": [
+        "23.5% 이하"
+      ],
+      "capture": false,
+      "openPdf": false
+    },
+    {
+      "id": "cs12",
+      "category": "explanation",
+      "question": "적정공기에서 산소 상한은 23.5% 미만이야 이하야? 내용을 빠뜨리지 말고 자세히 설명해줘.",
+      "pages": [
+        [
+          24
+        ]
+      ],
+      "required": [
+        [
+          "23.5%미만"
+        ]
+      ],
+      "forbidden": [
+        "23.5% 이하"
+      ],
+      "capture": false,
+      "openPdf": false
+    },
+    {
+      "id": "cs13",
+      "category": "explanation",
+      "question": "산소 유해가스 농도 측정자의 자격 내용을 빠뜨리지 말고 자세히 설명해줘.",
+      "pages": [
+        [
+          25
+        ]
+      ],
+      "required": [
+        [
+          "올바른해석"
+        ],
+        [
+          "관리감독자"
+        ],
+        [
+          "안전관리자"
+        ],
+        [
+          "보건관리자"
+        ],
+        [
+          "안전관리전문기관"
+        ],
+        [
+          "보건관리전문기관"
+        ],
+        [
+          "건설재해예방전문지도기관"
+        ],
+        [
+          "작업환경측정기관"
+        ],
+        [
+          "교육이수자"
+        ]
+      ],
+      "forbidden": [],
+      "capture": false,
+      "openPdf": false
+    },
+    {
+      "id": "cs14",
+      "category": "explanation",
+      "question": "밀폐공간 작업장과 외부 감시인 연락 방법 내용을 빠뜨리지 말고 자세히 설명해줘.",
+      "pages": [
+        [
+          35
+        ]
+      ],
+      "required": [
+        [
+          "연락"
+        ],
+        [
+          "설비"
+        ]
+      ],
+      "forbidden": [],
+      "capture": false,
+      "openPdf": false
+    },
+    {
+      "id": "cs15",
+      "category": "explanation",
+      "question": "송기마스크 송기라인과 정전 주의사항 내용을 빠뜨리지 말고 자세히 설명해줘.",
+      "pages": [
+        [
+          36
+        ]
+      ],
+      "required": [
+        [
+          "송기라인"
+        ],
+        [
+          "정전"
+        ],
+        [
+          "중단"
+        ]
+      ],
+      "forbidden": [],
+      "capture": false,
+      "openPdf": false
+    },
+    {
+      "id": "cs16",
+      "category": "explanation",
+      "question": "밀폐공간 재해자 구조 절차 내용을 빠뜨리지 말고 자세히 설명해줘.",
+      "pages": [
+        [
+          44
+        ]
+      ],
+      "required": [
+        [
+          "119"
+        ],
+        [
+          "공기호흡기"
+        ],
+        [
+          "확인할수없",
+          "알수없",
+          "확인되지않"
+        ],
+        [
+          "밖에서"
+        ],
+        [
+          "기다리"
+        ]
+      ],
+      "forbidden": [],
+      "capture": false,
+      "openPdf": false
+    },
+    {
+      "id": "cs17",
+      "category": "explanation",
+      "question": "적정 공기 산소농도 기준 그리고 산소 유해가스 측정 시기 내용을 빠뜨리지 말고 자세히 설명해줘.",
+      "pages": [
+        [
+          24
+        ],
+        [
+          25
+        ]
+      ],
+      "required": [
+        [
+          "18% 이상"
+        ],
+        [
+          "23.5% 미만"
+        ],
+        [
+          "1.5% 미만"
+        ],
+        [
+          "30 ppm 미만"
+        ],
+        [
+          "10 ppm 미만"
+        ],
+        [
+          "작업허가를 받기 전"
+        ],
+        [
+          "점심시간"
+        ],
+        [
+          "수시"
+        ]
+      ],
+      "forbidden": [
+        "23.5% 이하"
+      ],
+      "capture": false,
+      "openPdf": false
+    },
+    {
+      "id": "cs18",
+      "category": "explanation",
+      "question": "산소 유해가스 측정 사전준비 그리고 산소 유해가스 측정시 주의사항 내용을 빠뜨리지 말고 자세히 설명해줘.",
+      "pages": [
+        [
+          27
+        ],
+        [
+          27
+        ]
+      ],
+      "required": [
+        [
+          "20.9%"
+        ],
+        [
+          "교정"
+        ],
+        [
+          "표준가스"
+        ],
+        [
+          "개구면"
+        ],
+        [
+          "공기호흡기"
+        ],
+        [
+          "방폭"
+        ],
+        [
+          "감시인"
+        ]
+      ],
+      "forbidden": [],
+      "capture": false,
+      "openPdf": false
+    },
+    {
+      "id": "cs19",
+      "category": "follow-up",
+      "setup": "산소 유해가스 측정방법 알려줘",
+      "question": "그럼 언제 측정해야 해?",
+      "pages": [
+        [
+          24,
+          25
+        ]
+      ],
+      "required": [
+        [
+          "시작하기전",
+          "시작전"
+        ],
+        [
+          "다시"
+        ],
+        [
+          "수시",
+          "일정시간"
+        ]
+      ]
+    },
+    {
+      "id": "cs20",
+      "category": "checklist",
+      "question": "자율점검표에 있는 밀폐공간 작업 전 확인사항을 알려줘.",
+      "pages": [
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "required": [
+        [
+          "산소"
+        ],
+        [
+          "유해가스"
+        ],
+        [
+          "환기"
+        ]
+      ],
+      "capture": true,
+      "openPdf": true
+    }
+  ]
+}

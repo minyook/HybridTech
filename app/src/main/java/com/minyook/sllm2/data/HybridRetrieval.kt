@@ -14,7 +14,7 @@ data class DocumentRequirement(val question: String, val sources: List<Retrieved
 
 internal fun SearchResolution.hasCompleteDirectEvidence(): Boolean =
     status == "answered" && generalQuestion == null && sources.isNotEmpty() &&
-        (method == "heading" || (method == "measurement-restart-timing" && !answerBody.isNullOrBlank()))
+        (method in setOf("heading", "title-semantic") || (searchComplete && !answerBody.isNullOrBlank()))
 private data class SemanticPassage(
     val chunk: KnowledgeChunk,
     val section: String,
@@ -81,8 +81,14 @@ internal class HybridRetrieval(
     private val caseText=passages.map{Regex("사망\\s*\\d+명|\\[답변|┃사례").containsMatchIn(it.text)}
     private val caseBody=passages.map{Regex("┃사례|확인\\s*부탁|문의드립니다|\\[답변").containsMatchIn(it.chunk.body)}
     private val prefaces=passages.map{it.units.size<=2&&Regex("다음.*조치.*하여야").containsMatchIn(it.text)&&!Regex("유지할|착용|지급|설치할|측정하고").containsMatchIn(it.text)}
+    private val coverForms = passages.map { FocusedEvidence.isCoverForm(it.chunk) }
     private val tokenFrequency = java.util.concurrent.ConcurrentHashMap<String,Int>()
     private val specification = Regex("방수|IP\\s*등급|배터리|전압|볼트|가격|구매|무게|제조사|모델명|충전|유효기간|유효\\s*기간",RegexOption.IGNORE_CASE)
+    private val documentNames = chunks.groupBy { it.documentId }.mapValues { (_, pages) ->
+        val first = pages.first()
+        listOf(first.documentTitle, first.sourceKind, first.documentTitle.substringAfterLast(' '))
+            .filter { it.length >= 3 }.distinct()
+    }
     private data class Candidate(val p:SemanticPassage,val dense:Double,val lex:Double,var fused:Double=0.0)
     private fun completeScope(p:SemanticPassage,chunk:KnowledgeChunk):List<EvidencePassage>{
         val units=pageUnits.getValue(chunk.id);val first=units.indexOfFirst{it.section==p.section};val previous=units.getOrNull(first-1)
@@ -90,7 +96,19 @@ internal class HybridRetrieval(
         return if(previous!=null&&topic!=null&&EvidenceLanguage.compact(topic) in EvidenceLanguage.compact(p.section))listOf(previous.copy(section=p.section))+p.units else p.units
     }
     fun resolve(question:String,vector:FloatArray?,review:Boolean=false,fastOnly:Boolean=false):SearchResolution {
+        val result = resolveInternal(question, vector, review, fastOnly)
+        return result.copy(sources = SmartIntersectionEvidence.select(question, result.sources, chunks))
+    }
+
+    private fun resolveInternal(question:String,vector:FloatArray?,review:Boolean=false,fastOnly:Boolean=false):SearchResolution {
         var result=SearchResolution(question,semantic=vector!=null)
+        val compactQuestion = EvidenceLanguage.compact(question)
+        val requestedDocuments = documentNames.filterValues { names -> names.any { EvidenceLanguage.compact(it) in compactQuestion } }.keys.takeIf { it.isNotEmpty() }
+        val contentQuestion = requestedDocuments?.flatMap { documentNames.getValue(it) }?.sortedByDescending(String::length)
+            ?.fold(question) { text, name ->
+                text.replace(Regex(Regex.escape(name) + """\s*(?:에서|에|의)?\s*(?:나와\s*있는|있는|나온)?"""), " ")
+            }?.trim()?.takeIf(String::isNotBlank) ?: question
+        fun inScope(chunk: KnowledgeChunk) = requestedDocuments == null || chunk.documentId in requestedDocuments
         if(Regex("(?:우리|현재|지금).*(?:승인|허가).*(?:됐|되었|받았|완료|상태)").containsMatchIn(question))return result.copy(status="live-state",message="현재 현장의 승인 상태는 문서로 확인할 수 없어요. 작업 전 점검 화면에서 요청과 감독관 승인 상태를 확인해 주세요.")
         val parts=FocusedRetriever.aspects(question).take(8)
         val sharedGas=parts.size>1&&parts.dropLast(1).all{Regex("^(산소|유해가스|일산화탄소|이산화탄소|황화수소)$").matches(EvidenceLanguage.compact(it))}&&EvidenceLanguage.terms(parts.last()).any{it in setOf("측정","농도","기준")}
@@ -98,17 +116,30 @@ internal class HybridRetrieval(
             val each=parts.map{resolve(it,null)};val found=each.filter{it.status=="answered"};val missing=each.filter{it.status!="answered"}
             if(found.isNotEmpty()&&missing.isNotEmpty())return result.copy(status="partial",sources=found.flatMap{it.sources}.groupBy{it.chunk.id}.values.map{group->group.first().copy(evidence=group.flatMap{FocusedEvidence.selected(it)}.distinctBy{it.text})},message="질문 중 ‘${missing.joinToString(" / "){it.question}}’ 부분은 아직 직접 근거를 확인하지 못했어요. 이 부분에서 궁금한 대상이나 조건을 더 알려 주세요.")
         }
-        val tokenQuestion=if(review)question.replace(Regex("(?<=[가-힣])(?:과|와)\\s+")," ") else question
+        val tokenQuestion=if(review)contentQuestion.replace(Regex("(?<=[가-힣])(?:과|와)\\s+")," ") else contentQuestion
         val tokens=EvidenceLanguage.terms(tokenQuestion).filterNot{Regex("^(그거|그건|그것|그러면|그럼|후속|질문)").containsMatchIn(it)}
+        val checklistOverview = requestedDocuments != null &&
+            requestedDocuments.all { id -> chunks.first { it.documentId == id }.sourceKind.contains("점검표") } &&
+            Regex("확인사항|준수사항|점검사항|항목|내용|목록").containsMatchIn(contentQuestion) &&
+            tokens.all { it in EvidenceLanguage.generic || it in setOf("항목", "내용", "목록", "준수사항", "점검사항") }
+        if (checklistOverview) {
+            val contents = chunks.filter { inScope(it) && !FocusedEvidence.isCoverForm(it) }
+                .sortedWith(compareBy(KnowledgeChunk::documentId, KnowledgeChunk::pageNumber, KnowledgeChunk::chunkIndex))
+                .map { RetrievedChunk(it, 1.0, pageUnits.getValue(it.id)) }
+            if (contents.isNotEmpty()) return result.copy(
+                sources = contents, status = "answered", message = "", method = "document-contents",
+                searchComplete = true, answerBody = FocusedEvidence.format(contents),
+            )
+        }
         measurementTiming.resolve(question)?.let { return it }
         gasDescription.resolve(question)?.let { return it }
         equipmentDetail.resolve(question)?.let { return it }
         equipment.resolve(question)?.let { return it }
-        val sources=if(fastOnly)emptyList() else lexical.retrieve(question,splitQuestion=!review)
-        val unknown=specification.findAll(question).map{it.value}.distinct().filter{s->chunks.none{EvidenceLanguage.compact(s) in EvidenceLanguage.compact(it.body)}}.toList()
+        val sources=if(fastOnly)emptyList() else lexical.retrieve(contentQuestion,splitQuestion=!review,documentIds=requestedDocuments)
+        val unknown=specification.findAll(question).map{it.value}.distinct().filter{s->chunks.none{inScope(it) && EvidenceLanguage.compact(s) in EvidenceLanguage.compact(it.body)}}.toList()
         val vague=tokens.size<=1&&tokens.none{it !in EvidenceLanguage.generic}
         val heading=EvidenceLanguage.compact(question.replace(Regex("(?:에\\s*대해|관련|내용|알려줘|알려주세요|설명해줘|설명해주세요|정리해줘|주세요|좀|\\?)"),""))
-        val exact=passages.filter{heading.isNotBlank()&&sectionKeys.getValue(it.section)==heading}
+        val exact=passages.filter{inScope(it.chunk)&&heading.isNotBlank()&&sectionKeys.getValue(it.section)==heading}
         if(unknown.isEmpty()&&exact.isNotEmpty()&&exact.map{it.documentId to it.page}.distinct().size<=2){
             val selected = exact.groupBy { Triple(it.documentId, it.page, it.chunkIndex) }.values.map { matches ->
                 val chunk = matches.first().chunk
@@ -125,7 +156,9 @@ internal class HybridRetrieval(
         val frequencies=tokens.associateWith{t->tokenFrequency.computeIfAbsent(t){texts.count{t in it}}}
         val wantsCase=Regex("사례|사고사례|질의|해석").containsMatchIn(question)
         val wantsCaseBody=wantsCase||Regex("해당\\s*여부").containsMatchIn(question)
-        val candidates=passages.mapIndexed{index,p->
+        val wantsForm = FocusedEvidence.asksForForm(question)
+        val candidates=passages.mapIndexedNotNull{index,p->
+            if (!inScope(p.chunk) || (coverForms[index] && !wantsForm)) return@mapIndexedNotNull null
             var dense=p.vector.indices.sumOf{i->p.vector[i].toDouble()*vector[i]}
             if(caseText[index]&&!wantsCase)dense-=.035
             if(p.text.length<40)dense-=.025
@@ -152,7 +185,7 @@ internal class HybridRetrieval(
             val attributes=tokens.filter{it in setOf("방법","시기","자격","직무","절차")}
             val titled=if(attributes.isEmpty()||tokens.count{it !in EvidenceLanguage.generic}<1)emptyList() else chunks.filter{c->
                 val title=pageTitles.getValue(c.id)
-                attributes.all{it in title}&&tokens.all{it in title}&&candidates.any{it.p.documentId==c.documentId&&it.p.page==c.pageNumber&&it.dense>=.35}
+                inScope(c)&&attributes.all{it in title}&&tokens.all{it in title}&&candidates.any{it.p.documentId==c.documentId&&it.p.page==c.pageNumber&&it.dense>=.35}
             }
             if(titled.size==1)return result.copy(status="answered",sources=completeSafety(titled.map{RetrievedChunk(it,1.0,pageUnits.getValue(it.id))},question),message="",suggestions=emptyList(),method="title-semantic")
             // Rare source anchors can disambiguate a specialist term that the
@@ -163,7 +196,7 @@ internal class HybridRetrieval(
             val anchorCandidates=if(anchors.isEmpty())emptyList() else chunks.filter{c->
                 val text=pageTexts.getValue(c.id)
                 val covered=anchors.count{it in text}
-                covered>=minOf(2,anchors.size)&&covered.toDouble()/anchors.size>=.75&&tokens.count{it in text}>=minOf(3,tokens.size)&&candidates.any{it.p.documentId==c.documentId&&it.p.page==c.pageNumber&&it.dense>=.30}
+                inScope(c)&&covered>=minOf(2,anchors.size)&&covered.toDouble()/anchors.size>=.75&&tokens.count{it in text}>=minOf(3,tokens.size)&&candidates.any{it.p.documentId==c.documentId&&it.p.page==c.pageNumber&&it.dense>=.30}
             }
             val anchored=sources.isNotEmpty()&&anchors.isNotEmpty()&&sources.any{s->
                 val text=EvidenceLanguage.aliases(s.chunk.body)
@@ -247,7 +280,7 @@ internal class HybridRetrieval(
             val missing=EvidenceLanguage.terms(question).filter{it !in EvidenceLanguage.generic&&pageTexts.values.count{body->it in body} in 1..4&&it in pageTexts.getValue(source.chunk.id)&&it !in normalizedText}
             val requested=units.filter{unit->missing.any{it in EvidenceLanguage.aliases(unit.text)}}
             val requestedGroups=requested.map{it.group}.toSet()
-            source.copy(evidence=(selected+units.filter{it.group in groups||it.group in requestedGroups}).distinctBy{EvidenceLanguage.compact(it.text)})
+            source.copy(evidence=(selected+units.filter{it.group in groups||it.group in requestedGroups}).distinctBy{EvidenceLanguage.compact(it.text)}.sortedBy { it.order })
         }
     }
     }

@@ -79,6 +79,7 @@ internal fun workspaceSection(destination: AppDestination) = when(destination) {
     WorkspacePage {
         WorkspaceStatusHeading("밀폐공간 안전", meterStatus)
         HomeWorkScenario(state, work, openStep)
+        if (state.gasMonitoring.current.isNotEmpty() || state.gasMonitoring.events.isNotEmpty()) GasRiskPanel(state, actions)
         WorkspaceListGroup("문서 확인") {
             WorkspaceActionRow(WorkspaceSymbol.CHAT, "문서에 질문하기", modifier = Modifier.testTag("homeAsk"), onClick = actions.onNewChat)
             WorkspaceRowDivider()
@@ -159,6 +160,15 @@ private fun workspaceDocumentStatus(state: FieldGuardUiState): String =
             ModelPhase.NOT_INSTALLED -> "모델 다운로드 필요"
         }
         WorkspaceBadge(status, green = phase == ModelPhase.READY, blue = phase == ModelPhase.DOWNLOADING)
+        if (phase == ModelPhase.READY) {
+            val preparation = state.sensorPreparation
+            if (preparation.pending) LinearProgressIndicator(Modifier.fillMaxWidth())
+            Text(preparation.status, modifier = Modifier.testTag("modelStandbyStatus"), style = MaterialTheme.typography.bodyMedium)
+            preparation.backend?.let { Text("실행 환경 · $it", style = MaterialTheme.typography.bodySmall) }
+            if (preparation.fallbackReason.isNotBlank()) Text(preparation.fallbackReason, style = MaterialTheme.typography.bodySmall)
+            Text("메모리가 충분하면 다운로드 후 바로 예열해요. 잠깐 나가면 60초간 유지하고, 가스 모니터링 중에는 여유 메모리를 확인하며 대기해요.",
+                style = MaterialTheme.typography.bodySmall, color = WorkspaceDesign.Muted)
+        }
         if (phase == ModelPhase.FAILED) {
             WorkspaceNotice(state.modelStatus.failureMessage ?: "다운로드를 다시 시도해 주세요.", warning = true)
         }

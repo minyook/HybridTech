@@ -1,0 +1,11 @@
+{
+  "description": "Demonstration data only. All frames send alarm:none so app-side document criteria are exercised. Never represents real measurements or validated prediction.",
+  "stages": [
+    { "afterSeconds": 0, "label": "수신 항목 기준 이내", "o2Percent": 20.9, "h2sPpm": 0, "coPpm": 2, "co2Percent": 0.04, "lelPercent": 0 },
+    { "afterSeconds": 15, "label": "시연 사전주의", "o2Percent": 19.2, "h2sPpm": 5, "coPpm": 20, "co2Percent": 0.5, "lelPercent": 5 },
+    { "afterSeconds": 30, "label": "문서 기준 이탈 · 대피 안내", "o2Percent": 17.5, "h2sPpm": 12, "coPpm": 35, "co2Percent": 1.6, "lelPercent": 12 },
+    { "afterSeconds": 50, "label": "수치 복귀 · 대피 상태 유지", "o2Percent": 20.9, "h2sPpm": 0, "coPpm": 2, "co2Percent": 0.04, "lelPercent": 0 },
+    { "afterSeconds": 65, "label": "전송 중단 · 측정 확인 필요", "pause": true },
+    { "afterSeconds": 75, "label": "수신 복구", "o2Percent": 20.9, "h2sPpm": 0, "coPpm": 2, "co2Percent": 0.04, "lelPercent": 0 }
+  ]
+}

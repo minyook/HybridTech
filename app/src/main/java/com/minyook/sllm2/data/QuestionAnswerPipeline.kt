@@ -132,6 +132,7 @@ internal class QuestionAnswerPipeline(
         val answer = try {
             beforeGeneration()
             val preview = DocumentGeneration.StreamingPreview(plan)
+            var previews = 0
             val raw = stream(preview::next, publish) { onPartial ->
                 runtime.generate(
                     request.answerQuestion, plan.generationContext(), voiceQuestion,
@@ -139,10 +140,14 @@ internal class QuestionAnswerPipeline(
                     latestUserQuestion = request.asked,
                     onMetrics = onMetrics,
                     onOutputLimit = { limitReached = it },
-                    onPartialAnswer = onPartial,
+                    onPartialAnswer = { partial -> previews++; onPartial(partial) },
                 )
             }
-            DocumentGeneration.accept(raw, plan, limitReached)
+            val validationStarted = SystemClock.elapsedRealtime()
+            DocumentGeneration.accept(raw, plan, limitReached).also { accepted ->
+                Log.i(TAG, "validationMs=${SystemClock.elapsedRealtime() - validationStarted} " +
+                    "documentAccepted=${accepted != null} partialSnapshots=$previews rawCharacters=${raw.length}")
+            }
         } catch (cancelled: CancellationException) {
             throw cancelled
         } catch (error: Exception) {

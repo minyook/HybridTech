@@ -1,0 +1,4340 @@
+{
+  "runLabel": "confined-baseline-20261207",
+  "startedAt": "2026-12-07T04:59:58.574172Z",
+  "phase": "complete",
+  "device": "samsung SM-S928N",
+  "android": "17",
+  "firmware": "CP2A.260605.016.S928NKSU6EZIF",
+  "scope": "Real installed Compose chat, production search/generation/verification and clicked PDF; no code-path override. State timing, not screen-frame timing. Author-written functional rubric, not independent generated-answer accuracy.",
+  "timingDefinition": "appCompletionMs: submit-to-final app state. observedFirstBodyMs: first nonempty answer state observed by instrumentation. nativeFirstTextMs starts at model call; do not subtract these different clocks.",
+  "repeatProtocol": "Each question starts a new chat; its identical question is repeated immediately in three separate chats. Follow-up case runs its setup anew. Default embedding cache and engine reuse remain enabled. No answer-quality fixes during collection.",
+  "questionCount": 20,
+  "repeats": 2,
+  "results": [
+    {
+      "id": "cs01",
+      "repeat": 1,
+      "question": "산소와 이산화탄소 일산화탄소 황화수소 농도 기준 알려줘",
+      "observedAt": "2026-12-07T05:00:10.739181Z",
+      "appCompletionMs": 11260,
+      "observedFirstBodyMs": 11269,
+      "driverElapsedMs": 12097,
+      "bodyUpdates": [
+        {
+          "ms": 11269,
+          "characters": 1497,
+          "pending": false
+        }
+      ],
+      "answer": "- 밀폐공간작업 프로그램 수립·시행(제619조)사업장 내 밀폐공간 위치 및 해당 공간 내 위험성* 파악 여부 * 산소결핍, 황화수소, 일산화탄소, 이산화탄소 등 사업주 또는 관리책임자가 유해가스 농도 및 환기상태 등 작업장 상황을 확인 후 작업을 허가하는 내부규정(절차)을 마련했는지 여부\n\n- 작업허가서 서식 참조 출입금지 조치(제622조)출입금지 조치 여부경고표지 부착 여부산소 및 유해가스 농도 측정·기록, 환기 등(제619조의2~제620조) 작업 전 측정자 지정 및 장비를 지급하여 적정 공 기 상 태 확 인 여 부, 측 정결 과 등 기 록·보 존(3년) 여 부\n\n1. 산 소 : **18.0% 이상** ~ **23.5% 미만**\n\n2. 황화수소 : **10 ppm 미만**\n\n3. 이산화탄소 : **1.5% 미만**\n\n4. 일산화탄소 : **30 ppm미만**\n\n- 기록사항 : 측정자, 측정 및 평가한 일시ㆍ장소 및 그 결과 밀폐공간 작업 전, 작업 중 환기팬을 이용한 환기 여부적정공기가 아닌 상태에서 작업 시 송기 마스크나 공기호흡기 사용 여부\n\n- 산소농도가 낮은 상태에서 방진·방독마스크 등 공기를 공급할 수 없는 마스크는 밀폐공간에서 사용할 수 없음감시인 배치(제623조)밀폐공간 작업 시 감시인 배치, 내·외간 연락할 수 있는 설비 적정여부 및 근로자에게 이상 시 적정 행동 요령* 인지 여부\n\n- 이상 시 지체없이 소방관서(119) 신고 및협조를 받아 적절한 조치를 한 후 이를 즉시 사업주 및 관리감독자에게 알려야 함인원의 점검(제621조)밀폐공간 입·퇴장 때마다 인원 점검을 하는지 여부안전한 작업 방법 교육(제641조)밀폐공간 작업 전 작업자와 감시인에게 안전하게 작업하는 방법을 주지했는지 여부\n\n- 유해가스 측정, 환기설비 가동, 보호구 착 용, 사 고 시 응급조치, 구조요청 절차 등\n\n- ｢산업안전보건법｣ 시행규칙 ｢별표5｣에 따른 특별교육을 통해 주지 가능 질식예방장비보유산소 및 유해가스 측정기, 환기팬, 송기마스크 또는 공기호흡기 기타(제640조, 626조)긴급구조훈련, 상시 가동되는 급·배기 환기장치 설치한 경우 밀폐공간 내 적정공기 유지상태 점검 여부 등\n\n### 적정 공기\n\n2. 탄산가스(이산화탄소)의 농도가 **1.5% 미만**\n\n- 산소·유해가스 농도 측정1 “공기 상태가 안전한지 산소·유해가스 농도를 측정 하십시오.” 밀폐공간 작업을 하는 경우, 반드시 적정공기 상태인지 확인해야 합니다.\n\n1. 산소농도의 범위가 **18% 이상** **23.5% 미만**\n\n3. 일산화탄소 농도가 **30 ppm 미만**\n\n4. 황화수소의 농도가 **10 ppm 미만**\n\n- 이 외의 유해물질의 경우 노출기준 이내인지를 확인합니다.\n\n- 가연성(가스, 증기, 미스트)물질이 있는 경우에는 폭발하한치(Lower flammable, LFL)의 **10%** 이내 인지를 확인합니다.\n\n### (측정 시기)\n\n1. 작업을 시작하기 전,\n\n2. 작업을 일시 중단하였다가 다시 시작하기 전,\n\n3. 작업 중에 수시로 측정을 하여야 합니다.",
+      "status": "answered",
+      "sources": [
+        {
+          "documentId": "confined_space_checklist_2026",
+          "page": 2,
+          "label": "점검표 · 2쪽"
+        },
+        {
+          "documentId": "confined_space_safety_guide_2022",
+          "page": 24,
+          "label": "안전작업 가이드 · 24쪽"
+        }
+      ],
+      "resolvedQuestion": "산소와 이산화탄소 일산화탄소 황화수소 농도 기준 알려줘",
+      "validatedNetworks": 0,
+      "modelReadyPhase": "READY",
+      "networks": [
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": true,
+          "ethernet": false,
+          "vpn": false
+        },
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": false,
+          "ethernet": false,
+          "vpn": false
+        }
+      ],
+      "generationCalled": true,
+      "nativeMetrics": {
+        "backend": "NPU · Hexagon",
+        "initializationMs": 1810,
+        "nativeFirstTextMs": 2833,
+        "generationMs": 9881,
+        "inputTokens": 1187,
+        "outputTokens": 208,
+        "contextTokens": 4096,
+        "modelId": "exaone-4.0-1.2b-q4-k-m",
+        "reusedEngine": false,
+        "fallbackReason": "",
+        "outputLimitReached": false
+      },
+      "processPssBeforeKb": 328116,
+      "processPssAfterKb": 336553,
+      "thermalStatus": 0,
+      "category": "single",
+      "expectedPageGroups": [
+        [
+          24
+        ]
+      ],
+      "requiredGroups": [
+        [
+          "18% 이상"
+        ],
+        [
+          "23.5% 미만"
+        ],
+        [
+          "1.5% 미만"
+        ],
+        [
+          "30 ppm 미만"
+        ],
+        [
+          "10 ppm 미만"
+        ]
+      ],
+      "pagePass": true,
+      "noEvidence": false,
+      "presentForbidden": [],
+      "missingRequiredGroups": [],
+      "contentPass": true,
+      "rubricPass": true,
+      "searchMs": 1317,
+      "embeddingWorkMs": 1162,
+      "retrievalMs": 155,
+      "firstBodyStateMs": 11240,
+      "answerMs": 11233,
+      "origin": "document-fallback"
+    },
+    {
+      "id": "cs01",
+      "repeat": 2,
+      "question": "산소와 이산화탄소 일산화탄소 황화수소 농도 기준 알려줘",
+      "observedAt": "2026-12-07T05:00:20.115151Z",
+      "appCompletionMs": 8468,
+      "observedFirstBodyMs": 8478,
+      "driverElapsedMs": 9147,
+      "bodyUpdates": [
+        {
+          "ms": 8478,
+          "characters": 1497,
+          "pending": false
+        }
+      ],
+      "answer": "- 밀폐공간작업 프로그램 수립·시행(제619조)사업장 내 밀폐공간 위치 및 해당 공간 내 위험성* 파악 여부 * 산소결핍, 황화수소, 일산화탄소, 이산화탄소 등 사업주 또는 관리책임자가 유해가스 농도 및 환기상태 등 작업장 상황을 확인 후 작업을 허가하는 내부규정(절차)을 마련했는지 여부\n\n- 작업허가서 서식 참조 출입금지 조치(제622조)출입금지 조치 여부경고표지 부착 여부산소 및 유해가스 농도 측정·기록, 환기 등(제619조의2~제620조) 작업 전 측정자 지정 및 장비를 지급하여 적정 공 기 상 태 확 인 여 부, 측 정결 과 등 기 록·보 존(3년) 여 부\n\n1. 산 소 : **18.0% 이상** ~ **23.5% 미만**\n\n2. 황화수소 : **10 ppm 미만**\n\n3. 이산화탄소 : **1.5% 미만**\n\n4. 일산화탄소 : **30 ppm미만**\n\n- 기록사항 : 측정자, 측정 및 평가한 일시ㆍ장소 및 그 결과 밀폐공간 작업 전, 작업 중 환기팬을 이용한 환기 여부적정공기가 아닌 상태에서 작업 시 송기 마스크나 공기호흡기 사용 여부\n\n- 산소농도가 낮은 상태에서 방진·방독마스크 등 공기를 공급할 수 없는 마스크는 밀폐공간에서 사용할 수 없음감시인 배치(제623조)밀폐공간 작업 시 감시인 배치, 내·외간 연락할 수 있는 설비 적정여부 및 근로자에게 이상 시 적정 행동 요령* 인지 여부\n\n- 이상 시 지체없이 소방관서(119) 신고 및협조를 받아 적절한 조치를 한 후 이를 즉시 사업주 및 관리감독자에게 알려야 함인원의 점검(제621조)밀폐공간 입·퇴장 때마다 인원 점검을 하는지 여부안전한 작업 방법 교육(제641조)밀폐공간 작업 전 작업자와 감시인에게 안전하게 작업하는 방법을 주지했는지 여부\n\n- 유해가스 측정, 환기설비 가동, 보호구 착 용, 사 고 시 응급조치, 구조요청 절차 등\n\n- ｢산업안전보건법｣ 시행규칙 ｢별표5｣에 따른 특별교육을 통해 주지 가능 질식예방장비보유산소 및 유해가스 측정기, 환기팬, 송기마스크 또는 공기호흡기 기타(제640조, 626조)긴급구조훈련, 상시 가동되는 급·배기 환기장치 설치한 경우 밀폐공간 내 적정공기 유지상태 점검 여부 등\n\n### 적정 공기\n\n2. 탄산가스(이산화탄소)의 농도가 **1.5% 미만**\n\n- 산소·유해가스 농도 측정1 “공기 상태가 안전한지 산소·유해가스 농도를 측정 하십시오.” 밀폐공간 작업을 하는 경우, 반드시 적정공기 상태인지 확인해야 합니다.\n\n1. 산소농도의 범위가 **18% 이상** **23.5% 미만**\n\n3. 일산화탄소 농도가 **30 ppm 미만**\n\n4. 황화수소의 농도가 **10 ppm 미만**\n\n- 이 외의 유해물질의 경우 노출기준 이내인지를 확인합니다.\n\n- 가연성(가스, 증기, 미스트)물질이 있는 경우에는 폭발하한치(Lower flammable, LFL)의 **10%** 이내 인지를 확인합니다.\n\n### (측정 시기)\n\n1. 작업을 시작하기 전,\n\n2. 작업을 일시 중단하였다가 다시 시작하기 전,\n\n3. 작업 중에 수시로 측정을 하여야 합니다.",
+      "status": "answered",
+      "sources": [
+        {
+          "documentId": "confined_space_checklist_2026",
+          "page": 2,
+          "label": "점검표 · 2쪽"
+        },
+        {
+          "documentId": "confined_space_safety_guide_2022",
+          "page": 24,
+          "label": "안전작업 가이드 · 24쪽"
+        }
+      ],
+      "resolvedQuestion": "산소와 이산화탄소 일산화탄소 황화수소 농도 기준 알려줘",
+      "validatedNetworks": 0,
+      "modelReadyPhase": "READY",
+      "networks": [
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": true,
+          "ethernet": false,
+          "vpn": false
+        },
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": false,
+          "ethernet": false,
+          "vpn": false
+        }
+      ],
+      "generationCalled": true,
+      "nativeMetrics": {
+        "backend": "NPU · Hexagon",
+        "initializationMs": 2,
+        "nativeFirstTextMs": 1023,
+        "generationMs": 8335,
+        "inputTokens": 1187,
+        "outputTokens": 208,
+        "contextTokens": 4096,
+        "modelId": "exaone-4.0-1.2b-q4-k-m",
+        "reusedEngine": true,
+        "fallbackReason": "",
+        "outputLimitReached": false
+      },
+      "processPssBeforeKb": 339482,
+      "processPssAfterKb": 330965,
+      "thermalStatus": 0,
+      "category": "single",
+      "expectedPageGroups": [
+        [
+          24
+        ]
+      ],
+      "requiredGroups": [
+        [
+          "18% 이상"
+        ],
+        [
+          "23.5% 미만"
+        ],
+        [
+          "1.5% 미만"
+        ],
+        [
+          "30 ppm 미만"
+        ],
+        [
+          "10 ppm 미만"
+        ]
+      ],
+      "pagePass": true,
+      "noEvidence": false,
+      "presentForbidden": [],
+      "missingRequiredGroups": [],
+      "contentPass": true,
+      "rubricPass": true,
+      "searchMs": 84,
+      "embeddingWorkMs": 0,
+      "retrievalMs": 84,
+      "firstBodyStateMs": 8450,
+      "answerMs": 8444,
+      "origin": "document-fallback"
+    },
+    {
+      "id": "cs02",
+      "repeat": 1,
+      "question": "적정공기에서 산소 상한은 23.5% 미만이야 이하야?",
+      "observedAt": "2026-12-07T05:00:22.860297Z",
+      "appCompletionMs": 1516,
+      "observedFirstBodyMs": 1525,
+      "driverElapsedMs": 2547,
+      "bodyUpdates": [
+        {
+          "ms": 1525,
+          "characters": 37,
+          "pending": false
+        }
+      ],
+      "answer": "적정공기에서 산소 농도 상한은 **23.5% 미만**이어야 합니다.",
+      "status": "answered",
+      "sources": [
+        {
+          "documentId": "confined_space_safety_guide_2022",
+          "page": 24,
+          "label": "안전작업 가이드 · 24쪽"
+        }
+      ],
+      "resolvedQuestion": "적정공기에서 산소 상한은 23.5% 미만이야 이하야?",
+      "validatedNetworks": 0,
+      "modelReadyPhase": "READY",
+      "networks": [
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": true,
+          "ethernet": false,
+          "vpn": false
+        },
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": false,
+          "ethernet": false,
+          "vpn": false
+        }
+      ],
+      "generationCalled": true,
+      "nativeMetrics": {
+        "backend": "NPU · Hexagon",
+        "initializationMs": 1,
+        "nativeFirstTextMs": 461,
+        "generationMs": 1086,
+        "inputTokens": 528,
+        "outputTokens": 20,
+        "contextTokens": 4096,
+        "modelId": "exaone-4.0-1.2b-q4-k-m",
+        "reusedEngine": true,
+        "fallbackReason": "",
+        "outputLimitReached": false
+      },
+      "processPssBeforeKb": 332729,
+      "processPssAfterKb": 416165,
+      "thermalStatus": 0,
+      "category": "single",
+      "expectedPageGroups": [
+        [
+          24
+        ]
+      ],
+      "requiredGroups": [
+        [
+          "23.5%미만"
+        ]
+      ],
+      "pagePass": true,
+      "noEvidence": false,
+      "presentForbidden": [],
+      "missingRequiredGroups": [],
+      "contentPass": true,
+      "rubricPass": true,
+      "pdfCheck": {
+        "opened": true,
+        "documentId": "confined_space_safety_guide_2022",
+        "page": 24,
+        "driverOpenMs": 395
+      },
+      "searchMs": 392,
+      "embeddingWorkMs": 336,
+      "retrievalMs": 56,
+      "firstBodyStateMs": 1497,
+      "answerMs": 1492,
+      "origin": "document-generated"
+    },
+    {
+      "id": "cs02",
+      "repeat": 2,
+      "question": "적정공기에서 산소 상한은 23.5% 미만이야 이하야?",
+      "observedAt": "2026-12-07T05:00:25.742594Z",
+      "appCompletionMs": 1154,
+      "observedFirstBodyMs": 1163,
+      "driverElapsedMs": 1805,
+      "bodyUpdates": [
+        {
+          "ms": 1163,
+          "characters": 37,
+          "pending": false
+        }
+      ],
+      "answer": "적정공기에서 산소 농도 상한은 **23.5% 미만**이어야 합니다.",
+      "status": "answered",
+      "sources": [
+        {
+          "documentId": "confined_space_safety_guide_2022",
+          "page": 24,
+          "label": "안전작업 가이드 · 24쪽"
+        }
+      ],
+      "resolvedQuestion": "적정공기에서 산소 상한은 23.5% 미만이야 이하야?",
+      "validatedNetworks": 0,
+      "modelReadyPhase": "READY",
+      "networks": [
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": true,
+          "ethernet": false,
+          "vpn": false
+        },
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": false,
+          "ethernet": false,
+          "vpn": false
+        }
+      ],
+      "generationCalled": true,
+      "nativeMetrics": {
+        "backend": "NPU · Hexagon",
+        "initializationMs": 3,
+        "nativeFirstTextMs": 453,
+        "generationMs": 1079,
+        "inputTokens": 528,
+        "outputTokens": 20,
+        "contextTokens": 4096,
+        "modelId": "exaone-4.0-1.2b-q4-k-m",
+        "reusedEngine": true,
+        "fallbackReason": "",
+        "outputLimitReached": false
+      },
+      "processPssBeforeKb": 559774,
+      "processPssAfterKb": 570065,
+      "thermalStatus": 0,
+      "category": "single",
+      "expectedPageGroups": [
+        [
+          24
+        ]
+      ],
+      "requiredGroups": [
+        [
+          "23.5%미만"
+        ]
+      ],
+      "pagePass": true,
+      "noEvidence": false,
+      "presentForbidden": [],
+      "missingRequiredGroups": [],
+      "contentPass": true,
+      "rubricPass": true,
+      "searchMs": 49,
+      "embeddingWorkMs": 0,
+      "retrievalMs": 49,
+      "firstBodyStateMs": 1143,
+      "answerMs": 1138,
+      "origin": "document-generated"
+    },
+    {
+      "id": "cs03",
+      "repeat": 1,
+      "question": "산소 유해가스 농도 측정자의 자격",
+      "observedAt": "2026-12-07T05:00:26.570538Z",
+      "appCompletionMs": 65,
+      "observedFirstBodyMs": 70,
+      "driverElapsedMs": 688,
+      "bodyUpdates": [
+        {
+          "ms": 70,
+          "characters": 478,
+          "pending": false
+        }
+      ],
+      "answer": "### 산소·유해가스 농도 측정자의 자격\n\n- (측정자) 산소 및 유해가스의 농도측정은 반드시 측정 장비의 조작과 그 결과에 대한 올바른 해석을 할 수 있는 사람이 수행하여야 합니다.\n\n2. 안전관리자 또는 보건관리자\n\n3. 안전관리전문기관 또는 보건관리전문기관\n\n6. 안전보건공단 산소 및 유해가스농도의 측정·평가에 관한 교육 이수자 산소·유해가스 농도 측정자의 자격\n\n- (교육과정명) 산소 및 유해가스농도 측정 및 평가에 관한 교육(3H)(공단 광역본부 교육센터)\n\n- (교육대상) 산소 및 유해가스농도 측정자격 취득을 원하는 누구나 신청 가능\n\n- (신청방법) 안전보건교육포털(koshats.co.kr) : 교육신청 > 교육과정 검색 > 신청\n\n- 무선통신을 이용한 산소·유해가스 농도의 측정도 가능합니다.\n\n- 이 경우 각 주요 구성별 요건 을 갖추고 운영을 하여야 합니다.\n\n1. 관리감독자\n\n4. 건설재해예방전문지도기관\n\n5. 작업환경측정기관",
+      "status": "answered",
+      "sources": [
+        {
+          "documentId": "confined_space_safety_guide_2022",
+          "page": 25,
+          "label": "안전작업 가이드 · 25쪽"
+        }
+      ],
+      "resolvedQuestion": "산소 유해가스 농도 측정자의 자격",
+      "validatedNetworks": 0,
+      "modelReadyPhase": "READY",
+      "networks": [
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": true,
+          "ethernet": false,
+          "vpn": false
+        },
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": false,
+          "ethernet": false,
+          "vpn": false
+        }
+      ],
+      "generationCalled": false,
+      "nativeMetrics": null,
+      "processPssBeforeKb": 570969,
+      "processPssAfterKb": 584436,
+      "thermalStatus": 0,
+      "category": "single",
+      "expectedPageGroups": [
+        [
+          25
+        ]
+      ],
+      "requiredGroups": [
+        [
+          "올바른해석"
+        ],
+        [
+          "관리감독자"
+        ],
+        [
+          "안전관리자"
+        ],
+        [
+          "보건관리자"
+        ],
+        [
+          "안전관리전문기관"
+        ],
+        [
+          "보건관리전문기관"
+        ],
+        [
+          "건설재해예방전문지도기관"
+        ],
+        [
+          "작업환경측정기관"
+        ],
+        [
+          "교육이수자"
+        ]
+      ],
+      "pagePass": true,
+      "noEvidence": false,
+      "presentForbidden": [],
+      "missingRequiredGroups": [],
+      "contentPass": true,
+      "rubricPass": true,
+      "searchMs": 14,
+      "embeddingWorkMs": 0,
+      "retrievalMs": 14,
+      "firstBodyStateMs": 30,
+      "answerMs": 18,
+      "origin": "document-direct"
+    },
+    {
+      "id": "cs03",
+      "repeat": 2,
+      "question": "산소 유해가스 농도 측정자의 자격",
+      "observedAt": "2026-12-07T05:00:27.722006Z",
+      "appCompletionMs": 49,
+      "observedFirstBodyMs": 56,
+      "driverElapsedMs": 761,
+      "bodyUpdates": [
+        {
+          "ms": 56,
+          "characters": 478,
+          "pending": false
+        }
+      ],
+      "answer": "### 산소·유해가스 농도 측정자의 자격\n\n- (측정자) 산소 및 유해가스의 농도측정은 반드시 측정 장비의 조작과 그 결과에 대한 올바른 해석을 할 수 있는 사람이 수행하여야 합니다.\n\n2. 안전관리자 또는 보건관리자\n\n3. 안전관리전문기관 또는 보건관리전문기관\n\n6. 안전보건공단 산소 및 유해가스농도의 측정·평가에 관한 교육 이수자 산소·유해가스 농도 측정자의 자격\n\n- (교육과정명) 산소 및 유해가스농도 측정 및 평가에 관한 교육(3H)(공단 광역본부 교육센터)\n\n- (교육대상) 산소 및 유해가스농도 측정자격 취득을 원하는 누구나 신청 가능\n\n- (신청방법) 안전보건교육포털(koshats.co.kr) : 교육신청 > 교육과정 검색 > 신청\n\n- 무선통신을 이용한 산소·유해가스 농도의 측정도 가능합니다.\n\n- 이 경우 각 주요 구성별 요건 을 갖추고 운영을 하여야 합니다.\n\n1. 관리감독자\n\n4. 건설재해예방전문지도기관\n\n5. 작업환경측정기관",
+      "status": "answered",
+      "sources": [
+        {
+          "documentId": "confined_space_safety_guide_2022",
+          "page": 25,
+          "label": "안전작업 가이드 · 25쪽"
+        }
+      ],
+      "resolvedQuestion": "산소 유해가스 농도 측정자의 자격",
+      "validatedNetworks": 0,
+      "modelReadyPhase": "READY",
+      "networks": [
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": true,
+          "ethernet": false,
+          "vpn": false
+        },
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": false,
+          "ethernet": false,
+          "vpn": false
+        }
+      ],
+      "generationCalled": false,
+      "nativeMetrics": null,
+      "processPssBeforeKb": 497840,
+      "processPssAfterKb": 505628,
+      "thermalStatus": 0,
+      "category": "single",
+      "expectedPageGroups": [
+        [
+          25
+        ]
+      ],
+      "requiredGroups": [
+        [
+          "올바른해석"
+        ],
+        [
+          "관리감독자"
+        ],
+        [
+          "안전관리자"
+        ],
+        [
+          "보건관리자"
+        ],
+        [
+          "안전관리전문기관"
+        ],
+        [
+          "보건관리전문기관"
+        ],
+        [
+          "건설재해예방전문지도기관"
+        ],
+        [
+          "작업환경측정기관"
+        ],
+        [
+          "교육이수자"
+        ]
+      ],
+      "pagePass": true,
+      "noEvidence": false,
+      "presentForbidden": [],
+      "missingRequiredGroups": [],
+      "contentPass": true,
+      "rubricPass": true,
+      "searchMs": 13,
+      "embeddingWorkMs": 0,
+      "retrievalMs": 13,
+      "firstBodyStateMs": 21,
+      "answerMs": 16,
+      "origin": "document-direct"
+    },
+    {
+      "id": "cs04",
+      "repeat": 1,
+      "question": "밀폐공간 작업장과 외부 감시인 연락 방법",
+      "observedAt": "2026-12-07T05:00:34.633666Z",
+      "appCompletionMs": 5826,
+      "observedFirstBodyMs": 5836,
+      "driverElapsedMs": 6541,
+      "bodyUpdates": [
+        {
+          "ms": 5836,
+          "characters": 170,
+          "pending": false
+        }
+      ],
+      "answer": "- 사업주는 밀폐공간에서 작업하는 동안 그 작업장과 외부의 감시인 간에 항상 연락을 취할 수 있는 설비를 설치하여야 합니다.\n\n- 밀폐공간 출입시 인원의 점검3 근로자가 밀폐공간에서 작업을 하는 경우, 근로자를 입장시킬 때와 퇴장시킬 때마다 인원을 점검하여야 합니다 산업안전보건기준에 관한 규칙 제621조",
+      "status": "answered",
+      "sources": [
+        {
+          "documentId": "confined_space_safety_guide_2022",
+          "page": 35,
+          "label": "안전작업 가이드 · 35쪽"
+        }
+      ],
+      "resolvedQuestion": "밀폐공간 작업장과 외부 감시인 연락 방법",
+      "validatedNetworks": 0,
+      "modelReadyPhase": "READY",
+      "networks": [
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": true,
+          "ethernet": false,
+          "vpn": false
+        },
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": false,
+          "ethernet": false,
+          "vpn": false
+        }
+      ],
+      "generationCalled": true,
+      "nativeMetrics": {
+        "backend": "NPU · Hexagon",
+        "initializationMs": 1,
+        "nativeFirstTextMs": 354,
+        "generationMs": 5712,
+        "inputTokens": 428,
+        "outputTokens": 176,
+        "contextTokens": 4096,
+        "modelId": "exaone-4.0-1.2b-q4-k-m",
+        "reusedEngine": true,
+        "fallbackReason": "",
+        "outputLimitReached": false
+      },
+      "processPssBeforeKb": 508072,
+      "processPssAfterKb": 446948,
+      "thermalStatus": 0,
+      "category": "paraphrase",
+      "expectedPageGroups": [
+        [
+          35
+        ]
+      ],
+      "requiredGroups": [
+        [
+          "연락"
+        ],
+        [
+          "설비"
+        ]
+      ],
+      "pagePass": true,
+      "noEvidence": false,
+      "presentForbidden": [],
+      "missingRequiredGroups": [],
+      "contentPass": true,
+      "rubricPass": true,
+      "searchMs": 85,
+      "embeddingWorkMs": 38,
+      "retrievalMs": 47,
+      "firstBodyStateMs": 5817,
+      "answerMs": 5813,
+      "origin": "document-fallback"
+    },
+    {
+      "id": "cs04",
+      "repeat": 2,
+      "question": "밀폐공간 작업장과 외부 감시인 연락 방법",
+      "observedAt": "2026-12-07T05:00:41.553123Z",
+      "appCompletionMs": 5756,
+      "observedFirstBodyMs": 5765,
+      "driverElapsedMs": 6786,
+      "bodyUpdates": [
+        {
+          "ms": 5765,
+          "characters": 170,
+          "pending": false
+        }
+      ],
+      "answer": "- 사업주는 밀폐공간에서 작업하는 동안 그 작업장과 외부의 감시인 간에 항상 연락을 취할 수 있는 설비를 설치하여야 합니다.\n\n- 밀폐공간 출입시 인원의 점검3 근로자가 밀폐공간에서 작업을 하는 경우, 근로자를 입장시킬 때와 퇴장시킬 때마다 인원을 점검하여야 합니다 산업안전보건기준에 관한 규칙 제621조",
+      "status": "answered",
+      "sources": [
+        {
+          "documentId": "confined_space_safety_guide_2022",
+          "page": 35,
+          "label": "안전작업 가이드 · 35쪽"
+        }
+      ],
+      "resolvedQuestion": "밀폐공간 작업장과 외부 감시인 연락 방법",
+      "validatedNetworks": 0,
+      "modelReadyPhase": "READY",
+      "networks": [
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": true,
+          "ethernet": false,
+          "vpn": false
+        },
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": false,
+          "ethernet": false,
+          "vpn": false
+        }
+      ],
+      "generationCalled": true,
+      "nativeMetrics": {
+        "backend": "NPU · Hexagon",
+        "initializationMs": 1,
+        "nativeFirstTextMs": 361,
+        "generationMs": 5684,
+        "inputTokens": 428,
+        "outputTokens": 176,
+        "contextTokens": 4096,
+        "modelId": "exaone-4.0-1.2b-q4-k-m",
+        "reusedEngine": true,
+        "fallbackReason": "",
+        "outputLimitReached": false
+      },
+      "processPssBeforeKb": 448228,
+      "processPssAfterKb": 454629,
+      "thermalStatus": 0,
+      "category": "paraphrase",
+      "expectedPageGroups": [
+        [
+          35
+        ]
+      ],
+      "requiredGroups": [
+        [
+          "연락"
+        ],
+        [
+          "설비"
+        ]
+      ],
+      "pagePass": true,
+      "noEvidence": false,
+      "presentForbidden": [],
+      "missingRequiredGroups": [],
+      "contentPass": true,
+      "rubricPass": true,
+      "searchMs": 43,
+      "embeddingWorkMs": 0,
+      "retrievalMs": 43,
+      "firstBodyStateMs": 5747,
+      "answerMs": 5743,
+      "origin": "document-fallback"
+    },
+    {
+      "id": "cs05",
+      "repeat": 1,
+      "question": "송기마스크 송기라인과 정전 주의사항",
+      "observedAt": "2026-12-07T05:00:47.466173Z",
+      "appCompletionMs": 4801,
+      "observedFirstBodyMs": 4811,
+      "driverElapsedMs": 5781,
+      "bodyUpdates": [
+        {
+          "ms": 4811,
+          "characters": 459,
+          "pending": false
+        }
+      ],
+      "answer": "### 호흡용 보호구의 착용 장소\n\n- 다만, 송기마스크의 송기라인이 꼬이거나 끊어지지 않도록 잘 관리하여 야 하며, 정전 등으로 공기공급이 중단되는 경우가 없도록 대비하여야 합 니다.\n\n- 공기호흡기(SCBA) 5 보호구\n\n### 호흡용 보호구(공기호흡기 또는 송기마스크)\n\n- 환기를 할 수 없거나 환기만으로 불충분한 경우에는 호흡용보호구를 반드시 착용하고 출입하여야 합 니다.\n\n### 호흡용 보호구의 착용 장소\n\n- 유해가스가 지속적으로 발생하여 환기만으로 적정공기를 유지하기 힘든 경우\n\n- 탱크, 화학설비, 수도나 도수관 등 구조적으로 충분히 환기가 힘든 경우\n\n- 응급상황이 발생하여 충분히 환기시킬 시간적 여유가 없는 경우\n\n- 밀폐공간은 장소가 협소하여 공기호흡기를 착용하고 들어가기 어려울 수 있습니다.\n\n- 이 경우 외부에서 공기를 공급하는 방식의 송기마스크를 착 용하는 것이 더 안전할 수 있습니다.",
+      "status": "answered",
+      "sources": [
+        {
+          "documentId": "confined_space_safety_guide_2022",
+          "page": 36,
+          "label": "안전작업 가이드 · 36쪽"
+        }
+      ],
+      "resolvedQuestion": "송기마스크 송기라인과 정전 주의사항",
+      "validatedNetworks": 0,
+      "modelReadyPhase": "READY",
+      "networks": [
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": true,
+          "ethernet": false,
+          "vpn": false
+        },
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": false,
+          "ethernet": false,
+          "vpn": false
+        }
+      ],
+      "generationCalled": true,
+      "nativeMetrics": {
+        "backend": "NPU · Hexagon",
+        "initializationMs": 0,
+        "nativeFirstTextMs": 463,
+        "generationMs": 4669,
+        "inputTokens": 559,
+        "outputTokens": 136,
+        "contextTokens": 4096,
+        "modelId": "exaone-4.0-1.2b-q4-k-m",
+        "reusedEngine": true,
+        "fallbackReason": "",
+        "outputLimitReached": false
+      },
+      "processPssBeforeKb": 455821,
+      "processPssAfterKb": 475437,
+      "thermalStatus": 0,
+      "category": "single",
+      "expectedPageGroups": [
+        [
+          36
+        ]
+      ],
+      "requiredGroups": [
+        [
+          "송기라인"
+        ],
+        [
+          "정전"
+        ],
+        [
+          "중단"
+        ]
+      ],
+      "pagePass": true,
+      "noEvidence": false,
+      "presentForbidden": [],
+      "missingRequiredGroups": [],
+      "contentPass": true,
+      "rubricPass": true,
+      "searchMs": 100,
+      "embeddingWorkMs": 39,
+      "retrievalMs": 61,
+      "firstBodyStateMs": 4791,
+      "answerMs": 4785,
+      "origin": "document-fallback"
+    },
+    {
+      "id": "cs05",
+      "repeat": 2,
+      "question": "송기마스크 송기라인과 정전 주의사항",
+      "observedAt": "2026-12-07T05:00:53.438956Z",
+      "appCompletionMs": 4754,
+      "observedFirstBodyMs": 4765,
+      "driverElapsedMs": 5753,
+      "bodyUpdates": [
+        {
+          "ms": 4765,
+          "characters": 459,
+          "pending": false
+        }
+      ],
+      "answer": "### 호흡용 보호구의 착용 장소\n\n- 다만, 송기마스크의 송기라인이 꼬이거나 끊어지지 않도록 잘 관리하여 야 하며, 정전 등으로 공기공급이 중단되는 경우가 없도록 대비하여야 합 니다.\n\n- 공기호흡기(SCBA) 5 보호구\n\n### 호흡용 보호구(공기호흡기 또는 송기마스크)\n\n- 환기를 할 수 없거나 환기만으로 불충분한 경우에는 호흡용보호구를 반드시 착용하고 출입하여야 합 니다.\n\n### 호흡용 보호구의 착용 장소\n\n- 유해가스가 지속적으로 발생하여 환기만으로 적정공기를 유지하기 힘든 경우\n\n- 탱크, 화학설비, 수도나 도수관 등 구조적으로 충분히 환기가 힘든 경우\n\n- 응급상황이 발생하여 충분히 환기시킬 시간적 여유가 없는 경우\n\n- 밀폐공간은 장소가 협소하여 공기호흡기를 착용하고 들어가기 어려울 수 있습니다.\n\n- 이 경우 외부에서 공기를 공급하는 방식의 송기마스크를 착 용하는 것이 더 안전할 수 있습니다.",
+      "status": "answered",
+      "sources": [
+        {
+          "documentId": "confined_space_safety_guide_2022",
+          "page": 36,
+          "label": "안전작업 가이드 · 36쪽"
+        }
+      ],
+      "resolvedQuestion": "송기마스크 송기라인과 정전 주의사항",
+      "validatedNetworks": 0,
+      "modelReadyPhase": "READY",
+      "networks": [
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": true,
+          "ethernet": false,
+          "vpn": false
+        },
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": false,
+          "ethernet": false,
+          "vpn": false
+        }
+      ],
+      "generationCalled": true,
+      "nativeMetrics": {
+        "backend": "NPU · Hexagon",
+        "initializationMs": 0,
+        "nativeFirstTextMs": 458,
+        "generationMs": 4663,
+        "inputTokens": 559,
+        "outputTokens": 136,
+        "contextTokens": 4096,
+        "modelId": "exaone-4.0-1.2b-q4-k-m",
+        "reusedEngine": true,
+        "fallbackReason": "",
+        "outputLimitReached": false
+      },
+      "processPssBeforeKb": 478517,
+      "processPssAfterKb": 429693,
+      "thermalStatus": 0,
+      "category": "single",
+      "expectedPageGroups": [
+        [
+          36
+        ]
+      ],
+      "requiredGroups": [
+        [
+          "송기라인"
+        ],
+        [
+          "정전"
+        ],
+        [
+          "중단"
+        ]
+      ],
+      "pagePass": true,
+      "noEvidence": false,
+      "presentForbidden": [],
+      "missingRequiredGroups": [],
+      "contentPass": true,
+      "rubricPass": true,
+      "searchMs": 62,
+      "embeddingWorkMs": 0,
+      "retrievalMs": 62,
+      "firstBodyStateMs": 4747,
+      "answerMs": 4742,
+      "origin": "document-fallback"
+    },
+    {
+      "id": "cs06",
+      "repeat": 1,
+      "question": "밀폐공간 재해자 구조 절차",
+      "observedAt": "2026-12-07T05:00:56.163353Z",
+      "appCompletionMs": 1571,
+      "observedFirstBodyMs": 1561,
+      "driverElapsedMs": 2536,
+      "bodyUpdates": [
+        {
+          "ms": 1561,
+          "characters": 67,
+          "pending": true
+        }
+      ],
+      "answer": "### 밀폐공간 재해자 구조 절차 결론  \n\n밀폐공간에서 질식 재해자를 구조할 때는 다음 절차를 엄격히 준수해야 합니다.",
+      "status": "answered",
+      "sources": [
+        {
+          "documentId": "confined_space_safety_guide_2022",
+          "page": 44,
+          "label": "안전작업 가이드 · 44쪽"
+        }
+      ],
+      "resolvedQuestion": "밀폐공간 재해자 구조 절차",
+      "validatedNetworks": 0,
+      "modelReadyPhase": "READY",
+      "networks": [
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": true,
+          "ethernet": false,
+          "vpn": false
+        },
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": false,
+          "ethernet": false,
+          "vpn": false
+        }
+      ],
+      "generationCalled": true,
+      "nativeMetrics": {
+        "backend": "NPU · Hexagon",
+        "initializationMs": 0,
+        "nativeFirstTextMs": 481,
+        "generationMs": 1474,
+        "inputTokens": 598,
+        "outputTokens": 32,
+        "contextTokens": 4096,
+        "modelId": "exaone-4.0-1.2b-q4-k-m",
+        "reusedEngine": true,
+        "fallbackReason": "",
+        "outputLimitReached": false
+      },
+      "processPssBeforeKb": 432225,
+      "processPssAfterKb": 447425,
+      "thermalStatus": 0,
+      "category": "single",
+      "expectedPageGroups": [
+        [
+          44
+        ]
+      ],
+      "requiredGroups": [
+        [
+          "119"
+        ],
+        [
+          "공기호흡기"
+        ],
+        [
+          "확인할수없",
+          "알수없",
+          "확인되지않"
+        ],
+        [
+          "밖에서"
+        ],
+        [
+          "기다리"
+        ]
+      ],
+      "pagePass": true,
+      "noEvidence": false,
+      "presentForbidden": [],
+      "missingRequiredGroups": [
+        [
+          "119"
+        ],
+        [
+          "공기호흡기"
+        ],
+        [
+          "확인할수없",
+          "알수없",
+          "확인되지않"
+        ],
+        [
+          "밖에서"
+        ],
+        [
+          "기다리"
+        ]
+      ],
+      "contentPass": false,
+      "rubricPass": false,
+      "searchMs": 67,
+      "embeddingWorkMs": 30,
+      "retrievalMs": 37,
+      "firstBodyStateMs": 1557,
+      "answerMs": 1550,
+      "origin": "document-generated"
+    },
+    {
+      "id": "cs06",
+      "repeat": 2,
+      "question": "밀폐공간 재해자 구조 절차",
+      "observedAt": "2026-12-07T05:00:58.718121Z",
+      "appCompletionMs": 1538,
+      "observedFirstBodyMs": 1547,
+      "driverElapsedMs": 2190,
+      "bodyUpdates": [
+        {
+          "ms": 1547,
+          "characters": 67,
+          "pending": false
+        }
+      ],
+      "answer": "### 밀폐공간 재해자 구조 절차 결론  \n\n밀폐공간에서 질식 재해자를 구조할 때는 다음 절차를 엄격히 준수해야 합니다.",
+      "status": "answered",
+      "sources": [
+        {
+          "documentId": "confined_space_safety_guide_2022",
+          "page": 44,
+          "label": "안전작업 가이드 · 44쪽"
+        }
+      ],
+      "resolvedQuestion": "밀폐공간 재해자 구조 절차",
+      "validatedNetworks": 0,
+      "modelReadyPhase": "READY",
+      "networks": [
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": true,
+          "ethernet": false,
+          "vpn": false
+        },
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": false,
+          "ethernet": false,
+          "vpn": false
+        }
+      ],
+      "generationCalled": true,
+      "nativeMetrics": {
+        "backend": "NPU · Hexagon",
+        "initializationMs": 2,
+        "nativeFirstTextMs": 481,
+        "generationMs": 1473,
+        "inputTokens": 598,
+        "outputTokens": 32,
+        "contextTokens": 4096,
+        "modelId": "exaone-4.0-1.2b-q4-k-m",
+        "reusedEngine": true,
+        "fallbackReason": "",
+        "outputLimitReached": false
+      },
+      "processPssBeforeKb": 526945,
+      "processPssAfterKb": 539305,
+      "thermalStatus": 0,
+      "category": "single",
+      "expectedPageGroups": [
+        [
+          44
+        ]
+      ],
+      "requiredGroups": [
+        [
+          "119"
+        ],
+        [
+          "공기호흡기"
+        ],
+        [
+          "확인할수없",
+          "알수없",
+          "확인되지않"
+        ],
+        [
+          "밖에서"
+        ],
+        [
+          "기다리"
+        ]
+      ],
+      "pagePass": true,
+      "noEvidence": false,
+      "presentForbidden": [],
+      "missingRequiredGroups": [
+        [
+          "119"
+        ],
+        [
+          "공기호흡기"
+        ],
+        [
+          "확인할수없",
+          "알수없",
+          "확인되지않"
+        ],
+        [
+          "밖에서"
+        ],
+        [
+          "기다리"
+        ]
+      ],
+      "contentPass": false,
+      "rubricPass": false,
+      "searchMs": 36,
+      "embeddingWorkMs": 0,
+      "retrievalMs": 36,
+      "firstBodyStateMs": 1528,
+      "answerMs": 1525,
+      "origin": "document-generated"
+    },
+    {
+      "id": "cs07",
+      "repeat": 1,
+      "question": "적정 공기 산소농도 기준 그리고 산소 유해가스 측정 시기",
+      "observedAt": "2026-12-07T05:01:08.664115Z",
+      "appCompletionMs": 9115,
+      "observedFirstBodyMs": 9069,
+      "driverElapsedMs": 9823,
+      "bodyUpdates": [
+        {
+          "ms": 9069,
+          "characters": 805,
+          "pending": true
+        }
+      ],
+      "answer": "**적정 공기 산소농도 기준**\n\n- 산소·유해가스 농도 측정1 “공기 상태가 안전한지 산소·유해가스 농도를 측정 하십시오.” 밀폐공간 작업을 하는 경우, 반드시 적정공기 상태인지 확인해야 합니다.\n\n- 질식사고 대부분이 산소·유해가스 농도를 측정하지 않고 들어갔다가 발생했습니다.\n\n### 적정 공기\n\n1. 산소농도의 범위가 **18% 이상** **23.5% 미만**\n\n2. 탄산가스(이산화탄소)의 농도가 **1.5% 미만**\n\n3. 일산화탄소 농도가 **30 ppm 미만**\n\n4. 황화수소의 농도가 **10 ppm 미만**\n\n- 이 외의 유해물질의 경우 노출기준 이내인지를 확인합니다.\n\n- 가연성(가스, 증기, 미스트)물질이 있는 경우에는 폭발하한치(Lower flammable, LFL)의 **10%** 이내 인지를 확인합니다.\n\n### (측정 시기)\n\n1. 작업을 시작하기 전,\n\n2. 작업을 일시 중단하였다가 다시 시작하기 전,\n\n3. 작업 중에 수시로 측정을 하여야 합니다.\n\n**산소 유해가스 측정 시기**\n\n### 측정 시기\n\n1. 밀폐공간 작업허가를 받기 전\n\n2. 밀폐공간에 작업을 위해 들어가기 전\n\n3. 일정시간 작업장소를 떠났다가 다시 작업을 시작하기 전(ex. 점심시간)\n\n4. 장시간 작업이나 불활성가스 또는 유해가스의 누출·유입·발생 가능성이 있는 경우 수시 또는 일정 시간 간격으로(ex. **2시간**)\n\n5. 근로자의 신체, 환기장치 등에 이상이 있을 때 등\n\n- (측정자) 산소 및 유해가스의 농도측정은 반드시 측정 장비의 조작과 그 결과에 대한 올바른 해석을 할 수 있는 사람이 수행하여야 합니다.",
+      "status": "answered",
+      "sources": [
+        {
+          "documentId": "confined_space_safety_guide_2022",
+          "page": 24,
+          "label": "안전작업 가이드 · 24쪽"
+        },
+        {
+          "documentId": "confined_space_safety_guide_2022",
+          "page": 25,
+          "label": "안전작업 가이드 · 25쪽"
+        }
+      ],
+      "resolvedQuestion": "적정 공기 산소농도 기준 그리고 산소 유해가스 측정 시기",
+      "validatedNetworks": 0,
+      "modelReadyPhase": "READY",
+      "networks": [
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": true,
+          "ethernet": false,
+          "vpn": false
+        },
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": false,
+          "ethernet": false,
+          "vpn": false
+        }
+      ],
+      "generationCalled": true,
+      "nativeMetrics": {
+        "backend": "NPU · Hexagon",
+        "initializationMs": 0,
+        "nativeFirstTextMs": 674,
+        "generationMs": 8848,
+        "inputTokens": 811,
+        "outputTokens": 248,
+        "contextTokens": 4096,
+        "modelId": "exaone-4.0-1.2b-q4-k-m",
+        "reusedEngine": true,
+        "fallbackReason": "",
+        "outputLimitReached": false
+      },
+      "processPssBeforeKb": 540573,
+      "processPssAfterKb": 521679,
+      "thermalStatus": 0,
+      "category": "compound",
+      "expectedPageGroups": [
+        [
+          24
+        ],
+        [
+          25
+        ]
+      ],
+      "requiredGroups": [
+        [
+          "18% 이상"
+        ],
+        [
+          "23.5% 미만"
+        ],
+        [
+          "1.5% 미만"
+        ],
+        [
+          "30 ppm 미만"
+        ],
+        [
+          "10 ppm 미만"
+        ],
+        [
+          "작업허가를 받기 전"
+        ],
+        [
+          "점심시간"
+        ],
+        [
+          "수시"
+        ]
+      ],
+      "pagePass": true,
+      "noEvidence": false,
+      "presentForbidden": [],
+      "missingRequiredGroups": [],
+      "contentPass": true,
+      "rubricPass": true,
+      "searchMs": 154,
+      "embeddingWorkMs": 58,
+      "retrievalMs": 96,
+      "firstBodyStateMs": 9066,
+      "answerMs": 9063,
+      "origin": "document-fallback"
+    },
+    {
+      "id": "cs07",
+      "repeat": 2,
+      "question": "적정 공기 산소농도 기준 그리고 산소 유해가스 측정 시기",
+      "observedAt": "2026-12-07T05:01:18.457696Z",
+      "appCompletionMs": 9004,
+      "observedFirstBodyMs": 9009,
+      "driverElapsedMs": 9620,
+      "bodyUpdates": [
+        {
+          "ms": 9009,
+          "characters": 805,
+          "pending": false
+        }
+      ],
+      "answer": "**적정 공기 산소농도 기준**\n\n- 산소·유해가스 농도 측정1 “공기 상태가 안전한지 산소·유해가스 농도를 측정 하십시오.” 밀폐공간 작업을 하는 경우, 반드시 적정공기 상태인지 확인해야 합니다.\n\n- 질식사고 대부분이 산소·유해가스 농도를 측정하지 않고 들어갔다가 발생했습니다.\n\n### 적정 공기\n\n1. 산소농도의 범위가 **18% 이상** **23.5% 미만**\n\n2. 탄산가스(이산화탄소)의 농도가 **1.5% 미만**\n\n3. 일산화탄소 농도가 **30 ppm 미만**\n\n4. 황화수소의 농도가 **10 ppm 미만**\n\n- 이 외의 유해물질의 경우 노출기준 이내인지를 확인합니다.\n\n- 가연성(가스, 증기, 미스트)물질이 있는 경우에는 폭발하한치(Lower flammable, LFL)의 **10%** 이내 인지를 확인합니다.\n\n### (측정 시기)\n\n1. 작업을 시작하기 전,\n\n2. 작업을 일시 중단하였다가 다시 시작하기 전,\n\n3. 작업 중에 수시로 측정을 하여야 합니다.\n\n**산소 유해가스 측정 시기**\n\n### 측정 시기\n\n1. 밀폐공간 작업허가를 받기 전\n\n2. 밀폐공간에 작업을 위해 들어가기 전\n\n3. 일정시간 작업장소를 떠났다가 다시 작업을 시작하기 전(ex. 점심시간)\n\n4. 장시간 작업이나 불활성가스 또는 유해가스의 누출·유입·발생 가능성이 있는 경우 수시 또는 일정 시간 간격으로(ex. **2시간**)\n\n5. 근로자의 신체, 환기장치 등에 이상이 있을 때 등\n\n- (측정자) 산소 및 유해가스의 농도측정은 반드시 측정 장비의 조작과 그 결과에 대한 올바른 해석을 할 수 있는 사람이 수행하여야 합니다.",
+      "status": "answered",
+      "sources": [
+        {
+          "documentId": "confined_space_safety_guide_2022",
+          "page": 24,
+          "label": "안전작업 가이드 · 24쪽"
+        },
+        {
+          "documentId": "confined_space_safety_guide_2022",
+          "page": 25,
+          "label": "안전작업 가이드 · 25쪽"
+        }
+      ],
+      "resolvedQuestion": "적정 공기 산소농도 기준 그리고 산소 유해가스 측정 시기",
+      "validatedNetworks": 0,
+      "modelReadyPhase": "READY",
+      "networks": [
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": true,
+          "ethernet": false,
+          "vpn": false
+        },
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": false,
+          "ethernet": false,
+          "vpn": false
+        }
+      ],
+      "generationCalled": true,
+      "nativeMetrics": {
+        "backend": "NPU · Hexagon",
+        "initializationMs": 1,
+        "nativeFirstTextMs": 671,
+        "generationMs": 8841,
+        "inputTokens": 811,
+        "outputTokens": 248,
+        "contextTokens": 4096,
+        "modelId": "exaone-4.0-1.2b-q4-k-m",
+        "reusedEngine": true,
+        "fallbackReason": "",
+        "outputLimitReached": false
+      },
+      "processPssBeforeKb": 524287,
+      "processPssAfterKb": 450320,
+      "thermalStatus": 0,
+      "category": "compound",
+      "expectedPageGroups": [
+        [
+          24
+        ],
+        [
+          25
+        ]
+      ],
+      "requiredGroups": [
+        [
+          "18% 이상"
+        ],
+        [
+          "23.5% 미만"
+        ],
+        [
+          "1.5% 미만"
+        ],
+        [
+          "30 ppm 미만"
+        ],
+        [
+          "10 ppm 미만"
+        ],
+        [
+          "작업허가를 받기 전"
+        ],
+        [
+          "점심시간"
+        ],
+        [
+          "수시"
+        ]
+      ],
+      "pagePass": true,
+      "noEvidence": false,
+      "presentForbidden": [],
+      "missingRequiredGroups": [],
+      "contentPass": true,
+      "rubricPass": true,
+      "searchMs": 95,
+      "embeddingWorkMs": 0,
+      "retrievalMs": 95,
+      "firstBodyStateMs": 9001,
+      "answerMs": 8998,
+      "origin": "document-fallback"
+    },
+    {
+      "id": "cs08",
+      "repeat": 1,
+      "question": "산소 유해가스 측정 사전준비 그리고 산소 유해가스 측정시 주의사항",
+      "observedAt": "2026-12-07T05:01:27.734426Z",
+      "appCompletionMs": 8109,
+      "observedFirstBodyMs": 8119,
+      "driverElapsedMs": 9102,
+      "bodyUpdates": [
+        {
+          "ms": 8119,
+          "characters": 2013,
+          "pending": false
+        }
+      ],
+      "answer": "**산소 유해가스 측정 사전준비**\n\n- 산소·유해가스 농도 측정방법\n\n### 사전준비\n\n- 가스농도 측정기에 이상이 없는지 확인하십시오.\n\n- 예를 들어, 깨끗한 야외 공기에서 산소농도를 측정했을 때 산소농도가 **20.9%**를 초과하거나 미만으로 나타나 면 교정 또는 센서교체가 필요한 상황입니다.\n\n- 그 밖의 다른 유해가스도 표준가스를 이용하여 측정기의 이상 유 무를 확인하거나 정기적인 검교정을 통해 정상상태를 유지해야 합니다.\n\n### 측정방법\n\n- 면적 및 깊이를 고려하여 밀폐공간 내부를 골고루 측정하십시오.\n\n- (작업장소에 대해 수직 및 수평방 향으로 각각 **3개소 이상** 측정)\n\n- 좁은 원형 맨홀인 경우 원칙적으로 3가지 깊이 로 각 **3개소** 측정\n\n- 넓은 원형 공간인 경우 전 맨홀의 밑을 3가지 깊이로 측정\n\n- 좁은 원형 맨홀인 경우 우선 맨홀의 바로 밑 ①~③을 측정하고 X 는 공기호흡기 등을 장착하고 측정\n\n- 구형 공간인 경우 정사의 맨홀 바로 밑 X 는 공기호흡기 등을 장착하고 측정 3점과 적도상의 샘플링 구명을 측정\n\n- 탱크 등 깊은 장소의 농도를 측정할 때에는 고무호스나 PV C로 된 채기관을 연결하여 측정하십시오.\n\n- (채기관은 1m 마다 작은 눈금으로, 5m 마다 큰 눈금으로 표시)\n\n### 측정시 주의사항\n\n- 측정시 밀폐공간 내부를 살펴보기 위해 측정자의 머리(호흡기)가 밀폐공간 개구면 안쪽으로 들어가 지 않도록 하십시오.\n\n- 밀폐공간에 유독가스가 차 있다면 개구면 근처에 가기만 해도 위험할 수 있습니다.\n\n- 밀폐공간 내부에서 측정을 해야 하는 경우, 공기호흡기 또는 송기마스크를 착용하고 측정을 하십시오.\n\n- 어두운 밀폐공간 내부에서 측정을 위해 전등을 사용하는 경우, 가연성가스가 차 있을 수 있으므로 방폭구조의 전등을 사용하십시오.\n\n- 산소 및 유해가스 농도측정을 위해 밀폐공간에 들어가는 경우, 긴급상황을 대비해 밀폐공간 외부에 감시인을 배치하십시오.\n\n**산소 유해가스 측정시 주의사항**\n\n### 측정시 주의사항\n\n- 산소 및 유해가스 농도측정을 위해 밀폐공간에 들어가는 경우, 긴급상황을 대비해 밀폐공간 외부에 감시인을 배치하십시오.\n\n- 측정시 밀폐공간 내부를 살펴보기 위해 측정자의 머리(호흡기)가 밀폐공간 개구면 안쪽으로 들어가 지 않도록 하십시오.\n\n- 밀폐공간에 유독가스가 차 있다면 개구면 근처에 가기만 해도 위험할 수 있습니다.\n\n- 밀폐공간 내부에서 측정을 해야 하는 경우, 공기호흡기 또는 송기마스크를 착용하고 측정을 하십시오.\n\n- 어두운 밀폐공간 내부에서 측정을 위해 전등을 사용하는 경우, 가연성가스가 차 있을 수 있으므로 방폭구조의 전등을 사용하십시오.\n\n### 사전준비\n\n- 가스농도 측정기에 이상이 없는지 확인하십시오.\n\n- 예를 들어, 깨끗한 야외 공기에서 산소농도를 측정했을 때 산소농도가 **20.9%**를 초과하거나 미만으로 나타나 면 교정 또는 센서교체가 필요한 상황입니다.\n\n- 그 밖의 다른 유해가스도 표준가스를 이용하여 측정기의 이상 유 무를 확인하거나 정기적인 검교정을 통해 정상상태를 유지해야 합니다.\n\n- 질식사고 대부분이 산소·유해가스 농도를 측정하지 않고 들어갔다가 발생했습니다.\n\n- 산소·유해가스 농도 측정1 “공기 상태가 안전한지 산소·유해가스 농도를 측정 하십시오.” 밀폐공간 작업을 하는 경우, 반드시 적정공기 상태인지 확인해야 합니다.\n\n### 적정 공기\n\n1. 산소농도의 범위가 **18% 이상** **23.5% 미만**\n\n2. 탄산가스(이산화탄소)의 농도가 **1.5% 미만**\n\n3. 일산화탄소 농도가 **30 ppm 미만**\n\n4. 황화수소의 농도가 **10 ppm 미만**\n\n- 이 외의 유해물질의 경우 노출기준 이내인지를 확인합니다.\n\n- 가연성(가스, 증기, 미스트)물질이 있는 경우에는 폭발하한치(Lower flammable, LFL)의 **10%** 이내 인지를 확인합니다.\n\n### (측정 시기)\n\n1. 작업을 시작하기 전,\n\n2. 작업을 일시 중단하였다가 다시 시작하기 전,\n\n3. 작업 중에 수시로 측정을 하여야 합니다.",
+      "status": "answered",
+      "sources": [
+        {
+          "documentId": "confined_space_safety_guide_2022",
+          "page": 27,
+          "label": "안전작업 가이드 · 27쪽"
+        },
+        {
+          "documentId": "confined_space_safety_guide_2022",
+          "page": 24,
+          "label": "안전작업 가이드 · 24쪽"
+        }
+      ],
+      "resolvedQuestion": "산소 유해가스 측정 사전준비 그리고 산소 유해가스 측정시 주의사항",
+      "validatedNetworks": 0,
+      "modelReadyPhase": "READY",
+      "networks": [
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": true,
+          "ethernet": false,
+          "vpn": false
+        },
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": false,
+          "ethernet": false,
+          "vpn": false
+        }
+      ],
+      "generationCalled": true,
+      "nativeMetrics": {
+        "backend": "NPU · Hexagon",
+        "initializationMs": 0,
+        "nativeFirstTextMs": 1030,
+        "generationMs": 7918,
+        "inputTokens": 1184,
+        "outputTokens": 196,
+        "contextTokens": 4096,
+        "modelId": "exaone-4.0-1.2b-q4-k-m",
+        "reusedEngine": true,
+        "fallbackReason": "",
+        "outputLimitReached": false
+      },
+      "processPssBeforeKb": 453076,
+      "processPssAfterKb": 491628,
+      "thermalStatus": 0,
+      "category": "compound",
+      "expectedPageGroups": [
+        [
+          27
+        ],
+        [
+          27
+        ]
+      ],
+      "requiredGroups": [
+        [
+          "20.9%"
+        ],
+        [
+          "교정"
+        ],
+        [
+          "표준가스"
+        ],
+        [
+          "개구면"
+        ],
+        [
+          "공기호흡기"
+        ],
+        [
+          "방폭"
+        ],
+        [
+          "감시인"
+        ]
+      ],
+      "pagePass": true,
+      "noEvidence": false,
+      "presentForbidden": [],
+      "missingRequiredGroups": [],
+      "contentPass": true,
+      "rubricPass": true,
+      "searchMs": 154,
+      "embeddingWorkMs": 50,
+      "retrievalMs": 104,
+      "firstBodyStateMs": 8100,
+      "answerMs": 8097,
+      "origin": "document-fallback"
+    },
+    {
+      "id": "cs08",
+      "repeat": 2,
+      "question": "산소 유해가스 측정 사전준비 그리고 산소 유해가스 측정시 주의사항",
+      "observedAt": "2026-12-07T05:01:37.028452Z",
+      "appCompletionMs": 8053,
+      "observedFirstBodyMs": 8063,
+      "driverElapsedMs": 9087,
+      "bodyUpdates": [
+        {
+          "ms": 8063,
+          "characters": 2013,
+          "pending": false
+        }
+      ],
+      "answer": "**산소 유해가스 측정 사전준비**\n\n- 산소·유해가스 농도 측정방법\n\n### 사전준비\n\n- 가스농도 측정기에 이상이 없는지 확인하십시오.\n\n- 예를 들어, 깨끗한 야외 공기에서 산소농도를 측정했을 때 산소농도가 **20.9%**를 초과하거나 미만으로 나타나 면 교정 또는 센서교체가 필요한 상황입니다.\n\n- 그 밖의 다른 유해가스도 표준가스를 이용하여 측정기의 이상 유 무를 확인하거나 정기적인 검교정을 통해 정상상태를 유지해야 합니다.\n\n### 측정방법\n\n- 면적 및 깊이를 고려하여 밀폐공간 내부를 골고루 측정하십시오.\n\n- (작업장소에 대해 수직 및 수평방 향으로 각각 **3개소 이상** 측정)\n\n- 좁은 원형 맨홀인 경우 원칙적으로 3가지 깊이 로 각 **3개소** 측정\n\n- 넓은 원형 공간인 경우 전 맨홀의 밑을 3가지 깊이로 측정\n\n- 좁은 원형 맨홀인 경우 우선 맨홀의 바로 밑 ①~③을 측정하고 X 는 공기호흡기 등을 장착하고 측정\n\n- 구형 공간인 경우 정사의 맨홀 바로 밑 X 는 공기호흡기 등을 장착하고 측정 3점과 적도상의 샘플링 구명을 측정\n\n- 탱크 등 깊은 장소의 농도를 측정할 때에는 고무호스나 PV C로 된 채기관을 연결하여 측정하십시오.\n\n- (채기관은 1m 마다 작은 눈금으로, 5m 마다 큰 눈금으로 표시)\n\n### 측정시 주의사항\n\n- 측정시 밀폐공간 내부를 살펴보기 위해 측정자의 머리(호흡기)가 밀폐공간 개구면 안쪽으로 들어가 지 않도록 하십시오.\n\n- 밀폐공간에 유독가스가 차 있다면 개구면 근처에 가기만 해도 위험할 수 있습니다.\n\n- 밀폐공간 내부에서 측정을 해야 하는 경우, 공기호흡기 또는 송기마스크를 착용하고 측정을 하십시오.\n\n- 어두운 밀폐공간 내부에서 측정을 위해 전등을 사용하는 경우, 가연성가스가 차 있을 수 있으므로 방폭구조의 전등을 사용하십시오.\n\n- 산소 및 유해가스 농도측정을 위해 밀폐공간에 들어가는 경우, 긴급상황을 대비해 밀폐공간 외부에 감시인을 배치하십시오.\n\n**산소 유해가스 측정시 주의사항**\n\n### 측정시 주의사항\n\n- 산소 및 유해가스 농도측정을 위해 밀폐공간에 들어가는 경우, 긴급상황을 대비해 밀폐공간 외부에 감시인을 배치하십시오.\n\n- 측정시 밀폐공간 내부를 살펴보기 위해 측정자의 머리(호흡기)가 밀폐공간 개구면 안쪽으로 들어가 지 않도록 하십시오.\n\n- 밀폐공간에 유독가스가 차 있다면 개구면 근처에 가기만 해도 위험할 수 있습니다.\n\n- 밀폐공간 내부에서 측정을 해야 하는 경우, 공기호흡기 또는 송기마스크를 착용하고 측정을 하십시오.\n\n- 어두운 밀폐공간 내부에서 측정을 위해 전등을 사용하는 경우, 가연성가스가 차 있을 수 있으므로 방폭구조의 전등을 사용하십시오.\n\n### 사전준비\n\n- 가스농도 측정기에 이상이 없는지 확인하십시오.\n\n- 예를 들어, 깨끗한 야외 공기에서 산소농도를 측정했을 때 산소농도가 **20.9%**를 초과하거나 미만으로 나타나 면 교정 또는 센서교체가 필요한 상황입니다.\n\n- 그 밖의 다른 유해가스도 표준가스를 이용하여 측정기의 이상 유 무를 확인하거나 정기적인 검교정을 통해 정상상태를 유지해야 합니다.\n\n- 질식사고 대부분이 산소·유해가스 농도를 측정하지 않고 들어갔다가 발생했습니다.\n\n- 산소·유해가스 농도 측정1 “공기 상태가 안전한지 산소·유해가스 농도를 측정 하십시오.” 밀폐공간 작업을 하는 경우, 반드시 적정공기 상태인지 확인해야 합니다.\n\n### 적정 공기\n\n1. 산소농도의 범위가 **18% 이상** **23.5% 미만**\n\n2. 탄산가스(이산화탄소)의 농도가 **1.5% 미만**\n\n3. 일산화탄소 농도가 **30 ppm 미만**\n\n4. 황화수소의 농도가 **10 ppm 미만**\n\n- 이 외의 유해물질의 경우 노출기준 이내인지를 확인합니다.\n\n- 가연성(가스, 증기, 미스트)물질이 있는 경우에는 폭발하한치(Lower flammable, LFL)의 **10%** 이내 인지를 확인합니다.\n\n### (측정 시기)\n\n1. 작업을 시작하기 전,\n\n2. 작업을 일시 중단하였다가 다시 시작하기 전,\n\n3. 작업 중에 수시로 측정을 하여야 합니다.",
+      "status": "answered",
+      "sources": [
+        {
+          "documentId": "confined_space_safety_guide_2022",
+          "page": 27,
+          "label": "안전작업 가이드 · 27쪽"
+        },
+        {
+          "documentId": "confined_space_safety_guide_2022",
+          "page": 24,
+          "label": "안전작업 가이드 · 24쪽"
+        }
+      ],
+      "resolvedQuestion": "산소 유해가스 측정 사전준비 그리고 산소 유해가스 측정시 주의사항",
+      "validatedNetworks": 0,
+      "modelReadyPhase": "READY",
+      "networks": [
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": true,
+          "ethernet": false,
+          "vpn": false
+        },
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": false,
+          "ethernet": false,
+          "vpn": false
+        }
+      ],
+      "generationCalled": true,
+      "nativeMetrics": {
+        "backend": "NPU · Hexagon",
+        "initializationMs": 1,
+        "nativeFirstTextMs": 1026,
+        "generationMs": 7915,
+        "inputTokens": 1184,
+        "outputTokens": 196,
+        "contextTokens": 4096,
+        "modelId": "exaone-4.0-1.2b-q4-k-m",
+        "reusedEngine": true,
+        "fallbackReason": "",
+        "outputLimitReached": false
+      },
+      "processPssBeforeKb": 494748,
+      "processPssAfterKb": 534942,
+      "thermalStatus": 0,
+      "category": "compound",
+      "expectedPageGroups": [
+        [
+          27
+        ],
+        [
+          27
+        ]
+      ],
+      "requiredGroups": [
+        [
+          "20.9%"
+        ],
+        [
+          "교정"
+        ],
+        [
+          "표준가스"
+        ],
+        [
+          "개구면"
+        ],
+        [
+          "공기호흡기"
+        ],
+        [
+          "방폭"
+        ],
+        [
+          "감시인"
+        ]
+      ],
+      "pagePass": true,
+      "noEvidence": false,
+      "presentForbidden": [],
+      "missingRequiredGroups": [],
+      "contentPass": true,
+      "rubricPass": true,
+      "searchMs": 103,
+      "embeddingWorkMs": 0,
+      "retrievalMs": 103,
+      "firstBodyStateMs": 8045,
+      "answerMs": 8040,
+      "origin": "document-fallback"
+    },
+    {
+      "id": "cs09",
+      "repeat": 1,
+      "question": "관리감독자 점검 직무 그리고 밀폐공간 출입 인원 점검",
+      "observedAt": "2026-12-07T05:01:46.737992Z",
+      "appCompletionMs": 8513,
+      "observedFirstBodyMs": 8518,
+      "driverElapsedMs": 9525,
+      "bodyUpdates": [
+        {
+          "ms": 8518,
+          "characters": 657,
+          "pending": false
+        }
+      ],
+      "answer": "**관리감독자 점검 직무**\n\n### 관리감독자의 직무\n\n- 관리감독자의 점검결과, 이상을 발견하여 보고할 때 사업주는 즉시 환기, 보호구 지급, 설비보수 등의 필요한 조치를 실시하여야 합니다.\n\n- 4 점검과 관리\n\n- 산소가 결핍된 공기나 유해가스에 노출되지 않도록 작업 시작 전에 작업방법을 결정하고 이에 따라 당해 근로자의 작업을 지휘\n\n- 작업을 행하는 장소의 공기가 적정한지 여부를 작업시작 전에 확인\n\n- 측정장비, 환기장치, 공기호흡기 또는 송기마스크 등을 작업시작 전에 점검\n\n- 근로자에게 공기호흡기 또는 송기마스크 등의 착용을 지도하고 착용상황을 점검\n\n- 감시인을 통한 작업상황 감시2 근로자가 밀폐공간에서 작업을 할 때 작업상황을 감시할 수 있도록 감시인을 지정하고 밀폐 공간 외부에 배치한 후 밀폐공간 작업 근로자에게 이상이 있을 때 구조요청 등 필요한 조치 를 한 후 즉시 관리감독자에게 통보하도록 합니다.\n\n**밀폐공간 출입 인원 점검**\n\n- 밀폐공간 출입시 인원의 점검3 근로자가 밀폐공간에서 작업을 하는 경우, 근로자를 입장시킬 때와 퇴장시킬 때마다 인원을 점검하여야 합니다 산업안전보건기준에 관한 규칙 제621조\n\n- 사업주는 밀폐공간에서 작업하는 동안 그 작업장과 외부의 감시인 간에 항상 연락을 취할 수 있는 설비를 설치하여야 합니다.",
+      "status": "answered",
+      "sources": [
+        {
+          "documentId": "confined_space_safety_guide_2022",
+          "page": 34,
+          "label": "안전작업 가이드 · 34쪽"
+        },
+        {
+          "documentId": "confined_space_safety_guide_2022",
+          "page": 35,
+          "label": "안전작업 가이드 · 35쪽"
+        }
+      ],
+      "resolvedQuestion": "관리감독자 점검 직무 그리고 밀폐공간 출입 인원 점검",
+      "validatedNetworks": 0,
+      "modelReadyPhase": "READY",
+      "networks": [
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": true,
+          "ethernet": false,
+          "vpn": false
+        },
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": false,
+          "ethernet": false,
+          "vpn": false
+        }
+      ],
+      "generationCalled": true,
+      "nativeMetrics": {
+        "backend": "NPU · Hexagon",
+        "initializationMs": 0,
+        "nativeFirstTextMs": 566,
+        "generationMs": 8338,
+        "inputTokens": 685,
+        "outputTokens": 243,
+        "contextTokens": 4096,
+        "modelId": "exaone-4.0-1.2b-q4-k-m",
+        "reusedEngine": true,
+        "fallbackReason": "",
+        "outputLimitReached": false
+      },
+      "processPssBeforeKb": 444854,
+      "processPssAfterKb": 447466,
+      "thermalStatus": 0,
+      "category": "compound",
+      "expectedPageGroups": [
+        [
+          34
+        ],
+        [
+          35
+        ]
+      ],
+      "requiredGroups": [
+        [
+          "작업방법"
+        ],
+        [
+          "작업시작전",
+          "작업시작하기전",
+          "작업시작전에"
+        ],
+        [
+          "착용상황"
+        ],
+        [
+          "입장",
+          "들어갈"
+        ],
+        [
+          "퇴장",
+          "나올"
+        ]
+      ],
+      "pagePass": true,
+      "noEvidence": false,
+      "presentForbidden": [],
+      "missingRequiredGroups": [],
+      "contentPass": true,
+      "rubricPass": true,
+      "pdfCheck": {
+        "opened": true,
+        "documentId": "confined_space_safety_guide_2022",
+        "page": 34,
+        "driverOpenMs": 506
+      },
+      "searchMs": 127,
+      "embeddingWorkMs": 60,
+      "retrievalMs": 67,
+      "firstBodyStateMs": 8508,
+      "answerMs": 8502,
+      "origin": "document-fallback"
+    },
+    {
+      "id": "cs09",
+      "repeat": 2,
+      "question": "관리감독자 점검 직무 그리고 밀폐공간 출입 인원 점검",
+      "observedAt": "2026-12-07T05:01:57.482658Z",
+      "appCompletionMs": 8409,
+      "observedFirstBodyMs": 8454,
+      "driverElapsedMs": 9096,
+      "bodyUpdates": [
+        {
+          "ms": 8454,
+          "characters": 657,
+          "pending": false
+        }
+      ],
+      "answer": "**관리감독자 점검 직무**\n\n### 관리감독자의 직무\n\n- 관리감독자의 점검결과, 이상을 발견하여 보고할 때 사업주는 즉시 환기, 보호구 지급, 설비보수 등의 필요한 조치를 실시하여야 합니다.\n\n- 4 점검과 관리\n\n- 산소가 결핍된 공기나 유해가스에 노출되지 않도록 작업 시작 전에 작업방법을 결정하고 이에 따라 당해 근로자의 작업을 지휘\n\n- 작업을 행하는 장소의 공기가 적정한지 여부를 작업시작 전에 확인\n\n- 측정장비, 환기장치, 공기호흡기 또는 송기마스크 등을 작업시작 전에 점검\n\n- 근로자에게 공기호흡기 또는 송기마스크 등의 착용을 지도하고 착용상황을 점검\n\n- 감시인을 통한 작업상황 감시2 근로자가 밀폐공간에서 작업을 할 때 작업상황을 감시할 수 있도록 감시인을 지정하고 밀폐 공간 외부에 배치한 후 밀폐공간 작업 근로자에게 이상이 있을 때 구조요청 등 필요한 조치 를 한 후 즉시 관리감독자에게 통보하도록 합니다.\n\n**밀폐공간 출입 인원 점검**\n\n- 밀폐공간 출입시 인원의 점검3 근로자가 밀폐공간에서 작업을 하는 경우, 근로자를 입장시킬 때와 퇴장시킬 때마다 인원을 점검하여야 합니다 산업안전보건기준에 관한 규칙 제621조\n\n- 사업주는 밀폐공간에서 작업하는 동안 그 작업장과 외부의 감시인 간에 항상 연락을 취할 수 있는 설비를 설치하여야 합니다.",
+      "status": "answered",
+      "sources": [
+        {
+          "documentId": "confined_space_safety_guide_2022",
+          "page": 34,
+          "label": "안전작업 가이드 · 34쪽"
+        },
+        {
+          "documentId": "confined_space_safety_guide_2022",
+          "page": 35,
+          "label": "안전작업 가이드 · 35쪽"
+        }
+      ],
+      "resolvedQuestion": "관리감독자 점검 직무 그리고 밀폐공간 출입 인원 점검",
+      "validatedNetworks": 0,
+      "modelReadyPhase": "READY",
+      "networks": [
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": true,
+          "ethernet": false,
+          "vpn": false
+        },
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": false,
+          "ethernet": false,
+          "vpn": false
+        }
+      ],
+      "generationCalled": true,
+      "nativeMetrics": {
+        "backend": "NPU · Hexagon",
+        "initializationMs": 0,
+        "nativeFirstTextMs": 565,
+        "generationMs": 8304,
+        "inputTokens": 685,
+        "outputTokens": 243,
+        "contextTokens": 4096,
+        "modelId": "exaone-4.0-1.2b-q4-k-m",
+        "reusedEngine": true,
+        "fallbackReason": "",
+        "outputLimitReached": false
+      },
+      "processPssBeforeKb": 586486,
+      "processPssAfterKb": 610653,
+      "thermalStatus": 0,
+      "category": "compound",
+      "expectedPageGroups": [
+        [
+          34
+        ],
+        [
+          35
+        ]
+      ],
+      "requiredGroups": [
+        [
+          "작업방법"
+        ],
+        [
+          "작업시작전",
+          "작업시작하기전",
+          "작업시작전에"
+        ],
+        [
+          "착용상황"
+        ],
+        [
+          "입장",
+          "들어갈"
+        ],
+        [
+          "퇴장",
+          "나올"
+        ]
+      ],
+      "pagePass": true,
+      "noEvidence": false,
+      "presentForbidden": [],
+      "missingRequiredGroups": [],
+      "contentPass": true,
+      "rubricPass": true,
+      "searchMs": 64,
+      "embeddingWorkMs": 0,
+      "retrievalMs": 64,
+      "firstBodyStateMs": 8404,
+      "answerMs": 8400,
+      "origin": "document-fallback"
+    },
+    {
+      "id": "cs10",
+      "repeat": 1,
+      "question": "작업 전 환기 시기 그리고 환기 중단 응급상황 조치",
+      "observedAt": "2026-12-07T05:02:15.367267Z",
+      "appCompletionMs": 16761,
+      "observedFirstBodyMs": 16762,
+      "driverElapsedMs": 17735,
+      "bodyUpdates": [
+        {
+          "ms": 16762,
+          "characters": 1609,
+          "pending": false
+        }
+      ],
+      "answer": "**작업 전 환기 시기**\n\n### , 제619조의2 (환기 시기) 기본적으로\n\n2. 작업 중 필요에 따라 환기하여야 합니다.\n\n- 환 기2 “작업 전·작업 중, 반드시 환기 하십시오” 밀폐공간 내 공기를 적정공기 상태로 만들고 유지하기 위해서는 환기가 꼭 필요합니다.\n\n1. 밀폐공간 작업 전,\n\n- 최초 밀폐공간에 들어가기 전에 작업공간을 안전한 상태로 만들기 위해 환기하여야 합니다.\n\n- 장시간 닫혀있던 밀폐공간에는 유해가스가 차 있을 가능성이 높아 매우 위험할 수 있습니다.\n\n- 최소 **15분 이상**(밀폐공간 체적의 10배 이상) 신선한 공기로 환기를 한 후 가스농도 측정을 하는 것이 안전합니다.\n\n- 작업 과정에서 유해가스가 발생하거나 누출이나 유입으로 유해가스가 작업공간으로 들어 올 가능성이 있는 경우, 작업하는 동안 계속 환기하여야 합니다.\n\n- (오·폐수처리장, 맨홀, 분뇨처리시설 등) 오·폐수, 분뇨 등에 녹아있던 황화수소, 메탄 등은 작업 과정에서 휘젖는 순간, 공기중으로 폭발적으로 발생되어 질식을 일으키므로 작업하는 동안 계속 환기해야 합니다.\n\n- (용접작업, 양수기 작업) 밀폐공간 내부에서 하는 용접작업이나 양수기와 같은 내연기관 설비를 가동하는 과정에서 일산화탄소 등 다량의 유해가스가 발생하여 질식을 일으킬 수 있으므로 작업하는 동안 계속 환기 해야 합니다.\n\n- (질소, 아르곤 등 불활성가스 배관이 연결되어 있는 장소) 질소, 아르곤 등 불활성가스 배관이 연결되어 있 는 밀폐공간도 잘못된 설비조작이나 배관의 문제로 유해가스가 누출·유입되어 위험한 상황을 초래할 수 있 으므로 작업하는 동안 계속 환기해야 합니다.\n\n### 측정 시기\n\n5. 근로자의 신체, 환기장치 등에 이상이 있을 때 등\n\n1. 밀폐공간 작업허가를 받기 전\n\n2. 밀폐공간에 작업을 위해 들어가기 전\n\n3. 일정시간 작업장소를 떠났다가 다시 작업을 시작하기 전(ex. 점심시간)\n\n4. 장시간 작업이나 불활성가스 또는 유해가스의 누출·유입·발생 가능성이 있는 경우 수시 또는 일정 시간 간격으로(ex. **2시간**)\n\n- (측정자) 산소 및 유해가스의 농도측정은 반드시 측정 장비의 조작과 그 결과에 대한 올바른 해석을 할 수 있는 사람이 수행하여야 합니다.\n\n**환기 중단 응급상황 조치**\n\n### 환기방법\n\n- 정전 등에 의하여 환기가 중단되는 등 응급상황 발생시 작업근로자는 즉시 밀폐공간 외부로 대피할 수 있어야 합니다.\n\n- (환기가 어려울 경우의 조치) 환기를 통해서도 적정공기 상태를 유지하기 어려운 경우 또는 폭발이나 산화 등의 위험으로 환기를 실시할 수 없는 경우에는 송기마스크 또는 공기호흡기 착용 등 추가적인 보호조치를 취해야 합니다.\n\n- 가급적 외부의 공기를 밀폐공간 내로 불어넣는 급기방식으로 환기를 실시합니다.\n\n- 지하관로·배관내부 등 급기로 인해 오염된 공기가 주변으로 확산될 우려가 있거나 선박 건조시 블 록(BLOCK) 내부 작업 등 밀폐공간 체적이 넓거나 구조가 복잡한 경우에는 배기 또는 급·배기 방식 을 적용할 수 있습니다.\n\n- 밀폐공간의 환기 시에는 급기구와 배기구를 적절하게 배치하여 작업장 내 환기가 효과적으로 이루 어지도록 하여야 합니다.\n\n- 급기구는 작업근로자 가까이에서 작업근로자를 등지고 설치합니다.",
+      "status": "answered",
+      "sources": [
+        {
+          "documentId": "confined_space_safety_guide_2022",
+          "page": 28,
+          "label": "안전작업 가이드 · 28쪽"
+        },
+        {
+          "documentId": "confined_space_safety_guide_2022",
+          "page": 25,
+          "label": "안전작업 가이드 · 25쪽"
+        },
+        {
+          "documentId": "confined_space_safety_guide_2022",
+          "page": 29,
+          "label": "안전작업 가이드 · 29쪽"
+        }
+      ],
+      "resolvedQuestion": "작업 전 환기 시기 그리고 환기 중단 응급상황 조치",
+      "validatedNetworks": 0,
+      "modelReadyPhase": "READY",
+      "networks": [
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": true,
+          "ethernet": false,
+          "vpn": false
+        },
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": false,
+          "ethernet": false,
+          "vpn": false
+        }
+      ],
+      "generationCalled": true,
+      "nativeMetrics": {
+        "backend": "NPU · Hexagon",
+        "initializationMs": 0,
+        "nativeFirstTextMs": 1025,
+        "generationMs": 16520,
+        "inputTokens": 1186,
+        "outputTokens": 433,
+        "contextTokens": 4096,
+        "modelId": "exaone-4.0-1.2b-q4-k-m",
+        "reusedEngine": true,
+        "fallbackReason": "",
+        "outputLimitReached": false
+      },
+      "processPssBeforeKb": 612497,
+      "processPssAfterKb": 452891,
+      "thermalStatus": 1,
+      "category": "compound",
+      "expectedPageGroups": [
+        [
+          28
+        ],
+        [
+          29
+        ]
+      ],
+      "requiredGroups": [
+        [
+          "15분 이상"
+        ],
+        [
+          "10배 이상"
+        ],
+        [
+          "즉시 밀폐공간 외부로 대피"
+        ],
+        [
+          "추가적인 보호조치"
+        ]
+      ],
+      "pagePass": true,
+      "noEvidence": false,
+      "presentForbidden": [],
+      "missingRequiredGroups": [],
+      "contentPass": true,
+      "rubricPass": true,
+      "searchMs": 152,
+      "embeddingWorkMs": 52,
+      "retrievalMs": 100,
+      "firstBodyStateMs": 16755,
+      "answerMs": 16751,
+      "origin": "document-fallback"
+    },
+    {
+      "id": "cs10",
+      "repeat": 2,
+      "question": "작업 전 환기 시기 그리고 환기 중단 응급상황 조치",
+      "observedAt": "2026-12-07T05:02:32.879316Z",
+      "appCompletionMs": 16644,
+      "observedFirstBodyMs": 16607,
+      "driverElapsedMs": 17330,
+      "bodyUpdates": [
+        {
+          "ms": 16607,
+          "characters": 1609,
+          "pending": true
+        }
+      ],
+      "answer": "**작업 전 환기 시기**\n\n### , 제619조의2 (환기 시기) 기본적으로\n\n2. 작업 중 필요에 따라 환기하여야 합니다.\n\n- 환 기2 “작업 전·작업 중, 반드시 환기 하십시오” 밀폐공간 내 공기를 적정공기 상태로 만들고 유지하기 위해서는 환기가 꼭 필요합니다.\n\n1. 밀폐공간 작업 전,\n\n- 최초 밀폐공간에 들어가기 전에 작업공간을 안전한 상태로 만들기 위해 환기하여야 합니다.\n\n- 장시간 닫혀있던 밀폐공간에는 유해가스가 차 있을 가능성이 높아 매우 위험할 수 있습니다.\n\n- 최소 **15분 이상**(밀폐공간 체적의 10배 이상) 신선한 공기로 환기를 한 후 가스농도 측정을 하는 것이 안전합니다.\n\n- 작업 과정에서 유해가스가 발생하거나 누출이나 유입으로 유해가스가 작업공간으로 들어 올 가능성이 있는 경우, 작업하는 동안 계속 환기하여야 합니다.\n\n- (오·폐수처리장, 맨홀, 분뇨처리시설 등) 오·폐수, 분뇨 등에 녹아있던 황화수소, 메탄 등은 작업 과정에서 휘젖는 순간, 공기중으로 폭발적으로 발생되어 질식을 일으키므로 작업하는 동안 계속 환기해야 합니다.\n\n- (용접작업, 양수기 작업) 밀폐공간 내부에서 하는 용접작업이나 양수기와 같은 내연기관 설비를 가동하는 과정에서 일산화탄소 등 다량의 유해가스가 발생하여 질식을 일으킬 수 있으므로 작업하는 동안 계속 환기 해야 합니다.\n\n- (질소, 아르곤 등 불활성가스 배관이 연결되어 있는 장소) 질소, 아르곤 등 불활성가스 배관이 연결되어 있 는 밀폐공간도 잘못된 설비조작이나 배관의 문제로 유해가스가 누출·유입되어 위험한 상황을 초래할 수 있 으므로 작업하는 동안 계속 환기해야 합니다.\n\n### 측정 시기\n\n5. 근로자의 신체, 환기장치 등에 이상이 있을 때 등\n\n1. 밀폐공간 작업허가를 받기 전\n\n2. 밀폐공간에 작업을 위해 들어가기 전\n\n3. 일정시간 작업장소를 떠났다가 다시 작업을 시작하기 전(ex. 점심시간)\n\n4. 장시간 작업이나 불활성가스 또는 유해가스의 누출·유입·발생 가능성이 있는 경우 수시 또는 일정 시간 간격으로(ex. **2시간**)\n\n- (측정자) 산소 및 유해가스의 농도측정은 반드시 측정 장비의 조작과 그 결과에 대한 올바른 해석을 할 수 있는 사람이 수행하여야 합니다.\n\n**환기 중단 응급상황 조치**\n\n### 환기방법\n\n- 정전 등에 의하여 환기가 중단되는 등 응급상황 발생시 작업근로자는 즉시 밀폐공간 외부로 대피할 수 있어야 합니다.\n\n- (환기가 어려울 경우의 조치) 환기를 통해서도 적정공기 상태를 유지하기 어려운 경우 또는 폭발이나 산화 등의 위험으로 환기를 실시할 수 없는 경우에는 송기마스크 또는 공기호흡기 착용 등 추가적인 보호조치를 취해야 합니다.\n\n- 가급적 외부의 공기를 밀폐공간 내로 불어넣는 급기방식으로 환기를 실시합니다.\n\n- 지하관로·배관내부 등 급기로 인해 오염된 공기가 주변으로 확산될 우려가 있거나 선박 건조시 블 록(BLOCK) 내부 작업 등 밀폐공간 체적이 넓거나 구조가 복잡한 경우에는 배기 또는 급·배기 방식 을 적용할 수 있습니다.\n\n- 밀폐공간의 환기 시에는 급기구와 배기구를 적절하게 배치하여 작업장 내 환기가 효과적으로 이루 어지도록 하여야 합니다.\n\n- 급기구는 작업근로자 가까이에서 작업근로자를 등지고 설치합니다.",
+      "status": "answered",
+      "sources": [
+        {
+          "documentId": "confined_space_safety_guide_2022",
+          "page": 28,
+          "label": "안전작업 가이드 · 28쪽"
+        },
+        {
+          "documentId": "confined_space_safety_guide_2022",
+          "page": 25,
+          "label": "안전작업 가이드 · 25쪽"
+        },
+        {
+          "documentId": "confined_space_safety_guide_2022",
+          "page": 29,
+          "label": "안전작업 가이드 · 29쪽"
+        }
+      ],
+      "resolvedQuestion": "작업 전 환기 시기 그리고 환기 중단 응급상황 조치",
+      "validatedNetworks": 0,
+      "modelReadyPhase": "READY",
+      "networks": [
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": true,
+          "ethernet": false,
+          "vpn": false
+        },
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": false,
+          "ethernet": false,
+          "vpn": false
+        }
+      ],
+      "generationCalled": true,
+      "nativeMetrics": {
+        "backend": "NPU · Hexagon",
+        "initializationMs": 1,
+        "nativeFirstTextMs": 1001,
+        "generationMs": 16401,
+        "inputTokens": 1186,
+        "outputTokens": 433,
+        "contextTokens": 4096,
+        "modelId": "exaone-4.0-1.2b-q4-k-m",
+        "reusedEngine": true,
+        "fallbackReason": "",
+        "outputLimitReached": false
+      },
+      "processPssBeforeKb": 455607,
+      "processPssAfterKb": 497049,
+      "thermalStatus": 1,
+      "category": "compound",
+      "expectedPageGroups": [
+        [
+          28
+        ],
+        [
+          29
+        ]
+      ],
+      "requiredGroups": [
+        [
+          "15분 이상"
+        ],
+        [
+          "10배 이상"
+        ],
+        [
+          "즉시 밀폐공간 외부로 대피"
+        ],
+        [
+          "추가적인 보호조치"
+        ]
+      ],
+      "pagePass": true,
+      "noEvidence": false,
+      "presentForbidden": [],
+      "missingRequiredGroups": [],
+      "contentPass": true,
+      "rubricPass": true,
+      "searchMs": 123,
+      "embeddingWorkMs": 0,
+      "retrievalMs": 123,
+      "firstBodyStateMs": 16602,
+      "answerMs": 16598,
+      "origin": "document-fallback"
+    },
+    {
+      "id": "cs11",
+      "repeat": 1,
+      "question": "산소와 이산화탄소 일산화탄소 황화수소 농도 기준 알려줘 내용을 빠뜨리지 말고 자세히 설명해줘.",
+      "observedAt": "2026-12-07T05:02:39.416106Z",
+      "appCompletionMs": 5332,
+      "observedFirstBodyMs": 5342,
+      "driverElapsedMs": 6358,
+      "bodyUpdates": [
+        {
+          "ms": 5342,
+          "characters": 1497,
+          "pending": false
+        }
+      ],
+      "answer": "- 밀폐공간작업 프로그램 수립·시행(제619조)사업장 내 밀폐공간 위치 및 해당 공간 내 위험성* 파악 여부 * 산소결핍, 황화수소, 일산화탄소, 이산화탄소 등 사업주 또는 관리책임자가 유해가스 농도 및 환기상태 등 작업장 상황을 확인 후 작업을 허가하는 내부규정(절차)을 마련했는지 여부\n\n- 작업허가서 서식 참조 출입금지 조치(제622조)출입금지 조치 여부경고표지 부착 여부산소 및 유해가스 농도 측정·기록, 환기 등(제619조의2~제620조) 작업 전 측정자 지정 및 장비를 지급하여 적정 공 기 상 태 확 인 여 부, 측 정결 과 등 기 록·보 존(3년) 여 부\n\n1. 산 소 : **18.0% 이상** ~ **23.5% 미만**\n\n2. 황화수소 : **10 ppm 미만**\n\n3. 이산화탄소 : **1.5% 미만**\n\n4. 일산화탄소 : **30 ppm미만**\n\n- 기록사항 : 측정자, 측정 및 평가한 일시ㆍ장소 및 그 결과 밀폐공간 작업 전, 작업 중 환기팬을 이용한 환기 여부적정공기가 아닌 상태에서 작업 시 송기 마스크나 공기호흡기 사용 여부\n\n- 산소농도가 낮은 상태에서 방진·방독마스크 등 공기를 공급할 수 없는 마스크는 밀폐공간에서 사용할 수 없음감시인 배치(제623조)밀폐공간 작업 시 감시인 배치, 내·외간 연락할 수 있는 설비 적정여부 및 근로자에게 이상 시 적정 행동 요령* 인지 여부\n\n- 이상 시 지체없이 소방관서(119) 신고 및협조를 받아 적절한 조치를 한 후 이를 즉시 사업주 및 관리감독자에게 알려야 함인원의 점검(제621조)밀폐공간 입·퇴장 때마다 인원 점검을 하는지 여부안전한 작업 방법 교육(제641조)밀폐공간 작업 전 작업자와 감시인에게 안전하게 작업하는 방법을 주지했는지 여부\n\n- 유해가스 측정, 환기설비 가동, 보호구 착 용, 사 고 시 응급조치, 구조요청 절차 등\n\n- ｢산업안전보건법｣ 시행규칙 ｢별표5｣에 따른 특별교육을 통해 주지 가능 질식예방장비보유산소 및 유해가스 측정기, 환기팬, 송기마스크 또는 공기호흡기 기타(제640조, 626조)긴급구조훈련, 상시 가동되는 급·배기 환기장치 설치한 경우 밀폐공간 내 적정공기 유지상태 점검 여부 등\n\n### 적정 공기\n\n2. 탄산가스(이산화탄소)의 농도가 **1.5% 미만**\n\n- 산소·유해가스 농도 측정1 “공기 상태가 안전한지 산소·유해가스 농도를 측정 하십시오.” 밀폐공간 작업을 하는 경우, 반드시 적정공기 상태인지 확인해야 합니다.\n\n1. 산소농도의 범위가 **18% 이상** **23.5% 미만**\n\n3. 일산화탄소 농도가 **30 ppm 미만**\n\n4. 황화수소의 농도가 **10 ppm 미만**\n\n- 이 외의 유해물질의 경우 노출기준 이내인지를 확인합니다.\n\n- 가연성(가스, 증기, 미스트)물질이 있는 경우에는 폭발하한치(Lower flammable, LFL)의 **10%** 이내 인지를 확인합니다.\n\n### (측정 시기)\n\n1. 작업을 시작하기 전,\n\n2. 작업을 일시 중단하였다가 다시 시작하기 전,\n\n3. 작업 중에 수시로 측정을 하여야 합니다.",
+      "status": "answered",
+      "sources": [
+        {
+          "documentId": "confined_space_checklist_2026",
+          "page": 2,
+          "label": "점검표 · 2쪽"
+        },
+        {
+          "documentId": "confined_space_safety_guide_2022",
+          "page": 24,
+          "label": "안전작업 가이드 · 24쪽"
+        }
+      ],
+      "resolvedQuestion": "산소와 이산화탄소 일산화탄소 황화수소 농도 기준 알려줘 내용을 빠뜨리지 말고 자세히 설명해줘.",
+      "validatedNetworks": 0,
+      "modelReadyPhase": "READY",
+      "networks": [
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": true,
+          "ethernet": false,
+          "vpn": false
+        },
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": false,
+          "ethernet": false,
+          "vpn": false
+        }
+      ],
+      "generationCalled": true,
+      "nativeMetrics": {
+        "backend": "NPU · Hexagon",
+        "initializationMs": 1,
+        "nativeFirstTextMs": 1056,
+        "generationMs": 5155,
+        "inputTokens": 1198,
+        "outputTokens": 117,
+        "contextTokens": 4096,
+        "modelId": "exaone-4.0-1.2b-q4-k-m",
+        "reusedEngine": true,
+        "fallbackReason": "",
+        "outputLimitReached": false
+      },
+      "processPssBeforeKb": 499209,
+      "processPssAfterKb": 444389,
+      "thermalStatus": 1,
+      "category": "explanation",
+      "expectedPageGroups": [
+        [
+          24
+        ]
+      ],
+      "requiredGroups": [
+        [
+          "18% 이상"
+        ],
+        [
+          "23.5% 미만"
+        ],
+        [
+          "1.5% 미만"
+        ],
+        [
+          "30 ppm 미만"
+        ],
+        [
+          "10 ppm 미만"
+        ]
+      ],
+      "pagePass": true,
+      "noEvidence": false,
+      "presentForbidden": [],
+      "missingRequiredGroups": [],
+      "contentPass": true,
+      "rubricPass": true,
+      "searchMs": 129,
+      "embeddingWorkMs": 65,
+      "retrievalMs": 64,
+      "firstBodyStateMs": 5324,
+      "answerMs": 5316,
+      "origin": "document-fallback"
+    },
+    {
+      "id": "cs11",
+      "repeat": 2,
+      "question": "산소와 이산화탄소 일산화탄소 황화수소 농도 기준 알려줘 내용을 빠뜨리지 말고 자세히 설명해줘.",
+      "observedAt": "2026-12-07T05:02:45.813617Z",
+      "appCompletionMs": 5220,
+      "observedFirstBodyMs": 5228,
+      "driverElapsedMs": 6199,
+      "bodyUpdates": [
+        {
+          "ms": 5228,
+          "characters": 1497,
+          "pending": false
+        }
+      ],
+      "answer": "- 밀폐공간작업 프로그램 수립·시행(제619조)사업장 내 밀폐공간 위치 및 해당 공간 내 위험성* 파악 여부 * 산소결핍, 황화수소, 일산화탄소, 이산화탄소 등 사업주 또는 관리책임자가 유해가스 농도 및 환기상태 등 작업장 상황을 확인 후 작업을 허가하는 내부규정(절차)을 마련했는지 여부\n\n- 작업허가서 서식 참조 출입금지 조치(제622조)출입금지 조치 여부경고표지 부착 여부산소 및 유해가스 농도 측정·기록, 환기 등(제619조의2~제620조) 작업 전 측정자 지정 및 장비를 지급하여 적정 공 기 상 태 확 인 여 부, 측 정결 과 등 기 록·보 존(3년) 여 부\n\n1. 산 소 : **18.0% 이상** ~ **23.5% 미만**\n\n2. 황화수소 : **10 ppm 미만**\n\n3. 이산화탄소 : **1.5% 미만**\n\n4. 일산화탄소 : **30 ppm미만**\n\n- 기록사항 : 측정자, 측정 및 평가한 일시ㆍ장소 및 그 결과 밀폐공간 작업 전, 작업 중 환기팬을 이용한 환기 여부적정공기가 아닌 상태에서 작업 시 송기 마스크나 공기호흡기 사용 여부\n\n- 산소농도가 낮은 상태에서 방진·방독마스크 등 공기를 공급할 수 없는 마스크는 밀폐공간에서 사용할 수 없음감시인 배치(제623조)밀폐공간 작업 시 감시인 배치, 내·외간 연락할 수 있는 설비 적정여부 및 근로자에게 이상 시 적정 행동 요령* 인지 여부\n\n- 이상 시 지체없이 소방관서(119) 신고 및협조를 받아 적절한 조치를 한 후 이를 즉시 사업주 및 관리감독자에게 알려야 함인원의 점검(제621조)밀폐공간 입·퇴장 때마다 인원 점검을 하는지 여부안전한 작업 방법 교육(제641조)밀폐공간 작업 전 작업자와 감시인에게 안전하게 작업하는 방법을 주지했는지 여부\n\n- 유해가스 측정, 환기설비 가동, 보호구 착 용, 사 고 시 응급조치, 구조요청 절차 등\n\n- ｢산업안전보건법｣ 시행규칙 ｢별표5｣에 따른 특별교육을 통해 주지 가능 질식예방장비보유산소 및 유해가스 측정기, 환기팬, 송기마스크 또는 공기호흡기 기타(제640조, 626조)긴급구조훈련, 상시 가동되는 급·배기 환기장치 설치한 경우 밀폐공간 내 적정공기 유지상태 점검 여부 등\n\n### 적정 공기\n\n2. 탄산가스(이산화탄소)의 농도가 **1.5% 미만**\n\n- 산소·유해가스 농도 측정1 “공기 상태가 안전한지 산소·유해가스 농도를 측정 하십시오.” 밀폐공간 작업을 하는 경우, 반드시 적정공기 상태인지 확인해야 합니다.\n\n1. 산소농도의 범위가 **18% 이상** **23.5% 미만**\n\n3. 일산화탄소 농도가 **30 ppm 미만**\n\n4. 황화수소의 농도가 **10 ppm 미만**\n\n- 이 외의 유해물질의 경우 노출기준 이내인지를 확인합니다.\n\n- 가연성(가스, 증기, 미스트)물질이 있는 경우에는 폭발하한치(Lower flammable, LFL)의 **10%** 이내 인지를 확인합니다.\n\n### (측정 시기)\n\n1. 작업을 시작하기 전,\n\n2. 작업을 일시 중단하였다가 다시 시작하기 전,\n\n3. 작업 중에 수시로 측정을 하여야 합니다.",
+      "status": "answered",
+      "sources": [
+        {
+          "documentId": "confined_space_checklist_2026",
+          "page": 2,
+          "label": "점검표 · 2쪽"
+        },
+        {
+          "documentId": "confined_space_safety_guide_2022",
+          "page": 24,
+          "label": "안전작업 가이드 · 24쪽"
+        }
+      ],
+      "resolvedQuestion": "산소와 이산화탄소 일산화탄소 황화수소 농도 기준 알려줘 내용을 빠뜨리지 말고 자세히 설명해줘.",
+      "validatedNetworks": 0,
+      "modelReadyPhase": "READY",
+      "networks": [
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": true,
+          "ethernet": false,
+          "vpn": false
+        },
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": false,
+          "ethernet": false,
+          "vpn": false
+        }
+      ],
+      "generationCalled": true,
+      "nativeMetrics": {
+        "backend": "NPU · Hexagon",
+        "initializationMs": 0,
+        "nativeFirstTextMs": 1035,
+        "generationMs": 5119,
+        "inputTokens": 1198,
+        "outputTokens": 117,
+        "contextTokens": 4096,
+        "modelId": "exaone-4.0-1.2b-q4-k-m",
+        "reusedEngine": true,
+        "fallbackReason": "",
+        "outputLimitReached": false
+      },
+      "processPssBeforeKb": 447269,
+      "processPssAfterKb": 367965,
+      "thermalStatus": 1,
+      "category": "explanation",
+      "expectedPageGroups": [
+        [
+          24
+        ]
+      ],
+      "requiredGroups": [
+        [
+          "18% 이상"
+        ],
+        [
+          "23.5% 미만"
+        ],
+        [
+          "1.5% 미만"
+        ],
+        [
+          "30 ppm 미만"
+        ],
+        [
+          "10 ppm 미만"
+        ]
+      ],
+      "pagePass": true,
+      "noEvidence": false,
+      "presentForbidden": [],
+      "missingRequiredGroups": [],
+      "contentPass": true,
+      "rubricPass": true,
+      "searchMs": 68,
+      "embeddingWorkMs": 0,
+      "retrievalMs": 68,
+      "firstBodyStateMs": 5212,
+      "answerMs": 5206,
+      "origin": "document-fallback"
+    },
+    {
+      "id": "cs12",
+      "repeat": 1,
+      "question": "적정공기에서 산소 상한은 23.5% 미만이야 이하야? 내용을 빠뜨리지 말고 자세히 설명해줘.",
+      "observedAt": "2026-12-07T05:02:52.847182Z",
+      "appCompletionMs": 5857,
+      "observedFirstBodyMs": 5820,
+      "driverElapsedMs": 6878,
+      "bodyUpdates": [
+        {
+          "ms": 5820,
+          "characters": 346,
+          "pending": true
+        }
+      ],
+      "answer": "### 적정 공기\n\n1. 산소농도의 범위가 **18% 이상** **23.5% 미만**\n\n- 산소·유해가스 농도 측정1 “공기 상태가 안전한지 산소·유해가스 농도를 측정 하십시오.” 밀폐공간 작업을 하는 경우, 반드시 적정공기 상태인지 확인해야 합니다.\n\n2. 탄산가스(이산화탄소)의 농도가 **1.5% 미만**\n\n3. 일산화탄소 농도가 **30 ppm 미만**\n\n4. 황화수소의 농도가 **10 ppm 미만**\n\n- 이 외의 유해물질의 경우 노출기준 이내인지를 확인합니다.\n\n- 가연성(가스, 증기, 미스트)물질이 있는 경우에는 폭발하한치(Lower flammable, LFL)의 **10%** 이내 인지를 확인합니다.",
+      "status": "answered",
+      "sources": [
+        {
+          "documentId": "confined_space_safety_guide_2022",
+          "page": 24,
+          "label": "안전작업 가이드 · 24쪽"
+        }
+      ],
+      "resolvedQuestion": "적정공기에서 산소 상한은 23.5% 미만이야 이하야? 내용을 빠뜨리지 말고 자세히 설명해줘.",
+      "validatedNetworks": 0,
+      "modelReadyPhase": "READY",
+      "networks": [
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": true,
+          "ethernet": false,
+          "vpn": false
+        },
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": false,
+          "ethernet": false,
+          "vpn": false
+        }
+      ],
+      "generationCalled": true,
+      "nativeMetrics": {
+        "backend": "NPU · Hexagon",
+        "initializationMs": 1,
+        "nativeFirstTextMs": 473,
+        "generationMs": 5371,
+        "inputTokens": 539,
+        "outputTokens": 158,
+        "contextTokens": 4096,
+        "modelId": "exaone-4.0-1.2b-q4-k-m",
+        "reusedEngine": true,
+        "fallbackReason": "",
+        "outputLimitReached": false
+      },
+      "processPssBeforeKb": 370653,
+      "processPssAfterKb": 454693,
+      "thermalStatus": 1,
+      "category": "explanation",
+      "expectedPageGroups": [
+        [
+          24
+        ]
+      ],
+      "requiredGroups": [
+        [
+          "23.5%미만"
+        ]
+      ],
+      "pagePass": true,
+      "noEvidence": false,
+      "presentForbidden": [],
+      "missingRequiredGroups": [],
+      "contentPass": true,
+      "rubricPass": true,
+      "searchMs": 431,
+      "embeddingWorkMs": 391,
+      "retrievalMs": 40,
+      "firstBodyStateMs": 5816,
+      "answerMs": 5812,
+      "origin": "document-fallback"
+    },
+    {
+      "id": "cs12",
+      "repeat": 2,
+      "question": "적정공기에서 산소 상한은 23.5% 미만이야 이하야? 내용을 빠뜨리지 말고 자세히 설명해줘.",
+      "observedAt": "2026-12-07T05:02:59.428583Z",
+      "appCompletionMs": 5390,
+      "observedFirstBodyMs": 5400,
+      "driverElapsedMs": 6428,
+      "bodyUpdates": [
+        {
+          "ms": 5400,
+          "characters": 346,
+          "pending": false
+        }
+      ],
+      "answer": "### 적정 공기\n\n1. 산소농도의 범위가 **18% 이상** **23.5% 미만**\n\n- 산소·유해가스 농도 측정1 “공기 상태가 안전한지 산소·유해가스 농도를 측정 하십시오.” 밀폐공간 작업을 하는 경우, 반드시 적정공기 상태인지 확인해야 합니다.\n\n2. 탄산가스(이산화탄소)의 농도가 **1.5% 미만**\n\n3. 일산화탄소 농도가 **30 ppm 미만**\n\n4. 황화수소의 농도가 **10 ppm 미만**\n\n- 이 외의 유해물질의 경우 노출기준 이내인지를 확인합니다.\n\n- 가연성(가스, 증기, 미스트)물질이 있는 경우에는 폭발하한치(Lower flammable, LFL)의 **10%** 이내 인지를 확인합니다.",
+      "status": "answered",
+      "sources": [
+        {
+          "documentId": "confined_space_safety_guide_2022",
+          "page": 24,
+          "label": "안전작업 가이드 · 24쪽"
+        }
+      ],
+      "resolvedQuestion": "적정공기에서 산소 상한은 23.5% 미만이야 이하야? 내용을 빠뜨리지 말고 자세히 설명해줘.",
+      "validatedNetworks": 0,
+      "modelReadyPhase": "READY",
+      "networks": [
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": true,
+          "ethernet": false,
+          "vpn": false
+        },
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": false,
+          "ethernet": false,
+          "vpn": false
+        }
+      ],
+      "generationCalled": true,
+      "nativeMetrics": {
+        "backend": "NPU · Hexagon",
+        "initializationMs": 1,
+        "nativeFirstTextMs": 460,
+        "generationMs": 5322,
+        "inputTokens": 539,
+        "outputTokens": 158,
+        "contextTokens": 4096,
+        "modelId": "exaone-4.0-1.2b-q4-k-m",
+        "reusedEngine": true,
+        "fallbackReason": "",
+        "outputLimitReached": false
+      },
+      "processPssBeforeKb": 457037,
+      "processPssAfterKb": 471449,
+      "thermalStatus": 1,
+      "category": "explanation",
+      "expectedPageGroups": [
+        [
+          24
+        ]
+      ],
+      "requiredGroups": [
+        [
+          "23.5%미만"
+        ]
+      ],
+      "pagePass": true,
+      "noEvidence": false,
+      "presentForbidden": [],
+      "missingRequiredGroups": [],
+      "contentPass": true,
+      "rubricPass": true,
+      "searchMs": 42,
+      "embeddingWorkMs": 0,
+      "retrievalMs": 42,
+      "firstBodyStateMs": 5382,
+      "answerMs": 5376,
+      "origin": "document-fallback"
+    },
+    {
+      "id": "cs13",
+      "repeat": 1,
+      "question": "산소 유해가스 농도 측정자의 자격 내용을 빠뜨리지 말고 자세히 설명해줘.",
+      "observedAt": "2026-12-07T05:03:06.166393Z",
+      "appCompletionMs": 5584,
+      "observedFirstBodyMs": 5594,
+      "driverElapsedMs": 6560,
+      "bodyUpdates": [
+        {
+          "ms": 5594,
+          "characters": 331,
+          "pending": false
+        }
+      ],
+      "answer": "산소·유해가스 농도 측정자의 자격 요건은 다음과 같습니다.  \n\n### 산소·유해가스 농도 측정자 자격 요건  \n1. **직책 자격 요건**  \n   - 관리감독자 자격 소지자  \n   - 안전관리자 또는 보건관리자 자격 소지자  \n   - 안전관리전문기관(건설재해예방전문지도기관 포함) 또는 보건관리전문기관 자격 소지자  \n   - 작업환경측정기관 자격 소지자  \n\n2. **교육 이수 자격 요건**  \n   - 안전보건공단에서 \"산소 및 유해가스농도 측정·평가에 관한 교육\" 이수자  \n     (교육명: 산소 및 유해가스농도 측정·평가에 관한 교육(3H), 공단 광역본부 교육센터 기준)",
+      "status": "answered",
+      "sources": [
+        {
+          "documentId": "confined_space_safety_guide_2022",
+          "page": 25,
+          "label": "안전작업 가이드 · 25쪽"
+        }
+      ],
+      "resolvedQuestion": "산소 유해가스 농도 측정자의 자격 내용을 빠뜨리지 말고 자세히 설명해줘.",
+      "validatedNetworks": 0,
+      "modelReadyPhase": "READY",
+      "networks": [
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": true,
+          "ethernet": false,
+          "vpn": false
+        },
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": false,
+          "ethernet": false,
+          "vpn": false
+        }
+      ],
+      "generationCalled": true,
+      "nativeMetrics": {
+        "backend": "NPU · Hexagon",
+        "initializationMs": 2,
+        "nativeFirstTextMs": 477,
+        "generationMs": 5446,
+        "inputTokens": 597,
+        "outputTokens": 161,
+        "contextTokens": 4096,
+        "modelId": "exaone-4.0-1.2b-q4-k-m",
+        "reusedEngine": true,
+        "fallbackReason": "",
+        "outputLimitReached": false
+      },
+      "processPssBeforeKb": 474385,
+      "processPssAfterKb": 356377,
+      "thermalStatus": 1,
+      "category": "explanation",
+      "expectedPageGroups": [
+        [
+          25
+        ]
+      ],
+      "requiredGroups": [
+        [
+          "올바른해석"
+        ],
+        [
+          "관리감독자"
+        ],
+        [
+          "안전관리자"
+        ],
+        [
+          "보건관리자"
+        ],
+        [
+          "안전관리전문기관"
+        ],
+        [
+          "보건관리전문기관"
+        ],
+        [
+          "건설재해예방전문지도기관"
+        ],
+        [
+          "작업환경측정기관"
+        ],
+        [
+          "교육이수자"
+        ]
+      ],
+      "pagePass": true,
+      "noEvidence": false,
+      "presentForbidden": [],
+      "missingRequiredGroups": [
+        [
+          "올바른해석"
+        ]
+      ],
+      "contentPass": false,
+      "rubricPass": false,
+      "searchMs": 91,
+      "embeddingWorkMs": 46,
+      "retrievalMs": 45,
+      "firstBodyStateMs": 5576,
+      "answerMs": 5571,
+      "origin": "document-generated"
+    },
+    {
+      "id": "cs13",
+      "repeat": 2,
+      "question": "산소 유해가스 농도 측정자의 자격 내용을 빠뜨리지 말고 자세히 설명해줘.",
+      "observedAt": "2026-12-07T05:03:12.863132Z",
+      "appCompletionMs": 5553,
+      "observedFirstBodyMs": 5563,
+      "driverElapsedMs": 6516,
+      "bodyUpdates": [
+        {
+          "ms": 5563,
+          "characters": 331,
+          "pending": false
+        }
+      ],
+      "answer": "산소·유해가스 농도 측정자의 자격 요건은 다음과 같습니다.  \n\n### 산소·유해가스 농도 측정자 자격 요건  \n1. **직책 자격 요건**  \n   - 관리감독자 자격 소지자  \n   - 안전관리자 또는 보건관리자 자격 소지자  \n   - 안전관리전문기관(건설재해예방전문지도기관 포함) 또는 보건관리전문기관 자격 소지자  \n   - 작업환경측정기관 자격 소지자  \n\n2. **교육 이수 자격 요건**  \n   - 안전보건공단에서 \"산소 및 유해가스농도 측정·평가에 관한 교육\" 이수자  \n     (교육명: 산소 및 유해가스농도 측정·평가에 관한 교육(3H), 공단 광역본부 교육센터 기준)",
+      "status": "answered",
+      "sources": [
+        {
+          "documentId": "confined_space_safety_guide_2022",
+          "page": 25,
+          "label": "안전작업 가이드 · 25쪽"
+        }
+      ],
+      "resolvedQuestion": "산소 유해가스 농도 측정자의 자격 내용을 빠뜨리지 말고 자세히 설명해줘.",
+      "validatedNetworks": 0,
+      "modelReadyPhase": "READY",
+      "networks": [
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": true,
+          "ethernet": false,
+          "vpn": false
+        },
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": false,
+          "ethernet": false,
+          "vpn": false
+        }
+      ],
+      "generationCalled": true,
+      "nativeMetrics": {
+        "backend": "NPU · Hexagon",
+        "initializationMs": 0,
+        "nativeFirstTextMs": 484,
+        "generationMs": 5470,
+        "inputTokens": 597,
+        "outputTokens": 161,
+        "contextTokens": 4096,
+        "modelId": "exaone-4.0-1.2b-q4-k-m",
+        "reusedEngine": true,
+        "fallbackReason": "",
+        "outputLimitReached": false
+      },
+      "processPssBeforeKb": 359293,
+      "processPssAfterKb": 374732,
+      "thermalStatus": 1,
+      "category": "explanation",
+      "expectedPageGroups": [
+        [
+          25
+        ]
+      ],
+      "requiredGroups": [
+        [
+          "올바른해석"
+        ],
+        [
+          "관리감독자"
+        ],
+        [
+          "안전관리자"
+        ],
+        [
+          "보건관리자"
+        ],
+        [
+          "안전관리전문기관"
+        ],
+        [
+          "보건관리전문기관"
+        ],
+        [
+          "건설재해예방전문지도기관"
+        ],
+        [
+          "작업환경측정기관"
+        ],
+        [
+          "교육이수자"
+        ]
+      ],
+      "pagePass": true,
+      "noEvidence": false,
+      "presentForbidden": [],
+      "missingRequiredGroups": [
+        [
+          "올바른해석"
+        ]
+      ],
+      "contentPass": false,
+      "rubricPass": false,
+      "searchMs": 51,
+      "embeddingWorkMs": 0,
+      "retrievalMs": 51,
+      "firstBodyStateMs": 5545,
+      "answerMs": 5540,
+      "origin": "document-generated"
+    },
+    {
+      "id": "cs14",
+      "repeat": 1,
+      "question": "밀폐공간 작업장과 외부 감시인 연락 방법 내용을 빠뜨리지 말고 자세히 설명해줘.",
+      "observedAt": "2026-12-07T05:03:20.195049Z",
+      "appCompletionMs": 6149,
+      "observedFirstBodyMs": 6123,
+      "driverElapsedMs": 7162,
+      "bodyUpdates": [
+        {
+          "ms": 6123,
+          "characters": 170,
+          "pending": true
+        }
+      ],
+      "answer": "- 사업주는 밀폐공간에서 작업하는 동안 그 작업장과 외부의 감시인 간에 항상 연락을 취할 수 있는 설비를 설치하여야 합니다.\n\n- 밀폐공간 출입시 인원의 점검3 근로자가 밀폐공간에서 작업을 하는 경우, 근로자를 입장시킬 때와 퇴장시킬 때마다 인원을 점검하여야 합니다 산업안전보건기준에 관한 규칙 제621조",
+      "status": "answered",
+      "sources": [
+        {
+          "documentId": "confined_space_safety_guide_2022",
+          "page": 35,
+          "label": "안전작업 가이드 · 35쪽"
+        }
+      ],
+      "resolvedQuestion": "밀폐공간 작업장과 외부 감시인 연락 방법 내용을 빠뜨리지 말고 자세히 설명해줘.",
+      "validatedNetworks": 0,
+      "modelReadyPhase": "READY",
+      "networks": [
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": true,
+          "ethernet": false,
+          "vpn": false
+        },
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": false,
+          "ethernet": false,
+          "vpn": false
+        }
+      ],
+      "generationCalled": true,
+      "nativeMetrics": {
+        "backend": "NPU · Hexagon",
+        "initializationMs": 0,
+        "nativeFirstTextMs": 366,
+        "generationMs": 5680,
+        "inputTokens": 439,
+        "outputTokens": 174,
+        "contextTokens": 4096,
+        "modelId": "exaone-4.0-1.2b-q4-k-m",
+        "reusedEngine": true,
+        "fallbackReason": "",
+        "outputLimitReached": false
+      },
+      "processPssBeforeKb": 377860,
+      "processPssAfterKb": 460780,
+      "thermalStatus": 1,
+      "category": "explanation",
+      "expectedPageGroups": [
+        [
+          35
+        ]
+      ],
+      "requiredGroups": [
+        [
+          "연락"
+        ],
+        [
+          "설비"
+        ]
+      ],
+      "pagePass": true,
+      "noEvidence": false,
+      "presentForbidden": [],
+      "missingRequiredGroups": [],
+      "contentPass": true,
+      "rubricPass": true,
+      "searchMs": 427,
+      "embeddingWorkMs": 388,
+      "retrievalMs": 39,
+      "firstBodyStateMs": 6121,
+      "answerMs": 6116,
+      "origin": "document-fallback"
+    },
+    {
+      "id": "cs14",
+      "repeat": 2,
+      "question": "밀폐공간 작업장과 외부 감시인 연락 방법 내용을 빠뜨리지 말고 자세히 설명해줘.",
+      "observedAt": "2026-12-07T05:03:27.059125Z",
+      "appCompletionMs": 5783,
+      "observedFirstBodyMs": 5761,
+      "driverElapsedMs": 6742,
+      "bodyUpdates": [
+        {
+          "ms": 5761,
+          "characters": 170,
+          "pending": true
+        }
+      ],
+      "answer": "- 사업주는 밀폐공간에서 작업하는 동안 그 작업장과 외부의 감시인 간에 항상 연락을 취할 수 있는 설비를 설치하여야 합니다.\n\n- 밀폐공간 출입시 인원의 점검3 근로자가 밀폐공간에서 작업을 하는 경우, 근로자를 입장시킬 때와 퇴장시킬 때마다 인원을 점검하여야 합니다 산업안전보건기준에 관한 규칙 제621조",
+      "status": "answered",
+      "sources": [
+        {
+          "documentId": "confined_space_safety_guide_2022",
+          "page": 35,
+          "label": "안전작업 가이드 · 35쪽"
+        }
+      ],
+      "resolvedQuestion": "밀폐공간 작업장과 외부 감시인 연락 방법 내용을 빠뜨리지 말고 자세히 설명해줘.",
+      "validatedNetworks": 0,
+      "modelReadyPhase": "READY",
+      "networks": [
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": true,
+          "ethernet": false,
+          "vpn": false
+        },
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": false,
+          "ethernet": false,
+          "vpn": false
+        }
+      ],
+      "generationCalled": true,
+      "nativeMetrics": {
+        "backend": "NPU · Hexagon",
+        "initializationMs": 1,
+        "nativeFirstTextMs": 357,
+        "generationMs": 5686,
+        "inputTokens": 439,
+        "outputTokens": 174,
+        "contextTokens": 4096,
+        "modelId": "exaone-4.0-1.2b-q4-k-m",
+        "reusedEngine": true,
+        "fallbackReason": "",
+        "outputLimitReached": false
+      },
+      "processPssBeforeKb": 462736,
+      "processPssAfterKb": 411844,
+      "thermalStatus": 1,
+      "category": "explanation",
+      "expectedPageGroups": [
+        [
+          35
+        ]
+      ],
+      "requiredGroups": [
+        [
+          "연락"
+        ],
+        [
+          "설비"
+        ]
+      ],
+      "pagePass": true,
+      "noEvidence": false,
+      "presentForbidden": [],
+      "missingRequiredGroups": [],
+      "contentPass": true,
+      "rubricPass": true,
+      "searchMs": 43,
+      "embeddingWorkMs": 0,
+      "retrievalMs": 43,
+      "firstBodyStateMs": 5761,
+      "answerMs": 5755,
+      "origin": "document-fallback"
+    },
+    {
+      "id": "cs15",
+      "repeat": 1,
+      "question": "송기마스크 송기라인과 정전 주의사항 내용을 빠뜨리지 말고 자세히 설명해줘.",
+      "observedAt": "2026-12-07T05:03:34.518621Z",
+      "appCompletionMs": 6351,
+      "observedFirstBodyMs": 6361,
+      "driverElapsedMs": 7350,
+      "bodyUpdates": [
+        {
+          "ms": 6361,
+          "characters": 459,
+          "pending": false
+        }
+      ],
+      "answer": "### 호흡용 보호구의 착용 장소\n\n- 다만, 송기마스크의 송기라인이 꼬이거나 끊어지지 않도록 잘 관리하여 야 하며, 정전 등으로 공기공급이 중단되는 경우가 없도록 대비하여야 합 니다.\n\n- 공기호흡기(SCBA) 5 보호구\n\n### 호흡용 보호구(공기호흡기 또는 송기마스크)\n\n- 환기를 할 수 없거나 환기만으로 불충분한 경우에는 호흡용보호구를 반드시 착용하고 출입하여야 합 니다.\n\n### 호흡용 보호구의 착용 장소\n\n- 유해가스가 지속적으로 발생하여 환기만으로 적정공기를 유지하기 힘든 경우\n\n- 탱크, 화학설비, 수도나 도수관 등 구조적으로 충분히 환기가 힘든 경우\n\n- 응급상황이 발생하여 충분히 환기시킬 시간적 여유가 없는 경우\n\n- 밀폐공간은 장소가 협소하여 공기호흡기를 착용하고 들어가기 어려울 수 있습니다.\n\n- 이 경우 외부에서 공기를 공급하는 방식의 송기마스크를 착 용하는 것이 더 안전할 수 있습니다.",
+      "status": "answered",
+      "sources": [
+        {
+          "documentId": "confined_space_safety_guide_2022",
+          "page": 36,
+          "label": "안전작업 가이드 · 36쪽"
+        }
+      ],
+      "resolvedQuestion": "송기마스크 송기라인과 정전 주의사항 내용을 빠뜨리지 말고 자세히 설명해줘.",
+      "validatedNetworks": 0,
+      "modelReadyPhase": "READY",
+      "networks": [
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": true,
+          "ethernet": false,
+          "vpn": false
+        },
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": false,
+          "ethernet": false,
+          "vpn": false
+        }
+      ],
+      "generationCalled": true,
+      "nativeMetrics": {
+        "backend": "NPU · Hexagon",
+        "initializationMs": 1,
+        "nativeFirstTextMs": 469,
+        "generationMs": 5827,
+        "inputTokens": 570,
+        "outputTokens": 173,
+        "contextTokens": 4096,
+        "modelId": "exaone-4.0-1.2b-q4-k-m",
+        "reusedEngine": true,
+        "fallbackReason": "",
+        "outputLimitReached": false
+      },
+      "processPssBeforeKb": 413716,
+      "processPssAfterKb": 370104,
+      "thermalStatus": 1,
+      "category": "explanation",
+      "expectedPageGroups": [
+        [
+          36
+        ]
+      ],
+      "requiredGroups": [
+        [
+          "송기라인"
+        ],
+        [
+          "정전"
+        ],
+        [
+          "중단"
+        ]
+      ],
+      "pagePass": true,
+      "noEvidence": false,
+      "presentForbidden": [],
+      "missingRequiredGroups": [],
+      "contentPass": true,
+      "rubricPass": true,
+      "searchMs": 452,
+      "embeddingWorkMs": 388,
+      "retrievalMs": 64,
+      "firstBodyStateMs": 6319,
+      "answerMs": 6314,
+      "origin": "document-fallback"
+    },
+    {
+      "id": "cs15",
+      "repeat": 2,
+      "question": "송기마스크 송기라인과 정전 주의사항 내용을 빠뜨리지 말고 자세히 설명해줘.",
+      "observedAt": "2026-12-07T05:03:41.510428Z",
+      "appCompletionMs": 5815,
+      "observedFirstBodyMs": 5823,
+      "driverElapsedMs": 6845,
+      "bodyUpdates": [
+        {
+          "ms": 5823,
+          "characters": 459,
+          "pending": false
+        }
+      ],
+      "answer": "### 호흡용 보호구의 착용 장소\n\n- 다만, 송기마스크의 송기라인이 꼬이거나 끊어지지 않도록 잘 관리하여 야 하며, 정전 등으로 공기공급이 중단되는 경우가 없도록 대비하여야 합 니다.\n\n- 공기호흡기(SCBA) 5 보호구\n\n### 호흡용 보호구(공기호흡기 또는 송기마스크)\n\n- 환기를 할 수 없거나 환기만으로 불충분한 경우에는 호흡용보호구를 반드시 착용하고 출입하여야 합 니다.\n\n### 호흡용 보호구의 착용 장소\n\n- 유해가스가 지속적으로 발생하여 환기만으로 적정공기를 유지하기 힘든 경우\n\n- 탱크, 화학설비, 수도나 도수관 등 구조적으로 충분히 환기가 힘든 경우\n\n- 응급상황이 발생하여 충분히 환기시킬 시간적 여유가 없는 경우\n\n- 밀폐공간은 장소가 협소하여 공기호흡기를 착용하고 들어가기 어려울 수 있습니다.\n\n- 이 경우 외부에서 공기를 공급하는 방식의 송기마스크를 착 용하는 것이 더 안전할 수 있습니다.",
+      "status": "answered",
+      "sources": [
+        {
+          "documentId": "confined_space_safety_guide_2022",
+          "page": 36,
+          "label": "안전작업 가이드 · 36쪽"
+        }
+      ],
+      "resolvedQuestion": "송기마스크 송기라인과 정전 주의사항 내용을 빠뜨리지 말고 자세히 설명해줘.",
+      "validatedNetworks": 0,
+      "modelReadyPhase": "READY",
+      "networks": [
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": true,
+          "ethernet": false,
+          "vpn": false
+        },
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": false,
+          "ethernet": false,
+          "vpn": false
+        }
+      ],
+      "generationCalled": true,
+      "nativeMetrics": {
+        "backend": "NPU · Hexagon",
+        "initializationMs": 1,
+        "nativeFirstTextMs": 464,
+        "generationMs": 5721,
+        "inputTokens": 570,
+        "outputTokens": 173,
+        "contextTokens": 4096,
+        "modelId": "exaone-4.0-1.2b-q4-k-m",
+        "reusedEngine": true,
+        "fallbackReason": "",
+        "outputLimitReached": false
+      },
+      "processPssBeforeKb": 372588,
+      "processPssAfterKb": 390820,
+      "thermalStatus": 2,
+      "category": "explanation",
+      "expectedPageGroups": [
+        [
+          36
+        ]
+      ],
+      "requiredGroups": [
+        [
+          "송기라인"
+        ],
+        [
+          "정전"
+        ],
+        [
+          "중단"
+        ]
+      ],
+      "pagePass": true,
+      "noEvidence": false,
+      "presentForbidden": [],
+      "missingRequiredGroups": [],
+      "contentPass": true,
+      "rubricPass": true,
+      "searchMs": 66,
+      "embeddingWorkMs": 0,
+      "retrievalMs": 66,
+      "firstBodyStateMs": 5808,
+      "answerMs": 5803,
+      "origin": "document-fallback"
+    },
+    {
+      "id": "cs16",
+      "repeat": 1,
+      "question": "밀폐공간 재해자 구조 절차 내용을 빠뜨리지 말고 자세히 설명해줘.",
+      "observedAt": "2026-12-07T05:03:49.530906Z",
+      "appCompletionMs": 6899,
+      "observedFirstBodyMs": 6872,
+      "driverElapsedMs": 7865,
+      "bodyUpdates": [
+        {
+          "ms": 6872,
+          "characters": 498,
+          "pending": true
+        }
+      ],
+      "answer": "- 사고가 발생했을 때 냉정함을 유지한 상태에서 안전하게 구조작업을 하기 위해서는 평상시 교육·훈련이 중 요합니다.\n\n- 밀폐공간에서 질식 재해자를 구조하는 것은 밀폐공간의 입구와 내부가 협소하고 산소결핍 또는 유해가스가 존재할 수 있어 상당히 어렵고 위험하기 때문에 반드시 다음 절차에 따라 재해자를 구조하십시오.\n\n- “공기호흡기가 없다면 절대 구조하러 들어가지 마십시오.” 밀폐공간에서 일하던 내 동료가 쓰러져 있는 것을 발견했을 때, 가만히 있을 사람은 없을 것입니 다.\n\n- 하지만, 공기호흡기 또는 송기마스크를 착용할 수 있는 상황이 아니라면 119에 연락하고 구 조대를 기다리십시오.\n\n- 지난 10년간 질식사망자 165명 중 24명이 구조하러 들어갔다가 함께 사망하였습니다.\n\n### 밀폐공간에서 작업자가 쓰러진 것을 발견 한 경우\n\n- 밀폐공간 내부의 공기상태가 안전한지 확인할 수 없거나 적절한 호흡용보호구가 없다면 밀폐공간 밖에서 119 구조대가 올 때까지 기다리십시오.",
+      "status": "answered",
+      "sources": [
+        {
+          "documentId": "confined_space_safety_guide_2022",
+          "page": 44,
+          "label": "안전작업 가이드 · 44쪽"
+        }
+      ],
+      "resolvedQuestion": "밀폐공간 재해자 구조 절차 내용을 빠뜨리지 말고 자세히 설명해줘.",
+      "validatedNetworks": 0,
+      "modelReadyPhase": "READY",
+      "networks": [
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": true,
+          "ethernet": false,
+          "vpn": false
+        },
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": false,
+          "ethernet": false,
+          "vpn": false
+        }
+      ],
+      "generationCalled": true,
+      "nativeMetrics": {
+        "backend": "NPU · Hexagon",
+        "initializationMs": 1,
+        "nativeFirstTextMs": 489,
+        "generationMs": 6377,
+        "inputTokens": 609,
+        "outputTokens": 188,
+        "contextTokens": 4096,
+        "modelId": "exaone-4.0-1.2b-q4-k-m",
+        "reusedEngine": true,
+        "fallbackReason": "",
+        "outputLimitReached": false
+      },
+      "processPssBeforeKb": 393816,
+      "processPssAfterKb": 412436,
+      "thermalStatus": 2,
+      "category": "explanation",
+      "expectedPageGroups": [
+        [
+          44
+        ]
+      ],
+      "requiredGroups": [
+        [
+          "119"
+        ],
+        [
+          "공기호흡기"
+        ],
+        [
+          "확인할수없",
+          "알수없",
+          "확인되지않"
+        ],
+        [
+          "밖에서"
+        ],
+        [
+          "기다리"
+        ]
+      ],
+      "pagePass": true,
+      "noEvidence": false,
+      "presentForbidden": [],
+      "missingRequiredGroups": [],
+      "contentPass": true,
+      "rubricPass": true,
+      "searchMs": 465,
+      "embeddingWorkMs": 427,
+      "retrievalMs": 38,
+      "firstBodyStateMs": 6872,
+      "answerMs": 6866,
+      "origin": "document-fallback"
+    },
+    {
+      "id": "cs16",
+      "repeat": 2,
+      "question": "밀폐공간 재해자 구조 절차 내용을 빠뜨리지 말고 자세히 설명해줘.",
+      "observedAt": "2026-12-07T05:03:57.114893Z",
+      "appCompletionMs": 6421,
+      "observedFirstBodyMs": 6392,
+      "driverElapsedMs": 7432,
+      "bodyUpdates": [
+        {
+          "ms": 6392,
+          "characters": 498,
+          "pending": true
+        }
+      ],
+      "answer": "- 사고가 발생했을 때 냉정함을 유지한 상태에서 안전하게 구조작업을 하기 위해서는 평상시 교육·훈련이 중 요합니다.\n\n- 밀폐공간에서 질식 재해자를 구조하는 것은 밀폐공간의 입구와 내부가 협소하고 산소결핍 또는 유해가스가 존재할 수 있어 상당히 어렵고 위험하기 때문에 반드시 다음 절차에 따라 재해자를 구조하십시오.\n\n- “공기호흡기가 없다면 절대 구조하러 들어가지 마십시오.” 밀폐공간에서 일하던 내 동료가 쓰러져 있는 것을 발견했을 때, 가만히 있을 사람은 없을 것입니 다.\n\n- 하지만, 공기호흡기 또는 송기마스크를 착용할 수 있는 상황이 아니라면 119에 연락하고 구 조대를 기다리십시오.\n\n- 지난 10년간 질식사망자 165명 중 24명이 구조하러 들어갔다가 함께 사망하였습니다.\n\n### 밀폐공간에서 작업자가 쓰러진 것을 발견 한 경우\n\n- 밀폐공간 내부의 공기상태가 안전한지 확인할 수 없거나 적절한 호흡용보호구가 없다면 밀폐공간 밖에서 119 구조대가 올 때까지 기다리십시오.",
+      "status": "answered",
+      "sources": [
+        {
+          "documentId": "confined_space_safety_guide_2022",
+          "page": 44,
+          "label": "안전작업 가이드 · 44쪽"
+        }
+      ],
+      "resolvedQuestion": "밀폐공간 재해자 구조 절차 내용을 빠뜨리지 말고 자세히 설명해줘.",
+      "validatedNetworks": 0,
+      "modelReadyPhase": "READY",
+      "networks": [
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": true,
+          "ethernet": false,
+          "vpn": false
+        },
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": false,
+          "ethernet": false,
+          "vpn": false
+        }
+      ],
+      "generationCalled": true,
+      "nativeMetrics": {
+        "backend": "NPU · Hexagon",
+        "initializationMs": 1,
+        "nativeFirstTextMs": 483,
+        "generationMs": 6330,
+        "inputTokens": 609,
+        "outputTokens": 188,
+        "contextTokens": 4096,
+        "modelId": "exaone-4.0-1.2b-q4-k-m",
+        "reusedEngine": true,
+        "fallbackReason": "",
+        "outputLimitReached": false
+      },
+      "processPssBeforeKb": 415000,
+      "processPssAfterKb": 429000,
+      "thermalStatus": 2,
+      "category": "explanation",
+      "expectedPageGroups": [
+        [
+          44
+        ]
+      ],
+      "requiredGroups": [
+        [
+          "119"
+        ],
+        [
+          "공기호흡기"
+        ],
+        [
+          "확인할수없",
+          "알수없",
+          "확인되지않"
+        ],
+        [
+          "밖에서"
+        ],
+        [
+          "기다리"
+        ]
+      ],
+      "pagePass": true,
+      "noEvidence": false,
+      "presentForbidden": [],
+      "missingRequiredGroups": [],
+      "contentPass": true,
+      "rubricPass": true,
+      "searchMs": 45,
+      "embeddingWorkMs": 0,
+      "retrievalMs": 45,
+      "firstBodyStateMs": 6389,
+      "answerMs": 6383,
+      "origin": "document-fallback"
+    },
+    {
+      "id": "cs17",
+      "repeat": 1,
+      "question": "적정 공기 산소농도 기준 그리고 산소 유해가스 측정 시기 내용을 빠뜨리지 말고 자세히 설명해줘.",
+      "observedAt": "2026-12-07T05:04:07.187132Z",
+      "appCompletionMs": 8846,
+      "observedFirstBodyMs": 505,
+      "driverElapsedMs": 9875,
+      "bodyUpdates": [
+        {
+          "ms": 505,
+          "characters": 497,
+          "pending": true
+        },
+        {
+          "ms": 1815,
+          "characters": 585,
+          "pending": true
+        },
+        {
+          "ms": 2415,
+          "characters": 604,
+          "pending": true
+        },
+        {
+          "ms": 3471,
+          "characters": 585,
+          "pending": true
+        },
+        {
+          "ms": 4998,
+          "characters": 607,
+          "pending": true
+        },
+        {
+          "ms": 5413,
+          "characters": 629,
+          "pending": true
+        },
+        {
+          "ms": 5711,
+          "characters": 653,
+          "pending": true
+        },
+        {
+          "ms": 6296,
+          "characters": 675,
+          "pending": true
+        },
+        {
+          "ms": 7003,
+          "characters": 721,
+          "pending": true
+        },
+        {
+          "ms": 7468,
+          "characters": 738,
+          "pending": true
+        },
+        {
+          "ms": 8091,
+          "characters": 721,
+          "pending": true
+        }
+      ],
+      "answer": "**적정 공기 산소농도 기준**\n\n- 산소·유해가스 농도 측정1 “공기 상태가 안전한지 산소·유해가스 농도를 측정 하십시오.” 밀폐공간 작업을 하는 경우, 반드시 적정공기 상태인지 확인해야 합니다.\n\n- 질식사고 대부분이 산소·유해가스 농도를 측정하지 않고 들어갔다가 발생했습니다.\n\n### 적정 공기\n\n1. 산소농도의 범위가 **18% 이상** **23.5% 미만**\n\n2. 탄산가스(이산화탄소)의 농도가 **1.5% 미만**\n\n3. 일산화탄소 농도가 **30 ppm 미만**\n\n4. 황화수소의 농도가 **10 ppm 미만**\n\n- 이 외의 유해물질의 경우 노출기준 이내인지를 확인합니다.\n\n- 가연성(가스, 증기, 미스트)물질이 있는 경우에는 폭발하한치(Lower flammable, LFL)의 **10%** 이내 인지를 확인합니다.\n\n### (측정 시기)\n\n1. 작업을 시작하기 전,\n\n2. 작업을 일시 중단하였다가 다시 시작하기 전,\n\n3. 작업 중에 수시로 측정을 하여야 합니다.\n\n> **일반 지식 안내**: 제공 문서로 확인한 사실과 구분되는 AI의 일반 설명입니다.\n\n밀폐공간에서 산소 및 유해가스 측정은 작업 전 필수 절차입니다.\n\n2. **작업 중 지속 측정(③)**\n   - 작업 중 수시로 재측정 필요. 특히 온도 변화나 환기 유입 가능성 고려.\n\n3. 작업 일시 중단 시 재측정(②)\n   - 작업 중단 후에도 즉시 측정하여 추가 위험 요소(예: 가스 누출) 발견.",
+      "status": "partial",
+      "sources": [
+        {
+          "documentId": "confined_space_safety_guide_2022",
+          "page": 24,
+          "label": "안전작업 가이드 · 24쪽"
+        }
+      ],
+      "resolvedQuestion": "적정 공기 산소농도 기준 그리고 산소 유해가스 측정 시기 내용을 빠뜨리지 말고 자세히 설명해줘.",
+      "validatedNetworks": 0,
+      "modelReadyPhase": "READY",
+      "networks": [
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": true,
+          "ethernet": false,
+          "vpn": false
+        },
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": false,
+          "ethernet": false,
+          "vpn": false
+        }
+      ],
+      "generationCalled": true,
+      "nativeMetrics": {
+        "backend": "NPU · Hexagon",
+        "initializationMs": 2,
+        "nativeFirstTextMs": 796,
+        "generationMs": 8307,
+        "inputTokens": 923,
+        "outputTokens": 228,
+        "contextTokens": 4096,
+        "modelId": "exaone-4.0-1.2b-q4-k-m",
+        "reusedEngine": true,
+        "fallbackReason": "",
+        "outputLimitReached": false
+      },
+      "processPssBeforeKb": 357172,
+      "processPssAfterKb": 397788,
+      "thermalStatus": 2,
+      "category": "explanation",
+      "expectedPageGroups": [
+        [
+          24
+        ],
+        [
+          25
+        ]
+      ],
+      "requiredGroups": [
+        [
+          "18% 이상"
+        ],
+        [
+          "23.5% 미만"
+        ],
+        [
+          "1.5% 미만"
+        ],
+        [
+          "30 ppm 미만"
+        ],
+        [
+          "10 ppm 미만"
+        ],
+        [
+          "작업허가를 받기 전"
+        ],
+        [
+          "점심시간"
+        ],
+        [
+          "수시"
+        ]
+      ],
+      "pagePass": false,
+      "noEvidence": false,
+      "presentForbidden": [],
+      "missingRequiredGroups": [
+        [
+          "작업허가를 받기 전"
+        ],
+        [
+          "점심시간"
+        ]
+      ],
+      "contentPass": false,
+      "rubricPass": false,
+      "searchMs": 489,
+      "embeddingWorkMs": 417,
+      "retrievalMs": 72,
+      "firstBodyStateMs": 499,
+      "answerMs": 8828,
+      "origin": "general-or-mixed"
+    },
+    {
+      "id": "cs17",
+      "repeat": 2,
+      "question": "적정 공기 산소농도 기준 그리고 산소 유해가스 측정 시기 내용을 빠뜨리지 말고 자세히 설명해줘.",
+      "observedAt": "2026-12-07T05:04:16.421575Z",
+      "appCompletionMs": 8448,
+      "observedFirstBodyMs": 90,
+      "driverElapsedMs": 9107,
+      "bodyUpdates": [
+        {
+          "ms": 90,
+          "characters": 497,
+          "pending": true
+        },
+        {
+          "ms": 1383,
+          "characters": 585,
+          "pending": true
+        },
+        {
+          "ms": 1987,
+          "characters": 604,
+          "pending": true
+        },
+        {
+          "ms": 3059,
+          "characters": 585,
+          "pending": true
+        },
+        {
+          "ms": 4593,
+          "characters": 607,
+          "pending": true
+        },
+        {
+          "ms": 4994,
+          "characters": 629,
+          "pending": true
+        },
+        {
+          "ms": 5284,
+          "characters": 653,
+          "pending": true
+        },
+        {
+          "ms": 5884,
+          "characters": 675,
+          "pending": true
+        },
+        {
+          "ms": 6597,
+          "characters": 721,
+          "pending": true
+        },
+        {
+          "ms": 7050,
+          "characters": 738,
+          "pending": true
+        },
+        {
+          "ms": 7680,
+          "characters": 721,
+          "pending": true
+        }
+      ],
+      "answer": "**적정 공기 산소농도 기준**\n\n- 산소·유해가스 농도 측정1 “공기 상태가 안전한지 산소·유해가스 농도를 측정 하십시오.” 밀폐공간 작업을 하는 경우, 반드시 적정공기 상태인지 확인해야 합니다.\n\n- 질식사고 대부분이 산소·유해가스 농도를 측정하지 않고 들어갔다가 발생했습니다.\n\n### 적정 공기\n\n1. 산소농도의 범위가 **18% 이상** **23.5% 미만**\n\n2. 탄산가스(이산화탄소)의 농도가 **1.5% 미만**\n\n3. 일산화탄소 농도가 **30 ppm 미만**\n\n4. 황화수소의 농도가 **10 ppm 미만**\n\n- 이 외의 유해물질의 경우 노출기준 이내인지를 확인합니다.\n\n- 가연성(가스, 증기, 미스트)물질이 있는 경우에는 폭발하한치(Lower flammable, LFL)의 **10%** 이내 인지를 확인합니다.\n\n### (측정 시기)\n\n1. 작업을 시작하기 전,\n\n2. 작업을 일시 중단하였다가 다시 시작하기 전,\n\n3. 작업 중에 수시로 측정을 하여야 합니다.\n\n> **일반 지식 안내**: 제공 문서로 확인한 사실과 구분되는 AI의 일반 설명입니다.\n\n밀폐공간에서 산소 및 유해가스 측정은 작업 전 필수 절차입니다.\n\n2. **작업 중 지속 측정(③)**\n   - 작업 중 수시로 재측정 필요. 특히 온도 변화나 환기 유입 가능성 고려.\n\n3. 작업 일시 중단 시 재측정(②)\n   - 작업 중단 후에도 즉시 측정하여 추가 위험 요소(예: 가스 누출) 발견.",
+      "status": "partial",
+      "sources": [
+        {
+          "documentId": "confined_space_safety_guide_2022",
+          "page": 24,
+          "label": "안전작업 가이드 · 24쪽"
+        }
+      ],
+      "resolvedQuestion": "적정 공기 산소농도 기준 그리고 산소 유해가스 측정 시기 내용을 빠뜨리지 말고 자세히 설명해줘.",
+      "validatedNetworks": 0,
+      "modelReadyPhase": "READY",
+      "networks": [
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": true,
+          "ethernet": false,
+          "vpn": false
+        },
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": false,
+          "ethernet": false,
+          "vpn": false
+        }
+      ],
+      "generationCalled": true,
+      "nativeMetrics": {
+        "backend": "NPU · Hexagon",
+        "initializationMs": 1,
+        "nativeFirstTextMs": 795,
+        "generationMs": 8339,
+        "inputTokens": 923,
+        "outputTokens": 228,
+        "contextTokens": 4096,
+        "modelId": "exaone-4.0-1.2b-q4-k-m",
+        "reusedEngine": true,
+        "fallbackReason": "",
+        "outputLimitReached": false
+      },
+      "processPssBeforeKb": 399900,
+      "processPssAfterKb": 364699,
+      "thermalStatus": 2,
+      "category": "explanation",
+      "expectedPageGroups": [
+        [
+          24
+        ],
+        [
+          25
+        ]
+      ],
+      "requiredGroups": [
+        [
+          "18% 이상"
+        ],
+        [
+          "23.5% 미만"
+        ],
+        [
+          "1.5% 미만"
+        ],
+        [
+          "30 ppm 미만"
+        ],
+        [
+          "10 ppm 미만"
+        ],
+        [
+          "작업허가를 받기 전"
+        ],
+        [
+          "점심시간"
+        ],
+        [
+          "수시"
+        ]
+      ],
+      "pagePass": false,
+      "noEvidence": false,
+      "presentForbidden": [],
+      "missingRequiredGroups": [
+        [
+          "작업허가를 받기 전"
+        ],
+        [
+          "점심시간"
+        ]
+      ],
+      "contentPass": false,
+      "rubricPass": false,
+      "searchMs": 75,
+      "embeddingWorkMs": 0,
+      "retrievalMs": 75,
+      "firstBodyStateMs": 86,
+      "answerMs": 8433,
+      "origin": "general-or-mixed"
+    },
+    {
+      "id": "cs18",
+      "repeat": 1,
+      "question": "산소 유해가스 측정 사전준비 그리고 산소 유해가스 측정시 주의사항 내용을 빠뜨리지 말고 자세히 설명해줘.",
+      "observedAt": "2026-12-07T05:04:25.572280Z",
+      "appCompletionMs": 8319,
+      "observedFirstBodyMs": 526,
+      "driverElapsedMs": 9018,
+      "bodyUpdates": [
+        {
+          "ms": 526,
+          "characters": 973,
+          "pending": true
+        },
+        {
+          "ms": 2291,
+          "characters": 1062,
+          "pending": true
+        },
+        {
+          "ms": 3378,
+          "characters": 1130,
+          "pending": true
+        },
+        {
+          "ms": 4754,
+          "characters": 1062,
+          "pending": true
+        }
+      ],
+      "answer": "**산소 유해가스 측정 사전준비**\n\n- 산소·유해가스 농도 측정방법\n\n### 사전준비\n\n- 가스농도 측정기에 이상이 없는지 확인하십시오.\n\n- 예를 들어, 깨끗한 야외 공기에서 산소농도를 측정했을 때 산소농도가 **20.9%**를 초과하거나 미만으로 나타나 면 교정 또는 센서교체가 필요한 상황입니다.\n\n- 그 밖의 다른 유해가스도 표준가스를 이용하여 측정기의 이상 유 무를 확인하거나 정기적인 검교정을 통해 정상상태를 유지해야 합니다.\n\n### 측정방법\n\n- 면적 및 깊이를 고려하여 밀폐공간 내부를 골고루 측정하십시오.\n\n- (작업장소에 대해 수직 및 수평방 향으로 각각 **3개소 이상** 측정)\n\n- 좁은 원형 맨홀인 경우 원칙적으로 3가지 깊이 로 각 **3개소** 측정\n\n- 넓은 원형 공간인 경우 전 맨홀의 밑을 3가지 깊이로 측정\n\n- 좁은 원형 맨홀인 경우 우선 맨홀의 바로 밑 ①~③을 측정하고 X 는 공기호흡기 등을 장착하고 측정\n\n- 구형 공간인 경우 정사의 맨홀 바로 밑 X 는 공기호흡기 등을 장착하고 측정 3점과 적도상의 샘플링 구명을 측정\n\n- 탱크 등 깊은 장소의 농도를 측정할 때에는 고무호스나 PV C로 된 채기관을 연결하여 측정하십시오.\n\n- (채기관은 1m 마다 작은 눈금으로, 5m 마다 큰 눈금으로 표시)\n\n### 측정시 주의사항\n\n- 측정시 밀폐공간 내부를 살펴보기 위해 측정자의 머리(호흡기)가 밀폐공간 개구면 안쪽으로 들어가 지 않도록 하십시오.\n\n- 밀폐공간에 유독가스가 차 있다면 개구면 근처에 가기만 해도 위험할 수 있습니다.\n\n- 밀폐공간 내부에서 측정을 해야 하는 경우, 공기호흡기 또는 송기마스크를 착용하고 측정을 하십시오.\n\n- 어두운 밀폐공간 내부에서 측정을 위해 전등을 사용하는 경우, 가연성가스가 차 있을 수 있으므로 방폭구조의 전등을 사용하십시오.\n\n- 산소 및 유해가스 농도측정을 위해 밀폐공간에 들어가는 경우, 긴급상황을 대비해 밀폐공간 외부에 감시인을 배치하십시오.\n\n> **일반 지식 안내**: 제공 문서로 확인한 사실과 구분되는 AI의 일반 설명입니다.\n\n산소 및 유해가스 농도 측정 시 주요 주의사항은 다음과 같습니다:",
+      "status": "partial",
+      "sources": [
+        {
+          "documentId": "confined_space_safety_guide_2022",
+          "page": 27,
+          "label": "안전작업 가이드 · 27쪽"
+        }
+      ],
+      "resolvedQuestion": "산소 유해가스 측정 사전준비 그리고 산소 유해가스 측정시 주의사항 내용을 빠뜨리지 말고 자세히 설명해줘.",
+      "validatedNetworks": 0,
+      "modelReadyPhase": "READY",
+      "networks": [
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": true,
+          "ethernet": false,
+          "vpn": false
+        },
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": false,
+          "ethernet": false,
+          "vpn": false
+        }
+      ],
+      "generationCalled": true,
+      "nativeMetrics": {
+        "backend": "NPU · Hexagon",
+        "initializationMs": 2,
+        "nativeFirstTextMs": 1115,
+        "generationMs": 7765,
+        "inputTokens": 1281,
+        "outputTokens": 186,
+        "contextTokens": 4096,
+        "modelId": "exaone-4.0-1.2b-q4-k-m",
+        "reusedEngine": true,
+        "fallbackReason": "",
+        "outputLimitReached": false
+      },
+      "processPssBeforeKb": 366943,
+      "processPssAfterKb": 394279,
+      "thermalStatus": 2,
+      "category": "explanation",
+      "expectedPageGroups": [
+        [
+          27
+        ],
+        [
+          27
+        ]
+      ],
+      "requiredGroups": [
+        [
+          "20.9%"
+        ],
+        [
+          "교정"
+        ],
+        [
+          "표준가스"
+        ],
+        [
+          "개구면"
+        ],
+        [
+          "공기호흡기"
+        ],
+        [
+          "방폭"
+        ],
+        [
+          "감시인"
+        ]
+      ],
+      "pagePass": true,
+      "noEvidence": false,
+      "presentForbidden": [],
+      "missingRequiredGroups": [],
+      "contentPass": true,
+      "rubricPass": true,
+      "searchMs": 504,
+      "embeddingWorkMs": 424,
+      "retrievalMs": 80,
+      "firstBodyStateMs": 517,
+      "answerMs": 8302,
+      "origin": "general-or-mixed"
+    },
+    {
+      "id": "cs18",
+      "repeat": 2,
+      "question": "산소 유해가스 측정 사전준비 그리고 산소 유해가스 측정시 주의사항 내용을 빠뜨리지 말고 자세히 설명해줘.",
+      "observedAt": "2026-12-07T05:04:34.238378Z",
+      "appCompletionMs": 7870,
+      "observedFirstBodyMs": 141,
+      "driverElapsedMs": 8504,
+      "bodyUpdates": [
+        {
+          "ms": 141,
+          "characters": 973,
+          "pending": true
+        },
+        {
+          "ms": 1857,
+          "characters": 1062,
+          "pending": true
+        },
+        {
+          "ms": 2930,
+          "characters": 1130,
+          "pending": true
+        },
+        {
+          "ms": 4321,
+          "characters": 1062,
+          "pending": true
+        }
+      ],
+      "answer": "**산소 유해가스 측정 사전준비**\n\n- 산소·유해가스 농도 측정방법\n\n### 사전준비\n\n- 가스농도 측정기에 이상이 없는지 확인하십시오.\n\n- 예를 들어, 깨끗한 야외 공기에서 산소농도를 측정했을 때 산소농도가 **20.9%**를 초과하거나 미만으로 나타나 면 교정 또는 센서교체가 필요한 상황입니다.\n\n- 그 밖의 다른 유해가스도 표준가스를 이용하여 측정기의 이상 유 무를 확인하거나 정기적인 검교정을 통해 정상상태를 유지해야 합니다.\n\n### 측정방법\n\n- 면적 및 깊이를 고려하여 밀폐공간 내부를 골고루 측정하십시오.\n\n- (작업장소에 대해 수직 및 수평방 향으로 각각 **3개소 이상** 측정)\n\n- 좁은 원형 맨홀인 경우 원칙적으로 3가지 깊이 로 각 **3개소** 측정\n\n- 넓은 원형 공간인 경우 전 맨홀의 밑을 3가지 깊이로 측정\n\n- 좁은 원형 맨홀인 경우 우선 맨홀의 바로 밑 ①~③을 측정하고 X 는 공기호흡기 등을 장착하고 측정\n\n- 구형 공간인 경우 정사의 맨홀 바로 밑 X 는 공기호흡기 등을 장착하고 측정 3점과 적도상의 샘플링 구명을 측정\n\n- 탱크 등 깊은 장소의 농도를 측정할 때에는 고무호스나 PV C로 된 채기관을 연결하여 측정하십시오.\n\n- (채기관은 1m 마다 작은 눈금으로, 5m 마다 큰 눈금으로 표시)\n\n### 측정시 주의사항\n\n- 측정시 밀폐공간 내부를 살펴보기 위해 측정자의 머리(호흡기)가 밀폐공간 개구면 안쪽으로 들어가 지 않도록 하십시오.\n\n- 밀폐공간에 유독가스가 차 있다면 개구면 근처에 가기만 해도 위험할 수 있습니다.\n\n- 밀폐공간 내부에서 측정을 해야 하는 경우, 공기호흡기 또는 송기마스크를 착용하고 측정을 하십시오.\n\n- 어두운 밀폐공간 내부에서 측정을 위해 전등을 사용하는 경우, 가연성가스가 차 있을 수 있으므로 방폭구조의 전등을 사용하십시오.\n\n- 산소 및 유해가스 농도측정을 위해 밀폐공간에 들어가는 경우, 긴급상황을 대비해 밀폐공간 외부에 감시인을 배치하십시오.\n\n> **일반 지식 안내**: 제공 문서로 확인한 사실과 구분되는 AI의 일반 설명입니다.\n\n산소 및 유해가스 농도 측정 시 주요 주의사항은 다음과 같습니다:",
+      "status": "partial",
+      "sources": [
+        {
+          "documentId": "confined_space_safety_guide_2022",
+          "page": 27,
+          "label": "안전작업 가이드 · 27쪽"
+        }
+      ],
+      "resolvedQuestion": "산소 유해가스 측정 사전준비 그리고 산소 유해가스 측정시 주의사항 내용을 빠뜨리지 말고 자세히 설명해줘.",
+      "validatedNetworks": 0,
+      "modelReadyPhase": "READY",
+      "networks": [
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": true,
+          "ethernet": false,
+          "vpn": false
+        },
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": false,
+          "ethernet": false,
+          "vpn": false
+        }
+      ],
+      "generationCalled": true,
+      "nativeMetrics": {
+        "backend": "NPU · Hexagon",
+        "initializationMs": 1,
+        "nativeFirstTextMs": 1103,
+        "generationMs": 7753,
+        "inputTokens": 1281,
+        "outputTokens": 186,
+        "contextTokens": 4096,
+        "modelId": "exaone-4.0-1.2b-q4-k-m",
+        "reusedEngine": true,
+        "fallbackReason": "",
+        "outputLimitReached": false
+      },
+      "processPssBeforeKb": 396715,
+      "processPssAfterKb": 423687,
+      "thermalStatus": 2,
+      "category": "explanation",
+      "expectedPageGroups": [
+        [
+          27
+        ],
+        [
+          27
+        ]
+      ],
+      "requiredGroups": [
+        [
+          "20.9%"
+        ],
+        [
+          "교정"
+        ],
+        [
+          "표준가스"
+        ],
+        [
+          "개구면"
+        ],
+        [
+          "공기호흡기"
+        ],
+        [
+          "방폭"
+        ],
+        [
+          "감시인"
+        ]
+      ],
+      "pagePass": true,
+      "noEvidence": false,
+      "presentForbidden": [],
+      "missingRequiredGroups": [],
+      "contentPass": true,
+      "rubricPass": true,
+      "searchMs": 84,
+      "embeddingWorkMs": 0,
+      "retrievalMs": 84,
+      "firstBodyStateMs": 96,
+      "answerMs": 7853,
+      "origin": "general-or-mixed"
+    },
+    {
+      "id": "cs19",
+      "repeat": 1,
+      "question": "그럼 언제 측정해야 해?",
+      "observedAt": "2026-12-07T05:04:54.144309Z",
+      "appCompletionMs": 7202,
+      "observedFirstBodyMs": 7205,
+      "driverElapsedMs": 8193,
+      "bodyUpdates": [
+        {
+          "ms": 7205,
+          "characters": 411,
+          "pending": false
+        }
+      ],
+      "answer": "산소 및 유해가스 측정 시기에 대한 결론은 다음과 같습니다:\n\n### 산소 유해가스 측정 시기\n1. 밀폐공간 작업허가를 받기 전  \n2. 밀폐공간에 작업을 위해 들어가기 전  \n3. 일정시간 작업장소를 떠났다가 다시 작업을 시작하기 전(예: 점심시간)  \n4. 장시간 작업이나 불활성가스/유해가스 누출·유입·발생 가능성이 있을 때 수시 또는 일정 간격(예: 2시간)마다 측정  \n5. 근로자의 신체 이상(환기장치 포함) 발견 시  \n\n### 측정 방법\n- 반드시 인증된 측정 장비를 사용해야 합니다.  \n- 측정 장비 조작 및 결과 해석 능력이 있는 담당자가 수행해야 합니다.  \n\n### 측정 시 주의사항\n- 정확한 데이터 확보를 위해 측정 장비의 정상 작동 상태 확인 필요  \n- 측정 결과 해석 시 전문 지식 기반으로 판단해야 함",
+      "status": "answered",
+      "sources": [
+        {
+          "documentId": "confined_space_safety_guide_2022",
+          "page": 25,
+          "label": "안전작업 가이드 · 25쪽"
+        }
+      ],
+      "resolvedQuestion": "산소 유해가스 측정 시기",
+      "validatedNetworks": 0,
+      "modelReadyPhase": "READY",
+      "networks": [
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": true,
+          "ethernet": false,
+          "vpn": false
+        },
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": false,
+          "ethernet": false,
+          "vpn": false
+        }
+      ],
+      "generationCalled": true,
+      "nativeMetrics": {
+        "backend": "NPU · Hexagon",
+        "initializationMs": 5,
+        "nativeFirstTextMs": 497,
+        "generationMs": 6660,
+        "inputTokens": 607,
+        "outputTokens": 197,
+        "contextTokens": 4096,
+        "modelId": "exaone-4.0-1.2b-q4-k-m",
+        "reusedEngine": true,
+        "fallbackReason": "",
+        "outputLimitReached": false
+      },
+      "processPssBeforeKb": 375623,
+      "processPssAfterKb": 398246,
+      "thermalStatus": 2,
+      "category": "follow-up",
+      "expectedPageGroups": [
+        [
+          24,
+          25
+        ]
+      ],
+      "requiredGroups": [
+        [
+          "시작하기전",
+          "시작전"
+        ],
+        [
+          "다시"
+        ],
+        [
+          "수시",
+          "일정시간"
+        ]
+      ],
+      "pagePass": true,
+      "noEvidence": false,
+      "presentForbidden": [],
+      "missingRequiredGroups": [],
+      "contentPass": true,
+      "rubricPass": true,
+      "searchMs": 492,
+      "embeddingWorkMs": 419,
+      "retrievalMs": 73,
+      "firstBodyStateMs": 7194,
+      "answerMs": 7188,
+      "origin": "document-generated"
+    },
+    {
+      "id": "cs19",
+      "repeat": 2,
+      "question": "그럼 언제 측정해야 해?",
+      "observedAt": "2026-12-07T05:05:13.635746Z",
+      "appCompletionMs": 6764,
+      "observedFirstBodyMs": 6771,
+      "driverElapsedMs": 7759,
+      "bodyUpdates": [
+        {
+          "ms": 6771,
+          "characters": 411,
+          "pending": false
+        }
+      ],
+      "answer": "산소 및 유해가스 측정 시기에 대한 결론은 다음과 같습니다:\n\n### 산소 유해가스 측정 시기\n1. 밀폐공간 작업허가를 받기 전  \n2. 밀폐공간에 작업을 위해 들어가기 전  \n3. 일정시간 작업장소를 떠났다가 다시 작업을 시작하기 전(예: 점심시간)  \n4. 장시간 작업이나 불활성가스/유해가스 누출·유입·발생 가능성이 있을 때 수시 또는 일정 간격(예: 2시간)마다 측정  \n5. 근로자의 신체 이상(환기장치 포함) 발견 시  \n\n### 측정 방법\n- 반드시 인증된 측정 장비를 사용해야 합니다.  \n- 측정 장비 조작 및 결과 해석 능력이 있는 담당자가 수행해야 합니다.  \n\n### 측정 시 주의사항\n- 정확한 데이터 확보를 위해 측정 장비의 정상 작동 상태 확인 필요  \n- 측정 결과 해석 시 전문 지식 기반으로 판단해야 함",
+      "status": "answered",
+      "sources": [
+        {
+          "documentId": "confined_space_safety_guide_2022",
+          "page": 25,
+          "label": "안전작업 가이드 · 25쪽"
+        }
+      ],
+      "resolvedQuestion": "산소 유해가스 측정 시기",
+      "validatedNetworks": 0,
+      "modelReadyPhase": "READY",
+      "networks": [
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": true,
+          "ethernet": false,
+          "vpn": false
+        },
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": false,
+          "ethernet": false,
+          "vpn": false
+        }
+      ],
+      "generationCalled": true,
+      "nativeMetrics": {
+        "backend": "NPU · Hexagon",
+        "initializationMs": 2,
+        "nativeFirstTextMs": 484,
+        "generationMs": 6660,
+        "inputTokens": 607,
+        "outputTokens": 197,
+        "contextTokens": 4096,
+        "modelId": "exaone-4.0-1.2b-q4-k-m",
+        "reusedEngine": true,
+        "fallbackReason": "",
+        "outputLimitReached": false
+      },
+      "processPssBeforeKb": 419006,
+      "processPssAfterKb": 443954,
+      "thermalStatus": 2,
+      "category": "follow-up",
+      "expectedPageGroups": [
+        [
+          24,
+          25
+        ]
+      ],
+      "requiredGroups": [
+        [
+          "시작하기전",
+          "시작전"
+        ],
+        [
+          "다시"
+        ],
+        [
+          "수시",
+          "일정시간"
+        ]
+      ],
+      "pagePass": true,
+      "noEvidence": false,
+      "presentForbidden": [],
+      "missingRequiredGroups": [],
+      "contentPass": true,
+      "rubricPass": true,
+      "searchMs": 71,
+      "embeddingWorkMs": 1,
+      "retrievalMs": 70,
+      "firstBodyStateMs": 6756,
+      "answerMs": 6750,
+      "origin": "document-generated"
+    },
+    {
+      "id": "cs20",
+      "repeat": 1,
+      "question": "자율점검표에 있는 밀폐공간 작업 전 확인사항을 알려줘.",
+      "observedAt": "2026-12-07T05:05:23.420271Z",
+      "appCompletionMs": 8599,
+      "observedFirstBodyMs": 8568,
+      "driverElapsedMs": 9570,
+      "bodyUpdates": [
+        {
+          "ms": 8568,
+          "characters": 722,
+          "pending": true
+        }
+      ],
+      "answer": "### 밀폐공간 작업 전 확인·조치사항\n\n1. 작업 일시, 기간, 장소 및 내용 등 작업 정보 * 작업위치, 작업기간, 작업내용 * 화기작업(용접, 용단 등)이 병행되는 경우 별도의 작업승인(화기작업허가 등) 여부 확인\n\n2. 관리감독자, 근로자, 감시인 등 작업자 정보 * 근로자 안전보건교육(특별안전보건교육 등) 및 안전한 작업방법 주지여부 확인\n\n3. 산소 및 유해가스 농도의 측정결과 및 후속조치 사항 * 산소·유해가스 등의 농도, 측정시간, 측정자(서명 포함) * 최초 공기상태가 부적절할 경우 환기 실시 후 공기상태를 재측정하고 그 결과를 추가 기재 * 작업 중 적정공기 상태 유지를 위한 환기계획 기재(기계환기, 자연환기 등)\n\n4. 작업 중 불활성가스 또는 유해가스의 누출·유입·발생 가능성 검토 및 후속조치 사항 * 밀폐공간과 연결된 펌프나 배관의 잠금상태 여부(펌프나 배관의 조작을 담당하는 담당자(부서)에 사전통지 및 밀폐공간 작업 종료시까지 조작금지 요청)\n\n5. 작업 시 착용하여야 할 보호구의 종류 * 안전대, 구명줄, 공기호흡기 또는 송기마스크\n\n6. 비상연락체계 * 작업근로자와 외부 감시인, 관리자 사이에 긴급 연락할 수 있는 체계 * 밀폐공간 작업시 외부와 상시 소통할 수 있는 통신수단을 포함\n\n- 이 때, 작업허가 유효기간은 당일 작업으로 한정 하십시오.\n\n- 밀폐공간 내에서 정상적으로 작업을 마쳤다 하더라도 그 다음날에는 전혀 다른 조건이 될 수 있음",
+      "status": "answered",
+      "sources": [
+        {
+          "documentId": "confined_space_safety_guide_2022",
+          "page": 21,
+          "label": "안전작업 가이드 · 21쪽"
+        }
+      ],
+      "resolvedQuestion": "자율점검표에 있는 밀폐공간 작업 전 확인사항을 알려줘.",
+      "validatedNetworks": 0,
+      "modelReadyPhase": "READY",
+      "networks": [
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": true,
+          "ethernet": false,
+          "vpn": false
+        },
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": false,
+          "ethernet": false,
+          "vpn": false
+        }
+      ],
+      "generationCalled": true,
+      "nativeMetrics": {
+        "backend": "NPU · Hexagon",
+        "initializationMs": 1,
+        "nativeFirstTextMs": 580,
+        "generationMs": 8062,
+        "inputTokens": 711,
+        "outputTokens": 232,
+        "contextTokens": 4096,
+        "modelId": "exaone-4.0-1.2b-q4-k-m",
+        "reusedEngine": true,
+        "fallbackReason": "",
+        "outputLimitReached": false
+      },
+      "processPssBeforeKb": 365310,
+      "processPssAfterKb": 384150,
+      "thermalStatus": 2,
+      "category": "checklist",
+      "expectedPageGroups": [
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "requiredGroups": [
+        [
+          "산소"
+        ],
+        [
+          "유해가스"
+        ],
+        [
+          "환기"
+        ]
+      ],
+      "pagePass": false,
+      "noEvidence": false,
+      "presentForbidden": [],
+      "missingRequiredGroups": [],
+      "contentPass": true,
+      "rubricPass": false,
+      "pdfCheck": {
+        "opened": true,
+        "documentId": "confined_space_safety_guide_2022",
+        "page": 21,
+        "driverOpenMs": 409
+      },
+      "searchMs": 476,
+      "embeddingWorkMs": 432,
+      "retrievalMs": 44,
+      "firstBodyStateMs": 8568,
+      "answerMs": 8563,
+      "origin": "document-fallback"
+    },
+    {
+      "id": "cs20",
+      "repeat": 2,
+      "question": "자율점검표에 있는 밀폐공간 작업 전 확인사항을 알려줘.",
+      "observedAt": "2026-12-07T05:05:33.760399Z",
+      "appCompletionMs": 8074,
+      "observedFirstBodyMs": 8082,
+      "driverElapsedMs": 8727,
+      "bodyUpdates": [
+        {
+          "ms": 8082,
+          "characters": 722,
+          "pending": false
+        }
+      ],
+      "answer": "### 밀폐공간 작업 전 확인·조치사항\n\n1. 작업 일시, 기간, 장소 및 내용 등 작업 정보 * 작업위치, 작업기간, 작업내용 * 화기작업(용접, 용단 등)이 병행되는 경우 별도의 작업승인(화기작업허가 등) 여부 확인\n\n2. 관리감독자, 근로자, 감시인 등 작업자 정보 * 근로자 안전보건교육(특별안전보건교육 등) 및 안전한 작업방법 주지여부 확인\n\n3. 산소 및 유해가스 농도의 측정결과 및 후속조치 사항 * 산소·유해가스 등의 농도, 측정시간, 측정자(서명 포함) * 최초 공기상태가 부적절할 경우 환기 실시 후 공기상태를 재측정하고 그 결과를 추가 기재 * 작업 중 적정공기 상태 유지를 위한 환기계획 기재(기계환기, 자연환기 등)\n\n4. 작업 중 불활성가스 또는 유해가스의 누출·유입·발생 가능성 검토 및 후속조치 사항 * 밀폐공간과 연결된 펌프나 배관의 잠금상태 여부(펌프나 배관의 조작을 담당하는 담당자(부서)에 사전통지 및 밀폐공간 작업 종료시까지 조작금지 요청)\n\n5. 작업 시 착용하여야 할 보호구의 종류 * 안전대, 구명줄, 공기호흡기 또는 송기마스크\n\n6. 비상연락체계 * 작업근로자와 외부 감시인, 관리자 사이에 긴급 연락할 수 있는 체계 * 밀폐공간 작업시 외부와 상시 소통할 수 있는 통신수단을 포함\n\n- 이 때, 작업허가 유효기간은 당일 작업으로 한정 하십시오.\n\n- 밀폐공간 내에서 정상적으로 작업을 마쳤다 하더라도 그 다음날에는 전혀 다른 조건이 될 수 있음",
+      "status": "answered",
+      "sources": [
+        {
+          "documentId": "confined_space_safety_guide_2022",
+          "page": 21,
+          "label": "안전작업 가이드 · 21쪽"
+        }
+      ],
+      "resolvedQuestion": "자율점검표에 있는 밀폐공간 작업 전 확인사항을 알려줘.",
+      "validatedNetworks": 0,
+      "modelReadyPhase": "READY",
+      "networks": [
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": true,
+          "ethernet": false,
+          "vpn": false
+        },
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": false,
+          "ethernet": false,
+          "vpn": false
+        }
+      ],
+      "generationCalled": true,
+      "nativeMetrics": {
+        "backend": "NPU · Hexagon",
+        "initializationMs": 1,
+        "nativeFirstTextMs": 581,
+        "generationMs": 8000,
+        "inputTokens": 711,
+        "outputTokens": 232,
+        "contextTokens": 4096,
+        "modelId": "exaone-4.0-1.2b-q4-k-m",
+        "reusedEngine": true,
+        "fallbackReason": "",
+        "outputLimitReached": false
+      },
+      "processPssBeforeKb": 521166,
+      "processPssAfterKb": 533951,
+      "thermalStatus": 2,
+      "category": "checklist",
+      "expectedPageGroups": [
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "requiredGroups": [
+        [
+          "산소"
+        ],
+        [
+          "유해가스"
+        ],
+        [
+          "환기"
+        ]
+      ],
+      "pagePass": false,
+      "noEvidence": false,
+      "presentForbidden": [],
+      "missingRequiredGroups": [],
+      "contentPass": true,
+      "rubricPass": false,
+      "searchMs": 47,
+      "embeddingWorkMs": 0,
+      "retrievalMs": 47,
+      "firstBodyStateMs": 8061,
+      "answerMs": 8056,
+      "origin": "document-fallback"
+    }
+  ],
+  "fixture": "confined-space-performance-20261207.json",
+  "documentIds": [
+    "confined_space_safety_guide_2022",
+    "confined_space_checklist_2026"
+  ],
+  "fixtureSha256": "70e1e3e6013a1142de66b3464ea33d7066a69eae5ad85f7648aabbd961da8466",
+  "corpusSha256": "29dae77fa035bcf1386f4f12c6b6eec6679ad76e60b82143cf93944b62d67e11",
+  "settings": {
+    "contextTokens": 4096,
+    "responseTokens": 2048,
+    "automaticAnswerLength": true
+  },
+  "validatedNetworksAtStart": 0,
+  "networkDefinition": "Validated networks with NET_CAPABILITY_INTERNET; IMS-only networks are excluded.",
+  "networksAtStart": [
+    {
+      "internet": false,
+      "validated": true,
+      "active": false,
+      "wifi": false,
+      "cellular": true,
+      "ethernet": false,
+      "vpn": false
+    },
+    {
+      "internet": false,
+      "validated": true,
+      "active": false,
+      "wifi": false,
+      "cellular": false,
+      "ethernet": false,
+      "vpn": false
+    }
+  ],
+  "completed": 40,
+  "activeCase": "cs20",
+  "activeRepeat": 2,
+  "historyRestored": true,
+  "settingsUnchanged": true,
+  "finishedAt": "2026-12-07T05:05:33.810873Z",
+  "validatedNetworksAtEnd": 0
+}

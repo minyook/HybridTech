@@ -8,13 +8,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import com.minyook.sllm2.gas.ApPhase
+import com.minyook.sllm2.gas.GasRiskLevel
 
 internal enum class ScenarioStep(val title: String, val symbol: WorkspaceSymbol, val destination: AppDestination) {
     REQUEST("작업 지시 요청", WorkspaceSymbol.MIC, AppDestination.CHECKLIST),
     INSPECTION("감독관 점검", WorkspaceSymbol.CHECK, AppDestination.SUPERVISOR),
     APPROVAL("점검 완료 · 투입 승인", WorkspaceSymbol.SHIELD, AppDestination.SUPERVISOR),
     ENTRY("현장 투입 확인", WorkspaceSymbol.CHECK, AppDestination.CHECKLIST),
-    ASSISTANCE("AI 문서 지원 전환", WorkspaceSymbol.CHAT, AppDestination.CHECKLIST),
+    ASSISTANCE("현장 지원 · 음성 안내 시작", WorkspaceSymbol.CHAT, AppDestination.CHECKLIST),
     MONITORING("작업 중 실시간 모니터링", WorkspaceSymbol.WIFI, AppDestination.SENSOR),
     ALARM("위험 감지 · 경보", WorkspaceSymbol.INFO, AppDestination.CHECKLIST),
     EVACUATION("긴급 탈출 · 종료 확인", WorkspaceSymbol.HISTORY, AppDestination.CHECKLIST),
@@ -25,9 +26,9 @@ internal fun HomeWorkScenario(state: FieldGuardUiState, work: WorkScenarioState,
     val order = work.currentOrder
     val meter = state.wifiAp.selected
     val monitoring = order?.fieldActive == true && state.wifiAp.phase == ApPhase.RUNNING &&
-        meter?.test == false && meter.current
+        meter?.current == true
     val alarm = order?.fieldActive == true && state.wifiAp.phase == ApPhase.RUNNING &&
-        meter?.test == false && meter.hasRecentSample && meter.sample?.alarm in setOf("warning", "danger")
+        state.gasMonitoring.current[meter?.deviceId]?.level in setOf(GasRiskLevel.WARNING, GasRiskLevel.DANGER)
     val step = activeWorkStep(order?.status, monitoring, alarm)
     val recorded = order?.events.orEmpty().map { it.first }.toSet()
     fun request(voice: Boolean) {
@@ -36,9 +37,9 @@ internal fun HomeWorkScenario(state: FieldGuardUiState, work: WorkScenarioState,
     }
     WorkspaceCard(Modifier.testTag("homeWorkScenario")) {
         Text("현장 작업", style = MaterialTheme.typography.headlineSmall)
-        WorkspaceBadge(if (work.networked) "두 기기 시연 · 작업자" else "기기 내 시연 · 작업자", blue = true)
+        WorkspaceBadge("한 휴대폰 시연 · 작업자", blue = true)
         work.actionError?.let { WorkspaceNotice(it, warning = true) }
-        if (work.networked) TextButton(onClick = { work.refresh() }, enabled = !work.busy) { Text("작업 상태 새로고침") }
+        TextButton(onClick = { work.refresh() }, enabled = !work.busy) { Text("작업 상태 새로고침") }
         if (order != null) {
             Text(order.task, style = MaterialTheme.typography.titleMedium)
             Text("${order.site} · ${order.location}", color = WorkspaceDesign.Muted)
@@ -53,17 +54,18 @@ internal fun HomeWorkScenario(state: FieldGuardUiState, work: WorkScenarioState,
             )
             TextButton(onClick = { request(false) }, modifier = Modifier.testTag("homeManualWorkRequest")) { Text("직접 입력") }
         }
-        if (alarm) WorkspaceNotice("선택한 감지기에서 ${if (meter.sample?.alarm == "danger") "위험" else "주의"} 경보를 받았어요.", warning = true)
+        if (alarm) WorkspaceNotice("${if (meter?.test == true) "시연 데이터 · " else ""}선택한 감지기의 농도·장비 경보를 확인해 주세요.", warning = true)
     }
     WorkspaceListGroup("작업 기능") {
         ScenarioStep.entries.forEachIndexed { index, item ->
-            if (item.destination == AppDestination.SUPERVISOR) return@forEachIndexed
             val number = index + 1
             if (index > 0) WorkspaceRowDivider()
             val detail = when {
                 number == 6 && monitoring -> "선택한 감지기 측정값 수신 중"
                 number == 7 && alarm -> "선택한 감지기 경보 수신"
                 number == 7 && "report-danger" in recorded -> "위험 신고 기록됨"
+                number == 7 && "sensor-event" in recorded -> "센싱 판단 기록됨"
+                number == 6 && "sensor-event" in recorded -> "측정 상태 기록됨"
                 number == 8 && order?.status == WorkStatus.CLOSED -> "감독관 종료 기록됨"
                 number == step -> "현재 단계"
                 number == 1 && "request" in recorded -> "요청 기록됨"
@@ -73,12 +75,12 @@ internal fun HomeWorkScenario(state: FieldGuardUiState, work: WorkScenarioState,
                 number == 5 && "start-ai" in recorded -> "문서 지원 시작 기록됨"
                 number == 2 -> "감독관 역할로 점검"
                 number == 6 -> "Wi‑Fi AP 감지기 연결"
-                number == 7 -> "장비 경보 확인 · 위험 상황 신고"
+                number == 7 -> "문서 농도 기준 · 장비 경보 확인"
                 number == 8 -> "탈출 후 집결 위치 기록"
                 else -> null
             }
             WorkspaceActionRow(
-                item.symbol, item.title, detail,
+                item.symbol, "$number. ${item.title}", detail,
                 Modifier.testTag("workScenarioStep$number"),
             ) {
                 if (item == ScenarioStep.REQUEST) request(true) else openStep(item)

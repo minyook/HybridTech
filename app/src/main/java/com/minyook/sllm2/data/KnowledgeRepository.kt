@@ -47,6 +47,8 @@ class KnowledgeRepository {
         return hybrid!!
     }
     fun prepareQuestionIndex(semanticIndex:String) { questionIndex(semanticIndex) }
+    /** Identity changes when the corpus or semantic index changes; cached sensor evidence must follow it. */
+    fun searchRevision(semanticIndex: String): Any = questionIndex(semanticIndex)
     fun resolveQuestion(question: String, semanticIndex: String, vector: FloatArray?): SearchResolution = questionIndex(semanticIndex).resolve(question, vector)
     /** 실제 앱 검색 진입점. retrieve와 달리 의미 재검토·모호성·검색 오류·일반 생성 허용을 함께 결정한다. */
     fun searchQuestion(question:String,semanticIndex:String,encode:(String)->FloatArray):SearchResolution = QuestionSearchCoordinator(questionIndex(semanticIndex),encode).search(question)

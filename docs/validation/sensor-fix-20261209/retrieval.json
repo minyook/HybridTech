@@ -1,0 +1,27 @@
+{
+  "encodeCalls": 3,
+  "missing": [],
+  "queries": [
+    {
+      "question": "밀폐공간 적정공기의 산소 황화수소 일산화탄소 이산화탄소 농도 기준은 무엇인가요?",
+      "method": "reviewed-semantic",
+      "sources": ["confined_space_safety_guide_2022:24"],
+      "status": "answered"
+    },
+    {
+      "question": "밀폐공간 작업허가서 양식의 허가기준 공기농도 중 폭발하한 값(LFL)의 기준을 알려주세요.",
+      "method": "lexical-semantic-agreement",
+      "sources": [
+        "confined_space_safety_guide_2022:24",
+        "confined_space_safety_guide_2022:23"
+      ],
+      "status": "answered"
+    },
+    {
+      "question": "밀폐공간에서 적정공기가 유지되지 않는 경우 근로자 대피 조치는 무엇인가요?",
+      "method": "lexical-semantic-agreement",
+      "sources": ["confined_space_safety_guide_2022:29"],
+      "status": "answered"
+    }
+  ]
+}

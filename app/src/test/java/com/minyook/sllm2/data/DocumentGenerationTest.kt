@@ -6,6 +6,23 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class DocumentGenerationTest {
+    @Test fun anIntroductorySentenceCannotReplaceTheDocumentedProcedure() {
+        val body = "이상 징후를 발견하면 담당 부서에 연락하십시오.\n표시등 상태를 확인할 수 없거나 보호장비가 없다면 외부에서 기다리십시오."
+        val plan = DocumentAnswerPlan(
+            "설비 이상 시 조치 절차", body,
+            listOf(PlannedPassage("e1-0", 1L, body, "설비 이상 시 조치 절차")), emptyList(),
+        )
+        assertNull(DocumentGeneration.accept("설비 이상 시 조치 절차를 엄격히 준수해야 합니다.", plan, false))
+        assertEquals(body, DocumentGeneration.accept(body, plan, false))
+    }
+
+    @Test fun aQualificationListCannotOmitTheMandatoryPracticalCompetence() {
+        val body = "장비 조작과 결과의 올바른 해석을 할 수 있는 사람이 반드시 수행하여야 합니다.\n① 현장 담당자\n② 지정 시험 기관"
+        val source = RetrievedChunk(KnowledgeChunk(id = 1, body = body), 1.0)
+        val plan = DocumentAnswerPlan.create("측정 담당자의 자격을 자세히 설명해줘", listOf(source))
+        assertNull(DocumentGeneration.accept("현장 담당자와 지정 시험 기관입니다.", plan, false))
+    }
+
     @Test fun streamingPublishesCompletedSourceBackedStatementsBeforeTheWholeAnswerIsReady() {
         val first = "전원을 연결한 뒤 표시등을 확인합니다."
         val second = "이상 소음이 계속되면 시험을 중단합니다."
@@ -39,6 +56,9 @@ class DocumentGenerationTest {
         assertNull(preview.next("$first\n${second.replace("2.", "3.")}"))
         assertEquals("$first\n$second", preview.next("$first\n$second"))
         assertNull(preview.next("$first\n$second"))
+        val spacedSource = plan.copy(evidence = plan.evidence.map { it.copy(text = it.text.replace("10분", "10 분")) })
+        assertEquals("$first\n$second", DocumentGeneration.StreamingPreview(spacedSource).next("$first\n$second"))
+        assertNull(DocumentGeneration.StreamingPreview(spacedSource).next("$first\n${second.replace("이상", "이하")}"))
     }
 
     @Test fun anIncompleteAuthoritativeListFallsBackToTheSource() {

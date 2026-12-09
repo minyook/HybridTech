@@ -1,6 +1,10 @@
 # 전체 코드 지도
 
+2026-12-08 후속: 교수님 방향의 직접 입력 시연은 [센싱 상황 시연](SENSOR_TRIAL.md)을 참고합니다. `SensorTrialInput`이 입력·단위·누락을, `SensorRagEvidence`가 실제 검색과 근거 확보를, `SensorAnswerPipeline`이 공통 검색·생성·계측을, `SensorDecision`이 프롬프트·내용 검사를, `SensorTrialPanel`이 입력·결과 UI를 맡습니다. 수동 입력과 실제 센싱 설명, 현재 상황 질문이 같은 RAG·EXAONE 경로를 사용합니다.
+
 기준: 2026-11-10. README의 현재 구조 설명과 함께 읽는 파일별 탐색 목록입니다.
+
+2026-12-08 추가된 센싱 시나리오는 [센싱 시연 구조·실행 안내](SENSOR_SCENARIO_DEMO.md)를 참고합니다. 주요 경로는 `GasMonitoringService → WifiMeterServer.onReading → GasMonitorController → GasRiskPolicy → GasMonitoringHub`입니다. `GasAlarmAnnouncer`가 즉시 알림·음성을, `SensorWorkRelay`가 같은 폰의 `LocalWorkScenario`에 기록을, `SensorExplanation/FieldGuardViewModel`이 EXAONE 설명과 현재 상황 질문을, `SensorNumberGuard`가 생성 수치의 가스·단위·조건 대조를, `GasRiskPanel`이 판정·출처·기록 표시를 맡습니다. 감독관은 서명 권한 ContentProvider로 같은 기록에 접근합니다. Android의 작업 서버 경로는 제거했습니다.
 
 직접 관리하는 소스·스크립트·리소스·설정·테스트 **314개 파일**의 역할을 정리했습니다. 각 링크는 저장소 루트의 실제 파일로 연결됩니다. 정적 데이터(JSON/PDF/모델)의 위치와 형식은 [README의 저장 경계](../README.md#data-storage)를 참고합니다.
 
@@ -146,7 +150,6 @@
 | [app/src/main/res/xml/backup_rules.xml](../app/src/main/res/xml/backup_rules.xml) | 앱 백업에 포함/제외할 파일 경계. 모델·인증 자료의 복원을 데이터 수명과 함께 확인한다. |
 | [app/src/main/res/xml/data_extraction_rules.xml](../app/src/main/res/xml/data_extraction_rules.xml) | Android 데이터 추출/전송의 백업 제외 계약. Manifest의 참조와 함께 유지한다. |
 | [app/src/main/res/xml/gas_widget_info.xml](../app/src/main/res/xml/gas_widget_info.xml) | 시스템에 등록하는 가스 홈 위젯 크기·갱신·레이아웃 메타데이터. |
-| [app/src/main/res/xml/work_network_security.xml](../app/src/main/res/xml/work_network_security.xml) | 작업 서버 WebView의 네트워크 보안/개발 loopback 연결 정책. |
 
 ### Android JVM 검사
 
@@ -208,7 +211,9 @@
 | [app/src/androidTest/java/com/minyook/sllm2/WorkspaceDesignTest.kt](../app/src/androidTest/java/com/minyook/sllm2/WorkspaceDesignTest.kt) | 제품 공통 화면의 배치/반응형·콜백을 검증하는 Android 계측 검사다. |
 | [app/src/androidTest/java/com/minyook/sllm2/data/SourcePdfRepositoryTest.kt](../app/src/androidTest/java/com/minyook/sllm2/data/SourcePdfRepositoryTest.kt) | Android PdfRenderer·판본·쪽 렌더을 검증하는 Android 계측 검사다. |
 
-### 작업 서버
+### 이전 작업 서버 도구
+
+아래 도구는 기존 기록과 개발용으로 남겨 두었으며 현재 Android의 한 휴대폰 시연에서는 사용하지 않습니다.
 
 | 파일 | 역할 |
 | --- | --- |
