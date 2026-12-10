@@ -1,0 +1,12 @@
+{
+  "description": "Synthetic five-stage alarm playback. All devices are test:true. CO changes while other gases remain at baseline; app configuration, not a legal five-grade table.",
+  "stages": [
+    { "afterSeconds": 0, "label": "1 기준 이내", "o2Percent": 20.9, "h2sPpm": 0, "coPpm": 2, "co2Percent": 0.04, "lelPercent": 0 },
+    { "afterSeconds": 10, "label": "2 관심 · 위젯만", "o2Percent": 20.9, "h2sPpm": 0, "coPpm": 15, "co2Percent": 0.04, "lelPercent": 0 },
+    { "afterSeconds": 20, "label": "3 주의 · 알림음 1회", "o2Percent": 20.9, "h2sPpm": 0, "coPpm": 25, "co2Percent": 0.04, "lelPercent": 0 },
+    { "afterSeconds": 30, "label": "4 위험 · 반복 대피 경보", "o2Percent": 20.9, "h2sPpm": 0, "coPpm": 35, "co2Percent": 0.04, "lelPercent": 0 },
+    { "afterSeconds": 45, "label": "5 긴급 · 반복 경보 유지", "o2Percent": 20.9, "h2sPpm": 0, "coPpm": 220, "co2Percent": 0.04, "lelPercent": 0 },
+    { "afterSeconds": 55, "label": "수신 중단 · 이전 위험 경보 유지", "pause": true },
+    { "afterSeconds": 65, "label": "기준값 복귀 · 5초 확인 후 소리 정지", "o2Percent": 20.9, "h2sPpm": 0, "coPpm": 2, "co2Percent": 0.04, "lelPercent": 0 }
+  ]
+}

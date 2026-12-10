@@ -46,7 +46,7 @@ test('real HTTP API delivers a worker sensor event to the authenticated supervis
     assert.equal((await advance(supervisor,'supervisor',{type:'approve'})).status,200);
     assert.equal((await advance(worker,'worker',{type:'enter',acknowledged:true})).status,200);
     assert.equal((await advance(worker,'worker',{type:'start-ai',aiReady:true})).status,200);
-    const danger={type:'sensor-event',eventId:'http-danger',deviceId:'test-01',level:'DANGER',summary:'시연 · 산소 17.5% · 문서 24쪽 기준 이탈'};
+    const danger={type:'sensor-event',eventId:'http-danger',deviceId:'test-01',level:'CRITICAL',summary:'시연 · 산소 17.5% · 문서 24쪽 기준 이탈'};
     assert.equal((await advance(other,'worker',danger)).status,403);
     assert.equal((await advance(worker,'worker',{...danger,level:'SAFE'})).status,400);
     assert.equal((await advance(worker,'worker',danger)).status,200);

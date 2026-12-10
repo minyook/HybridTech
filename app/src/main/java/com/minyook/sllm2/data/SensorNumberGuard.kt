@@ -41,14 +41,22 @@ internal object SensorNumberGuard {
             val rule = row.criterion
             val atLower = rule.lowerInclusive == value
             val atUpper = rule.upperExclusive == value
-            if (row.value != value && !atLower && !atUpper) return false
+            val atDemo = assessment.simulated && value in row.demoBounds
+            if (row.value != value && !atLower && !atUpper && !atDemo) return false
             val operator = comparison.find(text.substring(match.range.last + 1))?.groupValues?.get(1)
             val context = text.substring((subject.range.last + 1).coerceAtMost(match.range.first), match.range.first)
+            if (atDemo && !atLower && !atUpper && row.value != value) {
+                val prefix = text.substring((match.range.first - 60).coerceAtLeast(0), match.range.first).substringAfterLast('\n').substringAfterLast('.')
+                if (!Regex("시연\\s*(?:경보|설정|정책|구간)|앱\\s*(?:경보|설정)").containsMatchIn(prefix) ||
+                    Regex("문서|법정").containsMatchIn(prefix)) return false
+            }
             if (row.value != value && operator == null && !Regex("기준|상한|하한|범위|허용").containsMatchIn(context)) return false
             // Only the actual inclusive/exclusive bounds and their outside conditions are supported.
-            if (operator != null && ((!atLower && !atUpper) || operator !in setOf("이상", "미만"))) return false
+            if (operator != null && ((!atLower && !atUpper && !atDemo) || operator !in setOf("이상", "미만"))) return false
         }
         // Page numbers, durations, unlabelled values and additional quantities stay unsupported.
-        return !Regex("[0-9]").containsMatchIn(text.replace(quantity, "").replace(formula, ""))
+        val stage = assessment.level.stage
+        val withoutStage = if (assessment.simulated && stage != null) text.replace(Regex("(?:시연\\s*)?$stage\\s*단계"), "단계") else text
+        return !Regex("[0-9]").containsMatchIn(withoutStage.replace(quantity, "").replace(formula, ""))
     }
 }

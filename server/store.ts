@@ -53,8 +53,8 @@ function actionValue(value: unknown): WorkAction {
   switch (action.type) {
     case 'sensor-event': {
       const level=text(action.level,10);
-      if(!['WITHIN','UNKNOWN','WARNING','DANGER'].includes(level))throw new ApiError(400,'센싱 위험 단계를 확인해 주세요.');
-      return {type:action.type,eventId:text(action.eventId,64),deviceId:text(action.deviceId,48),level:level as 'WITHIN'|'UNKNOWN'|'WARNING'|'DANGER',summary:text(action.summary,1600)};
+      if(!['WITHIN','ATTENTION','UNKNOWN','WARNING','DANGER','CRITICAL'].includes(level))throw new ApiError(400,'센싱 위험 단계를 확인해 주세요.');
+      return {type:action.type,eventId:text(action.eventId,64),deviceId:text(action.deviceId,48),level:level as 'WITHIN'|'ATTENTION'|'UNKNOWN'|'WARNING'|'DANGER'|'CRITICAL',summary:text(action.summary,1600)};
     }
     case 'save-inspection': return { type: action.type, inspection: inspectionValue(action.inspection) };
     case 'approve': return { type: action.type };

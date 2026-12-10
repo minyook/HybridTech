@@ -28,7 +28,7 @@ class WifiMeterServerTest {
                     sender.send(sender.reading(seq, oxygen).put("h2sPpm",0).put("coPpm",2).put("co2Percent",0.04).put("lelPercent",0))
                 }
                 repeat(3) { assertTrue(sender.next().getBoolean("accepted")) }
-                assertEquals(listOf(GasRiskLevel.WITHIN,GasRiskLevel.DANGER,GasRiskLevel.WITHIN), levels.toList())
+                assertEquals(listOf(GasRiskLevel.WITHIN,GasRiskLevel.CRITICAL,GasRiskLevel.WITHIN), levels.toList())
             }
         }
     }

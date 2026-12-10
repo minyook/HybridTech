@@ -133,9 +133,9 @@ internal fun ScenarioOrder.transition(view: WorkView, action: String, payload: J
             if (events.any { it.first == "sensor-event" && it.second.startsWith(marker) }) return this
             requireStatus(WorkStatus.ENTERED, WorkStatus.SUPPORTING, WorkStatus.ALARM, WorkStatus.EVACUATED, WorkStatus.EXITED, WorkStatus.CLOSED)
             val level = input("level")
-            require(level in setOf("WITHIN", "UNKNOWN", "WARNING", "DANGER"))
+            require(level in setOf("WITHIN", "ATTENTION", "UNKNOWN", "WARNING", "DANGER", "CRITICAL"))
             val summary = input("summary").take(1600)
-            val danger = level == "DANGER" && (fieldActive || status == WorkStatus.ALARM)
+            val danger = level in setOf("DANGER", "CRITICAL") && (fieldActive || status == WorkStatus.ALARM)
             copy(status = if (danger) WorkStatus.ALARM else status,
                 reason = if (danger) summary else reason) to "$marker $summary"
         }

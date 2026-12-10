@@ -79,8 +79,9 @@ class GasMonitoringService : Service() {
 
     override fun onCreate() {
         super.onCreate()
+        stopService(Intent(this, GasAlarmDemoService::class.java))
         announcer = GasAlarmAnnouncer(this)
-        riskMonitor = GasMonitorController(this) { event -> announcer.show(event) }
+        riskMonitor = GasMonitorController(this, announcer::update)
         wifi = applicationContext.getSystemService(WifiManager::class.java)
         manager().createNotificationChannel(NotificationChannel(CHANNEL, "Wi-Fi AP 수신", NotificationManager.IMPORTANCE_LOW))
         manager().createNotificationChannel(NotificationChannel(ALARM_CHANNEL, "감지기 전달 경보", NotificationManager.IMPORTANCE_HIGH))

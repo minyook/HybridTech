@@ -42,4 +42,7 @@ data class FieldGuardActions(
     val onSensorTrialPreset: (String) -> Unit = {},
     val onRunSensorTrial: () -> Unit = {},
     val onCancelSensorTrial: () -> Unit = {},
+    val onStartAlarmDemo: () -> Unit = {},
+    val onStopAlarmDemo: () -> Unit = {},
+    val onAlarmSettings: () -> Unit = {},
 )

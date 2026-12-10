@@ -13,12 +13,14 @@
     <uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" android:maxSdkVersion="32" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" android:maxSdkVersion="32" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
     <permission android:name="${applicationId}.permission.SUPERVISE_WORK" android:protectionLevel="signature" />
     <uses-permission android:name="com.minyook.sllm2.permission.SUPERVISE_WORK" />
 
@@ -50,10 +52,17 @@
             tools:node="merge" />
         <service
             android:name=".gas.GasMonitoringService"
+            android:enabled="${workerEnabled}"
             android:exported="false"
             android:foregroundServiceType="connectedDevice" />
+        <service
+            android:name=".gas.GasAlarmDemoService"
+            android:enabled="${workerEnabled}"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback" />
         <receiver
             android:name=".gas.GasWidgetProvider"
+            android:enabled="${workerEnabled}"
             android:exported="false"
             android:label="HybridTech O₂ 가스 상태">
             <intent-filter>

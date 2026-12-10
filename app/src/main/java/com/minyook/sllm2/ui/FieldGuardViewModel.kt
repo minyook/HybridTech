@@ -34,6 +34,9 @@ import com.minyook.sllm2.data.SensorAnswerPipeline
 import com.minyook.sllm2.data.SensorTrialInput
 import com.minyook.sllm2.gas.GasChannel
 import com.minyook.sllm2.gas.GasRiskPolicy
+import com.minyook.sllm2.gas.GasAlarmHub
+import com.minyook.sllm2.gas.GasAlarmDemoHub
+import com.minyook.sllm2.gas.GasAlarmDemoService
 import com.minyook.sllm2.model.ContextTokenPolicy
 import com.minyook.sllm2.model.DeviceProfile
 import com.minyook.sllm2.model.InferenceSettings
@@ -259,10 +262,18 @@ class FieldGuardViewModel(application: Application) : AndroidViewModel(applicati
                 .collect { (monitor, deviceId) ->
                     updateState { it.copy(gasMonitoring = monitor) }
                     val event = monitor.eventFor(deviceId)
-                    if (event != null && monitor.current.containsKey(deviceId) && event.assessment.sequence != null && _uiState.value.sensorExplanation.eventId != event.id) {
+                    if (event != null && event.assessment.urgent && monitor.current.containsKey(deviceId) && event.assessment.sequence != null && _uiState.value.sensorExplanation.eventId != event.id) {
                         explainSensorEvent(event)
                     }
                 }
+        }
+        viewModelScope.launch {
+            combine(GasAlarmHub.state, GasAlarmDemoHub.state) { alarms, demo -> alarms to demo }.collect { (alarms, demo) ->
+                updateState { it.copy(gasAlarms = alarms, alarmDemo = demo) }
+                val event = demo.event
+                if (demo.running && event?.assessment?.urgent == true && _uiState.value.sensorExplanation.eventId != event.id)
+                    explainSensorEvent(event)
+            }
         }
     }
 
@@ -404,7 +415,8 @@ class FieldGuardViewModel(application: Application) : AndroidViewModel(applicati
             return
         }
         val sensorQuestion = manualSensorInput != null || SensorExplanation.isCurrentSituationQuestion(asked)
-        val sensorSnapshot = _uiState.value.gasMonitoring.current[_uiState.value.wifiAp.selectedDeviceId]
+        val sensorSnapshot = _uiState.value.alarmDemo.current.takeIf { _uiState.value.alarmDemo.running }
+            ?: _uiState.value.gasMonitoring.current[_uiState.value.wifiAp.selectedDeviceId]
         val resolved = request.query
         val chatId = _uiState.value.activeChatId ?: history.create(asked).id
         val pending = ChatMessageUi(
@@ -586,6 +598,7 @@ class FieldGuardViewModel(application: Application) : AndroidViewModel(applicati
         viewModelScope.launch(Dispatchers.IO) { GasMonitoringHub.acknowledge(appContext, eventId) }
     }
     fun explainCurrentGas() {
+        GasAlarmDemoHub.state.value.takeIf { it.running }?.event?.let { explainSensorEvent(it); return }
         val id = WifiApHub.state.value.selectedDeviceId
         GasMonitoringHub.state.value.eventFor(id)?.let(::explainSensorEvent)
     }
@@ -609,6 +622,17 @@ class FieldGuardViewModel(application: Application) : AndroidViewModel(applicati
         }
     }
     fun cancelSensorTrial() { sensorTrialJob?.cancel() }
+    fun startAlarmDemo() {
+        if (WifiApHub.state.value.phase in setOf(ApPhase.STARTING, ApPhase.RUNNING)) {
+            updateState { it.copy(sensorTrial = it.sensorTrial.copy(error = "AP 종료 후 알림 시연을 시작해 주세요. 실제 수신 경보를 우선합니다.")) }
+            return
+        }
+        runCatching { GasAlarmDemoService.send(appContext, _uiState.value.sensorTrial.input) }.onFailure { error ->
+            updateState { it.copy(sensorTrial = it.sensorTrial.copy(error = error.message ?: "알림 시연을 시작하지 못했어요.")) }
+        }
+    }
+    fun stopAlarmDemo() = GasAlarmDemoService.stop(appContext)
+    fun alarmDemoPermissionDenied() = updateState { it.copy(sensorTrial = it.sensorTrial.copy(error = "앱 알림 권한을 허용한 뒤 알림 시연을 시작해 주세요.")) }
     fun runSensorTrial() {
         val trial = _uiState.value.sensorTrial
         if (trial.pending || _uiState.value.isAnswering) return
@@ -626,7 +650,8 @@ class FieldGuardViewModel(application: Application) : AndroidViewModel(applicati
                 sensorExplanationJob?.cancelAndJoin()
                 resourceRelease?.join()
                 idlePreparation?.join()
-                val assessment = trial.input.assess(sensorPolicy, System.currentTimeMillis())
+                val assessment = GasAlarmDemoHub.state.value.current.takeIf { GasAlarmDemoHub.state.value.running }
+                    ?: trial.input.assess(sensorPolicy, System.currentTimeMillis())
                 val result = sensorAnswerPipeline.answer(assessment, trial.question,
                     modelReady = modelPreferences.status().phase == ModelPhase.READY, submittedAtMillis = started) { update ->
                     updateState { state -> state.copy(sensorTrial = state.sensorTrial.copy(status = update.status,
@@ -647,7 +672,8 @@ class FieldGuardViewModel(application: Application) : AndroidViewModel(applicati
         sensorExplanationJob?.cancel()
         val started = SystemClock.elapsedRealtime()
         updateState { it.copy(sensorExplanation = SensorExplanationUi(eventId = event.id, startedAtMillis = started)) }
-        if (!appForeground || _uiState.value.isAnswering || _uiState.value.sensorTrial.pending) {
+        if (!appForeground || _uiState.value.documents.isEmpty() || _uiState.value.modelStatus.phase != ModelPhase.READY ||
+            _uiState.value.isAnswering || _uiState.value.sensorTrial.pending) {
             updateState { it.copy(sensorExplanation = it.sensorExplanation.copy(status = "문서 기준 안내 표시 중 · EXAONE 설명은 모델 준비 후 확인할 수 있어요.")) }
             return
         }
@@ -683,6 +709,16 @@ class FieldGuardViewModel(application: Application) : AndroidViewModel(applicati
         backgroundSince = null
         maintainModelStandby()
         prepareIdleModel()
+        resumeUrgentExplanation()
+    }
+
+    private fun resumeUrgentExplanation() {
+        val state = _uiState.value
+        if (!appForeground || state.documents.isEmpty() || state.modelStatus.phase != ModelPhase.READY ||
+            state.isAnswering || state.sensorTrial.pending || state.sensorExplanation.pending || state.sensorExplanation.result != null) return
+        val event = GasAlarmDemoHub.state.value.takeIf { it.running }?.event
+            ?: GasMonitoringHub.state.value.eventFor(WifiApHub.state.value.selectedDeviceId)
+        if (event?.assessment?.urgent == true) explainSensorEvent(event)
     }
 
     fun onAppBackground() {
@@ -699,7 +735,7 @@ class FieldGuardViewModel(application: Application) : AndroidViewModel(applicati
             SystemClock.elapsedRealtime(), memory.availMem, memory.lowMemory)
     }
 
-    private fun sensingActive() = WifiApHub.state.value.phase in setOf(ApPhase.STARTING, ApPhase.RUNNING)
+    private fun sensingActive() = GasAlarmDemoHub.state.value.running || WifiApHub.state.value.phase in setOf(ApPhase.STARTING, ApPhase.RUNNING)
 
     private fun handleMemoryPressure() {
         viewModelScope.launch {
@@ -721,6 +757,7 @@ class FieldGuardViewModel(application: Application) : AndroidViewModel(applicati
                 else -> it.sensorPreparation.status
             })) }
         if (appForeground) prepareIdleModel()
+        if (ready) resumeUrgentExplanation()
     }
 
     /** Never race a resumed/new preparation against a stale background release. */

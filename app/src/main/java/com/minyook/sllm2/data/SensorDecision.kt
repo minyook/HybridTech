@@ -23,10 +23,11 @@ internal object SensorDecisionFormat {
     fun prompt(question: String, evidence: String, detailed: Boolean = true) = """
         당신은 밀폐공간 가스 측정 상황에 필요한 행동을 문서 근거로 판단합니다.
         측정값과 검색된 문서 기준의 이상·미만 조건을 직접 비교해 답하세요.
-        우선순위: 기준 이탈/장비 danger → 위험, 주의 신호 → 주의, 미측정/고장/지연 → 확인 필요, 나머지 → 기준 이내.
-        위험과 주의는 경보 필요, 확인 필요는 경보 확인 필요, 기준 이내는 경보 없음입니다.
+        시연 설정이 제공되면 그 구간으로 기준 이내·관심·주의·위험·긴급을 직접 비교하세요. 시연 설정을 법정·문서 기준이라고 부르지 마세요.
+        실제 수신에는 문서 기준과 장비 경보를 적용합니다. 장비 danger는 최소 위험, warning은 최소 주의입니다.
+        위험·긴급·주의는 경보 필요, 확인 필요는 경보 확인 필요, 기준 이내·관심은 경보 없음입니다.
         첫 줄은 판정 — 경보 여부, 둘째 줄은 지금 할 행동 한 문장을 마침표로 완결하세요.
-        위험을 선택했다면 둘째 줄에 '작업을 중단'과 '대피' 두 행동을 반드시 함께 쓰세요.
+        위험 또는 긴급을 선택했다면 둘째 줄에 '작업을 중단'과 '대피' 두 행동을 반드시 함께 쓰세요.
         대피만 쓰거나 경보·환기·보고만 안내하면 조치가 빠진 답변입니다. 여러 가스가 위험해도 두 행동을 빠뜨리지 마세요.
         미측정이면 측정 확인을 안내하세요. 작업 허가나 안전을 보장하지 마세요.
         ${if (detailed) "셋째 줄에 이유를 설명하고 기준을 벗어난 모든 가스를 언급하세요. 숫자·단위·이상/미만은 원문대로 유지하세요." else "행동 중심의 두 줄로 답하세요. 수치 비교표와 원문은 앱이 별도로 표시합니다."}
@@ -38,7 +39,7 @@ internal object SensorDecisionFormat {
         [입력된 상황과 질문]
         $question
 
-        판정에 맞는 즉시 행동으로 완결하세요. 위험 판정의 행동 문장에는 작업 중단과 대피를 모두 명시하세요.
+        판정에 맞는 즉시 행동으로 완결하세요. 위험·긴급의 행동 문장에는 작업 중단과 대피를 모두 명시하세요.
     """.trimIndent()
 
     fun parse(raw: String, a: GasRiskAssessment, complete: Boolean, requireExplanation: Boolean = true): SensorDecision? =
@@ -46,7 +47,7 @@ internal object SensorDecisionFormat {
 
     fun rejectionReason(raw: String, a: GasRiskAssessment, complete: Boolean, requireExplanation: Boolean = true): String? {
         val decision = read(raw, complete) ?: return "answer-format"
-        val expectedAlarm = when (a.level) { GasRiskLevel.WITHIN -> "없음"; GasRiskLevel.UNKNOWN -> "확인 필요"; else -> "필요" }
+        val expectedAlarm = when (a.level) { GasRiskLevel.WITHIN, GasRiskLevel.ATTENTION -> "없음"; GasRiskLevel.UNKNOWN -> "확인 필요"; else -> "필요" }
         if (decision.level != a.level) return "risk-mismatch"
         if (decision.alarm != expectedAlarm) return "alarm-mismatch"
         val action = decision.action
@@ -54,11 +55,11 @@ internal object SensorDecisionFormat {
         if (!Regex("[.!?。]$").containsMatchIn(action)) return "incomplete-action"
         val body = "$action\n$explanation"
         SensorExplanation.rejectionReason(body, a, minimumLength = 6)?.let { return it }
-        if (a.level == GasRiskLevel.DANGER && SensorUrgentActions.missing(action).isNotEmpty()) return "missing-urgent-action"
+        if (a.urgent && SensorUrgentActions.missing(action).isNotEmpty()) return "missing-urgent-action"
         if (complete && requireExplanation && explanation.isBlank()) return "missing-explanation"
         if (complete && explanation.isNotBlank()) {
             if (!Regex("[.!?。]$").containsMatchIn(explanation)) return "incomplete-explanation"
-            val allNamed = a.channels.filter { it.level == GasRiskLevel.DANGER }.all { row ->
+            val allNamed = a.channels.filter { it.level.urgent }.all { row ->
                 when (row.criterion.channel) {
                     GasChannel.LEL -> Regex("가연성|폭발\\s*하한|LEL|LFL", RegexOption.IGNORE_CASE).containsMatchIn(explanation)
                     else -> GasQuestionFocus.subjects.single { it.name == row.criterion.channel.label }.forms.containsMatchIn(explanation)
@@ -74,10 +75,11 @@ internal object SensorDecisionFormat {
     private fun read(raw: String, complete: Boolean): SensorDecision? {
         val lines = AnswerMarkdown.withoutResponseLabels(raw).lines().map { it.trim().replace("**", "") }.filter(String::isNotBlank)
         val heading = lines.firstOrNull()?.replace(Regex("^#{1,6}\\s*"), "")?.removePrefix("판정:")?.trim() ?: return null
-        val match = Regex("^(기준\\s*이내|주의|위험|확인\\s*필요)\\s*[—–−:|·-]\\s*경보\\s*[:：]?\\s*(확인\\s*필요|필요|없음)[.!。]?$").find(heading) ?: return null
+        val match = Regex("^(기준\\s*이내|관심|주의|위험|긴급|확인\\s*필요)\\s*[—–−:|·-]\\s*경보\\s*[:：]?\\s*(확인\\s*필요|필요|없음)[.!。]?$").find(heading) ?: return null
         if (lines.size < 2) return null
         val level = when (match.groupValues[1].replace(Regex("\\s+"), "")) {
-            "기준이내" -> GasRiskLevel.WITHIN; "주의" -> GasRiskLevel.WARNING; "위험" -> GasRiskLevel.DANGER; else -> GasRiskLevel.UNKNOWN
+            "기준이내" -> GasRiskLevel.WITHIN; "관심" -> GasRiskLevel.ATTENTION; "주의" -> GasRiskLevel.WARNING
+            "위험" -> GasRiskLevel.DANGER; "긴급" -> GasRiskLevel.CRITICAL; else -> GasRiskLevel.UNKNOWN
         }
         val alarm = match.groupValues[2].replace(Regex("\\s+"), " ")
         val action = lines[1].removePrefix("조치:").trim()

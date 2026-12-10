@@ -199,8 +199,11 @@ fun TossFieldGuardApp(state: FieldGuardUiState, voice: VoiceUiState, actions: Fi
                     modifier = Modifier.weight(1f).then(if (hasTextEntry) Modifier.imePadding() else Modifier),
                     containerColor = WorkspaceDesign.Canvas,
                     topBar = {
+                        Column {
                         TossTopBar(destination, parent, onBack = navigateBack,
                             onMenu = if (wide) null else ({ workspaceScope.launch { drawer.open() } }))
+                        GasUrgentBanner(state, actions)
+                        }
                     },
                     bottomBar = {
                         if (destination != AppDestination.VOICE && (!imeVisible || !hasTextEntry) && !wide) {

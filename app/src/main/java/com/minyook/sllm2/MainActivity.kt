@@ -6,6 +6,8 @@ package com.minyook.sllm2
 
 import android.Manifest
 import android.content.pm.PackageManager
+import android.content.Intent
+import android.provider.Settings
 import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -107,6 +109,11 @@ class MainActivity : ComponentActivity() {
             onSensorTrialPreset = viewModel::selectSensorTrialPreset,
             onRunSensorTrial = viewModel::runSensorTrial,
             onCancelSensorTrial = viewModel::cancelSensorTrial,
+            onStartAlarmDemo = { requestNotificationPermission { granted ->
+                if (granted) viewModel.startAlarmDemo() else viewModel.alarmDemoPermissionDenied()
+            } },
+            onStopAlarmDemo = viewModel::stopAlarmDemo,
+            onAlarmSettings = { startActivity(Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, packageName)) },
         )
     }
 
@@ -125,9 +132,9 @@ class MainActivity : ComponentActivity() {
             val state by viewModel.uiState.collectAsStateWithLifecycle()
             val voice by voiceController.state.collectAsStateWithLifecycle()
             LaunchedEffect(state.destination) { voiceController.onScreenVisibility(state.destination.allowsVoice()) }
-            val pendingGasAlarm = state.gasMonitoring.events.firstOrNull { it.assessment.urgent && !it.acknowledged }
-            LaunchedEffect(pendingGasAlarm?.id) {
-                if (pendingGasAlarm != null) voiceController.stopQuestion()
+            val alarmKey = state.gasAlarms.active.values.joinToString { it.deviceId + it.level.name }
+            LaunchedEffect(alarmKey) {
+                if (alarmKey.isNotEmpty()) voiceController.stopQuestion()
             }
             TossFieldGuardApp(
                 state = state,
@@ -135,6 +142,13 @@ class MainActivity : ComponentActivity() {
                 actions = actions,
             )
         }
+        if (intent?.getBooleanExtra("gasAlarm", false) == true) viewModel.navigate(AppDestination.SENSOR)
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        if (intent.getBooleanExtra("gasAlarm", false)) viewModel.navigate(AppDestination.SENSOR)
     }
 
     override fun onPause() {

@@ -80,6 +80,8 @@ data class FieldGuardUiState(
     val sensorExplanation: SensorExplanationUi = SensorExplanationUi(),
     val sensorTrial: SensorTrialUi = SensorTrialUi(),
     val sensorPreparation: SensorPreparationUi = SensorPreparationUi(),
+    val gasAlarms: com.minyook.sllm2.gas.GasAlarmState = com.minyook.sllm2.gas.GasAlarmState(),
+    val alarmDemo: com.minyook.sllm2.gas.GasAlarmDemoState = com.minyook.sllm2.gas.GasAlarmDemoState(),
     val onboardingComplete: Boolean = true,
     val documents: List<DocumentUi> = emptyList(),
     val selectedSource: SourceUi? = null,

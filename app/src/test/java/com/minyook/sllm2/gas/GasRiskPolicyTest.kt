@@ -33,9 +33,9 @@ class GasRiskPolicyTest {
     }
     @Test fun demoWarningsAreExplicitAndDoNotChangeRealMeterDocumentLimits() {
         val p=policy()
-        assertEquals(GasRiskLevel.WARNING,p.evaluate(meter(o2=19.2,test=true)).level)
+        assertEquals(GasRiskLevel.WARNING,p.evaluate(meter(o2=19.6,test=true)).level)
         assertEquals(GasRiskLevel.WITHIN,p.evaluate(meter(o2=19.2,test=false)).level)
-        assertTrue(p.evaluate(meter(o2=19.2,test=true)).summary.contains("시연 사전주의"))
+        assertTrue(p.evaluate(meter(o2=19.6,test=true)).summary.contains("시연 주의"))
     }
     @Test fun missingAndStaleReadingsAreNeverWithinButDangerIsRetainedOverMissingChannels() {
         val p=policy()

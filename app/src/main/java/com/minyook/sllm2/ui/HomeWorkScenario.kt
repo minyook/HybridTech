@@ -28,7 +28,7 @@ internal fun HomeWorkScenario(state: FieldGuardUiState, work: WorkScenarioState,
     val monitoring = order?.fieldActive == true && state.wifiAp.phase == ApPhase.RUNNING &&
         meter?.current == true
     val alarm = order?.fieldActive == true && state.wifiAp.phase == ApPhase.RUNNING &&
-        state.gasMonitoring.current[meter?.deviceId]?.level in setOf(GasRiskLevel.WARNING, GasRiskLevel.DANGER)
+        state.gasMonitoring.current[meter?.deviceId]?.level in setOf(GasRiskLevel.WARNING, GasRiskLevel.DANGER, GasRiskLevel.CRITICAL)
     val step = activeWorkStep(order?.status, monitoring, alarm)
     val recorded = order?.events.orEmpty().map { it.first }.toSet()
     fun request(voice: Boolean) {

@@ -62,10 +62,10 @@ internal object SensorExplanation {
         if (text.length < minimumLength) return "incomplete"
         if (!SensorNumberGuard.accepts(text, a)) return "unsupported-gas-quantity"
         if (SensorSafetyLanguage.unsupported(withoutFormula)) return "unsupported-conclusion"
-        if (a.level == GasRiskLevel.DANGER && SensorUrgentActions.missing(text).isNotEmpty()) return "missing-urgent-action"
+        if (a.urgent && SensorUrgentActions.missing(text).isNotEmpty()) return "missing-urgent-action"
         val oxygen = a.channels.firstOrNull { it.criterion.channel == com.minyook.sllm2.gas.GasChannel.OXYGEN }
-        if (oxygen?.level == GasRiskLevel.DANGER && oxygen.value != null) {
-            val low = oxygen.criterion.lowerInclusive?.let { oxygen.value < it } == true
+        if (oxygen?.level?.urgent == true && oxygen.value != null) {
+            val low = oxygen.value < (oxygen.demoBounds.getOrNull(3) ?: oxygen.criterion.lowerInclusive ?: 18.0)
             val subject = "산소(?:\\s*농도)?(?:가|는|이|은|의)?\\s*(?:기준(?:보다|을)?\\s*)?"
             val contradiction = subject + if (low) "(?:과다|과잉|높|상승|초과|고농도)" else "(?:부족|결핍|낮)"
             if (Regex(contradiction).containsMatchIn(text)) return "oxygen-direction"

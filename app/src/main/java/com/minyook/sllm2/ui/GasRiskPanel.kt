@@ -24,7 +24,7 @@ internal fun GasRiskPanel(state: FieldGuardUiState, actions: FieldGuardActions) 
         if (assessment == null) {
             Text("최신 측정 대기 · 현재 위험도를 확인할 수 없어요.")
         } else {
-            val label = (if (assessment.simulated) "시연 · " else "") + assessment.level.label
+            val label = (if (assessment.simulated) "시연 · " else "") + assessment.level.displayLabel
             if (assessment.urgent) Surface(color = MaterialTheme.colorScheme.errorContainer, shape = MaterialTheme.shapes.medium) {
                 Text(label, color = MaterialTheme.colorScheme.error, modifier = Modifier.padding(12.dp), style = MaterialTheme.typography.titleMedium)
             } else WorkspaceBadge(label, blue = assessment.level == GasRiskLevel.WITHIN)
@@ -32,7 +32,7 @@ internal fun GasRiskPanel(state: FieldGuardUiState, actions: FieldGuardActions) 
             Text(assessment.action, style = MaterialTheme.typography.bodyLarge)
             assessment.channels.forEach { channel ->
                 Text(channel.text, color = when (channel.level) {
-                    GasRiskLevel.DANGER -> MaterialTheme.colorScheme.error
+                    GasRiskLevel.DANGER, GasRiskLevel.CRITICAL -> MaterialTheme.colorScheme.error
                     else -> WorkspaceDesign.Ink
                 }, style = MaterialTheme.typography.bodyMedium)
                 Text("문서 기준 ${channel.criterion.description()}", style = MaterialTheme.typography.bodySmall, color = WorkspaceDesign.Muted)

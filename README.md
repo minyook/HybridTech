@@ -1,6 +1,26 @@
 # Field Guard · Sllm2
 
-스마트교차로(SIS) 성능평가 기준과 밀폐공간 안전 문서를 기기에서 검색하고 원문 PDF를 열 수 있는 Android 앱입니다. 한국어 음성 질문·답변 읽기, Wi-Fi 가스 측정기 연결, 작업자·감독관의 기기 내 작업 시연을 제공합니다. 앱 ID는 `com.minyook.sllm2`, 버전은 `1.1`(코드 2)입니다. 같은 서명 키로 만든 APK를 덮어 설치하면 기존 앱 데이터를 계속 사용합니다.
+밀폐공간의 가스 센싱값을 받아 상태와 조치를 안내하고, 기기 내 문서 검색·EXAONE 답변으로 근거를 확인하는 Android 프로젝트입니다. **센싱 → 즉시 경보 → 필요할 때 문서 기반 설명**, **작업 요청 → 감독관 점검·승인 → 투입 → 감시 → 대피·종료**를 시연합니다. 텍스트 질문, 별도 음성 대화, PDF 원문 보기와 기존 대화 기록도 제공합니다. 스마트교차로(SIS) 문서 검색 기능도 함께 보존했습니다.
+
+작업자 앱 ID는 `com.minyook.sllm2`, 버전은 `1.1`(코드 2)입니다. 감독관은 같은 프로젝트의 별도 APK `com.minyook.sllm2.supervisor`입니다. 같은 서명 키로 만든 APK를 `-r`로 덮어 설치하면 기존 앱 데이터를 유지합니다. 모델·대화 기록 보존이 필요하면 앱을 삭제하지 마세요.
+
+**5단계 가스 알림은 모의 데이터 시연용입니다. 현장 안전 판단 기준·측정기 인증·작업 허가를 대신하지 않습니다.** 실제 유해가스를 발생시키지 않고 입력값이나 시험 송신기로만 시연합니다.
+
+## 현재 구현·검증 상태
+
+2026-12-10 최종 소스 기준입니다. **구현 완료와 실기기 검증 완료는 구분합니다.**
+
+| 항목 | 상태·근거 |
+| --- | --- |
+| 5단계 판정·알림 정책, 위험 유지·해소 | 구현 완료. 경계·미측정·장비 경보·5초 해소·옛 패킷 재전송을 JVM 검사 |
+| 상단 알림·반복 사이렌·진동·오프라인 TTS·앱 배너·홈 위젯 | 구현 및 APK 빌드 완료. 이번 변경의 실제 청취·진동·잠금 화면·위젯 관찰은 미검증 |
+| 작업자·감독관·Android 계측 테스트 APK | 모두 빌드 성공, 서명 검사 통과. 계측 테스트 APK를 만든 것은 기기에서 테스트를 실행한 것과 다름 |
+| JVM 회귀 테스트 | 총 277개: **266개 통과·조건부 제외 11개·실패/오류 0개** |
+| PC 송신·레거시 작업 도구 Node 테스트 | **3개 통과·실패 0개**. Android 간 통신 실측을 뜻하지 않음 |
+| lint | **오류 0개·경고 46개**. 경고를 모두 해결한 상태는 아님 |
+| 새 5단계 RAG·EXAONE 실제 생성 품질·속도 | 모델 대역을 사용한 파이프라인 회귀는 통과. 실제 NPU/GPU/CPU 생성·응답 시간은 이번에 미측정 |
+
+[최종 검증·APK 해시·남은 확인](docs/validation/gas-alert-five-stage-20261210/README.md) · [5단계 알림 구현·시연](docs/GAS_ALERTS.md) · [작업자·감독관 실행 순서](docs/WORKFLOW.md)
 
 추가한 9쪽 스마트교차로 문서와 재생성·검증 절차는 [스마트교차로 RAG 문서](docs/SMART_INTERSECTION_RAG.md)를 참고하세요.
 
@@ -8,21 +28,85 @@
 
 교수님이 제안한 첫 센싱 검증은 **가스 측정 → 센싱 상황 시연**에서 기기 연결 없이 진행합니다. 임의의 5종 가스값으로 실제 RAG 검색과 EXAONE 판단을 실행합니다. 기본은 판정·즉시 행동이며 자세한 이유는 요청할 때 생성합니다. 사전 준비·문서 검색·첫 조치·전체 시간과 실제 백엔드를 구분하고 문서 대체 안내는 SLM 성공으로 집계하지 않습니다. [직접 입력 시연·구현 이유·시간 정의](docs/SENSOR_TRIAL.md)
 
-센싱 데이터 중심의 **작업 요청 → 감독관 점검·승인 → 투입 → 현장 지원 → 실시간 감시 → 경보 → 대피·종료** 시연을 추가했습니다. 임의 AP/TCP 데이터의 농도를 번들 문서 기준과 비교하고, 화면·알림·오프라인 음성으로 먼저 안내한 뒤 EXAONE이 문서 설명을 생성합니다. 시연용 사전주의 설정은 문서 위험 기준과 구분합니다. 송신 명령, 파일 구조, 판정 이유, 두 앱 설치와 검증 범위는 [센싱 시나리오 시연 안내](docs/SENSOR_SCENARIO_DEMO.md)에 정리했습니다.
+센싱 경보는 **기준 이내 → 관심 → 주의 → 위험 → 긴급**의 시연 단계와 별도 **측정 확인 필요** 상태를 표시합니다. 주의는 짧은 알림, 위험·긴급은 반복 대피 경보입니다. 문서 기준과 별도로 정한 시연 구간은 합성 입력·`test:true` 송신기에만 적용합니다. 실제 감지기는 문서 기준과 장비 자체 경보를 사용합니다. [농도표·출처·적용 범위](docs/GAS_ALERTS.md#농도-구간)
 
 ## 빌드 및 실행
 
-Android Studio에서 프로젝트를 열거나 Windows PowerShell에서 다음을 실행합니다. SDK 37, NDK 28.2.13676358, CMake 3.22.1과 Gradle 데몬용 JDK 25가 필요합니다. Node.js는 검색 자산 준비, 작업 API, PC 검색 평가에 사용합니다.
+Android Studio에서 루트 폴더를 열고 SDK 경로를 설정합니다. Android SDK Platform/Build-tools 37, NDK 28.2.13676358, CMake 3.22.1과 Gradle 데몬용 JDK 25가 필요합니다. Wrapper는 Gradle 9.5를 사용합니다. SDK Manager에서 필요한 구성요소를 설치하고 Gradle 동기화를 마칩니다. Node.js는 검색 자산 준비·PC 검색 평가·모의 송신에 사용하며 앱 실행용 작업 서버는 필요 없습니다.
 
 ```powershell
 node tools/prepare-semantic.mjs
-.\gradlew.bat :app:assembleDebug :app:testDebugUnitTest
-adb install -r app/build/outputs/apk/debug/app-debug.apk
+.\gradlew.bat :app:testDebugUnitTest :app:assembleDebug :app:assembleSupervisor :app:assembleDebugAndroidTest :app:lintDebug
+
+# adb가 PATH에 없으면 Android Studio의 SDK Location 아래 platform-tools/adb.exe를 사용합니다.
+$adb = Join-Path $env:ANDROID_HOME 'platform-tools/adb.exe'
+& $adb devices -l
+& $adb -s '<실제 기기 시리얼>' install -r app/build/outputs/apk/debug/app-debug.apk
+& $adb -s '<실제 기기 시리얼>' install -r app/build/outputs/apk/supervisor/app-supervisor.apk
 ```
 
-첫 명령은 번들 검색 모델의 고정 리비전·파일 크기·SHA-256을 확인합니다. 문서 벡터 인덱스는 저장소의 버전을 사용합니다. 첫 네이티브 빌드에는 고정된 llama.cpp 소스와 Snapdragon 아카이브가 필요하며 Gradle/CMake가 다운로드해 검증합니다. APK는 `app/build/outputs/apk/debug/app-debug.apk`에 생성됩니다. 앱의 **설정 → 기기 내 EXAONE**에서 생성 모델을 내려받습니다.
+`ANDROID_HOME`은 SDK Location으로 설정합니다. 여러 기기가 연결돼 있으면 예시의 시리얼을 `devices -l` 출력값으로 바꿉니다. 감독관 앱은 전체 작업 시연을 할 때만 필요하며 **같은 휴대폰**에 설치합니다. Android Studio에서는 Build Variants의 `debug`가 작업자, `supervisor`가 감독관입니다. 실행 구성은 **Launch → Default Activity**를 사용합니다.
+
+첫 명령은 번들 검색 모델의 고정 리비전·파일 크기·SHA-256을 확인합니다. 문서 벡터 인덱스는 저장소의 버전을 사용합니다. 첫 네이티브 빌드에는 고정된 llama.cpp 소스와 Snapdragon 아카이브가 필요하며 Gradle/CMake가 다운로드해 검증합니다. 네트워크가 있는 환경에서 의존성과 자산을 준비한 이후에는 `--offline`으로 Gradle 캐시를 재사용할 수 있습니다. 첫 체크아웃부터 완전 오프라인 빌드가 가능하다는 의미는 아닙니다.
+
+| 산출물 | 경로 |
+| --- | --- |
+| 작업자 디버그 APK | `app/build/outputs/apk/debug/app-debug.apk` |
+| 감독관 APK | `app/build/outputs/apk/supervisor/app-supervisor.apk` |
+| 작업자 계측 테스트 APK | `app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk` |
+
+앱의 **설정 → 기기 내 EXAONE**에서 생성 모델을 내려받습니다. 다운로드가 끝나면 자원 정책에 따라 미리 적재·예열합니다. 알림만 시연할 때는 생성 모델이 없어도 됩니다. 음성 질문·답변 읽기는 기기에 설치한 한국어 인식/TTS 서비스도 준비해야 합니다.
 
 같은 모델 카드의 **실행 순서 및 토큰**에서 백엔드 우선순위를 확인하고 문맥 한도를 설정합니다. 상단의 인터넷 표시는 Android가 확인한 기본 네트워크의 인터넷 상태를 반영합니다. 가스 측정과 텍스트 질문은 하단 탭에서 열 수 있고, 음성 대화는 홈이나 텍스트 질문의 마이크 버튼에서 엽니다.
+
+## 발표할 때 따라가는 시연 순서
+
+### 1. 휴대폰 한 대로 센싱과 알림 보여주기
+
+1. 알림 권한·알람 음량을 확인하고 Android 홈 화면에 **HybridTech O₂ 가스 상태** 위젯을 추가합니다. AP 수신은 종료합니다.
+2. **가스 측정 → 센싱 상황 시연 → 기준 이내 → 알림 시연 시작**을 누릅니다. 화면·위젯의 1단계와 `실제 측정값 아님` 표시를 설명합니다.
+3. **관심 → 시연값 전송**으로 2단계 위젯 변경을 보여줍니다. 이어서 **시연 주의 → 시연값 전송**으로 3단계 상단 알림과 짧은 소리를 보여줍니다.
+4. **위험 → 시연값 전송**, 이어서 **긴급 → 시연값 전송**을 누릅니다. 4·5단계 빨간 배너·상단 알림·사이렌·진동·대피 음성이 반복되는지 확인합니다. 한국어 오프라인 TTS가 없으면 그 상태를 표시합니다.
+5. **미측정 포함 → 시연값 전송**으로 값이 없다는 이유로 이전 위험이 해제되지 않는 것을 보여줍니다. **기준 이내 → 시연값 전송** 후 새 비위험 관측이 5초 이어지면 경보가 멈추는 것을 확인합니다.
+6. **시연 중인 값으로 질문**에서 RAG·EXAONE 판정·행동, PDF 원문과 문서 검색/모델 호출/첫 조치/전체 시간을 확인합니다. 모델 미설치·근거 누락·검증 거절은 **문서 기준 대체 안내**이며 SLM 성공이 아닙니다.
+7. **알림 시연 종료**로 합성 세션을 끝냅니다. 시험 종료를 위험 해소 판정이라고 설명하지 않습니다.
+
+알림 시연은 입력값을 1초마다 재생합니다. 예시 선택·값 편집 뒤 **시연값 전송**을 눌러야 반영됩니다. 알림 시연을 시작하지 않고 **가스값으로 상황 판단**만 누르면 모델 설명만 확인하며 소리·실측·작업 기록을 변경하지 않습니다. 자세한 농도표, 예상 결과와 잠금 화면 확인 항목은 [알림 시연 안내](docs/GAS_ALERTS.md)에 있습니다.
+
+### 2. 작업 요청부터 감독관 종료까지 보여주기
+
+| 순서 | 앱에서 할 일 | 화면에서 볼 결과 |
+| --- | --- | --- |
+| 1 작업 요청 | 작업자 홈 **음성으로 작업 요청** 또는 **직접 입력** → **시연 요청 등록** | 현장·작업자·위치·내용을 가진 요청 |
+| 2 점검 | 같은 휴대폰의 감독관 앱에서 요청 선택 → 5항목 점검 → **점검 내용 저장** | 가스·보호구·통신·환기·작업자 점검 기록 |
+| 3 승인 | 감독관 **점검 완료 · 투입 승인 기록** | 작업자 앱에서 승인 결과 확인 |
+| 4 투입 | 작업자 **작업 진행 보기 → 현장 투입 확인** | 투입 상태와 승인 내역 |
+| 5 현장 지원 | **현장 모니터링 시작** | 센싱 화면, 모델·문서 준비 상태 |
+| 6 모니터링 | 합성 알림 시연 종료 → AP 시작 → 시험 송신기 → **이 작업에 선택 감지기 연결** | 실시간 수치·단위·신선도·문서 출처 |
+| 7 위험 경보 | 시험 송신 시퀀스의 위험·긴급 진입 | 반복 대피 경보, 연결한 작업의 위험 기록, 감독관 조회 |
+| 8 탈출·종료 | 작업자 **탈출 확인 기록** 및 집결 위치 → 감독관 **감독관 종료 확인** | 탈출·집결·종료 기록. 수치 복귀만으로 재진입 승인되지 않음 |
+
+PC 송신은 USB 대신 휴대폰 AP의 Wi-Fi를 이용합니다. 명령과 단계별 시간은 [5단계 PC 모의 송신](docs/GAS_ALERTS.md#pc에서-모의-값을-보내는-시연), 두 앱 설치와 상세 클릭 순서는 [WORKFLOW.md](docs/WORKFLOW.md)를 따릅니다. 두 앱의 역할 분리는 앱 패키지·서명 권한에 의한 시연 구조이며 사람의 감독관 자격을 인증하는 운영 시스템은 아닙니다.
+
+## 센싱 데이터가 경보·설명으로 이어지는 과정
+
+```mermaid
+flowchart TD
+    A[AP/TCP 수신 또는 별도 합성 시연] --> B[단위·순번·신선도와 문서 기준 검사]
+    B --> C[즉시 수치 판정 / 시연 5단계]
+    C --> D[위험 유지·해소 검사]
+    D --> E[앱 배너·상단 알림·사이렌·진동·음성·위젯]
+    C --> F[상태 변경 스냅샷]
+    F --> G[연결한 로컬 작업의 기록]
+    F -->|위험 전환 또는 사용자 질문| H[ONNX·하이브리드 RAG]
+    H --> I[EXAONE 생성 및 수치·판정·행동 검사]
+    I --> J[검증된 설명·원문 PDF·구간별 시간]
+```
+
+- **경보와 설명을 분리합니다.** 위험 알림을 모델 생성 뒤에 두면 모델 준비·검색·생성 오류가 경보를 지연시킵니다. 문서에서 추출한 수치로 먼저 비교하고, 모델은 근거를 검색해 설명하도록 구성했습니다. 모델 답변에는 정답 등급을 미리 넣지 않으며 결과를 독립 비교합니다.
+- **위험을 유지하는 별도 상태가 있습니다.** 알림 확인·연결 끊김·한 번의 정상값으로 해제하지 않습니다. 완전하고 새로운 비위험 관측이 5초 이어져야 소리를 멈춥니다. 4·5단계는 약 8초마다 사이렌·음성·진동을 반복합니다. 이 시간은 앱 정책이며 법정 기준이 아닙니다.
+- **모델 호출을 수신 빈도와 분리합니다.** 같은 단계의 매 패킷을 추론 대기열에 넣지 않습니다. 전면 UI·모델이 준비된 위험 전환과 사용자 질문에서 현재 스냅샷을 설명합니다. 안전·관심·주의의 자동 장문 생성은 하지 않습니다.
+- **출처가 다른 숫자를 섞지 않습니다.** 문서 기준과 `fiveStageDemo` 앱 설정을 별도 근거로 전달합니다. 실제 감지기에 임시 시연 농도표를 적용하지 않습니다. 정책 원문을 읽을 수 없거나 기준이 충돌하면 수치를 임의로 채우지 않습니다.
 
 ## 질문이 답변으로 처리되는 과정
 
@@ -36,7 +120,7 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 
 | 부분 | 구현과 이유 |
 | --- | --- |
-| 생성 모델 | LG AI Research 공식 EXAONE 4.0 1.2B Q4_K_M GGUF와 llama.cpp `b12248` JNI를 사용합니다. 약 812 MB 모델은 APK 밖에 저장해 APK에 가중치를 넣지 않고, 다운로드 이후 기기에서 생성할 수 있게 했습니다. Gemma/LiteRT-LM 생성 및 모델 비교 화면은 제거했습니다. |
+| 생성 모델 | [LG AI Research 공식 EXAONE 4.0 1.2B Q4_K_M GGUF](https://huggingface.co/LGAI-EXAONE/EXAONE-4.0-1.2B-GGUF)와 llama.cpp `b12248` JNI를 사용합니다. 약 812 MB 모델은 APK 밖에 저장해 APK에 가중치를 넣지 않고, 다운로드 이후 기기에서 생성할 수 있게 했습니다. Gemma/LiteRT-LM 생성 및 모델 비교 화면은 제거했습니다. |
 | 모델 설치 | [ModelDownloadWorker.kt](app/src/main/java/com/minyook/sllm2/model/ModelDownloadWorker.kt)가 WorkManager의 고유 작업으로 다운로드를 관리합니다. HTTP Range로 임시 파일을 이어받고, [LocalModel.kt](app/src/main/java/com/minyook/sllm2/model/LocalModel.kt)에 고정한 크기와 SHA-256이 일치한 파일만 설치합니다. |
 | 실행 순서 | Hexagon NPU → Adreno OpenCL GPU → CPU로 고정합니다. 이전 버전에 저장된 GPU 우선·CPU 설정도 이 순서를 적용합니다. 가속은 Android 14 이상 arm64 Snapdragon SM8650·SM8750·SM8850을 대상으로 시도합니다. Galaxy S24 Ultra `SM-S928N / S928NKSS6DZH2`는 OpenCL에서 앱 종료가 반복되어 해당 조합에서만 GPU를 건너뜁니다. 실제 백엔드와 전환 이유는 모델 화면에 표시합니다. |
 | JNI와 취소 | [llama_bridge.cpp](app/src/main/cpp/llama_bridge.cpp)가 토큰화, 디코딩, UTF-8 스트리밍을 담당합니다. Kotlin 런타임은 추론 요청을 직렬화하고 설정이 같은 엔진을 재사용합니다. JNI 콜백은 취소를 확인합니다. 채팅·음성 화면이 대기 중일 때 ONNX를 준비하고, 메모리에 여유가 있으면 생성 중에도 검색 세션을 유지합니다. 메모리 여유가 부족하면 생성 전에 세션을 해제합니다. |
@@ -55,6 +139,16 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk
 - Android 진입점에서부터 읽으려면 `MainActivity → FieldGuardActions → FieldGuardViewModel → QuestionAnswerPipeline` 순으로 확인하세요. [FieldGuardUiState.kt](app/src/main/java/com/minyook/sllm2/ui/FieldGuardUiState.kt)는 Compose가 읽는 상태를 정의합니다. ViewModel은 진행 상태와 기록을 관리하고, 파이프라인은 검색·생성·검증을 한 요청으로 묶습니다.
 - 작업 시연은 `WorkScenarioState → LocalWorkScenario`와 같은 휴대폰의 감독관용 `SupervisorWorkScenario/ContentProvider`로 이어집니다. Android 앱의 작업 서버 주소·HTTP 연결·감독관 서버 코드 화면을 제거했으며, 두 앱은 같은 키로 서명해 한 휴대폰에 설치합니다. 센싱 기록도 작업자 앱 내부에 저장합니다. [한 휴대폰 시연 방법](docs/WORKFLOW.md)
 
+| 유지보수 시작점 | 책임·이렇게 나눈 이유 |
+| --- | --- |
+| `ui/FieldGuardUiState`, `FieldGuardActions`, `FieldGuardViewModel` | Compose는 상태를 읽고 사용자 이벤트를 올립니다. Android 화면 처리와 비동기 검색·생성 조정을 분리합니다. |
+| `data/QuestionAnswerPipeline`, `SensorAnswerPipeline` | 일반 문서 질문과 센싱 질문을 각각 조정합니다. 센싱은 단위·현재값·미측정·긴급 조치의 검사가 필요해 일반 질문과 계약을 분리했습니다. |
+| `gas/GasRiskPolicy`, `GasDemoBands`, `GasAlertPolicy`, `GasAlarmLatch` | 수치 판정·출력 정책·위험 유지를 Android 오디오 API와 분리해 JVM에서 경계를 재현합니다. |
+| `gas/GasAlarmAnnouncer`, `GasAlarmDemoService`, `GasMonitoringService` | 플랫폼 알림·자원 해제, 명시적 합성 시연, 실제 AP 수신의 수명을 각각 담당합니다. 시연 중 실제 기록을 바꾸지 않도록 분리했습니다. |
+| `gas/GasAlarmHub`, `GasMonitoringHub`, `GasAlarmDemoHub` | 서비스 상태를 StateFlow로 화면·위젯에 전달합니다. 경보 소유권을 검사해 종료된 서비스가 새 세션 상태를 지우지 않게 합니다. |
+| `model/LocalModelRuntime`, `ModelStandbyPolicy` | JNI 호출 직렬화·엔진 재사용·사전 적재·메모리 회수를 한 경로에서 관리합니다. |
+| `ui/LocalWorkScenario`, `SupervisorWorkProvider` | 작업 상태 전이·역할 검사를 UI 버튼에서 분리합니다. 동일 서명의 감독관만 공유 기록에 접근합니다. |
+
 ```text
 app/
   build.gradle                      앱 ID, SDK, ONNX 및 네이티브 패키징
@@ -66,17 +160,17 @@ app/
       ui/                           Compose 화면, 상태, Markdown, PDF, 음성
       data/                         문서 DB, 하이브리드 검색, 검증, 대화 기록
       model/                        EXAONE 설치, JNI 호출, 실행 설정
-      gas/                          Wi-Fi AP, TCP 수신, 계측 상태, 위젯
+      gas/                          Wi-Fi AP/TCP, 수치 정책, 위험 유지, 경보·합성 시연·위젯
     cpp/                            CMake, 고정 llama.cpp, JNI 브리지
     assets/                         문서, PDF, 검색 인덱스와 준비된 ONNX 자산
-    res/                            Android 아이콘, 테마, XML
+    res/                            아이콘, 테마, 위젯 XML, 직접 만든 사이렌 WAV
   src/test/                         JVM 단위 및 검색 회귀 테스트
   src/androidTest/                  앱 화면, 실기기 검색·생성 및 PDF 테스트
   src/supervisor/                   감독관 APK의 Activity와 별도 런처 등록
 server/                             이전 두 기기 실험용 도구 보관, 현재 Android 앱에서 사용하지 않음
 tools/                              모델 자산 준비, PC 검색 평가, 가스 테스트 도구
 docs/                               기능 설명과 이전 실험 기록
-datasets/                           질문 평가와 분석용 자료
+datasets/                           질문 평가와 분석 자료, gas-demo 모의 송신 시퀀스
 gradle/                             Wrapper, JDK 기준, 의존성 버전
 ```
 
@@ -91,12 +185,30 @@ gradle/                             Wrapper, JDK 기준, 의존성 버전
 | EXAONE GGUF 및 다운로드 임시 파일 | 앱의 `noBackupFilesDir/models/` |
 | PDF 렌더링용 원문 사본 | 앱의 `noBackupFilesDir/source-pdfs/` |
 | 현재 작업·승인·센싱 기록 | 작업자 앱의 로컬 저장소, 동일 서명 감독관 앱이 ContentProvider로 조회 |
+| 합성 알림 시연의 현재값·반복 경보 상태 | 프로세스 메모리. 실측 저장소·작업 승인 기록과 분리 |
+| 검증 거절된 생성 원문 | 합성 시연의 현재 메모리에서만 별도 펼쳐 보기. 정상 답변·TTS·실측 기록에 사용하지 않음 |
 
 ## 검증 방법과 범위
 
-2026-12-09 최신 소스는 작업자·감독관 APK와 계측 테스트 APK 빌드, JVM 테스트 **258개 중 247개 통과·조건부 제외 11개·실패 0개**, lint **오류 0개·기존 경고 42개**를 확인했습니다. PC 가스 송신·작업 이벤트 도구의 Node 회귀 테스트 3개도 통과했습니다. 새 복합 위험 프롬프트와 생성문 검증 상세 UI는 APK 기준으로 검사했으며, 검증을 통과한 실제 EXAONE 답변의 시간과 기기 화면은 재확인이 필요합니다. [최신 변경·APK 검사 기록](docs/validation/sensor-action-review-20261209/README.md)
+최신 결과는 위의 [현재 구현·검증 상태](#현재-구현검증-상태)와 [2026-12-10 상세 기록](docs/validation/gas-alert-five-stage-20261210/README.md)을 기준으로 합니다. 이전 [2026-12-09 검사 기록](docs/validation/sensor-action-review-20261209/README.md)은 당시 소스의 기록으로 보존합니다.
+
+```powershell
+.\gradlew.bat --offline :app:testDebugUnitTest :app:assembleDebug :app:assembleSupervisor :app:assembleDebugAndroidTest :app:lintDebug
+node --test tools/gas-demo.test.mjs
+```
+
+JVM 검사 중 `ConversationRetrievalEvaluationTest` 1개, `LiveQuestionEvaluationTest` 3개, `WifiMeterStressTest` 7개는 환경 변수로 선택 실행하도록 되어 있어 이번 실행에서는 제외됐습니다. 검색·파이프라인 회귀의 모델 대역 검사는 실제 EXAONE 응답 속도나 모든 자연어 답변의 정확성을 증명하지 않습니다.
 
 - `.\gradlew.bat :app:testDebugUnitTest`로 검색·근거 규칙·답변 검증·가스 프로토콜을 검사합니다. Android 테스트 자산의 검색 평가 문항은 웹앱 없이 실행됩니다.
 - PC에서 실제 ONNX 검색을 검증하려면 루트에서 `npm ci`를 실행하고 `FIELDGUARD_DIRECT_QUESTION=1`을 설정한 뒤 `LiveQuestionEvaluationTest`의 대표 질문 테스트를 실행합니다.
 - 모델을 설치한 기기에서는 `RestartChecklistGenerationTest`의 `runDocumentGeneration=true`, `RestartChecklistScreenTest`의 `runProductionChat=true`로 ONNX 검색, EXAONE 답변과 PDF 화면을 확인할 수 있습니다. `FieldGuardSearchLatency`는 ONNX 준비·토큰화·임베딩 시간, `FieldGuardAnswerLatency`는 벡터 계산을 제외한 검색과 본문 표시 시간, `FieldGuardGenerationLatency`는 실제 백엔드·출력 예산·사용 토큰·한도 도달 여부를 기록합니다.
-- Galaxy S24 Ultra에서는 실제 ONNX 검색, Hexagon NPU 생성, CPU 실행과 GPU 우선 시 CPU 전환, 답변 화면 및 PDF 연결을 확인했습니다. 다른 Snapdragon 펌웨어의 OpenCL 실행과 전체 질문의 생성 정확도는 전수 검증하지 않았습니다.
+- 과거 Galaxy S24 Ultra 검사에서는 실제 ONNX 검색, Hexagon NPU 생성, CPU 실행과 당시 GPU 우선 실험의 CPU 전환, 답변 화면 및 PDF 연결을 확인했습니다. **현재 운영 순서는 NPU → GPU → CPU로 고정**이며 이전 기기 결과를 이번 5단계 알림 APK의 재검증으로 간주하지 않습니다. 다른 Snapdragon 펌웨어의 OpenCL 실행과 전체 질문의 생성 정확도는 전수 검증하지 않았습니다.
+- `GasAlarmDemoDeviceTest`는 `runGasAlarmDemo=1`로 명시적으로 선택하는 실기기 검사입니다. 합성 시연의 단계·알림·위젯·반복·미측정 유지·복귀를 검사하도록 작성하고 테스트 APK에 컴파일했습니다. **이번에는 실행하지 않았으며 실행하면 실제로 소리·진동이 발생합니다.** 직접 청취와 OS별 백그라운드 관찰은 별도입니다.
+
+## 남은 확인과 다음 개선
+
+1. 실제 휴대폰에서 알림 허용/차단, 음량 0, 한국어 오프라인 음성 없음, 화면 잠금·앱 전환, 반복 경보·5초 해소·위젯을 모의 데이터로 확인합니다.
+2. 같은 센싱 입력으로 첫 준비와 준비 완료 후 실행을 나눠 NPU/GPU/CPU의 문서 검색·첫 조치·전체 시간, 검증 통과율·거절 사유·발열·메모리를 측정합니다. 현재 APK의 응답 시간 단축 수치는 아직 제시하지 않습니다.
+3. PC → 폰 AP의 실제 무선 구간과 동일 기기의 작업자·감독관 전체 흐름을 새 APK로 다시 시연합니다. 일반 센싱값 복귀가 작업 재승인을 만들지 않는지도 확인합니다.
+4. 실제 감지기의 제조사·모델·교정·경보 설정을 확보한 뒤 실측용 정책을 검토합니다. 현재 5단계는 인증된 현장 경보 체계가 아닙니다.
+5. lint 경고 46개와 Gradle/Android 플러그인의 사용 중단 예정 API를 별도 유지보수합니다. 1~2분 선행 위험 예측, 이동 경로 기반 탈출 유도, 원격 관리자 자동 통보는 현재 구현·검증 범위에 없습니다.

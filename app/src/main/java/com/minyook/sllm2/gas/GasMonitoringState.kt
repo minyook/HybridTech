@@ -73,10 +73,11 @@ internal fun eventJson(event: GasRiskEvent): JSONObject {
         .put("device", a.deviceId).put("name", a.deviceName).put("test", a.simulated)
         .put("seq", a.sequence ?: JSONObject.NULL).put("measuredAt", a.measuredAtMillis)
         .put("level", a.level.name).put("issues", JSONArray(a.issues)).put("alarm", a.deviceAlarm).put("policy", a.policyVersion)
+        .put("demoPolicy", a.demoPolicyText)
         .put("channels", JSONArray(a.channels.map { c ->
             JSONObject().put("gas", c.criterion.channel.name).put("value", c.value ?: JSONObject.NULL)
                 .put("lower", c.criterion.lowerInclusive ?: JSONObject.NULL).put("upper", c.criterion.upperExclusive)
-                .put("level", c.level.name).put("note", c.note)
+                .put("level", c.level.name).put("note", c.note).put("demoBounds", JSONArray(c.demoBounds))
                 .put("document", c.criterion.evidence.documentId).put("title", c.criterion.evidence.title)
                 .put("page", c.criterion.evidence.page).put("quote", c.criterion.evidence.quote)
         }))
@@ -88,13 +89,15 @@ internal fun parseEvent(json: JSONObject): GasRiskEvent {
         val criterion = GasCriterion(GasChannel.valueOf(c.getString("gas")),
             if (c.isNull("lower")) null else c.getDouble("lower"), c.getDouble("upper"),
             GasEvidence(c.getString("document"), c.getString("title"), c.getInt("page"), c.getString("quote")))
-        GasChannelRisk(criterion, if (c.isNull("value")) null else c.getDouble("value"), GasRiskLevel.valueOf(c.getString("level")), c.getString("note"))
+        val bounds = c.optJSONArray("demoBounds")
+        GasChannelRisk(criterion, if (c.isNull("value")) null else c.getDouble("value"), GasRiskLevel.valueOf(c.getString("level")), c.getString("note"),
+            if (bounds == null) emptyList() else List(bounds.length()) { bounds.getDouble(it) })
     }
     val issues = json.getJSONArray("issues")
     return GasRiskEvent(json.getString("id"), json.getLong("at"), GasRiskAssessment(json.getString("device"), json.getString("name"),
         json.getBoolean("test"), if (json.isNull("seq")) null else json.getLong("seq"), json.getLong("measuredAt"),
         GasRiskLevel.valueOf(json.getString("level")), channels, List(issues.length()) { issues.getString(it) },
-        json.getString("alarm"), json.getString("policy")), json.optBoolean("acknowledged"))
+        json.getString("alarm"), json.getString("policy"), json.optString("demoPolicy")), json.optBoolean("acknowledged"))
 }
 
 /** New AP connections get a new tracker. Repeated packets and stable bands never create duplicate events. */

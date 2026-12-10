@@ -3,8 +3,12 @@ package com.minyook.sllm2.gas
 import org.json.JSONObject
 
 /** Numeric decisions are reproducible. The model explains an immutable decision and its source. */
-enum class GasRiskLevel(val label: String) {
-    WITHIN("수신 항목 기준 이내"), UNKNOWN("측정 확인 필요"), WARNING("주의"), DANGER("위험 · 대피 안내"),
+enum class GasRiskLevel(val label: String, val stage: Int?) {
+    WITHIN("기준 이내", 1), ATTENTION("관심", 2), WARNING("주의", 3),
+    DANGER("위험", 4), CRITICAL("긴급", 5), UNKNOWN("측정 확인 필요", null);
+
+    val urgent get() = this == DANGER || this == CRITICAL
+    val displayLabel get() = stage?.let { "$it 단계 · $label" } ?: label
 }
 
 enum class GasChannel(val label: String, val unit: String) {
@@ -27,7 +31,8 @@ data class GasCriterion(
         "${number(upperExclusive)}${channel.unit} 미만").joinToString(" · ")
 }
 
-data class GasChannelRisk(val criterion: GasCriterion, val value: Double?, val level: GasRiskLevel, val note: String) {
+data class GasChannelRisk(val criterion: GasCriterion, val value: Double?, val level: GasRiskLevel, val note: String,
+    val demoBounds: List<Double> = emptyList()) {
     val text get() = "${criterion.channel.label} ${value?.let(::number) ?: "미수신"}${if (value == null) "" else criterion.channel.unit} · $note"
 }
 
@@ -35,13 +40,15 @@ data class GasRiskAssessment(
     val deviceId: String, val deviceName: String, val simulated: Boolean, val sequence: Long?,
     val measuredAtMillis: Long, val level: GasRiskLevel, val channels: List<GasChannelRisk>,
     val issues: List<String>, val deviceAlarm: String, val policyVersion: String,
+    val demoPolicyText: String = "",
 ) {
     // A changing number within one band does not restart the LLM or repeat an alarm every sample.
     val signature get() = "$deviceId|$simulated|$level|$deviceAlarm|${issues.joinToString()}|" +
         channels.joinToString { "${it.criterion.channel}:${it.level}:${it.note}" }
-    val urgent get() = level == GasRiskLevel.DANGER
+    val urgent get() = level.urgent
     val action get() = when (level) {
-        GasRiskLevel.DANGER -> "작업을 중단하고 현장 비상절차에 따라 대피하세요. 외부 감시인과 감독관에게 알리고 대피 후 집결 위치를 확인해 주세요."
+        GasRiskLevel.DANGER, GasRiskLevel.CRITICAL -> "작업을 중단하고 현장 비상절차에 따라 대피하세요. 외부 감시인과 감독관에게 알리고 대피 후 집결 위치를 확인해 주세요."
+        GasRiskLevel.ATTENTION -> "농도 변화를 확인하고 감시를 유지하세요. 시연 관심 구간이며 작업 허가 판정은 아닙니다."
         GasRiskLevel.WARNING -> "농도와 장비 상태를 확인하고 감시인에게 알려 주세요." +
             if (simulated) " 시연 사전주의 기준은 현장 작업 허가 기준과 별도로 표시합니다." else " 감지기의 주의 경보와 현장 절차를 확인해 주세요."
         GasRiskLevel.UNKNOWN -> "최신 측정값과 센서 상태를 확인해 주세요. 측정이 확인될 때까지 작업 가능 여부를 판단할 수 없습니다."
@@ -58,6 +65,7 @@ data class GasRiskAssessment(
  * Unrecognised or removed source text fails closed rather than inheriting old numerical defaults. */
 class GasRiskPolicy private constructor(
     val version: String, val criteria: List<GasCriterion>, private val demoWarnings: Map<GasChannel, Pair<Double?, Double?>>,
+    private val demoBands: GasDemoBands?,
 ) {
     fun evaluate(meter: WifiMeterView): GasRiskAssessment {
         val sample = meter.sample
@@ -74,29 +82,35 @@ class GasRiskPolicy private constructor(
                 ((band.first != null && value < band.first!!) || (band.second != null && value >= band.second!!))
             val level = when {
                 value == null -> GasRiskLevel.UNKNOWN
+                meter.test && demoBands != null -> demoBands.level(rule.channel, value)
                 rule.outside(value) -> GasRiskLevel.DANGER
                 early -> GasRiskLevel.WARNING
                 else -> GasRiskLevel.WITHIN
             }
             GasChannelRisk(rule, value, level, when (level) {
                 GasRiskLevel.UNKNOWN -> "미측정 · 확인 필요"
-                GasRiskLevel.DANGER -> "문서 기준 이탈 · " + if (value != null && rule.lowerInclusive != null && value < rule.lowerInclusive) "하한 미달" else "상한 이상"
-                GasRiskLevel.WARNING -> "시연 사전주의 설정 도달 · " +
+                GasRiskLevel.DANGER, GasRiskLevel.CRITICAL -> if (meter.test && demoBands != null)
+                    "시연 ${level.displayLabel} · " + if (rule.outside(requireNotNull(value))) "문서 기준도 이탈" else "앱 선제 경보 설정 · 문서 기준 이탈 아님"
+                    else "문서 기준 이탈 · " + if (value != null && rule.lowerInclusive != null && value < rule.lowerInclusive) "하한 미달" else "상한 이상"
+                GasRiskLevel.ATTENTION -> "시연 관심 구간 · 문서 위험기준 아님"
+                GasRiskLevel.WARNING -> if (meter.test && demoBands != null) "시연 주의 구간 · 문서 위험기준 아님" else "시연 사전주의 설정 도달 · " +
                     (if (value != null && band?.first != null && value < band.first!!) "하한 접근" else "상한 접근") + " · 문서 위험기준 아님"
                 GasRiskLevel.WITHIN -> "문서 기준 이내"
-            })
+            }, if (meter.test) demoBands?.bounds(rule.channel).orEmpty() else emptyList())
         }
         val alarm = sample?.alarm?.takeIf { meter.hasRecentSample } ?: "unknown"
         val level = when {
+            channels.any { it.level == GasRiskLevel.CRITICAL } -> GasRiskLevel.CRITICAL
             alarm == "danger" || channels.any { it.level == GasRiskLevel.DANGER } -> GasRiskLevel.DANGER
             alarm == "warning" || channels.any { it.level == GasRiskLevel.WARNING } -> GasRiskLevel.WARNING
             issues.isNotEmpty() || channels.any { it.level == GasRiskLevel.UNKNOWN } -> GasRiskLevel.UNKNOWN
+            channels.any { it.level == GasRiskLevel.ATTENTION } -> GasRiskLevel.ATTENTION
             else -> GasRiskLevel.WITHIN
         }
         return GasRiskAssessment(meter.deviceId, meter.name, meter.test, sample?.sequence,
             meter.receivedAtMillis - (sample?.ageMs ?: 0), level, channels, issues +
                 if (alarm in setOf("warning", "danger")) listOf("장비 자체 ${if (alarm == "danger") "위험" else "주의"} 경보") else emptyList(),
-            alarm, version)
+            alarm, version, if (meter.test) demoBands?.evidenceText().orEmpty() else "")
     }
 
     companion object {
@@ -131,7 +145,8 @@ class GasRiskPolicy private constructor(
                 fun bound(key: String) = if (value.has(key)) value.getDouble(key).also { require(it.isFinite() && it >= 0) } else null
                 bound("below") to bound("atOrAbove")
             }
-            return GasRiskPolicy(config.getString("version"), rules, bands)
+            return GasRiskPolicy(config.getString("version"), rules, bands,
+                config.optJSONObject("fiveStageDemo")?.let(GasDemoBands::parse)?.also { it.validateAgainst(rules) })
         }
     }
 }

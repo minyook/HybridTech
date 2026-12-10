@@ -1,6 +1,14 @@
 {
-  "version": "confined-demo-20261208-v1",
-  "note": "Only test:true transmitters use these demonstration early-warning bands. These are application demonstration settings, not document hazard thresholds or a validated prediction model. Danger limits are extracted from the bundled guide with source pages.",
+  "version": "confined-demo-20261209-v2",
+  "fiveStageDemo": {
+    "OXYGEN_LOW": [18.0, 19.5, 19.8, 20.0],
+    "OXYGEN_HIGH": [22.0, 23.0, 23.5, 25.0],
+    "H2S": [1.0, 5.0, 10.0, 15.0],
+    "CO": [10.0, 20.0, 30.0, 200.0],
+    "CO2": [0.1, 0.5, 1.5, 4.0],
+    "LEL": [1.0, 5.0, 10.0, 20.0]
+  },
+  "note": "Only simulated inputs and test:true transmitters use these five-stage demonstration bands. These are application demonstration settings, not statutory hazard grades, certified meter alarm settings, or a validated prediction model. Real readings retain the danger limits extracted from the bundled guide with source pages and the meter's own alarm state.",
   "simulatedEarlyWarning": {
     "OXYGEN": { "below": 19.5, "atOrAbove": 23.0 },
     "H2S": { "atOrAbove": 5.0 },

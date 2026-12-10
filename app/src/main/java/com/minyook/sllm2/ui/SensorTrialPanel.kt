@@ -52,7 +52,8 @@ internal fun SensorTrialPanel(state: FieldGuardUiState, actions: FieldGuardActio
             label = { Text("상황 질문") }, enabled = editable, minLines = 2,
             modifier = Modifier.fillMaxWidth().testTag("sensorTrialQuestion"))
         trial.error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
-        WorkspaceButton(if (trial.pending) "상황 판단 중" else "가스값으로 상황 판단", actions.onRunSensorTrial,
+        GasAlarmDemoControls(state, actions)
+        WorkspaceButton(if (trial.pending) "상황 판단 중" else if (state.alarmDemo.running) "시연 중인 값으로 질문" else "가스값으로 상황 판단", actions.onRunSensorTrial,
             modifier = Modifier.testTag("runSensorTrial"), enabled = editable && state.documents.isNotEmpty())
         if (trial.pending) {
             LinearProgressIndicator(Modifier.fillMaxWidth())
@@ -83,7 +84,7 @@ internal fun SensorTrialPanel(state: FieldGuardUiState, actions: FieldGuardActio
                 }
             }
         }
-        Text("시연 입력은 실제 감지기 값·작업 상태·위험 알림을 변경하지 않아요. 아래 시간은 RAG·SLM 경로의 측정값이에요.", style = MaterialTheme.typography.bodySmall)
+        Text("질문만 실행하면 경보를 울리지 않아요. ‘알림 시연 시작’에서 소리·진동·알림을 시험할 수 있고 실제 작업 기록과는 분리됩니다.", style = MaterialTheme.typography.bodySmall)
     }
     if (trial.runs.size > 1) WorkspaceListGroup("이번 실행의 상황별 측정") {
         trial.runs.take(6).forEach { run ->

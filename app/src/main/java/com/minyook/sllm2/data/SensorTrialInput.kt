@@ -62,7 +62,10 @@ data class SensorTrialInput(
         }
         val presets: Map<String, SensorTrialInput> = linkedMapOf(
             "기준 이내" to SensorTrialInput(),
-            "시연 주의" to SensorTrialInput(oxygen = "19.2", co = "20"),
+            "관심" to SensorTrialInput(co = "15"),
+            "시연 주의" to SensorTrialInput(oxygen = "19.6", co = "25"),
+            "위험" to SensorTrialInput(co = "35"),
+            "긴급" to SensorTrialInput(co = "220"),
             "산소 부족" to SensorTrialInput(oxygen = "17.5"),
             "복합 위험" to SensorTrialInput("17.5", "12", "35", "1.6", "12"),
             "상한 경계" to SensorTrialInput(oxygen = "23.5"),

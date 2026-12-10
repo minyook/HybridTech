@@ -35,6 +35,6 @@ internal object SensorRagEvidence {
         } + "\n\n" + actions.take(if (detailed) 4 else 2).joinToString("\n") { (source, p) ->
             if (detailed) "${source.chunk.documentTitle} ${source.chunk.pageNumber}쪽: ${p.text}" else p.text
         }
-        return Evidence(sources, context, missing)
+        return Evidence(sources, context + a.demoPolicyText.takeIf(String::isNotBlank)?.let { "\n\n$it" }.orEmpty(), missing)
     }
 }

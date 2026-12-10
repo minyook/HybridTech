@@ -80,7 +80,7 @@ Sampler create_sampler(const llama_vocab *vocab, int output_format) {
 )"
             : R"(root ::= verdict "\n" sentence "\n" sentence (" " sentence)* "\n"?
 )";
-        grammar += R"(verdict ::= "기준 이내 — 경보 없음" | "주의 — 경보 필요" | "위험 — 경보 필요" | "확인 필요 — 경보 확인 필요"
+        grammar += R"(verdict ::= "기준 이내 — 경보 없음" | "관심 — 경보 없음" | "주의 — 경보 필요" | "위험 — 경보 필요" | "긴급 — 경보 필요" | "확인 필요 — 경보 확인 필요"
 )";
     } else {
         grammar = "root ::=";

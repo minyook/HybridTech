@@ -8,7 +8,7 @@ import kotlinx.coroutines.channels.Channel
 
 /** Single consumer keeps evaluation/history ordered. Local work persistence has its own coroutine.
  * No model inference or disk access runs on the service's 250 ms main-thread tick. */
-internal class GasMonitorController(context: Context, private val onEvent: (GasRiskEvent) -> Unit) {
+internal class GasMonitorController(context: Context, private val onSnapshot: (Collection<GasRiskAssessment>) -> Unit) {
     private val app = context.applicationContext
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     private val inputs = Channel<List<WifiMeterView>>(64)
@@ -44,8 +44,8 @@ internal class GasMonitorController(context: Context, private val onEvent: (GasR
                 val binding = GasMonitoringHub.binding(app)
                 GasMonitoringHub.update { it.copy(current = current, binding = binding,
                     events = retainGasEvents(events.asReversed() + it.events)) }
+                onSnapshot(current.values)
                 if (events.isNotEmpty()) {
-                    events.forEach(onEvent)
                     withContext(Dispatchers.IO) { GasMonitoringHub.persist(app) }
                     events.forEach { event ->
                         enqueue(event)

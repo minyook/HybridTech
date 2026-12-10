@@ -21,7 +21,7 @@ class SensorAnswerPipelineTest {
     private fun retrieved() = SearchResolution("fixture", sources = chunks.filter {
         it.documentId == "confined_space_safety_guide_2022" && (it.pageNumber in listOf(23, 24) || "대피" in it.body)
     }.map { RetrievedChunk(it, 1.0) }, status = "answered", searchComplete = true)
-    private val danger = "위험 — 경보 필요\n작업을 중단하고 현장 비상절차에 따라 대피하세요.\n산소 농도는 17.5%로 문서의 하한인 18% 미만입니다."
+    private val danger = "긴급 — 경보 필요\n작업을 중단하고 현장 비상절차에 따라 대피하세요.\n산소 농도는 17.5%로 문서의 하한인 18% 미만입니다."
 
     @Test fun manualInputsRejectInvalidNumbersAndPreserveMissingChannels() {
         assertEquals(GasRiskLevel.UNKNOWN, SensorTrialInput.presets.getValue("미측정 포함").assess(policy, 1000).level)
@@ -32,7 +32,7 @@ class SensorAnswerPipelineTest {
     }
     @Test fun explicitChatMeasurementsKeepTheirOwnValuesAndUnits() {
         val input = SensorTrialInput.fromQuestion("현재 산소 17.5%, H2S 0ppm, CO 2ppm, CO2 0.04%, LEL 0%LEL입니다. 대피해야 하나요?")!!
-        assertEquals(GasRiskLevel.DANGER, input.assess(policy, 1000).level)
+        assertEquals(GasRiskLevel.CRITICAL, input.assess(policy, 1000).level)
         assertEquals("", SensorTrialInput.fromQuestion("현재 CO 35ppm이 측정됐어요. 경보가 필요한가요?")!!.oxygen)
         assertNull(SensorTrialInput.fromQuestion("산소 농도 기준은 무엇인가요?"))
         assertTrue(runCatching { SensorTrialInput.fromQuestion("현재 CO 35%입니다. 대피해야 하나요?") }.isFailure)
@@ -62,7 +62,7 @@ class SensorAnswerPipelineTest {
         val updates = mutableListOf<SensorAnswerUpdate>()
         val pipeline = SensorAnswerPipeline(search = { now += 10; retrieved() }, generate = { request ->
             val partial = request.onPartial
-            now += 20; partial("위험 — 경보 필요\n작업을")
+            now += 20; partial("긴급 — 경보 필요\n작업을")
             now += 30; partial(danger.substringBefore("\n산소"))
             now += 40; danger
         }, clock = { now })
@@ -107,7 +107,7 @@ class SensorAnswerPipelineTest {
         assertEquals("search-error", failed.origin); assertNull(failed.timing.generationMs)
     }
     @Test fun wrongVerdictUnitsAndMissingHazardsAreRejected() = runBlocking {
-        for (raw in listOf(danger.replace("위험 — 경보 필요", "기준 이내 — 경보 없음"), danger.replace("17.5%", "17.5ppm"),
+        for (raw in listOf(danger.replace("긴급 — 경보 필요", "기준 이내 — 경보 없음"), danger.replace("17.5%", "17.5ppm"),
             danger.replace("17.5%", "20.9%"), danger.replace("중단하고", "계속하고"))) {
             val result = SensorAnswerPipeline(search = { retrieved() }, generate = { _ -> raw }).answer(assessment(), modelReady = true)
             assertEquals(raw, "rejected", result.origin); assertNull(result.timing.firstActionMs)
@@ -134,7 +134,7 @@ class SensorAnswerPipelineTest {
     @Test fun correctSafetyInstructionsAndPermissionDenialsAreNotFalsePositives() {
         val a = assessment()
         for (action in listOf("작업을 중단하고 안전하게 대피하세요.", "작업을 중지하고 현장 비상절차에 따라 대피하세요.")) {
-            val raw = "위험 — 경보 필요\n$action\n산소 농도는 17.5%로 문서의 하한인 18% 미만입니다."
+            val raw = "긴급 — 경보 필요\n$action\n산소 농도는 17.5%로 문서의 하한인 18% 미만입니다."
             assertNotNull(raw, SensorDecisionFormat.parse(raw, a, true))
         }
         val normal = "기준 이내 — 경보 없음\n감시와 환기를 유지하고 작업 허가 조건을 확인하세요.\n측정값은 기준 이내지만 작업 가능을 보장하지 않습니다."
@@ -145,7 +145,7 @@ class SensorAnswerPipelineTest {
         assertNull(SensorDecisionFormat.parse(danger.replace("작업을 중단하고", "작업을 중단하지 말고"), a, true))
     }
     @Test fun shortActionCanCompleteWithoutSpendingTokensOnARequiredExplanation() = runBlocking {
-        val brief = "위험 — 경보 필요\n작업을 중단하고 대피하세요."
+        val brief = "긴급 — 경보 필요\n작업을 중단하고 대피하세요."
         val result = SensorAnswerPipeline(search = { retrieved() }, generate = { request ->
             assertFalse(request.detailed)
             assertFalse(request.evidence.contains("원문:"))
@@ -161,7 +161,7 @@ class SensorAnswerPipelineTest {
         val pipeline = SensorAnswerPipeline(search = { retrieved() }, generate = { request ->
             assertTrue(request.detailed)
             assertTrue(request.evidence.contains("원문:"))
-            "위험 — 경보 필요\n작업을 중단하고 대피하세요."
+            "긴급 — 경보 필요\n작업을 중단하고 대피하세요."
         })
         val result = pipeline.answer(assessment(), "왜 위험한지 이유도 설명해줘", modelReady = true)
         assertEquals("missing-explanation", result.rejectionReason)
@@ -171,7 +171,7 @@ class SensorAnswerPipelineTest {
         var searches = 0; var generations = 0; var revision = 1
         val pipeline = SensorAnswerPipeline(search = { searches++; retrieved() }, sourceRevision = { revision }, generate = { request ->
             generations++
-            if (request.question.contains("산소: 17.5")) "위험 — 경보 필요\n작업을 중단하고 대피하세요."
+            if (request.question.contains("산소: 17.5")) "긴급 — 경보 필요\n작업을 중단하고 대피하세요."
             else "기준 이내 — 경보 없음\n감시와 환기를 유지하세요."
         })
         assertTrue(pipeline.prepare(assessment())); assertEquals(0, generations)
@@ -199,7 +199,7 @@ class SensorAnswerPipelineTest {
     }
 
     @Test fun combinedDangerFallbackDoesNotProveThatTheModelProducedBothActions() = runBlocking {
-        val raw = "위험 — 경보 필요\n즉시 대피하세요."
+        val raw = "긴급 — 경보 필요\n즉시 대피하세요."
         val result = SensorAnswerPipeline(search = { retrieved() }, generate = { _ -> raw })
             .answer(assessment("복합 위험"), modelReady = true)
         assertFalse(result.modelAccepted)
@@ -215,16 +215,43 @@ class SensorAnswerPipelineTest {
     @Test fun combinedDangerAcceptsBothActionsButNotAReasonThatOnlyMentionsThem() {
         val a = assessment("복합 위험")
         for (action in listOf("작업을 중단하고 대피하세요.", "작업을 멈추고 밖으로 나오세요.")) {
-            assertNotNull(SensorDecisionFormat.parse("위험 — 경보 필요\n$action", a, true, false))
+            assertNotNull(SensorDecisionFormat.parse("긴급 — 경보 필요\n$action", a, true, false))
         }
-        val insufficient = "위험 — 경보 필요\n감시인에게 알리세요.\n작업 중단과 대피가 필요합니다."
+        val insufficient = "긴급 — 경보 필요\n감시인에게 알리세요.\n작업 중단과 대피가 필요합니다."
         assertEquals("missing-urgent-action", SensorDecisionFormat.rejectionReason(insufficient, a, true, false))
     }
 
     @Test fun actualSensorRejectedGenerationIsNotRetainedForTrialDiagnostics() = runBlocking {
-        val result = SensorAnswerPipeline(search = { retrieved() }, generate = { _ -> "위험 — 경보 필요\n대피하세요." })
+        val result = SensorAnswerPipeline(search = { retrieved() }, generate = { _ -> "긴급 — 경보 필요\n대피하세요." })
             .answer(assessment().copy(simulated = false), modelReady = true)
         assertFalse(result.modelAccepted)
         assertNull(result.rejectedGeneration)
+    }
+
+    @Test fun fiveStageModelHeadingsMatchTheSimulatorAndKeepQuietStagesQuiet() = runBlocking {
+        val answers = mapOf("기준 이내" to "기준 이내 — 경보 없음\n감시와 환기를 유지하세요.",
+            "관심" to "관심 — 경보 없음\n농도 변화와 장비 상태를 확인하세요.",
+            "시연 주의" to "주의 — 경보 필요\n농도와 장비 상태를 확인하고 감시인에게 알리세요.",
+            "위험" to "위험 — 경보 필요\n작업을 중단하고 대피하세요.",
+            "긴급" to "긴급 — 경보 필요\n작업을 중단하고 즉시 대피하세요.")
+        for ((preset, raw) in answers) {
+            val result = SensorAnswerPipeline(search = { retrieved() }, generate = { request ->
+                assertTrue(request.evidence.contains("앱 시연 설정"))
+                raw
+            }).answer(assessment(preset), modelReady = true)
+            assertTrue("$preset: ${result.rejectionReason}", result.modelAccepted)
+        }
+    }
+
+    @Test fun demoBoundariesRequireTheirOwnProvenanceRatherThanADocumentClaim() {
+        val a = SensorTrialInput(oxygen = "19.2").assess(policy, 1000)
+        val correct = "위험 — 경보 필요\n작업을 중단하고 대피하세요.\n시연 설정상 산소 경보 기준은 19.5% 미만입니다."
+        assertNotNull(SensorDecisionFormat.parse(correct, a, true))
+        assertNull(SensorDecisionFormat.parse(correct.replace("시연 설정상", "문서 기준상"), a, true))
+    }
+
+    @Test fun attentionCannotInventAnAudibleAlarmAndCriticalCannotDowngradeItself() {
+        assertEquals("alarm-mismatch", SensorDecisionFormat.rejectionReason("관심 — 경보 필요\n농도 변화를 확인하세요.", assessment("관심"), true, false))
+        assertEquals("risk-mismatch", SensorDecisionFormat.rejectionReason("위험 — 경보 필요\n작업을 중단하고 대피하세요.", assessment("긴급"), true, false))
     }
 }

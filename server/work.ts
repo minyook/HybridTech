@@ -37,7 +37,7 @@ export type WorkAction =
   | {type:'enter';acknowledged:boolean}
   | {type:'start-ai';aiReady:boolean}
   | {type:'report-danger';reason:string}
-  | {type:'sensor-event';eventId:string;deviceId:string;level:'WITHIN'|'UNKNOWN'|'WARNING'|'DANGER';summary:string}
+  | {type:'sensor-event';eventId:string;deviceId:string;level:'WITHIN'|'ATTENTION'|'UNKNOWN'|'WARNING'|'DANGER'|'CRITICAL';summary:string}
   | {type:'evacuate';location:string}
   | {type:'exit';location:string}
   | {type:'close';note:string};
@@ -81,11 +81,11 @@ export function transitionWork(order:WorkOrder,actor:Actor,action:WorkAction,now
   switch(action.type){
     case 'sensor-event': {
       worker();
-      if(!/^[A-Za-z0-9-]{1,64}$/.test(action.eventId)||!/^[A-Za-z0-9._-]{1,48}$/.test(action.deviceId)||!['WITHIN','UNKNOWN','WARNING','DANGER'].includes(action.level)||!action.summary.trim())throw new Error('센싱 이벤트 형식을 확인해 주세요.');
+      if(!/^[A-Za-z0-9-]{1,64}$/.test(action.eventId)||!/^[A-Za-z0-9._-]{1,48}$/.test(action.deviceId)||!['WITHIN','ATTENTION','UNKNOWN','WARNING','DANGER','CRITICAL'].includes(action.level)||!action.summary.trim())throw new Error('센싱 이벤트 형식을 확인해 주세요.');
       const marker=`[센싱:${action.eventId}]`;
       if(order.events.some(event=>event.action==='sensor-event'&&event.message.startsWith(marker)))return order;
       requireStatus('entered','supporting','alarm','evacuated','exited','closed');
-      if(action.level==='DANGER'&&['entered','supporting','alarm'].includes(order.status)){next.status='alarm';next.reason=action.summary;}
+      if(['DANGER','CRITICAL'].includes(action.level)&&['entered','supporting','alarm'].includes(order.status)){next.status='alarm';next.reason=action.summary;}
       message=`${marker} ${action.summary}`;break;
     }
     case 'save-inspection': supervisor();requireStatus('requested','reviewing');next.inspection=structuredClone(action.inspection);next.status='reviewing';message='감독관 점검 내용을 저장했어요.';break;
