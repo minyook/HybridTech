@@ -107,7 +107,7 @@ class VoiceConversationController(
                     VoicePhase.OFF -> "음성 대화가 꺼져 있어요."
                     VoicePhase.LISTENING -> if (state.wakeWord) "‘오투야’라고 부르면 연속 대화를 시작해요." else "듣고 있어요. 말을 마치면 자동으로 질문해요."
                     VoicePhase.WAITING -> "다음 질문을 들을 준비 중이에요."
-                    VoicePhase.ANSWERING -> "인식한 질문으로 기기 안에서 문서 답변을 만들고 있어요."
+                    VoicePhase.ANSWERING -> "인식한 질문을 기기에서 처리하고 있어요."
                     VoicePhase.SPEAKING -> "답변을 읽고 있어요. 마이크는 쉬고 있어요."
                     VoicePhase.ERROR -> state.error.orEmpty()
                 },

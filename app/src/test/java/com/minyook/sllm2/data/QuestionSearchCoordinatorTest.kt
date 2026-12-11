@@ -12,6 +12,16 @@ import org.junit.Test
 import java.io.File
 
 class QuestionSearchCoordinatorTest {
+    @Test fun explanationPresentationDoesNotChangeTheSearchSubjectOrItsConditions() {
+        val question = "작업 중 환기가 멈추면 어떻게 하나요?"
+        val expanded = "$question 내용을 빠뜨리지 말고 자세히 설명해줘."
+        assertEquals(QuestionUnderstanding.normalize(question), QuestionUnderstanding.normalize(expanded))
+        assertTrue(QuestionUnderstanding.normalize(expanded).contains("환기"))
+        assertTrue(QuestionUnderstanding.normalize(expanded).contains("중단"))
+        assertEquals("작업 재개 전 산소 기준이 23.5% 이하인가요?",
+            QuestionUnderstanding.normalize("작업 재개 전 산소 기준이 23.5% 이하인가요?"))
+    }
+
     @Test fun domainNormalizationIsIdempotentAndDoesNotRewriteAccidentOrMeasurementHoses() {
         for(q in listOf("산소 가스를 잴 때 위아래랑 가로로 어디까지 재야 돼요","송기마스크로 숨 쉬는 중 전기가 나가거나 호스가 꺾이면 어떻게 대비해","점심 먹느라 맨홀 밖에 있다 다시 내려가요 가스는 다시 재나요")){
             val normalized=QuestionUnderstanding.normalize(q)
@@ -70,6 +80,33 @@ class QuestionSearchCoordinatorTest {
         assertEquals(listOf("대상설비","커피 추출"),asked)
         assertEquals("partial",result.status);assertEquals(1,result.sources.first().chunk.pageNumber)
         assertTrue(result.searchComplete);assertEquals("커피 추출",result.generalQuestion)
+        assertEquals(listOf("대상설비", "커피 추출"), result.requirements.map { it.question })
+        assertTrue(result.requirements.last().sources.isEmpty())
+    }
+
+    @Test fun restartTimingUsesTheOriginalClauseAndLeavesAdditionalRequestsToSearch() {
+        val page = KnowledgeChunk(id = 3, documentId = "guide", pageNumber = 24,
+            body = "(측정 시기) ① 작업을 시작하기 전, ② 작업을 일시 중단하였다가 다시 시작하기 전, ③ 작업 중에 수시로 측정을 하여야 합니다.")
+        val asked = "밀폐공간 작업을 일시 중단했다가 다시 시작하기 전에 산소와 유해가스 농도를 측정해야 하나요?"
+        val search = QuestionSearchCoordinator(index(listOf(page), listOf(page))) { error("unexpected embedding") }
+        val result = search.search(asked)
+        val plan = DocumentAnswerPlan.create(asked, result)
+        assertEquals("measurement-restart-timing", result.method)
+        assertEquals(listOf(3L), plan.sourceIds)
+        assertTrue(plan.body.contains("다시 시작하기 전"))
+        assertTrue(plan.canAnswerWithoutGeneration(result, ConversationContext.resolve(asked, emptyList())))
+        assertFalse(plan.canAnswerWithoutGeneration(result, ConversationContext.resolve("$asked 이유도 설명해줘", emptyList())))
+        assertNull(MeasurementTimingAnswer(listOf(page)).resolve("작업 중단 후 다시 시작하기 전 측정해야 하나요 왜"))
+    }
+
+    @Test fun explicitMeasurementAttributesBecomeSeparateRequirements() {
+        val question = "산소·유해가스 농도 측정 시기, 담당자, 기준을 벗어났을 때 조치를 알려줘"
+        val parts = QuestionSearchCoordinator.parts(question)
+        assertEquals(3, parts.size)
+        assertEquals("산소 유해가스 농도 측정자의 자격", parts[1])
+        assertTrue(parts[2].contains("산소·유해가스 농도"))
+        assertTrue(parts[2].contains("기준을 벗어났을 때 조치"))
+        assertEquals(listOf("급기구와 배기구 배치, 연결 방법"), QuestionSearchCoordinator.parts("급기구와 배기구 배치, 연결 방법"))
     }
     @Test fun explicitInventoriesAndLiveStateDoNotAllocateTheEncoder() {
         val root=if(File("src/main/assets").exists())File(".") else File("app")
@@ -79,6 +116,24 @@ class QuestionSearchCoordinatorTest {
         assertEquals("answered",search.search("작업장비").status)
         assertEquals("live-state",search.search("우리 현장 승인이 지금 완료됐어?").status)
         assertEquals("heading",search.search("산소 유해가스 농도 측정자의 자격").method)
+        val restart = "밀폐공간 작업을 일시 중단했다가 다시 시작하기 전에 산소와 유해가스 농도를 측정해야 하나요?"
+        assertEquals(24, search.search(restart).sources.single().chunk.pageNumber)
+        val combined = search.search("$restart 그리고 산소 유해가스 농도 측정자의 자격")
+        assertEquals("answered", combined.status)
+        assertEquals(listOf(24, 25), combined.requirements.map { it.sources.first().chunk.pageNumber })
+        val combinedPlan = DocumentAnswerPlan.create(combined.question, combined)
+        for (qualification in listOf("관리감독자", "건설재해예방전문지도기관", "작업환경측정기관", "교육 이수자")) {
+            assertTrue(combinedPlan.body.contains(qualification))
+        }
+        assertTrue(combinedPlan.canAnswerWithoutGeneration(combined, ConversationContext.resolve(combined.question, emptyList())))
+        val followUp = ConversationContext.resolve("그럼 언제 측정해야 해?", listOf(
+            ConversationTurn(true, "산소 유해가스 측정방법 알려줘"),
+            ConversationTurn(false, "측정 방법을 확인합니다.", topicQuestion = "산소 유해가스 측정방법"),
+        ))
+        val directFollowUp = combined.copy(question = followUp.query, method = "title-semantic", requirements = emptyList())
+        assertTrue(DocumentAnswerPlan.create(followUp.query, directFollowUp).canAnswerWithoutGeneration(directFollowUp, followUp))
+        val mixed = combined.copy(requirements = listOf(combined.requirements.first(), combined.requirements.last().copy(direct = false)))
+        assertFalse(DocumentAnswerPlan.create(mixed.question, mixed).canAnswerWithoutGeneration(mixed, ConversationContext.resolve(mixed.question, emptyList())))
     }
     @Test fun unresolvedReferenceAndTruncatedQuestionsCannotClaimAbsence() {
         val search=QuestionSearchCoordinator(index()){error("must not encode")}

@@ -9,6 +9,13 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class AnswerMarkdownTest {
+    @Test fun removesResponseLabelsAndPutsTheAnswerFirst() {
+        val raw = "[근거]\n문서에는 **예외 조건**이 있습니다.\n\n[답변]\n먼저 상태를 확인합니다.\n\n### 확인 순서\n1. 장비를 확인합니다."
+        assertEquals("먼저 상태를 확인합니다.\n\n### 확인 순서\n1. 장비를 확인합니다.\n\n문서에는 **예외 조건**이 있습니다.", AnswerMarkdown.withoutResponseLabels(raw))
+        assertEquals("본문부터 읽습니다.", AnswerMarkdown.withoutResponseLabels("**답변**: 본문부터 읽습니다."))
+        val literal = "**근거와 적용 범위**\n\n[근거](https://example.invalid)\n\n```text\n[답변]\n```"
+        assertEquals(literal, AnswerMarkdown.withoutResponseLabels(literal))
+    }
     @Test fun joinedCircledItemsBecomeSeparateRowsWithoutBreakingRanges() {
         val rows = AnswerMarkdown.evidenceLines("① 산소 18% 이상② 황화수소 10 ppm 미만③ 이산화탄소 1.5% 미만")
         assertEquals(3, rows.size); assertTrue(rows[0].startsWith("1. ")); assertTrue(rows[2].contains("1.5% 미만"))

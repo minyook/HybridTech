@@ -9,9 +9,11 @@ import com.minyook.sllm2.data.AnswerMarkdown
 internal sealed interface MarkdownBlock {
     data class Line(val text: String) : MarkdownBlock
     data class Code(val text: String) : MarkdownBlock
-    data class Table(val rows: List<List<String>>) : MarkdownBlock
+    data class Table(val rows: List<List<String>>, val alignment: List<MarkdownColumnAlignment>) : MarkdownBlock
     data object Divider : MarkdownBlock
 }
+
+internal enum class MarkdownColumnAlignment { START, CENTER, END }
 
 private val divider = Regex("(?:(?:-\\s*){3,}|(?:\\*\\s*){3,}|(?:_\\s*){3,})")
 private val tableSeparator = Regex(":?-{3,}:?")
@@ -48,7 +50,16 @@ internal fun markdownBlocks(markdown: String): List<MarkdownBlock> {
                 while (index < lines.size && lines[index].contains('|') && lines[index].isNotBlank()) rows += markdownCells(lines[index++])
                 // A malformed/generated row may contain extra cells: never silently discard their text.
                 val columns = rows.maxOf { it.size }
-                result += MarkdownBlock.Table(rows.map { row -> List(columns) { row.getOrElse(it) { "" } } }); continue
+                val alignment = List(columns) { column ->
+                    val marker = separator.getOrElse(column) { "" }
+                    when {
+                        marker.startsWith(':') && marker.endsWith(':') -> MarkdownColumnAlignment.CENTER
+                        marker.endsWith(':') -> MarkdownColumnAlignment.END
+                        else -> MarkdownColumnAlignment.START
+                    }
+                }
+                result += MarkdownBlock.Table(rows.map { row -> List(columns) { row.getOrElse(it) { "" } } }, alignment)
+                continue
             }
         }
         result += MarkdownBlock.Line(line); index++

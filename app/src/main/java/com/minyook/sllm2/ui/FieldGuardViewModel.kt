@@ -1,12 +1,13 @@
 /* 소스 안내
  * 화면 이벤트를 문맥·검색·생성·기록·다운로드·AP로 조정하고 Compose용 StateFlow를 제공한다.
- * 연결 모듈: com.minyook.sllm2.data.ChatHistoryStore, com.minyook.sllm2.data.KnowledgeRepository, com.minyook.sllm2.data.KnowledgeSeeder, com.minyook.sllm2.data.KnowledgeChunk, com.minyook.sllm2.data.DocumentAnswerPlan 등.
  */
 package com.minyook.sllm2.ui
 
 import android.app.Application
 import android.app.ActivityManager
 import android.content.Context
+import android.content.ComponentCallbacks2
+import android.content.res.Configuration
 import android.os.SystemClock
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.Observer
@@ -16,22 +17,27 @@ import androidx.work.WorkManager
 import com.minyook.sllm2.data.ChatHistoryStore
 import com.minyook.sllm2.data.KnowledgeRepository
 import com.minyook.sllm2.data.KnowledgeSeeder
+import com.minyook.sllm2.data.QuestionAnswerPipeline
 import com.minyook.sllm2.data.KnowledgeChunk
-import com.minyook.sllm2.data.DocumentAnswerPlan
-import com.minyook.sllm2.data.DocumentGeneration
-import com.minyook.sllm2.data.HybridRetrieval
 import com.minyook.sllm2.data.SemanticEncoder
-import com.minyook.sllm2.data.SearchSuggestion
 import com.minyook.sllm2.data.ConversationContext
 import com.minyook.sllm2.data.ConversationTurn
-import com.minyook.sllm2.data.GeneralKnowledgeAnswer
 import com.minyook.sllm2.gas.WifiApHub
-import com.minyook.sllm2.gas.WifiApUiState
 import com.minyook.sllm2.gas.ApPhase
 import com.minyook.sllm2.gas.GasMonitoringService
 import com.minyook.sllm2.gas.GasReading
-import com.minyook.sllm2.gas.GasReadingSource
 import com.minyook.sllm2.gas.GasReadingStore
+import com.minyook.sllm2.gas.GasMonitoringHub
+import com.minyook.sllm2.gas.GasRiskEvent
+import com.minyook.sllm2.data.SensorExplanation
+import com.minyook.sllm2.data.SensorAnswerPipeline
+import com.minyook.sllm2.data.SensorTrialInput
+import com.minyook.sllm2.gas.GasChannel
+import com.minyook.sllm2.gas.GasRiskPolicy
+import com.minyook.sllm2.gas.GasAlarmHub
+import com.minyook.sllm2.gas.GasAlarmDemoHub
+import com.minyook.sllm2.gas.GasAlarmDemoService
+import com.minyook.sllm2.gas.applyGasDemoInput
 import com.minyook.sllm2.model.ContextTokenPolicy
 import com.minyook.sllm2.model.DeviceProfile
 import com.minyook.sllm2.model.InferenceSettings
@@ -44,6 +50,7 @@ import com.minyook.sllm2.model.ModelPreferences
 import com.minyook.sllm2.model.ModelStatus
 import com.minyook.sllm2.model.GenerationMetrics
 import com.minyook.sllm2.model.EngineReusePolicy
+import com.minyook.sllm2.model.ModelStandbyPolicy
 import com.minyook.sllm2.model.ModelDownloadAccess
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -51,92 +58,16 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
-import kotlinx.coroutines.channels.Channel
-import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.withContext
-import java.text.DateFormat
-import java.util.Date
-import java.util.Locale
-import java.util.UUID
-
-enum class AppDestination {
-    HOME, CHAT, HISTORY, SOURCE, VOICE, SENSOR, SENSOR_DISCONNECTED,
-    CHECKLIST, LIBRARY, MODEL, INFERENCE, DATA, SETTINGS, SYSTEM, LOCAL_CHECKLIST, SUPERVISOR,
-}
-
-data class SourceUi(
-    val id: Long,
-    val documentId: String,
-    val documentTitle: String,
-    val pageNumber: Int,
-    val heading: String,
-    val body: String,
-)
-
-data class DocumentUi(val id: String, val title: String, val chunkCount: Int)
 
 private fun KnowledgeChunk.toSourceUi() = SourceUi(id, documentId, documentTitle, pageNumber, heading, body)
 
-data class ChatMessageUi(
-    val id: String = UUID.randomUUID().toString(),
-    val text: String,
-    val fromWorker: Boolean,
-    val pending: Boolean = false,
-    val startedAtElapsedRealtime: Long = 0L,
-    val sourceIds: List<Long> = emptyList(),
-    val sourceLabels: Map<Long, String> = emptyMap(),
-    val suggestions: List<SearchSuggestion> = emptyList(),
-    val resolvedQuestion: String? = null,
-    val topicQuestion: String? = null,
-    val answerStatus: String? = null,
-    val animateAnswer: Boolean = false,
-)
-
-data class FieldGuardUiState(
-    val destination: AppDestination = AppDestination.CHAT,
-    val activeChatId: String? = null,
-    val messages: List<ChatMessageUi> = listOf(
-        ChatMessageUi(
-            text = "안녕하세요. 밀폐공간 안전작업 가이드와 점검표를 근거로 답변합니다.\n\n무엇을 확인해 드릴까요?",
-            fromWorker = false,
-        ),
-    ),
-    val histories: List<ChatHistoryStore.Session> = emptyList(),
-    val input: String = "",
-    val inputError: String? = null,
-    val isAnswering: Boolean = false,
-    val knowledgeStatus: String = "제공 문서를 준비하는 중입니다…",
-    val modelStatus: ModelStatus = ModelStatus(ModelPhase.NOT_INSTALLED, 0),
-    val modelProgress: Int? = null,
-    val lastInference: GenerationMetrics? = null,
-    val deviceProfile: DeviceProfile? = null,
-    val settings: InferenceSettings = InferenceSettings(),
-    val settingsSaved: Boolean = false,
-    val gasReading: GasReading = GasReading(),
-    val gasStatus: String = "센서 연결 대기 · 실제 측정값만 표시",
-    val wifiAp: WifiApUiState = WifiApUiState(),
-    val onboardingComplete: Boolean = true,
-    val documents: List<DocumentUi> = emptyList(),
-    val selectedSource: SourceUi? = null,
-    val sourceReturnDestination: AppDestination = AppDestination.CHAT,
-    val libraryQuery: String = "",
-    val libraryResults: List<SourceUi> = emptyList(),
-    val checklistChecked: Set<Int> = emptySet(),
-    val checklistSaved: Boolean = false,
-    val sensorConnectionLost: Boolean = false,
-    val lastGasReading: GasReading = GasReading(),
-)
-
 /**
- * 화면 이벤트를 문서 검색·로컬 생성·기록·다운로드·AP 기능으로 연결하는 조정 계층.
- *
- * MainActivity의 FieldGuardActions가 진입점이며 Compose에는 읽기 전용 [uiState]를 제공한다.
- * 질문은 ConversationContext → KnowledgeRepository.searchQuestion → DocumentAnswerPlan 순으로 처리한다.
- * 문서 본문은 먼저 표시하고, 필요한 일반 설명만 LocalModelRuntime으로 생성해 검사 후 추가한다.
- * 최종 Markdown과 출처/대화 문맥은 ChatHistoryStore에 저장한다. AP의 실제 수명은 foreground service가,
- * 음성 장치의 수명은 Activity의 VoiceConversationController가 소유한다.
+ * 화면 상태와 기록, 앱 생명주기를 관리한다. 질문의 검색·생성 정책은 [QuestionAnswerPipeline]이 맡는다.
+ * 음성 입력도 같은 요청 경로를 사용하며, 음성 컨트롤러에는 저장된 최종 본문을 전달한다.
  */
 class FieldGuardViewModel(application: Application) : AndroidViewModel(application) {
     private val appContext = application.applicationContext
@@ -145,11 +76,61 @@ class FieldGuardViewModel(application: Application) : AndroidViewModel(applicati
     private val repository = KnowledgeRepository()
     private val runtime = LocalModelRuntime(appContext, maximizeOutput = true)
     private var idlePreparation: Job? = null
+    private var sensorExplanationJob: Job? = null
+    private var sensorTrialJob: Job? = null
     private var attemptedPreparation: Pair<InferenceBackend, Int>? = null
     private var attemptedSearchPreparation = false
+    private var attemptedSensorPreparation = false
     @Volatile private var appForeground = true
+    private var backgroundSince: Long? = null
+    private var resourceRelease: Job? = null
+    private var memoryPressureUntil = 0L
+    private val memoryCallbacks = object : ComponentCallbacks2 {
+        override fun onConfigurationChanged(newConfig: Configuration) = Unit
+        override fun onLowMemory() { handleMemoryPressure() }
+        override fun onTrimMemory(level: Int) {
+            // UI_HIDDEN is a visibility change, not evidence of memory pressure.
+            if (level in ComponentCallbacks2.TRIM_MEMORY_RUNNING_LOW until ComponentCallbacks2.TRIM_MEMORY_UI_HIDDEN ||
+                level >= ComponentCallbacks2.TRIM_MEMORY_BACKGROUND) handleMemoryPressure()
+        }
+    }
     private val semanticEncoder = SemanticEncoder(appContext)
     private val questionSearchIndex by lazy { appContext.assets.open("knowledge/semantic-index-v1.json").bufferedReader().use { it.readText() } }
+    private val sensorPolicy by lazy {
+        GasRiskPolicy.fromDocuments(appContext.assets.open("knowledge/seed_chunks_v1.json").bufferedReader().use { it.readText() },
+            appContext.assets.open("knowledge/gas-monitoring-policy-v1.json").bufferedReader().use { it.readText() })
+    }
+    private val sensorEvacuationGuide by lazy {
+        com.minyook.sllm2.data.SensorEvacuationGuide.fromDocuments(
+            appContext.assets.open("knowledge/seed_chunks_v1.json").bufferedReader().use { it.readText() })
+    }
+    private val sensorAnswerPipeline = SensorAnswerPipeline(
+        search = { query -> repository.searchQuestion(query, questionSearchIndex, ::embedQuestion) },
+        generate = { request ->
+            if (!canKeepSearchSession()) semanticEncoder.release()
+            runtime.generate(request.question, request.evidence, onPartialAnswer = request.onPartial,
+                onMetrics = { metrics -> recordInferenceMetrics(metrics); request.onMetrics(metrics) },
+                sensorDecision = true, sensorDecisionDetail = request.detailed)
+        },
+        clock = SystemClock::elapsedRealtime,
+        sourceRevision = { repository.searchRevision(questionSearchIndex) },
+        evacuationGuide = { sensorEvacuationGuide },
+        onResult = { result ->
+            android.util.Log.i("FieldGuardSensor", "origin=${result.origin} rejection=${result.rejectionReason ?: "none"} " +
+                "searchMs=${result.timing.searchMs} cached=${result.timing.searchCacheHit} firstActionMs=${result.timing.firstActionMs} " +
+                "totalMs=${result.timing.totalMs} backend=${result.metrics?.backend} initializationMs=${result.metrics?.initializationMs} " +
+                "prefillTokens=${result.metrics?.prefillTokens} outputTokens=${result.metrics?.decodeTokens}")
+        },
+    )
+    private val answerPipeline = QuestionAnswerPipeline(
+        repository = repository,
+        runtime = runtime,
+        searchIndex = { questionSearchIndex },
+        embed = ::embedQuestion,
+        isModelReady = { modelPreferences.status().phase == ModelPhase.READY },
+        beforeGeneration = { if (!canKeepSearchSession()) semanticEncoder.release() },
+        onMetrics = ::recordInferenceMetrics,
+    )
     private val history = ChatHistoryStore(appContext)
     private val uiPreferences = appContext.getSharedPreferences("field_guard_ui", Context.MODE_PRIVATE)
 
@@ -164,8 +145,6 @@ class FieldGuardViewModel(application: Application) : AndroidViewModel(applicati
             settings = inferencePreferences.load(),
             histories = history.list(),
             gasReading = GasReadingStore.current(appContext),
-            lastGasReading = GasReadingStore.current(appContext),
-            gasStatus = gasStatusFor(GasReadingStore.current(appContext)),
         ),
     )
     val uiState: kotlinx.coroutines.flow.StateFlow<FieldGuardUiState> = _uiState
@@ -197,58 +176,111 @@ class FieldGuardViewModel(application: Application) : AndroidViewModel(applicati
         prepareIdleModel()
     }
 
-    /** 채팅 진입 후 입력하는 동안 첫 모델 적재를 수행한다. 실패/부족 상태를 자동 재시도하지 않는다. */
+    /** Prepare the same sensor evidence and model before a question. Setup remains visible;
+     * a click during setup waits for this job and includes that wait in request latency. */
     private fun prepareIdleModel() {
         val state = _uiState.value
-        if (!appForeground || state.destination !in setOf(AppDestination.CHAT, AppDestination.VOICE) ||
-            state.isAnswering || idlePreparation?.isActive == true) return
+        if (!appForeground || state.documents.isEmpty() || resourceRelease?.isActive == true ||
+            SystemClock.elapsedRealtime() < memoryPressureUntil || idleReleaseReason() != null ||
+            state.isAnswering || state.sensorTrial.pending || state.sensorExplanation.pending || idlePreparation?.isActive == true) return
         val settings = inferencePreferences.load()
         val key = settings.backend to settings.contextTokens
         val prepareSearch = !attemptedSearchPreparation
-        val prepareGenerator = state.modelStatus.phase == ModelPhase.READY && attemptedPreparation != key
-        if (!prepareSearch && !prepareGenerator) return
+        val prepareGenerator = state.modelStatus.phase == ModelPhase.READY && attemptedPreparation != key && canKeepSearchSession(preparing = true)
+        val prepareSensor = !attemptedSensorPreparation
+        if (!prepareSearch && !prepareGenerator && !prepareSensor) return
         idlePreparation = viewModelScope.launch {
-            delay(250) // 예시 질문을 바로 보냈다면 준비 작업보다 실제 검색을 먼저 처리한다.
-            if (!appForeground || _uiState.value.isAnswering) return@launch
-            if (prepareSearch) attemptedSearchPreparation = true
+            val started = SystemClock.elapsedRealtime()
+            updateState { it.copy(sensorPreparation = SensorPreparationUi(true, "문서·모델을 미리 준비하고 있어요", started)) }
             if (prepareGenerator) attemptedPreparation = key
             try {
+                var sourcesReady = attemptedSensorPreparation
+                var modelReady = false
                 withContext(Dispatchers.Default) {
                     if (prepareSearch) {
                         runtime.prepareForSemanticSearch()
                         semanticEncoder.prepare()
+                        attemptedSearchPreparation = true
                     }
                     ensureActive()
-                    if (prepareGenerator && !_uiState.value.isAnswering && canKeepSearchSession()) {
+                    if (prepareSensor) {
+                        sourcesReady = sensorAnswerPipeline.prepare(SensorTrialInput().assess(sensorPolicy, System.currentTimeMillis()))
+                        attemptedSensorPreparation = sourcesReady
+                    }
+                    if (prepareGenerator && !_uiState.value.isAnswering) {
                         runtime.prepareForQuestion()
                     }
+                    modelReady = runtime.isPreparedForQuestion()
                 }
-            } catch (cancelled: CancellationException) { throw cancelled }
+                if (prepareGenerator && !modelReady) attemptedPreparation = null
+                updateState { it.copy(sensorPreparation = it.sensorPreparation.copy(pending = false, ready = modelReady,
+                    backend = runtime.preparedBackend(), fallbackReason = runtime.preparedFallbackReason(),
+                    elapsedMillis = SystemClock.elapsedRealtime() - started,
+                    status = when {
+                        !sourcesReady -> "문서 근거 사전 준비를 완료하지 못했어요. 실행할 때 다시 확인해요."
+                        modelReady -> "문서·모델 준비 완료 · 첫 실행 예열 완료"
+                        else -> "문서 준비 완료 · 모델은 실행할 때 준비해요"
+                    })) }
+            } catch (cancelled: CancellationException) {
+                if (prepareGenerator) attemptedPreparation = null
+                updateState { it.copy(sensorPreparation = it.sensorPreparation.copy(pending = false,
+                    elapsedMillis = SystemClock.elapsedRealtime() - started, status = "사전 준비 중단 · 실행 시간에 남은 준비를 포함해요")) }
+                throw cancelled
+            }
             catch (error: Exception) {
+                updateState { it.copy(sensorPreparation = it.sensorPreparation.copy(pending = false,
+                    elapsedMillis = SystemClock.elapsedRealtime() - started, status = "사전 준비를 완료하지 못했어요. 실행할 때 다시 확인해요.")) }
                 android.util.Log.w("FieldGuardGenerationLatency", "Idle preparation skipped: ${error.javaClass.simpleName}")
             }
         }
     }
 
-    private fun canKeepSearchSession(): Boolean {
+    private fun canKeepSearchSession(preparing: Boolean = false): Boolean {
         val memory = ActivityManager.MemoryInfo()
         val manager = appContext.getSystemService(ActivityManager::class.java) ?: return false
         manager.getMemoryInfo(memory)
         val profile = DeviceProfile.read(appContext)
-        return EngineReusePolicy.prepareWhileIdle(
-            profile.totalRamGb, memory.availMem, memory.lowMemory, profile.arm64,
-        )
+        return if (preparing) EngineReusePolicy.prepareWhileIdle(
+            profile.totalRamGb, memory.availMem, memory.lowMemory || profile.lowRamDevice, profile.arm64,
+        ) else EngineReusePolicy.retainForSearch(profile.totalRamGb, memory.availMem, memory.lowMemory || profile.lowRamDevice)
     }
 
     init {
+        appContext.registerComponentCallbacks(memoryCallbacks)
         modelWork.observeForever(workObserver)
         seedKnowledge()
+        // New Android versions no longer send running-low-memory callbacks. Poll only
+        // memory metadata, never infer/generate periodically, and release large idle allocations.
+        viewModelScope.launch {
+            while (true) {
+                delay(ModelStandbyPolicy.MEMORY_CHECK_MS)
+                maintainModelStandby()
+            }
+        }
         viewModelScope.launch {
             WifiApHub.state.collect { ap ->
                 val reading = ap.selected?.reading() ?: GasReading()
-                updateState { it.copy(wifiAp = ap, gasReading = reading,
-                    gasStatus = if(reading.isFresh()) gasStatusFor(reading) else "현재 측정값 없음 · ${ap.status}",
-                    lastGasReading = if(reading.hasValues) reading else it.lastGasReading) }
+                updateState { it.copy(wifiAp = ap, gasReading = reading) }
+            }
+        }
+        viewModelScope.launch {
+            combine(GasMonitoringHub.state, WifiApHub.state) { monitor, ap -> monitor to ap.selectedDeviceId }
+                .collect { (monitor, deviceId) ->
+                    updateState { it.copy(gasMonitoring = monitor) }
+                    val event = monitor.eventFor(deviceId)
+                    if (event != null && event.assessment.urgent && monitor.current.containsKey(deviceId) && event.assessment.sequence != null && _uiState.value.sensorExplanation.eventId != event.id) {
+                        explainSensorEvent(event)
+                    }
+                }
+        }
+        viewModelScope.launch {
+            combine(GasAlarmHub.state, GasAlarmDemoHub.state) { alarms, demo -> alarms to demo }.collect { (alarms, demo) ->
+                updateState { it.copy(gasAlarms = alarms, alarmDemo = demo) }
+                val event = demo.event
+                val trial = _uiState.value.sensorTrial
+                if (demo.running && event?.assessment?.urgent == true && !trial.pending && trial.demoEventId != event.id &&
+                    _uiState.value.sensorExplanation.eventId != event.id)
+                    explainSensorEvent(event)
             }
         }
     }
@@ -309,7 +341,7 @@ class FieldGuardViewModel(application: Application) : AndroidViewModel(applicati
         if (_uiState.value.isAnswering) { onFailure?.invoke("진행 중인 답변이 끝난 뒤 다시 시작해 주세요."); return }
         if (_uiState.value.destination != AppDestination.VOICE) navigate(AppDestination.CHAT)
         changeInput(normalizeVoiceQuestion(question))
-        submitQuestion(compactVoiceAnswer = true, speakAnswer = true, onAnswer = onAnswer, onFailure = onFailure)
+        submitQuestion(voiceQuestion = true, speakAnswer = true, onAnswer = onAnswer, onFailure = onFailure)
     }
 
     fun showInputError(message: String) = updateState { it.copy(inputError = message) }
@@ -371,28 +403,28 @@ class FieldGuardViewModel(application: Application) : AndroidViewModel(applicati
         updateState { it.copy(histories = emptyList(), activeChatId = null, messages = listOf(ChatMessageUi(text = WELCOME, fromWorker = false))) }
     }
 
-    /**
-     * 텍스트·프리셋·음성 질문의 공통 처리 파이프라인.
-     *
-     * 1. 중복 전송을 막고 완료된 이전 턴으로 후속 질문의 대상/초점을 복원한다.
-     * 2. IO 코루틴에서 검색하고 문서 본문·실제 출처를 먼저 uiState에 반영한다. 주제 선택 메뉴는 만들지 않는다.
-     * 3. 검색이 완료된 미확인 주제만 일반 생성으로 연결한다. 검색 오류를 문서 부재로 취급하지 않는다.
-     * 4. 일반 생성의 검증된 중간 본문을 갱신하거나, 명시적으로 요청한 문서 보충을 별도 검사한다.
-     * 5. 최종 본문과 문맥을 저장하고 pending을 해제한다. 음성이면 완료 본문을 onAnswer로 돌려준다.
-     *
-     * UI의 글자 표시 버퍼는 별도 StreamingTextReveal이 담당한다. 이 함수는 최종 답변을 자르지 않는다.
-     */
-    fun submitQuestion(compactVoiceAnswer: Boolean = false, speakAnswer: Boolean = false, onAnswer: ((String) -> Unit)? = null, onFailure: ((String) -> Unit)? = null) {
-        if (_uiState.value.isAnswering) return
+    /** 텍스트와 음성 질문을 같은 기록 및 응답 상태로 연결한다. */
+    fun submitQuestion(voiceQuestion: Boolean = false, speakAnswer: Boolean = false, onAnswer: ((String) -> Unit)? = null, onFailure: ((String) -> Unit)? = null) {
+        if (_uiState.value.isAnswering || _uiState.value.sensorTrial.pending) return
         val asked = _uiState.value.input.trim()
         if (asked.isBlank()) {
             updateState { it.copy(inputError = "확인할 내용을 입력해 주세요") }
             onFailure?.invoke("질문을 정확히 인식하지 못했어요. 다시 시작해 주세요.")
             return
         }
+        sensorExplanationJob?.cancel()
+        updateState { it.copy(sensorExplanation = it.sensorExplanation.copy(pending = false)) }
         // 표시 중인 미완성 답변은 문맥에 넣지 않는다. 사용자가 쓴 원문과 검색용으로 복원한 질문을 구분한다.
         val conversation = _uiState.value.messages.filterNot { it.pending }.map { ConversationTurn(it.fromWorker, it.text, it.resolvedQuestion, it.topicQuestion, it.answerStatus, it.sourceIds, it.suggestions) }
         val request = ConversationContext.resolve(asked, conversation)
+        val manualSensorInput = try { SensorTrialInput.fromQuestion(asked) } catch (error: IllegalArgumentException) {
+            updateState { it.copy(inputError = error.message) }
+            onFailure?.invoke(error.message ?: "측정값과 단위를 확인해 주세요.")
+            return
+        }
+        val sensorQuestion = manualSensorInput != null || SensorExplanation.isCurrentSituationQuestion(asked)
+        val sensorSnapshot = _uiState.value.alarmDemo.current.takeIf { _uiState.value.alarmDemo.running }
+            ?: _uiState.value.gasMonitoring.current[_uiState.value.wifiAp.selectedDeviceId]
         val resolved = request.query
         val chatId = _uiState.value.activeChatId ?: history.create(asked).id
         val pending = ChatMessageUi(
@@ -413,133 +445,106 @@ class FieldGuardViewModel(application: Application) : AndroidViewModel(applicati
         }
         viewModelScope.launch(Dispatchers.IO) {
             try {
-            val firstBodyRecorded=java.util.concurrent.atomic.AtomicBoolean(false)
-            fun recordFirstBody(origin:String){if(firstBodyRecorded.compareAndSet(false,true))android.util.Log.i("FieldGuardAnswerLatency","firstBodyStateMs=${SystemClock.elapsedRealtime()-pending.startedAtElapsedRealtime} origin=$origin")}
-            history.append(chatId, ChatHistoryStore.Role.USER, asked, resolvedQuestion=resolved, topicQuestion=request.topic)
-            val searchStarted=SystemClock.elapsedRealtime()
-            var embeddingWorkMs = 0L
-            // 정확한 제목/대상은 빠른 경로를 사용한다. 의미 벡터가 필요할 때만 인코더와 추론 메모리를 조정한다.
-            val resolution = repository.searchQuestion(request,questionSearchIndex){query->
-                semanticEncoder.cachedVector(query) ?: run {
-                    // 이 동기 콜백은 IO에서 실행한다. 의미 벡터가 필요할 때만 native 준비 종료를
-                    // 기다린다. 제목/직접 문서 응답은 모델 준비가 진행 중이어도 바로 반환한다.
-                    val embeddingStarted = SystemClock.elapsedRealtime()
-                    try {
-                        kotlinx.coroutines.runBlocking { idlePreparation?.cancelAndJoin() }
-                        runtime.prepareForSemanticSearch()
-                        semanticEncoder.encode(query)
-                    } finally {
-                        embeddingWorkMs += SystemClock.elapsedRealtime() - embeddingStarted
-                    }
-                }
-            }
-            val searchMs = SystemClock.elapsedRealtime() - searchStarted
-            android.util.Log.i("FieldGuardAnswerLatency","searchMs=$searchMs embeddingWorkMs=$embeddingWorkMs retrievalMs=${searchMs - embeddingWorkMs} method=${resolution.method} status=${resolution.status} complete=${resolution.searchComplete}")
-            val sources = resolution.sources
-            val basePlan = DocumentAnswerPlan.create(request.answerQuestion, resolution, repository.documentCount() > 0)
-            val plan = if(sources.isEmpty()) basePlan.copy(body=resolution.message) else if(resolution.message.isNotBlank())basePlan.copy(body=basePlan.body+"\n\n"+resolution.message) else basePlan
-            val sourceIds = plan.sourceIds
-            var documentLimitReached = false
-            val generatedDocument = if (resolution.status == "answered" && plan.evidence.isNotEmpty() &&
-                modelPreferences.status().phase == ModelPhase.READY
-            ) {
-                try {
-                    if (!canKeepSearchSession()) semanticEncoder.release()
-                    val raw = runtime.generate(
-                        request.answerQuestion, basePlan.generationContext(), compactVoiceAnswer,
-                        recentConversation = request.turns, latestUserQuestion = request.asked,
-                        onMetrics = ::recordInferenceMetrics,
-                        onOutputLimit = { documentLimitReached = it },
-                    )
-                    DocumentGeneration.accept(raw, basePlan, documentLimitReached)
-                } catch (cancelled: CancellationException) {
-                    throw cancelled
-                } catch (error: Exception) {
-                    android.util.Log.w("FieldGuardAnswerLatency", "Document generation failed", error)
-                    null
-                }
-            } else null
-            val documentBody = generatedDocument?.let { body ->
-                listOf(body, resolution.message).filter(String::isNotBlank).joinToString("\n\n")
-            } ?: if (documentLimitReached) {
-                plan.body + "\n\n> 생성이 문맥 토큰 한도에 도달해 문서 근거를 표시했어요."
-            } else plan.body
-            val documentOrigin = if (generatedDocument == null) "document-fallback" else "document-generated"
-            withContext(Dispatchers.Main) {
-                updateState { state -> state.copy(messages = state.messages.map { message -> if (message.id == pending.id) message.copy(text = documentBody, sourceIds = sourceIds, sourceLabels = plan.sourceLabels, suggestions = resolution.suggestions, topicQuestion = request.topic, answerStatus = resolution.status) else message }) }
-                if (sources.isNotEmpty()) recordFirstBody(documentOrigin)
-            }
-            // generalQuestion은 검색 조정기가 허용한 주제다. 단순히 sources가 비었다는 이유로 생성하지 않는다.
-            val generalQuestion=resolution.generalQuestion.takeIf{resolution.searchComplete}?.let { if(sources.isEmpty() && request.answerQuestion != request.query) request.answerQuestion else it }
-            val general = if(generalQuestion!=null){
-                if(modelPreferences.status().phase!=ModelPhase.READY)GeneralKnowledgeAnswer.NOTICE+"\n\n일반 지식 답변에 사용할 로컬 AI 모델이 필요해요. 설정에서 모델을 다운로드해 주세요."
-                else {
-                var lastGeneralBody: String? = null
-                var outputLimitReached = false
-                try{
-                    if (!canKeepSearchSession()) semanticEncoder.release()
-                    val raw = coroutineScope {
-                        // Snapshots contain the entire prefix. A newer one can replace any
-                        // waiting preview without losing tokens from the final answer.
-                        val previews = Channel<String>(Channel.CONFLATED)
-                        launch(Dispatchers.Default) {
-                            val preview = GeneralKnowledgeAnswer.StreamingPreview(generalQuestion)
-                            for (partial in previews) {
-                                val body = preview.next(partial) ?: continue
-                                lastGeneralBody = body
-                                val combined = if (sources.isEmpty()) body else documentBody + "\n\n" + body
-                                updateState { state ->
-                                    state.copy(messages = state.messages.map {
-                                        if (it.id == pending.id) it.copy(text = combined, animateAnswer = true) else it
-                                    })
-                                }
-                                recordFirstBody("general")
-                            }
+                sensorExplanationJob?.cancelAndJoin()
+                resourceRelease?.join()
+                if (sensorQuestion) idlePreparation?.join() else idlePreparation?.cancelAndJoin()
+                history.append(chatId, ChatHistoryStore.Role.USER, asked, resolvedQuestion = resolved, topicQuestion = request.topic)
+                var sensorAnswer: com.minyook.sllm2.data.SensorAnswerResult? = null
+                val result = if (sensorQuestion) {
+                    val snapshot = manualSensorInput?.assess(sensorPolicy, System.currentTimeMillis()) ?: sensorSnapshot
+                    if (snapshot != null) {
+                        sensorAnswer = sensorAnswerPipeline.answer(snapshot, asked,
+                            modelReady = modelPreferences.status().phase == ModelPhase.READY,
+                            submittedAtMillis = pending.startedAtElapsedRealtime) { update ->
+                            updateState { state -> state.updateMessage(pending.id) { message -> message.copy(
+                                text = update.preview.ifBlank { message.text },
+                                progress = if (update.status.contains("검색")) AnswerProgress.SEARCHING else AnswerProgress.GENERATING_DOCUMENT,
+                                animateAnswer = true) } }
                         }
-                        try {
-                            runtime.generate(
-                                generalQuestion, plan.context(), compactVoiceAnswer,
-                                generalKnowledge = true,
-                                recentConversation = request.turns,
-                                latestUserQuestion = request.asked,
-                                onMetrics = ::recordInferenceMetrics,
-                                onOutputLimit = { outputLimitReached = it },
-                                onPartialAnswer = { previews.trySend(it) },
+                    }
+                    val sources = sensorAnswer?.sources.orEmpty()
+                    val resolution = com.minyook.sllm2.data.SearchResolution(asked, sources,
+                        status = if (sensorAnswer?.modelAccepted == true) "answered" else "unconfirmed", message = "",
+                        method = if (sensorAnswer?.modelAccepted == true) "sensor-rag-llm" else "sensor-reference",
+                        searchComplete = sensorAnswer?.origin != "search-error")
+                    val body = sensorAnswer?.let { answer -> if (answer.modelAccepted) answer.text else "${answer.notice}\n\n${answer.text}" }
+                        ?: SensorExplanation.snapshotAnswer(null)
+                    QuestionAnswerPipeline.Result(body,
+                        com.minyook.sllm2.data.DocumentAnswerPlan.create(asked, resolution, repository.documentCount() > 0), resolution)
+                } else answerPipeline.answer(request, voiceQuestion, pending.startedAtElapsedRealtime) { draft ->
+                    updateState { state ->
+                        state.updateMessage(pending.id) { message ->
+                            message.copy(
+                                text = draft.text,
+                                progress = when (draft.stage) {
+                                    QuestionAnswerPipeline.GenerationStage.DOCUMENT -> AnswerProgress.GENERATING_DOCUMENT
+                                    QuestionAnswerPipeline.GenerationStage.GENERAL -> AnswerProgress.GENERATING_GENERAL
+                                    null -> message.progress
+                                },
+                                animateAnswer = draft.animate,
                             )
-                        } finally {
-                            previews.close()
                         }
                     }
-                    GeneralKnowledgeAnswer.finish(raw,generalQuestion,outputLimitReached)
-                }catch(cancelled:CancellationException){throw cancelled}catch(_:Exception){(lastGeneralBody ?: GeneralKnowledgeAnswer.NOTICE)+"\n\n> 답변 생성이 중단됐어요. 위 내용은 완료된 답변의 일부예요. 모델 상태를 확인한 뒤 다시 질문해 주세요."}
                 }
-            }else ""
-            val response = if(general.isNotBlank()){if(sources.isEmpty())general else documentBody+"\n\n"+general} else documentBody
-            android.util.Log.i("FieldGuardAnswerLatency","answerMs=${SystemClock.elapsedRealtime()-searchStarted} origin=${if(general.isNotBlank())"general-or-mixed" else documentOrigin}")
-            // 저장·복사·TTS가 같은 최종 본문을 쓰도록 애니메이션용 일부 텍스트 대신 완성된 response를 저장한다.
-            history.append(chatId, ChatHistoryStore.Role.ASSISTANT, response, sourceIds, suggestions=resolution.suggestions, topicQuestion=request.topic, answerStatus=resolution.status)
-            val savedHistories = history.list()
-            withContext(Dispatchers.Main) {
-                updateState { state ->
-                    state.copy(
-                        messages = state.messages.map { if (it.id == pending.id) it.copy(text = response, pending = false, sourceIds = sourceIds, sourceLabels = plan.sourceLabels, suggestions = resolution.suggestions, topicQuestion = request.topic, answerStatus = resolution.status) else it },
-                        isAnswering = false,
-                        histories = savedHistories,
-                    )
+                val resolution = result.resolution
+                val sourceIds = result.plan.sourceIds
+                history.append(
+                    chatId, ChatHistoryStore.Role.ASSISTANT, result.text, sourceIds,
+                    suggestions = resolution.suggestions, topicQuestion = request.topic, answerStatus = resolution.status,
+                )
+                val savedHistories = history.list()
+                withContext(Dispatchers.Main) {
+                    val completedInMillis = SystemClock.elapsedRealtime() - pending.startedAtElapsedRealtime
+                    updateState { state ->
+                        state.updateMessage(pending.id) { message ->
+                            message.copy(
+                                text = result.text,
+                                pending = false,
+                                progress = null,
+                                completedInMillis = completedInMillis,
+                                sourceIds = sourceIds,
+                                sourceLabels = result.plan.sourceLabels,
+                                sensorAnswer = sensorAnswer,
+                                suggestions = resolution.suggestions,
+                                topicQuestion = request.topic,
+                                answerStatus = resolution.status,
+                            )
+                        }.copy(isAnswering = false, histories = savedHistories)
+                    }
+                    if (speakAnswer) onAnswer?.invoke(result.text)
+                    prepareIdleModel()
                 }
-                if (speakAnswer) onAnswer?.invoke(response)
-                prepareIdleModel()
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                withContext(Dispatchers.Main) {
+                    val error = "문서 답변 처리에 실패했어요. 다시 시작해 주세요."
+                    updateState { state ->
+                        state.updateMessage(pending.id) { message ->
+                            message.copy(text = error, pending = false, progress = null, animateAnswer = false)
+                        }.copy(isAnswering = false, inputError = error)
+                    }
+                    onFailure?.invoke(error)
+                }
+            } finally {
+                withContext(kotlinx.coroutines.NonCancellable + Dispatchers.Main) { maintainModelStandby() }
             }
-            } catch (cancelled: CancellationException) { throw cancelled }
-            catch (_: Exception) { withContext(Dispatchers.Main) {
-                val message = "문서 답변 처리에 실패했어요. 다시 시작해 주세요."
-                updateState { state -> state.copy(isAnswering = false, inputError = message, messages = state.messages.map { if (it.id == pending.id) it.copy(text = message, pending = false) else it }) }
-                onFailure?.invoke(message)
-            } } finally { if(!appForeground) { semanticEncoder.release();runtime.release() } }
         }
     }
 
-    fun updateBackend(backend: InferenceBackend) = updateSettings { it.copy(backend = backend) }
+    private fun FieldGuardUiState.updateMessage(
+        id: String,
+        transform: (ChatMessageUi) -> ChatMessageUi,
+    ): FieldGuardUiState = copy(messages = messages.map { if (it.id == id) transform(it) else it })
+
+    private fun embedQuestion(query: String): FloatArray {
+        semanticEncoder.cachedVector(query)?.let { return it }
+        // Request entry points own preparation cancellation/joining. Never join the idle
+        // job here: this encoder is also used by that job to prepare sensor evidence.
+        runtime.prepareForSemanticSearch()
+        return semanticEncoder.encode(query)
+    }
+
 
     fun updateContextTokens(tokens: Int) = updateSettings { current ->
         val limit = ContextTokenPolicy.deviceLimit(appContext)
@@ -596,17 +601,205 @@ class FieldGuardViewModel(application: Application) : AndroidViewModel(applicati
     fun selectMeter(id: String) = WifiApHub.select(id)
     fun stopAp() = GasMonitoringService.stop(appContext)
 
-    fun onAppForeground() { appForeground = true; prepareIdleModel() }
-    fun releaseQuestionSearchMemory():kotlinx.coroutines.Job {
+    fun bindGasWork(orderId: String, deviceId: String) = GasMonitoringHub.bind(appContext, orderId, deviceId)
+    fun acknowledgeGasEvent(eventId: String) {
+        viewModelScope.launch(Dispatchers.IO) { GasMonitoringHub.acknowledge(appContext, eventId) }
+    }
+    fun explainCurrentGas() {
+        GasAlarmDemoHub.state.value.takeIf { it.running }?.event?.let { explainSensorEvent(it); return }
+        val id = WifiApHub.state.value.selectedDeviceId
+        GasMonitoringHub.state.value.eventFor(id)?.let(::explainSensorEvent)
+    }
+    fun openGasEvidence(documentId: String, page: Int) {
+        repository.chunksForDocument(documentId).firstOrNull { it.pageNumber == page }?.toSourceUi()?.let { source ->
+            updateState { it.copy(selectedSource = source, sourceReturnDestination = it.destination, destination = AppDestination.SOURCE) }
+        }
+    }
+
+    fun changeSensorTrialValue(channel: GasChannel, value: String) {
+        if (_uiState.value.sensorTrial.pending) return
+        updateState { it.copy(sensorTrial = it.sensorTrial.copy(input = it.sensorTrial.input.change(channel, value), result = null, error = null, status = "", preview = "")) }
+    }
+    fun changeSensorTrialQuestion(value: String) {
+        if (!_uiState.value.sensorTrial.pending) updateState { it.copy(sensorTrial = it.sensorTrial.copy(question = value, result = null, status = "", error = null, preview = "")) }
+    }
+    fun selectSensorTrialPreset(name: String) {
+        if (_uiState.value.sensorTrial.pending) return
+        SensorTrialInput.presets[name]?.let { preset ->
+            updateState { it.copy(sensorTrial = it.sensorTrial.copy(input = preset, result = null, error = null, status = "")) }
+        }
+    }
+    fun cancelSensorTrial() { sensorTrialJob?.cancel() }
+    fun runSensorDemo() {
+        if (WifiApHub.state.value.phase in setOf(ApPhase.STARTING, ApPhase.RUNNING)) {
+            updateState { it.copy(sensorTrial = it.sensorTrial.copy(error = "AP 종료 후 알림 시연을 시작해 주세요. 실제 수신 경보를 우선합니다.")) }
+            return
+        }
+        runSensorTrial(applyToDemo = true)
+    }
+    fun stopAlarmDemo() {
+        sensorTrialJob?.cancel()
+        updateState { it.copy(sensorTrial = it.sensorTrial.copy(runId = it.sensorTrial.runId + 1,
+            pending = false, result = null, preview = "", status = "시연을 종료했어요.")) }
+        GasAlarmDemoService.stop(appContext)
+    }
+    fun alarmDemoPermissionDenied() = updateState { it.copy(sensorTrial = it.sensorTrial.copy(error = "앱 알림 권한을 허용한 뒤 알림 시연을 시작해 주세요.")) }
+    fun runSensorTrial() = runSensorTrial(applyToDemo = false)
+    private fun runSensorTrial(applyToDemo: Boolean) {
+        val trial = _uiState.value.sensorTrial
+        if (trial.pending || _uiState.value.isAnswering) return
+        val error = runCatching { trial.input.values(); require(trial.question.isNotBlank()) { "상황 질문을 입력해 주세요." } }.exceptionOrNull()
+        if (error != null) {
+            updateState { it.copy(sensorTrial = it.sensorTrial.copy(error = error.message)) }
+            return
+        }
+        val runId = trial.runId + 1
+        val started = SystemClock.elapsedRealtime()
+        updateState { it.copy(sensorTrial = it.sensorTrial.copy(runId = runId, startedAtMillis = started,
+            pending = true, result = null, error = null, preview = "",
+            status = if (applyToDemo) "시연값 적용 중" else "가스 기준과 대응 절차 검색 중")) }
+        fun updateTrial(change: (SensorTrialUi) -> SensorTrialUi) = updateState {
+            if (it.sensorTrial.runId != runId) it else it.copy(sensorTrial = change(it.sensorTrial))
+        }
+        sensorTrialJob = viewModelScope.launch(Dispatchers.Default) {
+            try {
+                val submitted = if (applyToDemo) {
+                    val requestId = java.util.UUID.randomUUID().toString()
+                    applyGasDemoInput(trial.input, requestId, GasAlarmDemoHub.state) {
+                        GasAlarmDemoService.send(appContext, trial.input, requestId)
+                    }.also { applied -> updateTrial { it.copy(demoEventId = applied.event?.id) } }.current
+                } else GasAlarmDemoHub.state.value.current.takeIf { GasAlarmDemoHub.state.value.running }
+                sensorExplanationJob?.cancelAndJoin()
+                resourceRelease?.join()
+                idlePreparation?.join()
+                val assessment = submitted ?: trial.input.assess(sensorPolicy, System.currentTimeMillis())
+                updateTrial { it.copy(status = "가스 기준과 대응 절차 검색 중") }
+                val result = sensorAnswerPipeline.answer(assessment, trial.question,
+                    modelReady = modelPreferences.status().phase == ModelPhase.READY, submittedAtMillis = started) { update ->
+                    updateTrial { it.copy(status = update.status, preview = update.preview.ifBlank { it.preview }) }
+                }
+                updateTrial { it.copy(pending = false, preview = "", result = result,
+                    status = result.notice, runs = (listOf(result) + it.runs).take(12)) }
+            } catch (cancelled: CancellationException) {
+                updateTrial { it.copy(pending = false, preview = "", status = "답변 생성을 취소했어요. 실행 중인 경보는 유지됩니다.") }
+                throw cancelled
+            } catch (error: Exception) {
+                updateTrial { it.copy(pending = false, preview = "", error = if (error is IllegalStateException) error.message else null,
+                    status = "상황 판단을 완료하지 못했어요. 문서와 모델 준비 상태를 확인해 주세요.") }
+            }
+        }
+    }
+
+    private fun explainSensorEvent(event: GasRiskEvent) {
+        sensorExplanationJob?.cancel()
+        val started = SystemClock.elapsedRealtime()
+        updateState { it.copy(sensorExplanation = SensorExplanationUi(eventId = event.id, startedAtMillis = started)) }
+        if (!appForeground || _uiState.value.documents.isEmpty() || _uiState.value.modelStatus.phase != ModelPhase.READY ||
+            _uiState.value.isAnswering || _uiState.value.sensorTrial.pending) {
+            updateState { it.copy(sensorExplanation = it.sensorExplanation.copy(status = "문서 기준 안내 표시 중 · EXAONE 설명은 모델 준비 후 확인할 수 있어요.")) }
+            return
+        }
+        sensorExplanationJob = viewModelScope.launch(Dispatchers.Default) {
+            updateState { it.copy(sensorExplanation = it.sensorExplanation.copy(pending = true, status = "가스 기준과 대응 절차 검색 중")) }
+            try {
+                val a = event.assessment
+                resourceRelease?.join()
+                idlePreparation?.join()
+                val result = sensorAnswerPipeline.answer(a, modelReady = modelPreferences.status().phase == ModelPhase.READY,
+                    submittedAtMillis = started) { update ->
+                    updateState { state -> if (state.sensorExplanation.eventId != event.id) state else state.copy(
+                        sensorExplanation = state.sensorExplanation.copy(status = update.status, text = update.preview.ifBlank { state.sensorExplanation.text })) }
+                }
+                updateState { state -> if (state.sensorExplanation.eventId != event.id) state else state.copy(
+                    sensorExplanation = state.sensorExplanation.copy(text = if (result.modelAccepted) result.text else "", pending = false,
+                        result = result,
+                        elapsedMillis = SystemClock.elapsedRealtime() - started,
+                        status = result.notice)) }
+            } catch (error: CancellationException) {
+                updateState { state -> if (state.sensorExplanation.eventId != event.id) state else state.copy(
+                    sensorExplanation = state.sensorExplanation.copy(pending = false, status = "상태 변경 · 문서 기준 안내 유지")) }
+                throw error
+            } catch (_: Exception) {
+                updateState { state -> if (state.sensorExplanation.eventId != event.id) state else state.copy(
+                    sensorExplanation = state.sensorExplanation.copy(pending = false, status = "EXAONE 설명을 생성하지 못했어요 · 문서 기준 안내 유지")) }
+            }
+        }
+    }
+
+    fun onAppForeground() {
+        appForeground = true
+        backgroundSince = null
+        maintainModelStandby()
+        prepareIdleModel()
+        resumeUrgentExplanation()
+    }
+
+    private fun resumeUrgentExplanation() {
+        val state = _uiState.value
+        if (!appForeground || state.documents.isEmpty() || state.modelStatus.phase != ModelPhase.READY ||
+            state.isAnswering || state.sensorTrial.pending || state.sensorExplanation.pending || state.sensorExplanation.result != null) return
+        val event = GasAlarmDemoHub.state.value.takeIf { it.running }?.event
+            ?: GasMonitoringHub.state.value.eventFor(WifiApHub.state.value.selectedDeviceId)
+        if (event?.assessment?.urgent == true && !(GasAlarmDemoHub.state.value.running && state.sensorTrial.demoEventId == event.id))
+            explainSensorEvent(event)
+    }
+
+    fun onAppBackground() {
         appForeground = false
-        attemptedPreparation = null
-        attemptedSearchPreparation = false
+        backgroundSince = SystemClock.elapsedRealtime()
+        maintainModelStandby()
+    }
+
+    private fun idleReleaseReason(): String? {
+        if (SystemClock.elapsedRealtime() < memoryPressureUntil) return "시스템 메모리 회수 요청 · 모델 대기 해제"
+        val memory = ActivityManager.MemoryInfo()
+        appContext.getSystemService(ActivityManager::class.java).getMemoryInfo(memory)
+        return ModelStandbyPolicy.releaseReason(appForeground, sensingActive(), backgroundSince,
+            SystemClock.elapsedRealtime(), memory.availMem, memory.lowMemory)
+    }
+
+    private fun sensingActive() = GasAlarmDemoHub.state.value.running || WifiApHub.state.value.phase in setOf(ApPhase.STARTING, ApPhase.RUNNING)
+
+    private fun handleMemoryPressure() {
+        viewModelScope.launch {
+            memoryPressureUntil = SystemClock.elapsedRealtime() + 30_000L
+            releaseIdleResources("시스템 메모리 회수 요청 · 모델 대기 해제")
+        }
+    }
+
+    private fun maintainModelStandby() {
+        val reason = idleReleaseReason()
+        if (reason != null) { releaseIdleResources(reason); return }
+        if (resourceRelease?.isActive == true || idlePreparation?.isActive == true) return
+        val ready = runtime.isPreparedForQuestion()
+        updateState { it.copy(sensorPreparation = it.sensorPreparation.copy(ready = ready,
+            backend = runtime.preparedBackend(), status = when {
+                !appForeground && ready && sensingActive() -> "가스 모니터링 중 · 모델 대기 유지"
+                !appForeground && ready -> "백그라운드 대기 유지 · 60초 후 메모리 해제"
+                ready -> "문서·모델 준비 완료 · 첫 실행 예열 완료"
+                else -> it.sensorPreparation.status
+            })) }
+        if (appForeground) prepareIdleModel()
+        if (ready) resumeUrgentExplanation()
+    }
+
+    /** Never race a resumed/new preparation against a stale background release. */
+    private fun releaseIdleResources(reason: String) {
+        val state = _uiState.value
+        if (resourceRelease?.isActive == true || state.isAnswering || state.sensorTrial.pending || state.sensorExplanation.pending) return
+        if (!state.sensorPreparation.ready && !state.sensorPreparation.pending && state.sensorPreparation.status == reason) return
         val preparation = idlePreparation
-        return viewModelScope.launch(Dispatchers.Default) {
+        resourceRelease = viewModelScope.launch {
             preparation?.cancelAndJoin()
-            if (appForeground) return@launch
-            semanticEncoder.release()
-            if (!_uiState.value.isAnswering) runtime.release()
+            withContext(Dispatchers.Default) {
+                semanticEncoder.release()
+                runtime.release()
+            }
+            attemptedPreparation = null
+            attemptedSearchPreparation = false
+            updateState { it.copy(sensorPreparation = it.sensorPreparation.copy(pending = false, ready = false,
+                backend = null, status = reason)) }
+            android.util.Log.i("FieldGuardModelStandby", reason)
         }
     }
 
@@ -615,7 +808,8 @@ class FieldGuardViewModel(application: Application) : AndroidViewModel(applicati
         val previous = inferencePreferences.load()
         if (current != previous) {
             inferencePreferences.save(current)
-            if (!_uiState.value.isAnswering && idlePreparation?.isActive != true && EngineReusePolicy.requiresReload(previous, current)) runtime.release()
+            if (!_uiState.value.isAnswering && !_uiState.value.sensorTrial.pending && !_uiState.value.sensorExplanation.pending &&
+                idlePreparation?.isActive != true && EngineReusePolicy.requiresReload(previous, current)) runtime.release()
         }
     }
 
@@ -630,11 +824,13 @@ class FieldGuardViewModel(application: Application) : AndroidViewModel(applicati
                 it.copy(
                     documents = documents,
                     knowledgeStatus = result.fold(
-                        onSuccess = { count -> "제공 문서 2개 · ${count}개 근거 조각을 기기에 저장했습니다" },
+                        onSuccess = { count -> "제공 문서 ${documents.size}개 · ${count}개 근거 조각을 기기에 저장했습니다" },
                         onFailure = { "지식베이스 준비에 실패했습니다. 앱을 다시 시작해 주세요." },
                     ),
                 )
             }
+            attemptedSensorPreparation = false
+            prepareIdleModel()
         }
     }
 
@@ -649,15 +845,10 @@ class FieldGuardViewModel(application: Application) : AndroidViewModel(applicati
     override fun onCleared() {
         persistSettings()
         modelWork.removeObserver(workObserver)
+        appContext.unregisterComponentCallbacks(memoryCallbacks)
         semanticEncoder.release()
         runtime.release()
         super.onCleared()
-    }
-
-    private fun gasStatusFor(reading: GasReading): String = when {
-        reading.source == GasReadingSource.SIMULATION -> "테스트 송신기 · 실제 측정값 아님"
-        reading.receivedAtMillis > 0L -> "${reading.deviceName ?: "Wi-Fi 감지기"} · ${DateFormat.getTimeInstance(DateFormat.MEDIUM, Locale.KOREA).format(Date(reading.receivedAtMillis))}"
-        else -> "센서 연결 대기 · 실제 측정값만 표시"
     }
 
     private fun normalizeVoiceQuestion(spoken: String): String = spoken
@@ -667,7 +858,7 @@ class FieldGuardViewModel(application: Application) : AndroidViewModel(applicati
         .trim(' ', ',', '.', '?', '!')
 
     private companion object {
-        const val WELCOME = "안녕하세요. 밀폐공간 안전작업 가이드와 점검표를 근거로 답변합니다.\n\n무엇을 확인해 드릴까요?"
+        const val WELCOME = "안녕하세요. 스마트교차로(SIS) 성능평가 기준, 안전작업 가이드와 점검표를 근거로 답변합니다.\n\n무엇을 확인해 드릴까요?"
         val WAKE_WORD = Regex("(?i)(오\\s*투\\s*야|o\\s*2\\s*야)")
     }
 }

@@ -1,6 +1,6 @@
 /* 소스 안내
  * 실제 모델과 문맥을 포함한 일반/후속 질문 통합을 검증하는 Android 계측 검사다.
- * 검사 예: screenshotFollowupsGenerateUsefulGeneralExplanation, publish, applyMeasuredGpuPreference
+ * 검사 예: screenshotFollowupsGenerateUsefulGeneralExplanation, publish, legacyBackendSettingsUseFixedOrder
  * 실행: 연결된 Android 기기/에뮬레이터의 AndroidJUnitRunner. opt-in 인자는 본문 assume/arguments 조건을 확인한다.
  */
 package com.minyook.sllm2
@@ -77,14 +77,21 @@ class ExaoneDialogueIntegrationTest {
         }finally{encoder.release();runtime.release();report.put("phase","complete").put("settingsUnchanged",original==InferenceSettingsPreferences(context).load());publish()}
         assertEquals(original,InferenceSettingsPreferences(context).load())
     }
-    @Test fun applyMeasuredGpuPreference() {
-        val args=InstrumentationRegistry.getArguments()
-        assumeTrue(args.getString("applyMeasuredGpu")=="true")
-        val context=InstrumentationRegistry.getInstrumentation().targetContext
-        val preferences=InferenceSettingsPreferences(context)
-        val original=preferences.load()
-        // Preserve the user's context/output choices; change only the measured backend.
-        check(context.getSharedPreferences("inference_settings",android.content.Context.MODE_PRIVATE).edit().putString("execution_order",InferenceBackend.CPU.name).commit())
-        assertEquals(original.copy(backend=InferenceBackend.CPU),preferences.load())
+    @Test fun legacyBackendSettingsUseFixedOrder() {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val preferences = InferenceSettingsPreferences(context)
+        val storage = context.getSharedPreferences("inference_settings", android.content.Context.MODE_PRIVATE)
+        val original = preferences.load()
+        val legacyKey = "execution_order"
+        val previous = storage.getString(legacyKey, null)
+        try {
+            for (legacy in listOf(InferenceBackend.GPU, InferenceBackend.CPU)) {
+                check(storage.edit().putString(legacyKey, legacy.name).commit())
+                assertEquals(InferenceBackend.AUTO, preferences.load().backend)
+                assertEquals(original, preferences.load())
+            }
+        } finally {
+            check(storage.edit().putString(legacyKey, previous).commit())
+        }
     }
 }

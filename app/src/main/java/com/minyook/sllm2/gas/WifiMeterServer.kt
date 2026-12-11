@@ -21,7 +21,7 @@ import java.util.concurrent.atomic.AtomicBoolean
  * 소프트웨어 연결 슬롯과 프레임 크기를 제한하며 한 장비 ID의 이전 연결이 새 연결의 상태를 덮지 않게 한다.
  * UI에 직접 접근하지 않는다. 서비스가 registry를 읽어 StateFlow/알림으로 전달하며 close가 모든 소켓을 닫는다.
  */
-class WifiMeterServer(address:InetAddress,port:Int,private val token:String,val registry:WifiMeterRegistry=WifiMeterRegistry()):AutoCloseable {
+class WifiMeterServer(address:InetAddress,port:Int,private val token:String,val registry:WifiMeterRegistry=WifiMeterRegistry(),private val onReading:(WifiMeterView)->Unit={}):AutoCloseable {
     private val running=AtomicBoolean(true)
     private val sockets=ConcurrentHashMap<Socket,Peer>()
     private val slots=Semaphore(WifiMeterProtocol.MAX_RECEIVERS)
@@ -62,6 +62,7 @@ class WifiMeterServer(address:InetAddress,port:Int,private val token:String,val 
                     "reading"->{
                         val sample=WifiMeterProtocol.sample(json)
                         val accepted=registry.reading(hello.deviceId,peer.owner,sample,System.currentTimeMillis(),System.nanoTime())
+                        if(accepted)registry.snapshot().firstOrNull{it.deviceId==hello.deviceId}?.let(onReading)
                         peer.send(JSONObject().put("type","ack").put("seq",sample.sequence).put("accepted",accepted))
                     }
                     "pong"->{val id=json.optString("id");if(id.isNotBlank()&&id==peer.ping){registry.rtt(hello.deviceId,peer.owner,(System.nanoTime()-peer.sentNanos)/1e6);peer.ping=null}}

@@ -40,11 +40,14 @@ class GasMonitoringService : Service() {
     private var before = emptySet<String>()
     private var lastPersisted = 0L
     private val alarmStates = mutableMapOf<String, String>()
+    private lateinit var riskMonitor: GasMonitorController
+    private lateinit var announcer: GasAlarmAnnouncer
     private val tick = object : Runnable {
         override fun run() {
             val server = receiver ?: return
             if (!server.isRunning) { fail("AP 수신이 종료됐어요. AP를 다시 시작해 주세요."); return }
             val meters = server.registry.snapshot()
+            riskMonitor.update(meters)
             WifiApHub.update { it.copy(meters = meters, selectedDeviceId = it.selectedDeviceId ?: meters.firstOrNull()?.deviceId) }
             val selected = WifiApHub.state.value.selected
             val now = SystemClock.elapsedRealtime()
@@ -60,7 +63,7 @@ class GasMonitoringService : Service() {
             alarmStates.keys.retainAll(meters.map { it.deviceId }.toSet())
             meters.forEach { meter ->
                 val alarm = meter.sample?.alarm ?: "unknown"
-                if (meter.hasRecentSample && alarm in setOf("warning", "danger") && alarmStates[meter.deviceId] != alarm) {
+                if (GasMonitoringHub.state.value.policyError != null && meter.hasRecentSample && alarm in setOf("warning", "danger") && alarmStates[meter.deviceId] != alarm) {
                     manager().notify(5000 + meter.deviceId.hashCode().and(0x0fffffff),
                         NotificationCompat.Builder(this@GasMonitoringService, ALARM_CHANNEL)
                             .setSmallIcon(R.drawable.ic_stat_safety)
@@ -76,6 +79,9 @@ class GasMonitoringService : Service() {
 
     override fun onCreate() {
         super.onCreate()
+        stopService(Intent(this, GasAlarmDemoService::class.java))
+        announcer = GasAlarmAnnouncer(this)
+        riskMonitor = GasMonitorController(this, announcer::update)
         wifi = applicationContext.getSystemService(WifiManager::class.java)
         manager().createNotificationChannel(NotificationChannel(CHANNEL, "Wi-Fi AP 수신", NotificationManager.IMPORTANCE_LOW))
         manager().createNotificationChannel(NotificationChannel(ALARM_CHANNEL, "감지기 전달 경보", NotificationManager.IMPORTANCE_HIGH))
@@ -142,7 +148,7 @@ class GasMonitoringService : Service() {
         }
         val address = candidates.single().second
         io.execute {
-            val result = runCatching { WifiMeterServer(address, WifiMeterProtocol.DEFAULT_PORT, token) }
+            val result = runCatching { WifiMeterServer(address, WifiMeterProtocol.DEFAULT_PORT, token, onReading = riskMonitor::accepted) }
             handler.post {
                 if (!active || generation != attempt) { result.getOrNull()?.close(); return@post }
                 result.fold(onSuccess = { server ->
@@ -182,6 +188,8 @@ class GasMonitoringService : Service() {
     override fun onDestroy() {
         if (active || receiver != null || reservation != null) shutdown()
         io.shutdownNow()
+        riskMonitor.close()
+        announcer.close()
         super.onDestroy()
     }
     override fun onBind(intent: Intent?): IBinder? = null

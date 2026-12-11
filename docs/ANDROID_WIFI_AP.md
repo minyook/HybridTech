@@ -2,6 +2,8 @@
 
 갱신: 2026-11-04. 상태: **장비 통신 규격 협의 전 프로토타입**. Android 앱의 BLE 코드·권한·검색 화면과 자동 가스 데모 서비스를 제거하고 스마트폰 AP 수신으로 전환했다. 웹/PWA 파일은 보존했다.
 
+2026-12-08 추가: 선택 필드 `co2Percent`(0~100 %, 미전송은 null), 프레임 수락 시 농도 판정 콜백, 문서 기준 위험 알림과 EXAONE 상황 설명을 연결했다. 최신 8단계 시연과 `--scenario` 송신기는 [SENSOR_SCENARIO_DEMO.md](SENSOR_SCENARIO_DEMO.md)를 따른다. 아래 초기 연결 설계의 Gemma 표기는 현재 EXAONE 런타임으로 교체되어 있다.
+
 ## 연결 구조
 
 ```mermaid

@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-11",
+  "scope": "sensor response presentation, all-stage concentrations, reviewed document evacuation advice and compact references",
+  "gradle": "BUILD SUCCESSFUL",
+  "jvm": {
+    "suites": 50,
+    "passed": 280,
+    "tests": 291,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 11
+  },
+  "lint": {
+    "Error": 0,
+    "Fatal": 0,
+    "Warning": 46
+  },
+  "apk": [
+    {
+      "kind": "worker",
+      "path": "app/build/outputs/apk/debug/app-debug.apk",
+      "bytes": 220573933,
+      "sha256": "dfec7ba2d2f99b3a3bb3bd3c8de138f1886ceb7acd2f706ad559e699d5bdc93a"
+    },
+    {
+      "kind": "supervisor",
+      "path": "app/build/outputs/apk/supervisor/app-supervisor.apk",
+      "bytes": 222099801,
+      "sha256": "62b078620d37cd02a2590e81b9f2d0dfeaad8444ff671271ae834dec66f21d09"
+    },
+    {
+      "kind": "androidTest",
+      "path": "app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk",
+      "bytes": 1436023,
+      "sha256": "b4e57b47e097eaa719b589851f85a6f5efea0d4cb4c7094924f71de04935e43b"
+    }
+  ],
+  "certificateSha256": "1f0702b54e9ede30e833c2732a20590c55b5664b7955a8b644c295035a2152b9",
+  "packaging": {
+    "newResponseClasses": true,
+    "oldDeveloperHoldNoticeAbsentFromWorkerDex": true
+  },
+  "documentGuidance": {
+    "source": "bundled confined-space safety guide",
+    "pages": [
+      29,
+      35,
+      44
+    ],
+    "sourceClausesValidated": true,
+    "separateFromModelSuccessAccounting": true,
+    "additionalModelCallsByDesign": 0
+  },
+  "androidUiFixtures": {
+    "compiled": 4,
+    "executed": false
+  },
+  "deviceExecution": "not run",
+  "modelInferenceAndLatency": "not measured",
+  "nodeTests": "not rerun; sender and server unchanged"
+}

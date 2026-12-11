@@ -27,6 +27,11 @@ class MarkdownBlocksTest {
         assertEquals(listOf("O₂","18~23.5%"),table.rows[1])
         assertEquals("A|B",table.rows[2][1])
     }
+
+    @Test fun tableKeepsMarkdownColumnAlignment() {
+        val table = markdownBlocks("| 질문 | 시간 | 결과 |\n| :--- | ---: | :---: |\n| 측정 | 1.2초 | 완료 |").single() as MarkdownBlock.Table
+        assertEquals(listOf(MarkdownColumnAlignment.START, MarkdownColumnAlignment.END, MarkdownColumnAlignment.CENTER), table.alignment)
+    }
     @Test fun fencedCodeKeepsLiteralMarkdown() {
         val block=markdownBlocks("```text\n**원문**\n| A | B |\n```").single() as MarkdownBlock.Code
         assertEquals("**원문**\n| A | B |",block.text)

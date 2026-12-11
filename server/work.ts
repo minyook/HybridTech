@@ -37,6 +37,7 @@ export type WorkAction =
   | {type:'enter';acknowledged:boolean}
   | {type:'start-ai';aiReady:boolean}
   | {type:'report-danger';reason:string}
+  | {type:'sensor-event';eventId:string;deviceId:string;level:'WITHIN'|'ATTENTION'|'UNKNOWN'|'WARNING'|'DANGER'|'CRITICAL';summary:string}
   | {type:'evacuate';location:string}
   | {type:'exit';location:string}
   | {type:'close';note:string};
@@ -78,6 +79,15 @@ export function transitionWork(order:WorkOrder,actor:Actor,action:WorkAction,now
   const requireStatus=(...allowed:WorkStatus[])=>{if(!allowed.includes(order.status))throw new Error('작업 상태가 바뀌었어요. 현재 단계에서 진행해 주세요.');};
   const next=structuredClone(order); let message='';
   switch(action.type){
+    case 'sensor-event': {
+      worker();
+      if(!/^[A-Za-z0-9-]{1,64}$/.test(action.eventId)||!/^[A-Za-z0-9._-]{1,48}$/.test(action.deviceId)||!['WITHIN','ATTENTION','UNKNOWN','WARNING','DANGER','CRITICAL'].includes(action.level)||!action.summary.trim())throw new Error('센싱 이벤트 형식을 확인해 주세요.');
+      const marker=`[센싱:${action.eventId}]`;
+      if(order.events.some(event=>event.action==='sensor-event'&&event.message.startsWith(marker)))return order;
+      requireStatus('entered','supporting','alarm','evacuated','exited','closed');
+      if(['DANGER','CRITICAL'].includes(action.level)&&['entered','supporting','alarm'].includes(order.status)){next.status='alarm';next.reason=action.summary;}
+      message=`${marker} ${action.summary}`;break;
+    }
     case 'save-inspection': supervisor();requireStatus('requested','reviewing');next.inspection=structuredClone(action.inspection);next.status='reviewing';message='감독관 점검 내용을 저장했어요.';break;
     case 'approve':{
       supervisor();requireStatus('reviewing');const problems=approvalProblems(order.inspection,now.getTime());if(problems.length)throw new Error(problems.join('\n'));
@@ -87,7 +97,7 @@ export function transitionWork(order:WorkOrder,actor:Actor,action:WorkAction,now
     case 'resubmit': worker();requireStatus('returned');if(!action.note.trim())throw new Error('보완한 내용을 입력해 주세요.');next.status='requested';next.inspection.checked=[];message=`재점검 요청: ${action.note}`;break;
     case 'revoke': supervisor();requireStatus('approved');if(!action.reason.trim())throw new Error('승인 취소 사유를 입력해 주세요.');next.status='reviewing';next.approvedAt=undefined;next.approvedBy=undefined;next.inspection.checked=[];next.reason=action.reason;message=`투입 승인 취소: ${action.reason}`;break;
     case 'enter': worker();requireStatus('approved');if(!action.acknowledged)throw new Error('승인 내용과 현장 절차를 확인해 주세요.');if(!Number.isFinite(Date.parse(order.inspection.validUntil))||Date.parse(order.inspection.validUntil)<=now.getTime())throw new Error('투입 확인 유효기한이 지났어요. 감독관 재점검이 필요해요.');next.status='entered';message='작업자가 승인 내용을 확인하고 현장 투입을 기록했어요.';break;
-    case 'start-ai': worker();requireStatus('entered');if(!action.aiReady)throw new Error('EXAONE 모델을 다운로드해 주세요.');next.status='supporting';message='기기 내 AI 문서 지원을 열었어요. 가스 측정 화면에서 연결된 장비의 측정값과 경보를 확인할 수 있어요.';break;
+    case 'start-ai': worker();requireStatus('entered');next.status='supporting';message=action.aiReady?'현장 모니터링과 EXAONE 문서 지원을 시작했어요.':'현장 모니터링을 시작했어요. EXAONE 설명은 모델 준비 후 사용할 수 있어요.';break;
     case 'report-danger': if(actor.role==='worker')worker();else supervisor();requireStatus('approved','entered','supporting');if(!action.reason.trim())throw new Error('직접 확인한 위험 상황을 입력해 주세요.');next.status='alarm';next.reason=action.reason;message=`수동 위험 신고 · 대피 시작: ${action.reason}`;break;
     case 'evacuate': worker();requireStatus('alarm');if(!action.location.trim())throw new Error('실제 탈출 후 집결 위치를 기록해 주세요.');next.status='evacuated';next.exitLocation=action.location;message=`작업자가 탈출을 확인했어요. 집결 위치: ${action.location}`;break;
     case 'exit': worker();requireStatus('entered','supporting');if(!action.location.trim())throw new Error('실제 퇴장 후 위치를 기록해 주세요.');next.status='exited';next.exitLocation=action.location;message=`작업자가 퇴장을 확인했어요. 위치: ${action.location}`;break;

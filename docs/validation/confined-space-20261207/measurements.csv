@@ -1,0 +1,81 @@
+﻿build,id,repeat,question,appCompletionMs,firstBodyStateMs,searchMs,origin,backend,inputTokens,outputTokens,rubricPass,missingRequiredGroups,thermalStatus
+before,cs01,1,산소와 이산화탄소 일산화탄소 황화수소 농도 기준 알려줘,11260,11240,1317,document-fallback,NPU · Hexagon,1187,208,True,[],0
+before,cs01,2,산소와 이산화탄소 일산화탄소 황화수소 농도 기준 알려줘,8468,8450,84,document-fallback,NPU · Hexagon,1187,208,True,[],0
+before,cs02,1,적정공기에서 산소 상한은 23.5% 미만이야 이하야?,1516,1497,392,document-generated,NPU · Hexagon,528,20,True,[],0
+before,cs02,2,적정공기에서 산소 상한은 23.5% 미만이야 이하야?,1154,1143,49,document-generated,NPU · Hexagon,528,20,True,[],0
+before,cs03,1,산소 유해가스 농도 측정자의 자격,65,30,14,document-direct,,,,True,[],0
+before,cs03,2,산소 유해가스 농도 측정자의 자격,49,21,13,document-direct,,,,True,[],0
+before,cs04,1,밀폐공간 작업장과 외부 감시인 연락 방법,5826,5817,85,document-fallback,NPU · Hexagon,428,176,True,[],0
+before,cs04,2,밀폐공간 작업장과 외부 감시인 연락 방법,5756,5747,43,document-fallback,NPU · Hexagon,428,176,True,[],0
+before,cs05,1,송기마스크 송기라인과 정전 주의사항,4801,4791,100,document-fallback,NPU · Hexagon,559,136,True,[],0
+before,cs05,2,송기마스크 송기라인과 정전 주의사항,4754,4747,62,document-fallback,NPU · Hexagon,559,136,True,[],0
+before,cs06,1,밀폐공간 재해자 구조 절차,1571,1557,67,document-generated,NPU · Hexagon,598,32,False,"[[""119""], [""공기호흡기""], [""확인할수없"", ""알수없"", ""확인되지않""], [""밖에서""], [""기다리""]]",0
+before,cs06,2,밀폐공간 재해자 구조 절차,1538,1528,36,document-generated,NPU · Hexagon,598,32,False,"[[""119""], [""공기호흡기""], [""확인할수없"", ""알수없"", ""확인되지않""], [""밖에서""], [""기다리""]]",0
+before,cs07,1,적정 공기 산소농도 기준 그리고 산소 유해가스 측정 시기,9115,9066,154,document-fallback,NPU · Hexagon,811,248,True,[],0
+before,cs07,2,적정 공기 산소농도 기준 그리고 산소 유해가스 측정 시기,9004,9001,95,document-fallback,NPU · Hexagon,811,248,True,[],0
+before,cs08,1,산소 유해가스 측정 사전준비 그리고 산소 유해가스 측정시 주의사항,8109,8100,154,document-fallback,NPU · Hexagon,1184,196,True,[],0
+before,cs08,2,산소 유해가스 측정 사전준비 그리고 산소 유해가스 측정시 주의사항,8053,8045,103,document-fallback,NPU · Hexagon,1184,196,True,[],0
+before,cs09,1,관리감독자 점검 직무 그리고 밀폐공간 출입 인원 점검,8513,8508,127,document-fallback,NPU · Hexagon,685,243,True,[],0
+before,cs09,2,관리감독자 점검 직무 그리고 밀폐공간 출입 인원 점검,8409,8404,64,document-fallback,NPU · Hexagon,685,243,True,[],0
+before,cs10,1,작업 전 환기 시기 그리고 환기 중단 응급상황 조치,16761,16755,152,document-fallback,NPU · Hexagon,1186,433,True,[],1
+before,cs10,2,작업 전 환기 시기 그리고 환기 중단 응급상황 조치,16644,16602,123,document-fallback,NPU · Hexagon,1186,433,True,[],1
+before,cs11,1,산소와 이산화탄소 일산화탄소 황화수소 농도 기준 알려줘 내용을 빠뜨리지 말고 자세히 설명해줘.,5332,5324,129,document-fallback,NPU · Hexagon,1198,117,True,[],1
+before,cs11,2,산소와 이산화탄소 일산화탄소 황화수소 농도 기준 알려줘 내용을 빠뜨리지 말고 자세히 설명해줘.,5220,5212,68,document-fallback,NPU · Hexagon,1198,117,True,[],1
+before,cs12,1,적정공기에서 산소 상한은 23.5% 미만이야 이하야? 내용을 빠뜨리지 말고 자세히 설명해줘.,5857,5816,431,document-fallback,NPU · Hexagon,539,158,True,[],1
+before,cs12,2,적정공기에서 산소 상한은 23.5% 미만이야 이하야? 내용을 빠뜨리지 말고 자세히 설명해줘.,5390,5382,42,document-fallback,NPU · Hexagon,539,158,True,[],1
+before,cs13,1,산소 유해가스 농도 측정자의 자격 내용을 빠뜨리지 말고 자세히 설명해줘.,5584,5576,91,document-generated,NPU · Hexagon,597,161,False,"[[""올바른해석""]]",1
+before,cs13,2,산소 유해가스 농도 측정자의 자격 내용을 빠뜨리지 말고 자세히 설명해줘.,5553,5545,51,document-generated,NPU · Hexagon,597,161,False,"[[""올바른해석""]]",1
+before,cs14,1,밀폐공간 작업장과 외부 감시인 연락 방법 내용을 빠뜨리지 말고 자세히 설명해줘.,6149,6121,427,document-fallback,NPU · Hexagon,439,174,True,[],1
+before,cs14,2,밀폐공간 작업장과 외부 감시인 연락 방법 내용을 빠뜨리지 말고 자세히 설명해줘.,5783,5761,43,document-fallback,NPU · Hexagon,439,174,True,[],1
+before,cs15,1,송기마스크 송기라인과 정전 주의사항 내용을 빠뜨리지 말고 자세히 설명해줘.,6351,6319,452,document-fallback,NPU · Hexagon,570,173,True,[],1
+before,cs15,2,송기마스크 송기라인과 정전 주의사항 내용을 빠뜨리지 말고 자세히 설명해줘.,5815,5808,66,document-fallback,NPU · Hexagon,570,173,True,[],2
+before,cs16,1,밀폐공간 재해자 구조 절차 내용을 빠뜨리지 말고 자세히 설명해줘.,6899,6872,465,document-fallback,NPU · Hexagon,609,188,True,[],2
+before,cs16,2,밀폐공간 재해자 구조 절차 내용을 빠뜨리지 말고 자세히 설명해줘.,6421,6389,45,document-fallback,NPU · Hexagon,609,188,True,[],2
+before,cs17,1,적정 공기 산소농도 기준 그리고 산소 유해가스 측정 시기 내용을 빠뜨리지 말고 자세히 설명해줘.,8846,499,489,general-or-mixed,NPU · Hexagon,923,228,False,"[[""작업허가를 받기 전""], [""점심시간""]]",2
+before,cs17,2,적정 공기 산소농도 기준 그리고 산소 유해가스 측정 시기 내용을 빠뜨리지 말고 자세히 설명해줘.,8448,86,75,general-or-mixed,NPU · Hexagon,923,228,False,"[[""작업허가를 받기 전""], [""점심시간""]]",2
+before,cs18,1,산소 유해가스 측정 사전준비 그리고 산소 유해가스 측정시 주의사항 내용을 빠뜨리지 말고 자세히 설명해줘.,8319,517,504,general-or-mixed,NPU · Hexagon,1281,186,True,[],2
+before,cs18,2,산소 유해가스 측정 사전준비 그리고 산소 유해가스 측정시 주의사항 내용을 빠뜨리지 말고 자세히 설명해줘.,7870,96,84,general-or-mixed,NPU · Hexagon,1281,186,True,[],2
+before,cs19,1,그럼 언제 측정해야 해?,7202,7194,492,document-generated,NPU · Hexagon,607,197,True,[],2
+before,cs19,2,그럼 언제 측정해야 해?,6764,6756,71,document-generated,NPU · Hexagon,607,197,True,[],2
+before,cs20,1,자율점검표에 있는 밀폐공간 작업 전 확인사항을 알려줘.,8599,8568,476,document-fallback,NPU · Hexagon,711,232,False,[],2
+before,cs20,2,자율점검표에 있는 밀폐공간 작업 전 확인사항을 알려줘.,8074,8061,47,document-fallback,NPU · Hexagon,711,232,False,[],2
+measured-candidate,cs01,1,산소와 이산화탄소 일산화탄소 황화수소 농도 기준 알려줘,395,389,380,document-direct,,,,True,[],0
+measured-candidate,cs01,2,산소와 이산화탄소 일산화탄소 황화수소 농도 기준 알려줘,51,19,13,document-direct,,,,True,[],0
+measured-candidate,cs02,1,적정공기에서 산소 상한은 23.5% 미만이야 이하야?,4093,4083,185,document-fallback,NPU · Hexagon,430,48,True,[],0
+measured-candidate,cs02,2,적정공기에서 산소 상한은 23.5% 미만이야 이하야?,1781,1773,57,document-fallback,NPU · Hexagon,430,48,True,[],0
+measured-candidate,cs03,1,산소 유해가스 농도 측정자의 자격,42,20,14,document-direct,,,,True,[],0
+measured-candidate,cs03,2,산소 유해가스 농도 측정자의 자격,42,24,15,document-direct,,,,True,[],0
+measured-candidate,cs04,1,밀폐공간 작업장과 외부 감시인 연락 방법,3810,3771,358,document-fallback,NPU · Hexagon,330,106,True,[],0
+measured-candidate,cs04,2,밀폐공간 작업장과 외부 감시인 연락 방법,3285,3268,41,document-fallback,NPU · Hexagon,330,106,True,[],0
+measured-candidate,cs05,1,송기마스크 송기라인과 정전 주의사항,3428,3386,399,document-fallback,NPU · Hexagon,461,89,True,[],0
+measured-candidate,cs05,2,송기마스크 송기라인과 정전 주의사항,3160,3145,69,document-fallback,NPU · Hexagon,461,89,True,[],0
+measured-candidate,cs06,1,밀폐공간 재해자 구조 절차,2975,2933,353,document-fallback,NPU · Hexagon,500,69,True,[],0
+measured-candidate,cs06,2,밀폐공간 재해자 구조 절차,2602,2573,39,document-fallback,NPU · Hexagon,500,69,True,[],0
+measured-candidate,cs07,1,적정 공기 산소농도 기준 그리고 산소 유해가스 측정 시기,7451,7445,450,document-fallback,NPU · Hexagon,713,195,True,[],0
+measured-candidate,cs07,2,적정 공기 산소농도 기준 그리고 산소 유해가스 측정 시기,7070,7062,101,document-fallback,NPU · Hexagon,713,195,True,[],0
+measured-candidate,cs08,1,산소 유해가스 측정 사전준비 그리고 산소 유해가스 측정시 주의사항,7196,7189,442,document-fallback,NPU · Hexagon,1086,165,True,[],0
+measured-candidate,cs08,2,산소 유해가스 측정 사전준비 그리고 산소 유해가스 측정시 주의사항,6853,6842,110,document-fallback,NPU · Hexagon,1086,165,True,[],0
+measured-candidate,cs09,1,관리감독자 점검 직무 그리고 밀폐공간 출입 인원 점검,4446,4442,406,document-fallback,NPU · Hexagon,587,113,True,[],0
+measured-candidate,cs09,2,관리감독자 점검 직무 그리고 밀폐공간 출입 인원 점검,4133,4102,62,document-fallback,NPU · Hexagon,587,113,True,[],0
+measured-candidate,cs10,1,작업 전 환기 시기 그리고 환기 중단 응급상황 조치,10363,10353,444,document-fallback,NPU · Hexagon,1088,252,True,[],0
+measured-candidate,cs10,2,작업 전 환기 시기 그리고 환기 중단 응급상황 조치,9993,9982,97,document-fallback,NPU · Hexagon,1088,252,True,[],0
+measured-candidate,cs11,1,산소와 이산화탄소 일산화탄소 황화수소 농도 기준 알려줘 내용을 빠뜨리지 말고 자세히 설명해줘.,3072,1000,13,document-fallback,NPU · Hexagon,364,94,True,[],0
+measured-candidate,cs11,2,산소와 이산화탄소 일산화탄소 황화수소 농도 기준 알려줘 내용을 빠뜨리지 말고 자세히 설명해줘.,3077,995,13,document-fallback,NPU · Hexagon,364,94,True,[],0
+measured-candidate,cs12,1,적정공기에서 산소 상한은 23.5% 미만이야 이하야? 내용을 빠뜨리지 말고 자세히 설명해줘.,3066,3056,44,document-fallback,NPU · Hexagon,441,87,True,[],0
+measured-candidate,cs12,2,적정공기에서 산소 상한은 23.5% 미만이야 이하야? 내용을 빠뜨리지 말고 자세히 설명해줘.,3076,3067,47,document-fallback,NPU · Hexagon,441,87,True,[],0
+measured-candidate,cs13,1,산소 유해가스 농도 측정자의 자격 내용을 빠뜨리지 말고 자세히 설명해줘.,7280,7271,14,document-fallback,NPU · Hexagon,494,225,True,[],0
+measured-candidate,cs13,2,산소 유해가스 농도 측정자의 자격 내용을 빠뜨리지 말고 자세히 설명해줘.,7456,7449,16,document-fallback,NPU · Hexagon,494,225,True,[],0
+measured-candidate,cs14,1,밀폐공간 작업장과 외부 감시인 연락 방법 내용을 빠뜨리지 말고 자세히 설명해줘.,3520,3497,40,document-fallback,NPU · Hexagon,341,107,True,[],0
+measured-candidate,cs14,2,밀폐공간 작업장과 외부 감시인 연락 방법 내용을 빠뜨리지 말고 자세히 설명해줘.,3516,3489,39,document-fallback,NPU · Hexagon,341,107,True,[],1
+measured-candidate,cs15,1,송기마스크 송기라인과 정전 주의사항 내용을 빠뜨리지 말고 자세히 설명해줘.,3712,3705,66,document-fallback,NPU · Hexagon,472,105,True,[],1
+measured-candidate,cs15,2,송기마스크 송기라인과 정전 주의사항 내용을 빠뜨리지 말고 자세히 설명해줘.,3708,3702,64,document-fallback,NPU · Hexagon,472,105,True,[],1
+measured-candidate,cs16,1,밀폐공간 재해자 구조 절차 내용을 빠뜨리지 말고 자세히 설명해줘.,7707,7698,43,document-fallback,NPU · Hexagon,511,231,True,[],1
+measured-candidate,cs16,2,밀폐공간 재해자 구조 절차 내용을 빠뜨리지 말고 자세히 설명해줘.,7676,7666,41,document-fallback,NPU · Hexagon,511,231,True,[],1
+measured-candidate,cs17,1,적정 공기 산소농도 기준 그리고 산소 유해가스 측정 시기 내용을 빠뜨리지 말고 자세히 설명해줘.,8696,8687,109,document-fallback,NPU · Hexagon,735,241,True,[],1
+measured-candidate,cs17,2,적정 공기 산소농도 기준 그리고 산소 유해가스 측정 시기 내용을 빠뜨리지 말고 자세히 설명해줘.,8710,8699,105,document-fallback,NPU · Hexagon,735,241,True,[],1
+measured-candidate,cs18,1,산소 유해가스 측정 사전준비 그리고 산소 유해가스 측정시 주의사항 내용을 빠뜨리지 말고 자세히 설명해줘.,8488,8460,119,document-fallback,NPU · Hexagon,1108,208,True,[],1
+measured-candidate,cs18,2,산소 유해가스 측정 사전준비 그리고 산소 유해가스 측정시 주의사항 내용을 빠뜨리지 말고 자세히 설명해줘.,8485,8479,135,document-fallback,NPU · Hexagon,1108,208,True,[],1
+measured-candidate,cs19,1,그럼 언제 측정해야 해?,5593,5585,64,document-fallback,NPU · Hexagon,509,162,True,[],1
+measured-candidate,cs19,2,그럼 언제 측정해야 해?,5525,5520,65,document-fallback,NPU · Hexagon,509,162,True,[],1
+measured-candidate,cs20,1,자율점검표에 있는 밀폐공간 작업 전 확인사항을 알려줘.,2897,2852,416,document-fallback,NPU · Hexagon,374,70,False,"[[""산소""], [""유해가스""], [""환기""]]",1
+measured-candidate,cs20,2,자율점검표에 있는 밀폐공간 작업 전 확인사항을 알려줘.,2461,2427,29,document-fallback,NPU · Hexagon,374,70,False,"[[""산소""], [""유해가스""], [""환기""]]",1

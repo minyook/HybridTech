@@ -1,0 +1,61 @@
+﻿id,repeat,category,question,status,pages,appCompletionMs,firstBodyStateMs,searchMs,embeddingWorkMs,retrievalMs,origin,backend,initializationMs,nativeFirstTextMs,outputTokens,pagePass,contentPass,rubricPass,validatedNetworks
+sis01,1,definition,SIS가 교차로에서 모으는 교통 데이터에는 어떤 것들이 있어?,answered,1,7090,7039,1791,1483,308,document-fallback,NPU · Hexagon,1900,2300,99,True,True,True,0
+sis01,2,definition,SIS가 교차로에서 모으는 교통 데이터에는 어떤 것들이 있어?,answered,1,3703,3683,208,0,208,document-fallback,NPU · Hexagon,2,385,99,True,True,True,0
+sis01,3,definition,SIS가 교차로에서 모으는 교통 데이터에는 어떤 것들이 있어?,answered,1,3649,3633,220,0,220,document-fallback,NPU · Hexagon,1,383,99,True,True,True,0
+sis02,1,number-condition,기본성능평가용 카메라는 지면에서 적어도 몇 m 높이에 설치해야 해?,answered,6,2171,2164,563,408,155,document-fallback,NPU · Hexagon,2,481,35,True,True,True,0
+sis02,2,number-condition,기본성능평가용 카메라는 지면에서 적어도 몇 m 높이에 설치해야 해?,answered,6,1781,1731,158,0,158,document-fallback,NPU · Hexagon,1,474,35,True,True,True,0
+sis02,3,number-condition,기본성능평가용 카메라는 지면에서 적어도 몇 m 높이에 설치해야 해?,answered,6,1767,1717,148,0,148,document-fallback,NPU · Hexagon,1,468,35,True,True,True,0
+sis03,1,duration,SIS 기본성능평가를 수행하는 날짜 수와 시간대는 어떻게 정해져 있어?,no-evidence,,5477,1088,375,338,37,general-or-mixed,NPU · Hexagon,1,252,165,False,False,False,0
+sis03,2,duration,SIS 기본성능평가를 수행하는 날짜 수와 시간대는 어떻게 정해져 있어?,no-evidence,,5121,719,38,0,38,general-or-mixed,NPU · Hexagon,1,248,165,False,False,False,0
+sis03,3,duration,SIS 기본성능평가를 수행하는 날짜 수와 시간대는 어떻게 정해져 있어?,no-evidence,,5087,728,37,0,37,general-or-mixed,NPU · Hexagon,1,255,165,False,False,False,0
+sis04,1,multiple-conditions,스마트교차로 정기평가는 준공 몇 년 뒤에 시작하고 매년 몇 %씩 평가하며 몇 년 주기로 반복해?,answered,7,3240,3195,628,401,227,document-fallback,NPU · Hexagon,1,458,67,True,True,True,0
+sis04,2,multiple-conditions,스마트교차로 정기평가는 준공 몇 년 뒤에 시작하고 매년 몇 %씩 평가하며 몇 년 주기로 반복해?,answered,7,2828,2790,234,0,234,document-fallback,NPU · Hexagon,1,470,67,True,True,True,0
+sis04,3,multiple-conditions,스마트교차로 정기평가는 준공 몇 년 뒤에 시작하고 매년 몇 %씩 평가하며 몇 년 주기로 반복해?,answered,7,2839,2802,249,0,249,document-fallback,NPU · Hexagon,1,460,67,True,True,True,0
+sis05,1,table,SIS 성능평가 등급 중 최상급으로 분류되는 정확도의 하한을 알려줘.,answered,5,2201,2151,492,389,103,document-fallback,NPU · Hexagon,2,469,37,True,True,True,0
+sis05,2,table,SIS 성능평가 등급 중 최상급으로 분류되는 정확도의 하한을 알려줘.,answered,5,1783,1741,108,0,108,document-fallback,NPU · Hexagon,1,466,37,True,True,True,0
+sis05,3,table,SIS 성능평가 등급 중 최상급으로 분류되는 정확도의 하한을 알려줘.,answered,5,1751,1737,112,0,112,document-fallback,NPU · Hexagon,1,465,37,True,True,True,0
+sis06,1,exception,평가 중 스마트교차로 장비가 연속해서 한 시간 이상 멈췄다면 합격 처리는 어떻게 돼?,answered,8,5756,5722,582,378,204,document-fallback,NPU · Hexagon,1,353,158,True,True,True,0
+sis06,2,exception,평가 중 스마트교차로 장비가 연속해서 한 시간 이상 멈췄다면 합격 처리는 어떻게 돼?,answered,8,5296,5288,183,0,183,document-fallback,NPU · Hexagon,1,354,158,True,True,True,0
+sis06,3,exception,평가 중 스마트교차로 장비가 연속해서 한 시간 이상 멈췄다면 합격 처리는 어떻게 돼?,answered,8,5324,5314,183,0,183,document-fallback,NPU · Hexagon,1,351,158,True,True,True,0
+sis07,1,number-condition,평가용 시계와 대상장비의 시간이 1초 이상 어긋나면 평가자는 무엇을 해야 해?,answered,9,2063,2056,500,416,84,document-fallback,NPU · Hexagon,1,367,39,True,True,True,0
+sis07,2,number-condition,평가용 시계와 대상장비의 시간이 1초 이상 어긋나면 평가자는 무엇을 해야 해?,answered,9,1620,1609,63,0,63,document-fallback,NPU · Hexagon,1,364,39,True,True,True,0
+sis07,3,number-condition,평가용 시계와 대상장비의 시간이 1초 이상 어긋나면 평가자는 무엇을 해야 해?,answered,9,1623,1598,69,0,69,document-fallback,NPU · Hexagon,0,357,39,True,True,True,0
+sis08,1,definition,교통 검지에서 미검지는 어떤 경우를 뜻하는 용어야?,answered,"2,1",2660,2619,593,386,207,document-fallback,NPU · Hexagon,2,363,55,True,True,True,0
+sis08,2,definition,교통 검지에서 미검지는 어떤 경우를 뜻하는 용어야?,answered,"2,1",2234,2226,207,0,207,document-fallback,NPU · Hexagon,1,363,55,True,True,True,0
+sis08,3,definition,교통 검지에서 미검지는 어떤 경우를 뜻하는 용어야?,answered,"2,1",2235,2226,218,1,217,document-fallback,NPU · Hexagon,1,367,55,True,True,True,0
+sis09,1,definition,스마트교차로의 과검지에는 어떤 두 가지 경우가 포함돼?,answered,2,3691,3666,499,390,109,document-fallback,NPU · Hexagon,1,364,93,True,True,True,0
+sis09,2,definition,스마트교차로의 과검지에는 어떤 두 가지 경우가 포함돼?,answered,2,3284,3255,121,0,121,document-fallback,NPU · Hexagon,1,358,93,True,True,True,0
+sis09,3,definition,스마트교차로의 과검지에는 어떤 두 가지 경우가 포함돼?,answered,2,3283,3253,118,0,118,document-fallback,NPU · Hexagon,2,362,93,True,True,True,0
+sis10,1,table-condition,대기행렬 교통량 정확도는 기본성능평가와 준공평가에서 각각 필수야 선택이야?,answered,2,2361,2356,941,460,481,document-generated,NPU · Hexagon,2,470,29,True,True,True,0
+sis10,2,table-condition,대기행렬 교통량 정확도는 기본성능평가와 준공평가에서 각각 필수야 선택이야?,answered,2,1825,1820,423,0,423,document-generated,NPU · Hexagon,1,472,29,True,True,True,0
+sis10,3,table-condition,대기행렬 교통량 정확도는 기본성능평가와 준공평가에서 각각 필수야 선택이야?,answered,2,1834,1829,427,0,427,document-generated,NPU · Hexagon,0,472,29,True,True,True,0
+sis11,1,definition-exclusion,성능평가에서 말하는 유효차량에 자전거나 손수레도 들어가? 제외 기준을 알려줘.,answered,2,2402,2397,794,445,349,document-fallback,NPU · Hexagon,1,358,41,True,True,True,0
+sis11,2,definition-exclusion,성능평가에서 말하는 유효차량에 자전거나 손수레도 들어가? 제외 기준을 알려줘.,answered,2,2623,2597,296,0,296,document-fallback,NPU · Hexagon,0,356,65,True,True,True,0
+sis11,3,definition-exclusion,성능평가에서 말하는 유효차량에 자전거나 손수레도 들어가? 제외 기준을 알려줘.,answered,2,2632,2606,327,0,327,document-fallback,NPU · Hexagon,0,341,65,True,True,True,0
+sis12,1,list,차종분류 정확도를 평가할 때 차량을 어떤 차종들로 나누는지 알려줘.,answered,3,2562,2529,1114,434,680,document-fallback,NPU · Hexagon,1,383,33,True,True,True,0
+sis12,2,list,차종분류 정확도를 평가할 때 차량을 어떤 차종들로 나누는지 알려줘.,answered,3,1946,1920,580,0,580,document-fallback,NPU · Hexagon,0,367,33,True,True,True,0
+sis12,3,list,차종분류 정확도를 평가할 때 차량을 어떤 차종들로 나누는지 알려줘.,answered,3,1974,1942,589,0,589,document-fallback,NPU · Hexagon,0,366,33,True,True,True,0
+sis13,1,rounding,스마트교차로 성능평가 결과의 소수점은 어느 자리에서 반올림해서 표기해야 해?,answered,4,1795,1780,700,438,262,document-generated,NPU · Hexagon,1,296,25,True,True,True,0
+sis13,2,rounding,스마트교차로 성능평가 결과의 소수점은 어느 자리에서 반올림해서 표기해야 해?,answered,4,1295,1289,273,0,273,document-generated,NPU · Hexagon,1,287,25,True,True,True,0
+sis13,3,rounding,스마트교차로 성능평가 결과의 소수점은 어느 자리에서 반올림해서 표기해야 해?,answered,4,1326,1320,267,0,267,document-generated,NPU · Hexagon,0,293,25,True,True,True,0
+sis14,1,calculation-condition,교통량 정확도의 100에서 APE를 뺀 값이 음수가 되면 최종 평가값을 얼마로 정해?,answered,3,3215,3187,1387,453,934,document-fallback,NPU · Hexagon,1,361,47,True,True,True,0
+sis14,2,calculation-condition,교통량 정확도의 100에서 APE를 뺀 값이 음수가 되면 최종 평가값을 얼마로 정해?,answered,3,2649,2638,880,0,880,document-fallback,NPU · Hexagon,1,358,47,True,True,True,0
+sis14,3,calculation-condition,교통량 정확도의 100에서 APE를 뺀 값이 음수가 되면 최종 평가값을 얼마로 정해?,answered,3,2631,2607,846,0,846,document-fallback,NPU · Hexagon,0,359,47,True,True,True,0
+sis15,1,exception,대기행렬 교통량 평가를 할 때 유턴 전용차로도 평가 대상에 넣어?,answered,3,4961,4950,1272,431,841,document-fallback,NPU · Hexagon,2,464,102,True,True,True,0
+sis15,2,exception,대기행렬 교통량 평가를 할 때 유턴 전용차로도 평가 대상에 넣어?,answered,3,4404,4371,737,0,737,document-fallback,NPU · Hexagon,1,457,102,True,True,True,0
+sis15,3,exception,대기행렬 교통량 평가를 할 때 유턴 전용차로도 평가 대상에 넣어?,answered,3,4391,4357,730,0,730,document-fallback,NPU · Hexagon,0,456,102,True,True,True,0
+sis16,1,minimum-samples,기본성능평가의 시간대별 최소 대상차량 수와 차종별 최소 차량 수는 각각 몇 대야?,answered,"6,7",3594,3565,776,445,331,document-fallback,NPU · Hexagon,1,357,80,True,False,False,0
+sis16,2,minimum-samples,기본성능평가의 시간대별 최소 대상차량 수와 차종별 최소 차량 수는 각각 몇 대야?,answered,"6,7",3139,3133,337,0,337,document-fallback,NPU · Hexagon,1,368,80,True,False,False,0
+sis16,3,minimum-samples,기본성능평가의 시간대별 최소 대상차량 수와 차종별 최소 차량 수는 각각 몇 대야?,answered,"6,7",3111,3104,342,0,342,document-fallback,NPU · Hexagon,0,356,80,True,False,False,0
+sis17,1,compound,SIS 카메라 최소 설치 높이 그리고 기본성능평가 수행 기간을 함께 알려줘.,answered,6,3624,3584,1325,466,859,document-fallback,NPU · Hexagon,2,586,52,True,True,True,0
+sis17,2,compound,SIS 카메라 최소 설치 높이 그리고 기본성능평가 수행 기간을 함께 알려줘.,answered,6,2983,2974,760,0,760,document-fallback,NPU · Hexagon,1,575,52,True,True,True,0
+sis17,3,compound,SIS 카메라 최소 설치 높이 그리고 기본성능평가 수행 기간을 함께 알려줘.,answered,6,2994,2983,774,0,774,document-fallback,NPU · Hexagon,1,583,52,True,True,True,0
+sis18,1,compound,스마트교차로 정기평가의 반복 주기 그리고 평가 중 연속 1시간 가동 중단 시 처리를 알려줘.,answered,"7,8",9942,9934,1035,479,556,document-fallback,NPU · Hexagon,0,488,262,True,True,True,0
+sis18,2,compound,스마트교차로 정기평가의 반복 주기 그리고 평가 중 연속 1시간 가동 중단 시 처리를 알려줘.,answered,"7,8",9458,9432,549,0,549,document-fallback,NPU · Hexagon,1,481,262,True,True,True,0
+sis18,3,compound,스마트교차로 정기평가의 반복 주기 그리고 평가 중 연속 1시간 가동 중단 시 처리를 알려줘.,answered,"7,8",9474,9445,558,0,558,document-fallback,NPU · Hexagon,2,488,262,True,True,True,0
+sis19,1,follow-up,그럼 몇 년 주기로 반복해?,answered,7,4817,4794,640,446,194,document-fallback,NPU · Hexagon,1,521,116,True,True,True,0
+sis19,2,follow-up,그럼 몇 년 주기로 반복해?,answered,7,4352,4340,202,0,202,document-fallback,NPU · Hexagon,1,527,116,True,True,True,0
+sis19,3,follow-up,그럼 몇 년 주기로 반복해?,answered,7,4338,4327,198,0,198,document-fallback,NPU · Hexagon,1,528,116,True,True,True,0
+sis20,1,out-of-document,이 문서에 스마트교차로 장비 구입 가격이 얼마라고 나와 있어?,no-evidence,,2137,1634,830,549,281,general-or-mixed,NPU · Hexagon,2,252,35,True,True,True,0
+sis20,2,out-of-document,이 문서에 스마트교차로 장비 구입 가격이 얼마라고 나와 있어?,no-evidence,,1584,1080,296,0,296,general-or-mixed,NPU · Hexagon,1,257,35,True,True,True,0
+sis20,3,out-of-document,이 문서에 스마트교차로 장비 구입 가격이 얼마라고 나와 있어?,no-evidence,,1566,1072,297,0,297,general-or-mixed,NPU · Hexagon,0,253,35,True,True,True,0

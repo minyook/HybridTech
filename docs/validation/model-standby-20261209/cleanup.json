@@ -1,0 +1,127 @@
+[
+  {
+    "path": "C:\\Users\\limmi\\AndroidStudioProjects\\Sllm2\\tmp\\ui-preview\\avd",
+    "bytes": 6733660217,
+    "kind": "obsolete-preview-or-build"
+  },
+  {
+    "path": "C:\\Users\\limmi\\AndroidStudioProjects\\Sllm2\\tmp\\network-variant-build",
+    "bytes": 863564023,
+    "kind": "obsolete-preview-or-build"
+  },
+  {
+    "path": "C:\\Users\\limmi\\AndroidStudioProjects\\Sllm2\\tmp\\field-guard-supervisor-androidTest.apk",
+    "bytes": 1225430,
+    "kind": "superseded-apk"
+  },
+  {
+    "path": "C:\\Users\\limmi\\AndroidStudioProjects\\Sllm2\\tmp\\field-guard-worker-androidTest.apk",
+    "bytes": 1224894,
+    "kind": "superseded-apk"
+  },
+  {
+    "path": "C:\\Users\\limmi\\AndroidStudioProjects\\Sllm2\\tmp\\confined-performance-20261207\\baseline-installed.apk",
+    "bytes": 216811137,
+    "kind": "superseded-apk"
+  },
+  {
+    "path": "C:\\Users\\limmi\\AndroidStudioProjects\\Sllm2\\tmp\\gas-demo-20261208\\supervisor.apk",
+    "bytes": 221999342,
+    "kind": "superseded-apk"
+  },
+  {
+    "path": "C:\\Users\\limmi\\AndroidStudioProjects\\Sllm2\\tmp\\gas-demo-20261208\\worker-debug.apk",
+    "bytes": 220212767,
+    "kind": "superseded-apk"
+  },
+  {
+    "path": "C:\\Users\\limmi\\AndroidStudioProjects\\Sllm2\\tmp\\local-work-20261208\\supervisor.apk",
+    "bytes": 221999267,
+    "kind": "superseded-apk"
+  },
+  {
+    "path": "C:\\Users\\limmi\\AndroidStudioProjects\\Sllm2\\tmp\\local-work-20261208\\worker-debug.apk",
+    "bytes": 220069799,
+    "kind": "superseded-apk"
+  },
+  {
+    "path": "C:\\Users\\limmi\\AndroidStudioProjects\\Sllm2\\tmp\\s24-auto-test\\app-debug-androidTest.apk",
+    "bytes": 1231478,
+    "kind": "superseded-apk"
+  },
+  {
+    "path": "C:\\Users\\limmi\\AndroidStudioProjects\\Sllm2\\tmp\\s24-auto-test\\app-debug.apk",
+    "bytes": 218692228,
+    "kind": "superseded-apk"
+  },
+  {
+    "path": "C:\\Users\\limmi\\AndroidStudioProjects\\Sllm2\\tmp\\s24-auto-test\\work-benchmark-androidTest.apk",
+    "bytes": 1232226,
+    "kind": "superseded-apk"
+  },
+  {
+    "path": "C:\\Users\\limmi\\AndroidStudioProjects\\Sllm2\\tmp\\s24-auto-test\\work-benchmark.apk",
+    "bytes": 218692288,
+    "kind": "superseded-apk"
+  },
+  {
+    "path": "C:\\Users\\limmi\\AndroidStudioProjects\\Sllm2\\tmp\\sensor-trial-20261208\\supervisor.apk",
+    "bytes": 221520768,
+    "kind": "superseded-apk"
+  },
+  {
+    "path": "C:\\Users\\limmi\\AndroidStudioProjects\\Sllm2\\tmp\\sensor-trial-20261208\\worker-debug.apk",
+    "bytes": 222663974,
+    "kind": "superseded-apk"
+  },
+  {
+    "path": "C:\\Users\\limmi\\AndroidStudioProjects\\Sllm2\\tmp\\work-question-samples\\app-debug-androidTest.apk",
+    "bytes": 1370403,
+    "kind": "superseded-apk"
+  },
+  {
+    "path": "C:\\Users\\limmi\\AndroidStudioProjects\\Sllm2\\tmp\\work-question-samples\\app-debug.apk",
+    "bytes": 219250581,
+    "kind": "superseded-apk"
+  },
+  {
+    "path": "C:\\Users\\limmi\\AndroidStudioProjects\\Sllm2\\tmp\\work-question-samples\\app-work-benchmark-androidTest.apk",
+    "bytes": 1233130,
+    "kind": "superseded-apk"
+  },
+  {
+    "path": "C:\\Users\\limmi\\AndroidStudioProjects\\Sllm2\\tmp\\work-question-samples\\app-work-benchmark.apk",
+    "bytes": 218694792,
+    "kind": "superseded-apk"
+  },
+  {
+    "path": "C:\\Users\\limmi\\AndroidStudioProjects\\Sllm2\\tmp\\work-question-samples\\app-work-preview-androidTest.apk",
+    "bytes": 1379679,
+    "kind": "superseded-apk"
+  },
+  {
+    "path": "C:\\Users\\limmi\\AndroidStudioProjects\\Sllm2\\tmp\\work-question-samples\\app-work-preview.apk",
+    "bytes": 218694784,
+    "kind": "superseded-apk"
+  },
+  {
+    "path": "C:\\Users\\limmi\\AndroidStudioProjects\\Sllm2\\tmp\\sis-ingest\\jdk.zip",
+    "bytes": 205447663,
+    "kind": "unused-experiment-or-extracted-archive"
+  },
+  {
+    "path": "C:\\Users\\limmi\\AndroidStudioProjects\\Sllm2\\tmp\\sis-ingest\\embeddinggemma-300M-Q8_0.gguf",
+    "bytes": 333590944,
+    "kind": "unused-experiment-or-extracted-archive"
+  },
+  {
+    "path": "C:\\Users\\limmi\\AndroidStudioProjects\\Sllm2\\tmp\\sensor-fix-20261209\\worker-debug.apk",
+    "bytes": 219844321,
+    "kind": "superseded-by-verified-model-standby-apk"
+  },
+  {
+    "path": "C:\\Users\\limmi\\AndroidStudioProjects\\Sllm2\\tmp\\sensor-fix-20261209\\supervisor.apk",
+    "bytes": 221520750,
+    "kind": "superseded-by-verified-model-standby-apk"
+  }
+]

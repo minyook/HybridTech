@@ -1,0 +1,77 @@
+{
+  "date": "2026-12-11",
+  "scope": "scenario-specific sensing guidance, canonical display names, urgent notification/widget updates, completion-driven repeat alarms",
+  "syntheticDataOnly": true,
+  "gradle": {
+    "result": "BUILD SUCCESSFUL",
+    "tasks": [
+      ":app:testDebugUnitTest",
+      ":app:assembleDebug",
+      ":app:assembleSupervisor",
+      ":app:assembleDebugAndroidTest",
+      ":app:lintDebug"
+    ],
+    "offline": true,
+    "duration": "2m 43s"
+  },
+  "jvm": {
+    "suites": 52,
+    "tests": 306,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 11,
+    "passed": 295
+  },
+  "node": {
+    "command": "node --test tools/gas-demo.test.mjs",
+    "tests": 3,
+    "passed": 3,
+    "failed": 0
+  },
+  "lint": {
+    "fatal": 0,
+    "error": 0,
+    "warning": 46
+  },
+  "apks": [
+    {
+      "path": "app/build/outputs/apk/debug/app-debug.apk",
+      "bytes": 220583111,
+      "sha256": "efc2dc0c03c0e0f20198dad03cbb07b26ea5edf025454bc002ae7a522174b297",
+      "signatureVerified": true,
+      "certificateSha256": "1f0702b54e9ede30e833c2732a20590c55b5664b7955a8b644c295035a2152b9"
+    },
+    {
+      "path": "app/build/outputs/apk/supervisor/app-supervisor.apk",
+      "bytes": 222100241,
+      "sha256": "da768ae81535cb87c04939d4e97dca2591b4cbfd8be9284edbf10d800db809f9",
+      "signatureVerified": true,
+      "certificateSha256": "1f0702b54e9ede30e833c2732a20590c55b5664b7955a8b644c295035a2152b9"
+    },
+    {
+      "path": "app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk",
+      "bytes": 1436777,
+      "sha256": "040e8d72a8b832c3326d367b8355e6a657444aef1309ad29f2911f73fe5d28ae",
+      "signatureVerified": true,
+      "certificateSha256": "1f0702b54e9ede30e833c2732a20590c55b5664b7955a8b644c295035a2152b9"
+    }
+  ],
+  "androidDevice": {
+    "executed": false,
+    "status": "미검증",
+    "remaining": [
+      "알림 권한·채널별 상단 팝업",
+      "홈 위젯 4·5단계 즉시 갱신",
+      "사이렌·음성 완료 뒤 0.5초 반복과 잠금 화면",
+      "통화·오디오 포커스 전환·종료 시 자원 해제",
+      "새 상세 기본 질문의 EXAONE 생성 품질·응답 시간"
+    ]
+  },
+  "unchanged": [
+    "worker/supervisor application IDs and signing",
+    "numeric demo and actual-sensor boundaries",
+    "EXAONE model and ONNX retrieval",
+    "NPU → GPU → CPU",
+    "maximum output token policy"
+  ]
+}

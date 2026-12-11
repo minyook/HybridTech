@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-10",
+  "scope": "synthetic input; APK and PC checks only",
+  "gradle": "BUILD SUCCESSFUL",
+  "jvm": {
+    "suites": 48,
+    "passed": 266,
+    "tests": 277,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 11
+  },
+  "node": {
+    "passed": 3,
+    "failed": 0
+  },
+  "lint": {
+    "Error": 0,
+    "Fatal": 0,
+    "Warning": 46
+  },
+  "apk": [
+    {
+      "kind": "worker",
+      "path": "app/build/outputs/apk/debug/app-debug.apk",
+      "bytes": 220513602,
+      "sha256": "489a32189426a2a19b0f3b91e8406bdb36fb098c6986e1004a6bcbd001a51d2d"
+    },
+    {
+      "kind": "supervisor",
+      "path": "app/build/outputs/apk/supervisor/app-supervisor.apk",
+      "bytes": 222075743,
+      "sha256": "4c8935f52e0366bf26d52293ed3a810b84f3faa28e94b3afc3b8c8110dbcab45"
+    },
+    {
+      "kind": "androidTest",
+      "path": "app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk",
+      "bytes": 1427429,
+      "sha256": "aba95e64cca2a6d9c9ebecc0360ea8e4999982f049294dc83b35ea6d35ff6785"
+    }
+  ],
+  "certificateSha256": "1f0702b54e9ede30e833c2732a20590c55b5664b7955a8b644c295035a2152b9",
+  "packaging": {
+    "policyMatchesSource": true,
+    "onnxBundled": true,
+    "ggufNotBundled": true,
+    "nativeLibrariesPresent": [
+      "lib/arm64-v8a/libfieldguard_llama.so",
+      "lib/arm64-v8a/libggml-hexagon.so",
+      "lib/arm64-v8a/libggml-opencl.so",
+      "lib/x86_64/libfieldguard_llama.so"
+    ],
+    "sirenSeconds": 1.6
+  },
+  "deviceExecution": "not run",
+  "modelInferenceAndLatency": "not measured",
+  "commitOrPush": "not performed"
+}
