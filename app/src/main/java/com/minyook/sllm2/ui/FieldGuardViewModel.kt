@@ -100,6 +100,10 @@ class FieldGuardViewModel(application: Application) : AndroidViewModel(applicati
         GasRiskPolicy.fromDocuments(appContext.assets.open("knowledge/seed_chunks_v1.json").bufferedReader().use { it.readText() },
             appContext.assets.open("knowledge/gas-monitoring-policy-v1.json").bufferedReader().use { it.readText() })
     }
+    private val sensorEvacuationGuide by lazy {
+        com.minyook.sllm2.data.SensorEvacuationGuide.fromDocuments(
+            appContext.assets.open("knowledge/seed_chunks_v1.json").bufferedReader().use { it.readText() })
+    }
     private val sensorAnswerPipeline = SensorAnswerPipeline(
         search = { query -> repository.searchQuestion(query, questionSearchIndex, ::embedQuestion) },
         generate = { request ->
@@ -110,6 +114,7 @@ class FieldGuardViewModel(application: Application) : AndroidViewModel(applicati
         },
         clock = SystemClock::elapsedRealtime,
         sourceRevision = { repository.searchRevision(questionSearchIndex) },
+        evacuationGuide = { sensorEvacuationGuide },
         onResult = { result ->
             android.util.Log.i("FieldGuardSensor", "origin=${result.origin} rejection=${result.rejectionReason ?: "none"} " +
                 "searchMs=${result.timing.searchMs} cached=${result.timing.searchCacheHit} firstActionMs=${result.timing.firstActionMs} " +

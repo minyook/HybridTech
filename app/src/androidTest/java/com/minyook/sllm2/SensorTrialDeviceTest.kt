@@ -60,7 +60,8 @@ class SensorTrialDeviceTest {
                 compose.onRoot().captureToImage().asAndroidBitmap().compress(Bitmap.CompressFormat.PNG, 100, it)
             }
         }
-        compose.onNodeWithTag("sensorTrialSource24").performScrollTo().performClick()
+        compose.onNodeWithTag("sensorTrialSourceDocument_confined_space_safety_guide_2022").performScrollTo().performClick()
+        compose.onNodeWithTag("sensorTrialSource24").performClick()
         compose.waitUntil(10_000) { vm.uiState.value.destination == AppDestination.SOURCE }
         val source = requireNotNull(vm.uiState.value.selectedSource)
         assertEquals(24, source.pageNumber)

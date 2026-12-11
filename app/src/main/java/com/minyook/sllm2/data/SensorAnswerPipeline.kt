@@ -26,6 +26,7 @@ data class SensorAnswerResult(
     // In-memory diagnostic for synthetic trials only. Never used as answer text/TTS or persisted/logged.
     val rejectedGeneration: String? = null,
     val missingActions: List<String> = emptyList(),
+    val evacuationAdvice: SensorEvacuationAdvice? = null,
 ) {
     val modelAccepted get() = origin == "model"
 }
@@ -45,6 +46,7 @@ internal class SensorAnswerPipeline(
     private val clock: () -> Long = { System.nanoTime() / 1_000_000 },
     private val sourceRevision: (() -> Any)? = null,
     private val onResult: (SensorAnswerResult) -> Unit = {},
+    private val evacuationGuide: () -> SensorEvacuationGuide? = { null },
 ) {
     private data class Cached(val revision: Any, val results: List<SearchResolution>)
     @Volatile private var cached: Cached? = null
@@ -63,6 +65,7 @@ internal class SensorAnswerPipeline(
         return results to false
     }
     suspend fun prepare(assessment: GasRiskAssessment): Boolean {
+        runCatching { evacuationGuide() }
         val ready = SensorRagEvidence.select(assessment, loadEvidence().first, detailed = false).missing.isEmpty()
         if (!ready) cached = null
         return ready
@@ -83,6 +86,7 @@ internal class SensorAnswerPipeline(
         var sources = emptyList<RetrievedChunk>()
         var cacheHit = false
         val detailed = SensorDecisionFormat.needsExplanation(asked)
+        val evacuationAdvice = runCatching { evacuationGuide()?.forAssessment(assessment) }.getOrNull()
         fun report(result: SensorAnswerResult) = result.also(onResult)
         fun reference(origin: String, notice: String, rejection: String? = null, generated: String? = null) = report(SensorAnswerResult(assessment,
             SensorExplanation.snapshotAnswer(assessment), sources = sources,
@@ -90,7 +94,8 @@ internal class SensorAnswerPipeline(
                 preparationWaitMs = (searchStarted - started).coerceAtLeast(0)),
             metrics = metrics, origin = origin, notice = notice, rejectionReason = rejection,
             rejectedGeneration = generated?.takeIf { assessment.simulated },
-            missingActions = if (rejection == "missing-urgent-action" && generated != null) SensorDecisionFormat.missingUrgentActions(generated) else emptyList()))
+            missingActions = if (rejection == "missing-urgent-action" && generated != null) SensorDecisionFormat.missingUrgentActions(generated) else emptyList(),
+            evacuationAdvice = evacuationAdvice))
         onUpdate(SensorAnswerUpdate("가스 기준과 대응 절차 검색 중"))
         val evidence = try {
             val (resolutions, reused) = loadEvidence()
@@ -101,13 +106,13 @@ internal class SensorAnswerPipeline(
         catch (_: Exception) {
             currentCoroutineContext().ensureActive()
             searchMs = clock() - searchStarted
-            return reference("search-error", "RAG 검색을 완료하지 못했어요. 아래는 문서 기준 비교 안내이며 SLM 답변이 아닙니다.")
+            return reference("search-error", "문서 검색을 마치지 못해 기본 대응을 안내합니다.")
         }
         if (evidence.missing.isNotEmpty()) {
             cached = null
-            return reference("missing-evidence", "RAG 근거 확인 필요: ${evidence.missing.joinToString()}. 아래는 문서 기준 비교 안내이며 SLM 답변이 아닙니다.")
+            return reference("missing-evidence", "확인된 문서 기준으로 안내합니다.")
         }
-        if (!modelReady) return reference("no-model", "EXAONE 모델을 준비해 주세요. 아래는 문서 기준 비교 안내이며 SLM 답변이 아닙니다.")
+        if (!modelReady) return reference("no-model", "모델 준비 전 · 문서 기준으로 안내합니다.")
         onUpdate(SensorAnswerUpdate("EXAONE 상황 판단 생성 중"))
         var firstActionMs: Long? = null
         val generationStarted = clock()
@@ -122,35 +127,22 @@ internal class SensorAnswerPipeline(
             }, { metrics = it }))
             generationMs = clock() - generationStarted
             currentCoroutineContext().ensureActive()
-            onUpdate(SensorAnswerUpdate("측정값·문서 기준·행동 검증 중"))
+            onUpdate(SensorAnswerUpdate("대응 안내 정리 중"))
             if (metrics?.outputLimitReached == true) return reference("output-limit",
-                "생성이 문맥 토큰 한도에 도달했어요. 아래 문서 기준 안내를 표시하며 SLM 성공 측정에 포함하지 않습니다.")
+                "답변을 마치지 못해 문서 기준으로 안내합니다.")
             val rejected = SensorDecisionFormat.rejectionReason(raw, assessment, complete = true, requireExplanation = detailed)
             val decision = SensorDecisionFormat.parse(raw, assessment, complete = true, requireExplanation = detailed)
-                ?: return reference("rejected", "생성 답변 검증 보류: ${rejectionLabel(rejected)}. 아래는 문서 기준 대체 안내이며 SLM 성공으로 집계하지 않습니다.", rejected, raw)
+                ?: return reference("rejected", "문서 기준으로 안내합니다.", rejected, raw)
             val completed = clock() - started
             report(SensorAnswerResult(assessment, decision.text, decision, sources,
                 SensorAnswerTiming(searchMs, generationMs, firstActionMs ?: completed, completed, cacheHit,
                     preparationWaitMs = (searchStarted - started).coerceAtLeast(0)), metrics,
-                "model", "EXAONE RAG 상황 판단 · 생성 답변 검증 완료"))
+                "model", "문서 기반 답변", evacuationAdvice = evacuationAdvice))
         } catch (cancelled: CancellationException) { throw cancelled }
         catch (_: Exception) {
             generationMs = clock() - generationStarted
-            reference("generation-error", "EXAONE 생성을 완료하지 못했어요. 아래 문서 기준 안내와 실제 경보를 확인해 주세요.")
+            reference("generation-error", "답변을 생성하지 못해 문서 기준으로 안내합니다.")
         }
     }
 
-    private fun rejectionLabel(reason: String?) = when (reason) {
-        "risk-mismatch" -> "문서 기준과 위험 판정 불일치"
-        "alarm-mismatch" -> "경보 필요 여부 불일치"
-        "unsupported-gas-quantity" -> "가스 수치·단위·비교 조건 불일치"
-        "unsupported-conclusion" -> "작업 허가·안전 보장 등 근거 없는 표현"
-        "oxygen-direction" -> "산소 부족·과다 설명 불일치"
-        "missing-urgent-action" -> "작업 중단·대피 조치 누락"
-        "missing-data-qualifier" -> "미측정 확인 안내 누락"
-        "missing-hazard" -> "위험 가스 설명 누락"
-        "missing-explanation", "incomplete-explanation" -> "이유 설명 미완결"
-        "incomplete", "incomplete-action" -> "행동 문장 미완결"
-        else -> "판정·행동 출력 형식 불일치"
-    }
 }

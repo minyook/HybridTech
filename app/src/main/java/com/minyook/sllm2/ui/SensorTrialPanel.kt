@@ -79,6 +79,7 @@ internal fun SensorTrialPanel(state: FieldGuardUiState, actions: FieldGuardActio
         preparation.backend?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
         if (preparation.fallbackReason.isNotBlank()) Text(preparation.fallbackReason, style = MaterialTheme.typography.bodySmall)
         GasAlarmDiagnostics(state, actions)
+        trial.result?.let { SensorRejectedGeneration(it) }
         TextButton(onClick = actions.onRunSensorTrial, enabled = editable && state.documents.isNotEmpty(),
             modifier = Modifier.testTag("runSensorTrial")) { Text("값 전송 없이 답변만 검사") }
         if (trial.runs.size > 1) {
@@ -122,27 +123,7 @@ private fun SensorTrialValueEditor(trial: SensorTrialUi, actions: FieldGuardActi
 
 @Composable
 private fun SensorTrialAnswer(result: SensorAnswerResult, actions: FieldGuardActions) {
-    var detailsOpen by remember(result) { mutableStateOf(false) }
-    Text(result.notice, style = MaterialTheme.typography.bodySmall,
-        modifier = Modifier.testTag("sensorTrialResultNotice"),
-        color = if (result.modelAccepted) WorkspaceDesign.Muted else MaterialTheme.colorScheme.error)
-    if (!result.modelAccepted) Text("문서 기준 대체 안내", style = MaterialTheme.typography.titleMedium)
-    MarkdownText(result.text)
-    Text("전체 ${seconds(result.timing.totalMs)}${result.metrics?.backend?.let { " · $it" }.orEmpty()}", style = MaterialTheme.typography.bodySmall)
-    result.sources.distinctBy { it.chunk.documentId to it.chunk.pageNumber }.forEach { source ->
-        TextButton(onClick = { actions.onOpenGasEvidence(source.chunk.documentId, source.chunk.pageNumber) },
-            modifier = Modifier.testTag("sensorTrialSource${source.chunk.pageNumber}")) {
-            Text("${source.chunk.documentTitle} · ${source.chunk.pageNumber}쪽")
-        }
-    }
-    TextButton(onClick = { detailsOpen = !detailsOpen }, modifier = Modifier.testTag("sensorTrialDetails")) {
-        Text(if (detailsOpen) "근거·실행 상세 접기" else "근거·실행 상세")
-    }
-    if (detailsOpen) {
-        result.assessment.channels.forEach { row -> Text(row.text + " · 문서 기준 " + row.criterion.description(), style = MaterialTheme.typography.bodySmall) }
-        SensorAnswerMeasurements(result)
-        SensorRejectedGeneration(result)
-    }
+    SensorResponseContent(result, actions, "sensorTrialSource", "sensorTrial")
 }
 
 /** Synthetic trial diagnostics stay collapsed and cannot be mistaken for the accepted answer. */

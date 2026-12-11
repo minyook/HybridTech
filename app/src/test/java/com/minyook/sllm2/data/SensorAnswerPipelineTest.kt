@@ -9,6 +9,30 @@ import org.junit.Test
 import java.io.File
 
 class SensorAnswerPipelineTest {
+    @Test fun documentEvacuationAdviceDoesNotTurnRejectedGenerationIntoModelSuccess() = runBlocking {
+        val seed = java.io.File("src/main/assets/knowledge/seed_chunks_v1.json").readText()
+        val guide = SensorEvacuationGuide.fromDocuments(seed)
+        var calls = 0
+        val result = SensorAnswerPipeline(search = { retrieved() },
+            generate = { calls++; "긴급 — 경보 필요\n대피하세요." }, evacuationGuide = { guide })
+            .answer(assessment("긴급"), modelReady = true)
+        assertFalse(result.modelAccepted)
+        assertEquals("rejected", result.origin)
+        assertEquals("missing-urgent-action", result.rejectionReason)
+        assertNull(result.timing.firstActionMs)
+        assertEquals(1, calls)
+        assertEquals(listOf(29, 35, 44), result.evacuationAdvice!!.sources.map { it.page })
+        assertFalse(result.notice.contains("검증 보류"))
+    }
+
+    @Test fun unavailableEvacuationSourceDoesNotInventGuidanceOrTriggerExtraGeneration() = runBlocking {
+        val result = SensorAnswerPipeline(search = { retrieved() }, generate = { error("must not generate") },
+            evacuationGuide = { error("source removed") }).answer(assessment(), modelReady = false)
+        assertEquals("no-model", result.origin)
+        assertNull(result.evacuationAdvice)
+        assertFalse(result.modelAccepted)
+    }
+
     private fun asset(name: String) = File("src/main/assets/knowledge/$name").readText()
     private val policy by lazy { GasRiskPolicy.fromDocuments(asset("seed_chunks_v1.json"), asset("gas-monitoring-policy-v1.json")) }
     private val chunks by lazy {
@@ -209,7 +233,8 @@ class SensorAnswerPipelineTest {
         assertTrue(result.text.contains("대피"))
         assertNotEquals(raw, result.text)
         assertNull(result.timing.firstActionMs)
-        assertTrue(result.notice.contains("대체 안내"))
+        assertTrue(result.notice.contains("문서 기준"))
+        assertFalse(result.notice.contains("검증 보류"))
     }
 
     @Test fun combinedDangerAcceptsBothActionsButNotAReasonThatOnlyMentionsThem() {

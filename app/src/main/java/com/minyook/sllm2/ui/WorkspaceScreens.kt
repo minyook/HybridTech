@@ -362,11 +362,7 @@ private fun VoiceControls(
             Text("참조한 문서", color = WorkspaceDesign.Muted, fontSize = 12.sp)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                 message.sourceIds.forEachIndexed { index, id ->
-                    TextButton(onClick = { actions.onOpenSource(id) }, contentPadding = PaddingValues(vertical = 8.dp)) {
-                        WorkspaceIcon(WorkspaceSymbol.BOOK, Modifier.size(15.dp), WorkspaceDesign.Blue)
-                        Spacer(Modifier.width(6.dp))
-                        Text(message.sourceLabels[id] ?: "원문 ${index + 1} 보기", fontSize = 13.sp, color = WorkspaceDesign.Blue)
-                    }
+                    WorkspaceSourceLink(message.sourceLabels[id] ?: "원문 ${index + 1} 보기", { actions.onOpenSource(id) })
                 }
             }
         }

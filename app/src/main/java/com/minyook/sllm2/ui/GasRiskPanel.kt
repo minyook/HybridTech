@@ -39,10 +39,8 @@ internal fun GasRiskPanel(state: FieldGuardUiState, actions: FieldGuardActions) 
             }
             assessment.issues.forEach { Text(it, color = MaterialTheme.colorScheme.error) }
             Text("측정 ${gasTime(assessment.measuredAtMillis)} · seq ${assessment.sequence ?: "—"}", style = MaterialTheme.typography.bodySmall)
-            assessment.channels.map { it.criterion.evidence }.distinctBy { it.documentId to it.page }.forEach { source ->
-                TextButton(onClick = { actions.onOpenGasEvidence(source.documentId, source.page) },
-                    modifier = Modifier.testTag("gasEvidence${source.page}")) { Text("${source.title} · ${source.page}쪽 열기") }
-            }
+            SourceReferenceLinks(assessment.channels.map { it.criterion.evidence }.map { SourceReference(it.documentId, it.title, it.page) },
+                actions.onOpenGasEvidence, "gasEvidence")
         }
         if (event != null) {
             Text("최근 상태 변경 ${gasTime(event.atMillis)}", style = MaterialTheme.typography.bodySmall)
@@ -56,17 +54,9 @@ internal fun GasRiskPanel(state: FieldGuardUiState, actions: FieldGuardActions) 
                 if (explanation.pending) {
                     LinearProgressIndicator(Modifier.fillMaxWidth())
                     SensorPendingStatus(explanation.status, explanation.startedAtMillis)
-                } else Text(explanation.status + (explanation.elapsedMillis?.let { " · %.1f초".format(Locale.ROOT, it / 1000.0) } ?: ""),
-                    style = MaterialTheme.typography.bodySmall)
-                if (explanation.text.isNotBlank()) MarkdownText(explanation.text)
-                explanation.result?.let { result ->
-                    SensorAnswerMeasurements(result)
-                    result.sources.distinctBy { it.chunk.documentId to it.chunk.pageNumber }.forEach { source ->
-                        TextButton(onClick = { actions.onOpenGasEvidence(source.chunk.documentId, source.chunk.pageNumber) }) {
-                            Text("검색 근거 · ${source.chunk.documentTitle} ${source.chunk.pageNumber}쪽")
-                        }
-                    }
-                }
+                    if (explanation.text.isNotBlank()) MarkdownText(explanation.text)
+                } else if (explanation.result == null) Text(explanation.status, style = MaterialTheme.typography.bodySmall)
+                explanation.result?.let { result -> SensorResponseContent(result, actions, "gasResponseSource", "gasResponse") }
             }
             TextButton(onClick = actions.onExplainGas, enabled = !state.isAnswering && !state.sensorTrial.pending && state.sensorExplanation.pending.not()) {
                 Text("현재 상황 다시 판단")

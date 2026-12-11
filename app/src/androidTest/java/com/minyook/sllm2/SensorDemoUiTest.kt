@@ -4,6 +4,10 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import com.minyook.sllm2.data.SensorTrialInput
+import com.minyook.sllm2.data.SensorAnswerResult
+import com.minyook.sllm2.data.SensorEvacuationGuide
+import com.minyook.sllm2.gas.GasRiskPolicy
+import androidx.test.platform.app.InstrumentationRegistry
 import com.minyook.sllm2.gas.GasAlarmDemoState
 import com.minyook.sllm2.ui.*
 import org.junit.Assert.*
@@ -14,6 +18,26 @@ import org.junit.Test
 class SensorDemoUiTest {
     @get:Rule val compose = createComposeRule()
     private fun state() = FieldGuardUiState(documents = listOf(DocumentUi("fixture", "시연 문서", 1)))
+
+    @Test fun responseShowsFiveConcentrationsAndOneSourceLinkWithoutDeveloperNotice() {
+        val assets = InstrumentationRegistry.getInstrumentation().targetContext.assets
+        val seed = assets.open("knowledge/seed_chunks_v1.json").bufferedReader().use { it.readText() }
+        val policy = GasRiskPolicy.fromDocuments(seed, assets.open("knowledge/gas-monitoring-policy-v1.json").bufferedReader().use { it.readText() })
+        val assessment = SensorTrialInput.presets.getValue("긴급").assess(policy, 1000)
+        val result = SensorAnswerResult(assessment, "표시하면 안 되는 생성 원문", origin = "rejected",
+            notice = "생성 답변 검증 보류", evacuationAdvice = SensorEvacuationGuide.fromDocuments(seed).forAssessment(assessment))
+        var opened: Pair<String, Int>? = null
+        compose.setContent { FieldGuardTossTheme { WorkspacePage {
+            SensorResponseContent(result, actions().copy(onOpenGasEvidence = { document, page -> opened = document to page }), "fixtureSource", "fixture")
+        } } }
+        compose.onNodeWithTag("fixtureReadings").assertTextEquals("O₂ 20.9% · H₂S 0ppm · CO 220ppm · CO₂ 0.04% · LEL 0%LEL")
+        compose.onNodeWithText("생성 답변 검증 보류", substring = true).assertDoesNotExist()
+        compose.onNodeWithText("표시하면 안 되는 생성 원문", substring = true).assertDoesNotExist()
+        compose.onAllNodesWithTag("fixtureSourceDocument_confined_space_safety_guide_2022").assertCountEquals(1)
+        compose.onNodeWithTag("fixtureSourceDocument_confined_space_safety_guide_2022").performScrollTo().performClick()
+        compose.onNodeWithTag("fixtureSource44").performClick()
+        compose.runOnIdle { assertEquals("confined_space_safety_guide_2022" to 44, opened) }
+    }
 
     @Test fun oneSubmissionReplacesSeparateSendAndQuestionControls() {
         var state by mutableStateOf(state())
