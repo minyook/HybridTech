@@ -25,25 +25,22 @@ class SensorEvacuationGuideTest {
         assertTrue(SensorResponseText.concentrations(assessment("미측정 포함")).contains("CO₂ 미측정"))
     }
 
-    @Test fun lowerStagesExplainConditionalEvacuationWithoutIssuingAnImmediateOrder() {
-        for (preset in listOf("기준 이내", "관심", "시연 주의", "미측정 포함")) {
-            val advice = guide.forAssessment(assessment(preset))
-            assertEquals("대피가 필요할 때", advice.title)
-            assertFalse(advice.steps.first().startsWith("즉시 작업을 중단"))
-            assertTrue(advice.steps.first().contains("경보"))
-            assertTrue(advice.steps.last().contains("119"))
-            assertTrue(advice.steps.last().contains("없으면 들어가지 말고"))
-        }
+    @Test fun lowerStagesHaveDifferentRelevantAdviceWithoutRoutineRescueInstructions() {
+        val plans = listOf("기준 이내", "관심", "시연 주의", "미측정 포함").map { guide.forAssessment(assessment(it)) }
+        assertEquals(4, plans.map { it.title }.distinct().size)
+        assertEquals(4, plans.map { it.steps }.distinct().size)
+        assertTrue(plans.all { p -> p.steps.none { "119" in it || "구조하러" in it } })
+        assertTrue(plans[0].steps.none { "대피" in it })
+        assertTrue(plans[2].steps.any { "발생하면" in it && "대피" in it })
     }
 
     @Test fun bothUrgentStagesStartWithStopAndExitAndHaveRealSourcePages() {
         for (preset in listOf("위험", "긴급")) {
             val advice = guide.forAssessment(assessment(preset))
-            assertEquals("지금 대피하는 방법", advice.title)
-            assertEquals("즉시 작업을 중단하고 밀폐공간 밖으로 대피하세요.", advice.steps.first())
-            assertEquals(listOf(29, 35, 44), advice.sources.map { it.page })
+            assertTrue(SensorUrgentActions.missing(advice.steps.first()).isEmpty())
+            assertEquals(if (preset == "위험") listOf(29, 35) else listOf(29, 34, 35, 44), advice.sources.map { it.page })
             assertTrue(advice.sources.all { it.documentId == "confined_space_safety_guide_2022" && it.quote.isNotBlank() })
-            assertTrue(advice.steps[1].contains("퇴장 인원"))
+            assertTrue(advice.steps[1].contains("인원"))
         }
     }
 
@@ -62,7 +59,6 @@ class SensorEvacuationGuideTest {
         val body = SensorResponseText.body(result)
         assertFalse(result.modelAccepted)
         assertFalse(body.contains("작업이 가능합니다"))
-        assertTrue(body.contains("작업을 중단"))
-        assertTrue(body.contains("대피"))
+        assertTrue(SensorUrgentActions.missing(body).isEmpty())
     }
 }

@@ -9,6 +9,13 @@ import org.junit.Test
 import java.io.File
 
 class SensorAnswerPipelineTest {
+    @Test fun aDetailedAttentionAnswerMustExplainTheActualAffectedGas() {
+        val a = assessment("관심")
+        val generic = "관심 — 경보 없음\n측정값 변화를 확인하세요.\n현재 상황을 계속 감시해야 하기 때문입니다."
+        assertEquals("missing-hazard", SensorDecisionFormat.rejectionReason(generic, a, true, true))
+        val specific = "관심 — 경보 없음\n일산화탄소 측정값을 계속 확인하세요.\n일산화탄소 15ppm은 문서 기준 30ppm 미만이며 시연 설정의 관심 구간입니다."
+        assertNotNull(SensorDecisionFormat.parse(specific, a, true, true))
+    }
     @Test fun documentEvacuationAdviceDoesNotTurnRejectedGenerationIntoModelSuccess() = runBlocking {
         val seed = java.io.File("src/main/assets/knowledge/seed_chunks_v1.json").readText()
         val guide = SensorEvacuationGuide.fromDocuments(seed)
@@ -21,7 +28,7 @@ class SensorAnswerPipelineTest {
         assertEquals("missing-urgent-action", result.rejectionReason)
         assertNull(result.timing.firstActionMs)
         assertEquals(1, calls)
-        assertEquals(listOf(29, 35, 44), result.evacuationAdvice!!.sources.map { it.page })
+        assertEquals(listOf(29, 34, 35, 44), result.evacuationAdvice!!.sources.map { it.page })
         assertFalse(result.notice.contains("검증 보류"))
     }
 
@@ -138,9 +145,9 @@ class SensorAnswerPipelineTest {
         }
         assertNull(SensorDecisionFormat.parse(danger, assessment("복합 위험"), complete = true))
     }
-    @Test fun briefNormalWarningAndUnknownAnswersKeepTheirDistinctMeanings() {
+    @Test fun detailedNormalWarningAndUnknownAnswersKeepTheirDistinctMeanings() {
         val normal = "기준 이내 — 경보 없음\n감시와 환기를 유지하고 작업 허가 조건을 확인하세요.\n수신한 가스값은 문서 기준 이내이며 작업 승인과는 별개입니다."
-        val warning = "주의 — 경보 필요\n측정값과 장비 상태를 확인하고 외부 감시인에게 알리세요.\n문서 위험 기준 이탈은 없지만 별도의 시연 사전주의 신호가 있습니다."
+        val warning = "주의 — 경보 필요\n측정값과 장비 상태를 확인하고 외부 감시인에게 알리세요.\n산소 19.6%와 일산화탄소 25ppm은 문서 기준 이내지만 시연 설정의 주의 구간입니다."
         val unknown = "확인 필요 — 경보 확인 필요\n누락된 측정값과 센서 상태를 확인하세요.\n이산화탄소가 미측정이어서 전체 측정 상태를 확인할 수 없습니다."
         assertNotNull(SensorDecisionFormat.parse(normal, assessment("기준 이내"), true))
         assertNotNull(SensorDecisionFormat.parse(warning, assessment("시연 주의"), true))

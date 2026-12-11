@@ -19,13 +19,13 @@ class GasDemoBands private constructor(private val bands: Map<GasChannel, List<D
         val limits = bands.getValue(channel)
         val unit = channel.unit
         return if (channel == GasChannel.OXYGEN) {
-            "시연 산소 구간: 기준 이내 ${number(limits[3])}$unit 이상 ${number(oxygenHigh[0])}$unit 미만; " +
-                "관심 ${number(limits[2])}$unit 이상 ${number(limits[3])}$unit 미만 또는 ${number(oxygenHigh[0])}$unit 이상 ${number(oxygenHigh[1])}$unit 미만; " +
-                "주의 ${number(limits[1])}$unit 이상 ${number(limits[2])}$unit 미만 또는 ${number(oxygenHigh[1])}$unit 이상 ${number(oxygenHigh[2])}$unit 미만; " +
-                "위험 ${number(limits[0])}$unit 이상 ${number(limits[1])}$unit 미만 또는 ${number(oxygenHigh[2])}$unit 이상 ${number(oxygenHigh[3])}$unit 미만; " +
-                "긴급 ${number(limits[0])}$unit 미만 또는 ${number(oxygenHigh[3])}$unit 이상."
+            "시연 산소 구간: ${GasRiskLevel.WITHIN.displayLabel} ${number(limits[3])}$unit 이상 ${number(oxygenHigh[0])}$unit 미만; " +
+                "${GasRiskLevel.ATTENTION.displayLabel} ${number(limits[2])}$unit 이상 ${number(limits[3])}$unit 미만 또는 ${number(oxygenHigh[0])}$unit 이상 ${number(oxygenHigh[1])}$unit 미만; " +
+                "${GasRiskLevel.WARNING.displayLabel} ${number(limits[1])}$unit 이상 ${number(limits[2])}$unit 미만 또는 ${number(oxygenHigh[1])}$unit 이상 ${number(oxygenHigh[2])}$unit 미만; " +
+                "${GasRiskLevel.DANGER.displayLabel} ${number(limits[0])}$unit 이상 ${number(limits[1])}$unit 미만 또는 ${number(oxygenHigh[2])}$unit 이상 ${number(oxygenHigh[3])}$unit 미만; " +
+                "${GasRiskLevel.CRITICAL.displayLabel} ${number(limits[0])}$unit 미만 또는 ${number(oxygenHigh[3])}$unit 이상."
         } else {
-            val labels = listOf("기준 이내", "관심", "주의", "위험", "긴급")
+            val labels = GasRiskLevel.entries.filter { it.stage != null }.sortedBy { it.stage }.map { it.displayLabel }
             "시연 ${channel.label} 구간: " + labels.indices.joinToString("; ") { i ->
                 labels[i] + " " + when (i) {
                     0 -> "${number(limits[0])}$unit 미만"

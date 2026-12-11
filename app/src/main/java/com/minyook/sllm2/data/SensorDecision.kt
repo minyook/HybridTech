@@ -5,7 +5,7 @@ import com.minyook.sllm2.gas.*
 /** The model chooses its answer from retrieved facts. The deterministic comparison is an
  * independent validation oracle, not a model answer inserted into the prompt or latency metric. */
 data class SensorDecision(val level: GasRiskLevel, val alarm: String, val action: String, val explanation: String) {
-    val text get() = "**${level.label} · 경보 $alarm**\n\n$action" + explanation.takeIf(String::isNotBlank)?.let { "\n\n$it" }.orEmpty()
+    val text get() = "**${level.displayLabel}**\n\n$action" + explanation.takeIf(String::isNotBlank)?.let { "\n\n$it" }.orEmpty()
 }
 
 internal object SensorDecisionFormat {
@@ -25,12 +25,14 @@ internal object SensorDecisionFormat {
         측정값과 검색된 문서 기준의 이상·미만 조건을 직접 비교해 답하세요.
         시연 설정이 제공되면 그 구간으로 기준 이내·관심·주의·위험·긴급을 직접 비교하세요. 시연 설정을 법정·문서 기준이라고 부르지 마세요.
         실제 수신에는 문서 기준과 장비 경보를 적용합니다. 장비 danger는 최소 위험, warning은 최소 주의입니다.
+        화면 명칭은 1단계 기준 이내, 2단계 변화 감시, 3단계 주의·상태 점검, 4단계 위험·즉시 대피, 5단계 고위험·비상 대응입니다.
+        생성 첫 줄의 판정 토큰은 기존 형식인 기준 이내·관심·주의·위험·긴급 중에서 쓰세요.
         위험·긴급·주의는 경보 필요, 확인 필요는 경보 확인 필요, 기준 이내·관심은 경보 없음입니다.
         첫 줄은 판정 — 경보 여부, 둘째 줄은 지금 할 행동 한 문장을 마침표로 완결하세요.
         위험 또는 긴급을 선택했다면 둘째 줄에 '작업을 중단'과 '대피' 두 행동을 반드시 함께 쓰세요.
         대피만 쓰거나 경보·환기·보고만 안내하면 조치가 빠진 답변입니다. 여러 가스가 위험해도 두 행동을 빠뜨리지 마세요.
         미측정이면 측정 확인을 안내하세요. 작업 허가나 안전을 보장하지 마세요.
-        ${if (detailed) "셋째 줄에 이유를 설명하고 기준을 벗어난 모든 가스를 언급하세요. 숫자·단위·이상/미만은 원문대로 유지하세요." else "행동 중심의 두 줄로 답하세요. 수치 비교표와 원문은 앱이 별도로 표시합니다."}
+        ${if (detailed) "셋째 줄에 이번 측정값에서 실제로 문제가 되는 가스와 산소의 부족·과다 방향, 기준과의 관계를 설명하세요. 기준을 벗어난 모든 가스를 언급하세요. 한 번의 수치로 상승 추세·발생 원인을 확정하지 마세요. 숫자·단위·이상/미만은 원문대로 유지하세요." else "행동 중심의 두 줄로 답하세요. 수치 비교표와 원문은 앱이 별도로 표시합니다."}
         예측이나 새로운 기준을 만들지 마세요. 시연 주의 신호는 문서 기준과 구분하세요.
 
         [문서 근거]
@@ -59,7 +61,10 @@ internal object SensorDecisionFormat {
         if (complete && requireExplanation && explanation.isBlank()) return "missing-explanation"
         if (complete && explanation.isNotBlank()) {
             if (!Regex("[.!?。]$").containsMatchIn(explanation)) return "incomplete-explanation"
-            val allNamed = a.channels.filter { it.level.urgent }.all { row ->
+            val explainedChannels = a.channels.filter {
+                if (requireExplanation) it.level !in setOf(GasRiskLevel.WITHIN, GasRiskLevel.UNKNOWN) else it.level.urgent
+            }
+            val allNamed = explainedChannels.all { row ->
                 when (row.criterion.channel) {
                     GasChannel.LEL -> Regex("가연성|폭발\\s*하한|LEL|LFL", RegexOption.IGNORE_CASE).containsMatchIn(explanation)
                     else -> GasQuestionFocus.subjects.single { it.name == row.criterion.channel.label }.forms.containsMatchIn(explanation)

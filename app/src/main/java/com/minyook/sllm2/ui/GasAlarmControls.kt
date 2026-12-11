@@ -32,6 +32,11 @@ internal fun GasAlarmDemoControls(state: FieldGuardUiState, actions: FieldGuardA
         TextButton(onClick = actions.onStopAlarmDemo, modifier = Modifier.testTag("stopGasAlarmDemo")) { Text("시연 종료") }
     }
     if (alarms.recovering.isNotEmpty()) Text("위험 해소 확인 중 · 5초간 새 비위험 값을 확인해요.", style = MaterialTheme.typography.bodySmall)
+    if (alarms.active.isNotEmpty() && alarms.outputStatus.contains("알림 차단")) {
+        Text("위험 알림이 꺼져 있어요. 알림 설정을 확인해 주세요.", color = MaterialTheme.colorScheme.error,
+            style = MaterialTheme.typography.bodySmall)
+        TextButton(onClick = actions.onAlarmSettings) { Text("알림 설정") }
+    }
 }
 
 @Composable
@@ -49,6 +54,6 @@ internal fun GasAlarmDiagnostics(state: FieldGuardUiState, actions: FieldGuardAc
         }
         Text("${alarms.outputStatus} · 경보 시도 ${alarms.cycles}회", style = MaterialTheme.typography.bodySmall)
     } else Text(demo.status, style = MaterialTheme.typography.bodySmall)
-    Text("관심은 위젯 표시 · 주의는 알림음 1회 · 위험·긴급은 해소 전 반복. 경보는 모델 응답을 기다리지 않아요.", style = MaterialTheme.typography.bodySmall)
+    Text("2단계는 위젯 표시 · 3단계는 알림음 · 4·5단계는 상단 알림과 위젯·반복 경보. 모델 응답을 기다리지 않아요.", style = MaterialTheme.typography.bodySmall)
     TextButton(onClick = actions.onAlarmSettings) { Text("앱 알림 설정 열기") }
 }

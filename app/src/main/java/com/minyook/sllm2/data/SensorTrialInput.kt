@@ -33,6 +33,18 @@ data class SensorTrialInput(
             MeterSample(1, 0, v[GasChannel.OXYGEN], v[GasChannel.H2S], v[GasChannel.CO], v[GasChannel.LEL], true, "none", v[GasChannel.CO2]), now))
     }
     companion object {
+        fun displayName(preset: String): String = when (preset) {
+            "기준 이내" -> GasRiskLevel.WITHIN.displayLabel
+            "관심" -> GasRiskLevel.ATTENTION.displayLabel + " · CO 15ppm"
+            "시연 주의" -> GasRiskLevel.WARNING.displayLabel
+            "위험" -> GasRiskLevel.DANGER.displayLabel + " · CO 35ppm"
+            "긴급" -> GasRiskLevel.CRITICAL.displayLabel + " · CO 220ppm"
+            "산소 부족" -> GasRiskLevel.CRITICAL.displayLabel + " · 산소 하한 미달"
+            "복합 위험" -> GasRiskLevel.CRITICAL.displayLabel + " · 복합 기준 이탈"
+            "상한 경계" -> GasRiskLevel.DANGER.displayLabel + " · 산소 상한 이탈"
+            "미측정 포함" -> "측정 확인 필요 · CO₂ 미측정"
+            else -> preset
+        }
         /** Explicit current measurements in a chat question override the selected meter.
          * Missing channels remain missing; wrong units and conflicting values are errors. */
         internal fun fromQuestion(question: String): SensorTrialInput? {

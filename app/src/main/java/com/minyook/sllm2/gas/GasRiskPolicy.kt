@@ -3,9 +3,9 @@ package com.minyook.sllm2.gas
 import org.json.JSONObject
 
 /** Numeric decisions are reproducible. The model explains an immutable decision and its source. */
-enum class GasRiskLevel(val label: String, val stage: Int?) {
-    WITHIN("기준 이내", 1), ATTENTION("관심", 2), WARNING("주의", 3),
-    DANGER("위험", 4), CRITICAL("긴급", 5), UNKNOWN("측정 확인 필요", null);
+enum class GasRiskLevel(val modelLabel: String, val stage: Int?, val label: String) {
+    WITHIN("기준 이내", 1, "기준 이내"), ATTENTION("관심", 2, "변화 감시"), WARNING("주의", 3, "주의·상태 점검"),
+    DANGER("위험", 4, "위험·즉시 대피"), CRITICAL("긴급", 5, "고위험·비상 대응"), UNKNOWN("확인 필요", null, "측정 확인 필요");
 
     val urgent get() = this == DANGER || this == CRITICAL
     val displayLabel get() = stage?.let { "$it 단계 · $label" } ?: label
@@ -46,14 +46,7 @@ data class GasRiskAssessment(
     val signature get() = "$deviceId|$simulated|$level|$deviceAlarm|${issues.joinToString()}|" +
         channels.joinToString { "${it.criterion.channel}:${it.level}:${it.note}" }
     val urgent get() = level.urgent
-    val action get() = when (level) {
-        GasRiskLevel.DANGER, GasRiskLevel.CRITICAL -> "작업을 중단하고 현장 비상절차에 따라 대피하세요. 외부 감시인과 감독관에게 알리고 대피 후 집결 위치를 확인해 주세요."
-        GasRiskLevel.ATTENTION -> "농도 변화를 확인하고 감시를 유지하세요. 시연 관심 구간이며 작업 허가 판정은 아닙니다."
-        GasRiskLevel.WARNING -> "농도와 장비 상태를 확인하고 감시인에게 알려 주세요." +
-            if (simulated) " 시연 사전주의 기준은 현장 작업 허가 기준과 별도로 표시합니다." else " 감지기의 주의 경보와 현장 절차를 확인해 주세요."
-        GasRiskLevel.UNKNOWN -> "최신 측정값과 센서 상태를 확인해 주세요. 측정이 확인될 때까지 작업 가능 여부를 판단할 수 없습니다."
-        GasRiskLevel.WITHIN -> "수신한 항목은 문서 기준 이내입니다. 감시와 환기를 유지하고 작업 허가 조건을 함께 확인해 주세요."
-    }
+    val action get() = GasSituation.actions(this).joinToString(" ")
     val summary get() = (channels.filter { it.level != GasRiskLevel.WITHIN }.map { it.text } + issues)
         .ifEmpty { listOf("수신한 ${channels.size}개 항목이 문서 기준 이내입니다.") }.joinToString("\n")
     fun evidenceText() = channels.joinToString("\n") {
@@ -92,8 +85,8 @@ class GasRiskPolicy private constructor(
                 GasRiskLevel.DANGER, GasRiskLevel.CRITICAL -> if (meter.test && demoBands != null)
                     "시연 ${level.displayLabel} · " + if (rule.outside(requireNotNull(value))) "문서 기준도 이탈" else "앱 선제 경보 설정 · 문서 기준 이탈 아님"
                     else "문서 기준 이탈 · " + if (value != null && rule.lowerInclusive != null && value < rule.lowerInclusive) "하한 미달" else "상한 이상"
-                GasRiskLevel.ATTENTION -> "시연 관심 구간 · 문서 위험기준 아님"
-                GasRiskLevel.WARNING -> if (meter.test && demoBands != null) "시연 주의 구간 · 문서 위험기준 아님" else "시연 사전주의 설정 도달 · " +
+                GasRiskLevel.ATTENTION -> "시연 ${level.label} 구간 · 문서 위험기준 아님"
+                GasRiskLevel.WARNING -> if (meter.test && demoBands != null) "시연 ${level.label} 구간 · 문서 위험기준 아님" else "시연 사전주의 설정 도달 · " +
                     (if (value != null && band?.first != null && value < band.first!!) "하한 접근" else "상한 접근") + " · 문서 위험기준 아님"
                 GasRiskLevel.WITHIN -> "문서 기준 이내"
             }, if (meter.test) demoBands?.bounds(rule.channel).orEmpty() else emptyList())

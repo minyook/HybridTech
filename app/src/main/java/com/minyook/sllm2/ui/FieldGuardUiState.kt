@@ -100,7 +100,7 @@ data class SensorExplanationUi(
 
 data class SensorTrialUi(
     val input: SensorTrialInput = SensorTrialInput(),
-    val question: String = "경보가 필요한가요? 대피 여부와 지금 해야 할 행동을 알려 주세요.",
+    val question: String = "현재 측정값에서 어떤 가스가 문제인지 이유를 설명하고, 지금 해야 할 조치를 알려 주세요.",
     val pending: Boolean = false, val runId: Long = 0,
     val startedAtMillis: Long = 0, val status: String = "", val preview: String = "",
     val error: String? = null, val result: SensorAnswerResult? = null,

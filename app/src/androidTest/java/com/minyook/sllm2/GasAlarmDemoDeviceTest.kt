@@ -43,12 +43,14 @@ class GasAlarmDemoDeviceTest {
                 compose.onNodeWithTag("sensorTrialPreset_$preset").performClick()
                 compose.onNodeWithTag("runSensorDemo").performScrollTo().performClick()
                 compose.waitUntil(15_000) { GasAlarmDemoHub.state.value.current?.level?.stage == expected }
+                if (expected >= 4) compose.waitUntil(5_000) { GasAlarmHub.state.value.active.values.any { it.level.stage == expected } }
                 val widgetText = compose.runOnIdle {
                     val view = GasWidgetProvider.views(context).apply(context, FrameLayout(context))
                     assertEquals("0.04%", view.findViewById<TextView>(R.id.widget_co2).text.toString())
                     view.findViewById<TextView>(R.id.widget_risk).text.toString()
                 }
                 assertTrue(widgetText, widgetText.contains("$expected 단계"))
+                assertTrue(widgetText, widgetText.contains(GasRiskLevel.entries.single { it.stage == expected }.label))
                 val notifications = manager.activeNotifications.filter { it.notification.channelId in setOf(GasAlarmAnnouncer.CAUTION, GasAlarmAnnouncer.DANGER, GasAlarmAnnouncer.INFO) }
                 if (expected <= 2) assertTrue(notifications.isEmpty())
                 if (expected == 3) compose.waitUntil(5_000) { manager.activeNotifications.any { it.notification.channelId == GasAlarmAnnouncer.CAUTION } }

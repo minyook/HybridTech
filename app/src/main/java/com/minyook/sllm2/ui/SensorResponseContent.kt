@@ -14,7 +14,7 @@ import java.util.Locale
 @Composable
 internal fun SensorResponseContent(result: SensorAnswerResult, actions: FieldGuardActions, sourceTag: String, contentTag: String) {
     var detailsOpen by remember(result) { mutableStateOf(false) }
-    Text(if (result.modelAccepted) "문서 기반 답변" else "문서 기준 안내", style = MaterialTheme.typography.bodySmall,
+    Text(if (result.modelAccepted) "문서 기반 상황 안내" else "문서 기준 안내", style = MaterialTheme.typography.bodySmall,
         color = WorkspaceDesign.Muted, modifier = Modifier.testTag("${contentTag}ResultNotice"))
     Text(SensorResponseText.concentrations(result.assessment), style = MaterialTheme.typography.bodyMedium,
         modifier = Modifier.testTag("${contentTag}Readings"))

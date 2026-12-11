@@ -24,7 +24,7 @@ internal fun SensorTrialPanel(state: FieldGuardUiState, actions: FieldGuardActio
     var editingValues by remember { mutableStateOf(false) }
     var editingQuestion by remember { mutableStateOf(false) }
     var diagnosticsOpen by remember { mutableStateOf(false) }
-    val selectedPreset = SensorTrialInput.presets.entries.firstOrNull { it.value == trial.input }?.key ?: "직접 입력"
+    val selectedPreset = SensorTrialInput.presets.entries.firstOrNull { it.value == trial.input }?.key?.let(SensorTrialInput::displayName) ?: "직접 입력"
     WorkspaceCard(Modifier.testTag("sensorTrialPanel")) {
         Text("센싱 시연", style = MaterialTheme.typography.titleLarge)
         Text("값을 선택하면 경보와 대응 안내를 한 번에 확인할 수 있어요.", style = MaterialTheme.typography.bodyMedium)
@@ -35,7 +35,7 @@ internal fun SensorTrialPanel(state: FieldGuardUiState, actions: FieldGuardActio
             }
             DropdownMenu(expanded = presetsOpen, onDismissRequest = { presetsOpen = false }) {
                 SensorTrialInput.presets.keys.forEach { preset -> DropdownMenuItem(
-                    text = { Text(preset) }, modifier = Modifier.testTag("sensorTrialPreset_$preset"),
+                    text = { Text(SensorTrialInput.displayName(preset)) }, modifier = Modifier.testTag("sensorTrialPreset_$preset"),
                     onClick = { actions.onSensorTrialPreset(preset); presetsOpen = false }) }
             }
         }
@@ -55,7 +55,7 @@ internal fun SensorTrialPanel(state: FieldGuardUiState, actions: FieldGuardActio
         WorkspaceButton(if (trial.pending) "상황 확인 중" else if (state.alarmDemo.running) "적용하고 다시 판단" else "시연 시작",
             actions.onRunSensorDemo, modifier = Modifier.testTag("runSensorDemo"),
             enabled = editable && state.documents.isNotEmpty())
-        Text("모의 데이터 · 위험·긴급에서는 소리와 진동이 울립니다.",
+        Text("모의 데이터 · 4·5단계에서는 소리와 진동이 울립니다.",
             style = MaterialTheme.typography.bodySmall, color = WorkspaceDesign.Muted)
     }
     if (trial.pending || trial.result != null || trial.status.isNotBlank()) WorkspaceCard(Modifier.testTag("sensorTrialAnswer")) {
