@@ -15,7 +15,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import java.util.UUID
 
 data class GasAlarmDemoState(val running: Boolean = false, val current: GasRiskAssessment? = null, val event: GasRiskEvent? = null,
-    val status: String = "알림 시연 대기")
+    val status: String = "알림 시연 대기", val requestId: String? = null)
 
 object GasAlarmDemoHub {
     private val mutable = MutableStateFlow(GasAlarmDemoState())
@@ -33,6 +33,7 @@ class GasAlarmDemoService : Service() {
     private var previousSignature: String? = null
     private var event: GasRiskEvent? = null
     private var stream: Job? = null
+    private var requestId: String? = null
 
     override fun onCreate() {
         super.onCreate()
@@ -41,8 +42,9 @@ class GasAlarmDemoService : Service() {
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        requestId = intent?.getStringExtra(REQUEST)
         if (WifiApHub.state.value.phase in setOf(ApPhase.STARTING, ApPhase.RUNNING)) {
-            GasAlarmDemoHub.set(GasAlarmDemoState(status = "AP 수신 중에는 실제 경보를 우선합니다. AP 종료 후 시연해 주세요."))
+            GasAlarmDemoHub.set(GasAlarmDemoState(status = "AP 수신 중에는 실제 경보를 우선합니다. AP 종료 후 시연해 주세요.", requestId = requestId))
             stopSelf()
             return START_NOT_STICKY
         }
@@ -57,7 +59,10 @@ class GasAlarmDemoService : Service() {
             .setContentIntent(open).setOngoing(true).addAction(0, "시연 종료", stop).build())
         val next = SensorTrialInput(intent?.getStringExtra("OXYGEN").orEmpty(), intent?.getStringExtra("H2S").orEmpty(),
             intent?.getStringExtra("CO").orEmpty(), intent?.getStringExtra("CO2").orEmpty(), intent?.getStringExtra("LEL").orEmpty())
-        if (runCatching { next.values() }.isFailure) { stopSelf(); return START_NOT_STICKY }
+        if (runCatching { next.values() }.isFailure) {
+            GasAlarmDemoHub.set(GasAlarmDemoState(status = "시연값을 적용하지 못했어요. 입력값을 확인해 주세요.", requestId = requestId))
+            stopSelf(); return START_NOT_STICKY
+        }
         input = next
         policy?.let(::emit)
         if (stream == null) stream = scope.launch {
@@ -72,7 +77,7 @@ class GasAlarmDemoService : Service() {
             }
         }.also { job -> job.invokeOnCompletion { error ->
             if (error != null && error !is CancellationException) {
-                GasAlarmDemoHub.set(GasAlarmDemoState(status = "시연 기준을 준비하지 못했어요. 문서와 설정을 확인해 주세요."))
+                GasAlarmDemoHub.set(GasAlarmDemoState(status = "시연 기준을 준비하지 못했어요. 문서와 설정을 확인해 주세요.", requestId = requestId))
                 stopSelf()
             }
         } }
@@ -85,7 +90,7 @@ class GasAlarmDemoService : Service() {
             previousSignature = a.signature
             event = GasRiskEvent("demo-${UUID.randomUUID()}", System.currentTimeMillis(), a)
         }
-        GasAlarmDemoHub.set(GasAlarmDemoState(true, a, event, "입력값을 1초 간격으로 시연 중"))
+        GasAlarmDemoHub.set(GasAlarmDemoState(true, a, event, "입력값을 1초 간격으로 시연 중", requestId))
         announcer?.update(listOf(a))
         GasWidgetProvider.updateAll(this)
     }
@@ -94,7 +99,7 @@ class GasAlarmDemoService : Service() {
         scope.cancel()
         announcer?.close()
         val status = GasAlarmDemoHub.state.value.status
-        GasAlarmDemoHub.set(GasAlarmDemoState(status = if (status.contains("못했") || status.contains("AP 수신")) status else "알림 시연 종료"))
+        GasAlarmDemoHub.set(GasAlarmDemoState(status = if (status.contains("못했") || status.contains("AP 수신")) status else "알림 시연 종료", requestId = requestId))
         GasWidgetProvider.updateAll(this)
         stopForeground(STOP_FOREGROUND_REMOVE)
         super.onDestroy()
@@ -106,10 +111,12 @@ class GasAlarmDemoService : Service() {
         private const val ID = 5500
         private const val CHANNEL = "gas_alarm_demo_v1"
         private const val STOP = "com.minyook.sllm2.STOP_GAS_ALARM_DEMO"
-        fun send(context: Context, input: SensorTrialInput) {
+        private const val REQUEST = "demoRequestId"
+        fun send(context: Context, input: SensorTrialInput, requestId: String? = null) {
             input.values()
             val intent = Intent(context, GasAlarmDemoService::class.java)
             GasChannel.entries.forEach { intent.putExtra(it.name, input.text(it)) }
+            intent.putExtra(REQUEST, requestId)
             ContextCompat.startForegroundService(context, intent)
         }
         fun stop(context: Context) { context.stopService(Intent(context, GasAlarmDemoService::class.java)) }

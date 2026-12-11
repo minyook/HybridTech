@@ -109,8 +109,8 @@ class MainActivity : ComponentActivity() {
             onSensorTrialPreset = viewModel::selectSensorTrialPreset,
             onRunSensorTrial = viewModel::runSensorTrial,
             onCancelSensorTrial = viewModel::cancelSensorTrial,
-            onStartAlarmDemo = { requestNotificationPermission { granted ->
-                if (granted) viewModel.startAlarmDemo() else viewModel.alarmDemoPermissionDenied()
+            onRunSensorDemo = { requestNotificationPermission { granted ->
+                if (granted) viewModel.runSensorDemo() else viewModel.alarmDemoPermissionDenied()
             } },
             onStopAlarmDemo = viewModel::stopAlarmDemo,
             onAlarmSettings = { startActivity(Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, packageName)) },

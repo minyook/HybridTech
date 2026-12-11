@@ -28,8 +28,8 @@ class GasScenarioUiTest {
         var source: Pair<String,Int>? = null
         val actions=actions().copy(onOpenGasEvidence={ document,page -> source=document to page })
         compose.setContent { FieldGuardTossTheme { WorkspacePage { GasRiskPanel(state,actions) } } }
-        compose.onNode(hasText("시연 · 위험 · 대피 안내") and hasAnyAncestor(hasTestTag("gasRiskPanel"))).assertIsDisplayed()
-        compose.onNodeWithText("산소 17.5% · 문서 기준 이탈 · 하한 미달").performScrollTo().assertIsDisplayed()
+        compose.onNode(hasText("시연 · 5 단계 · 긴급") and hasAnyAncestor(hasTestTag("gasRiskPanel"))).assertIsDisplayed()
+        compose.onNodeWithText("산소 17.5% · 시연 5 단계 · 긴급 · 문서 기준도 이탈").performScrollTo().assertIsDisplayed()
         compose.onNodeWithTag("gasEvidence24").performScrollTo().performClick()
         compose.runOnIdle { assertEquals("confined_space_safety_guide_2022" to 24, source) }
     }

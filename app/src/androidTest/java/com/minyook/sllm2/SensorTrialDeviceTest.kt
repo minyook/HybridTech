@@ -32,9 +32,11 @@ class SensorTrialDeviceTest {
         val rows = JSONArray()
         compose.runOnIdle { vm.completeOnboarding(); vm.navigate(AppDestination.SENSOR) }
         compose.waitUntil(120_000) { vm.uiState.value.sensorPreparation.let { !it.pending && it.startedAtMillis > 0 } }
+        compose.onNodeWithTag("sensorTrialDiagnostics").performScrollTo().performClick()
         val presets = args.getString("presets")?.split(',') ?: listOf("기준 이내", "시연 주의", "산소 부족", "복합 위험", "상한 경계", "미측정 포함")
         for (preset in presets) {
-            compose.onNodeWithTag("sensorTrialPreset_$preset").performScrollTo().performClick()
+            compose.onNodeWithTag("sensorTrialPresetMenu").performScrollTo().performClick()
+            compose.onNodeWithTag("sensorTrialPreset_$preset").performClick()
             compose.onNodeWithTag("runSensorTrial").performScrollTo().performClick()
             compose.waitUntil(240_000) { vm.uiState.value.sensorTrial.let { !it.pending && it.result != null } }
             val result = requireNotNull(vm.uiState.value.sensorTrial.result)

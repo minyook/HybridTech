@@ -105,6 +105,7 @@ data class SensorTrialUi(
     val startedAtMillis: Long = 0, val status: String = "", val preview: String = "",
     val error: String? = null, val result: SensorAnswerResult? = null,
     val runs: List<SensorAnswerResult> = emptyList(),
+    val demoEventId: String? = null,
 )
 
 data class SensorPreparationUi(

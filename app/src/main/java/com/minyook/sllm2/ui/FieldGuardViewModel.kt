@@ -37,6 +37,7 @@ import com.minyook.sllm2.gas.GasRiskPolicy
 import com.minyook.sllm2.gas.GasAlarmHub
 import com.minyook.sllm2.gas.GasAlarmDemoHub
 import com.minyook.sllm2.gas.GasAlarmDemoService
+import com.minyook.sllm2.gas.applyGasDemoInput
 import com.minyook.sllm2.model.ContextTokenPolicy
 import com.minyook.sllm2.model.DeviceProfile
 import com.minyook.sllm2.model.InferenceSettings
@@ -271,7 +272,9 @@ class FieldGuardViewModel(application: Application) : AndroidViewModel(applicati
             combine(GasAlarmHub.state, GasAlarmDemoHub.state) { alarms, demo -> alarms to demo }.collect { (alarms, demo) ->
                 updateState { it.copy(gasAlarms = alarms, alarmDemo = demo) }
                 val event = demo.event
-                if (demo.running && event?.assessment?.urgent == true && _uiState.value.sensorExplanation.eventId != event.id)
+                val trial = _uiState.value.sensorTrial
+                if (demo.running && event?.assessment?.urgent == true && !trial.pending && trial.demoEventId != event.id &&
+                    _uiState.value.sensorExplanation.eventId != event.id)
                     explainSensorEvent(event)
             }
         }
@@ -622,18 +625,22 @@ class FieldGuardViewModel(application: Application) : AndroidViewModel(applicati
         }
     }
     fun cancelSensorTrial() { sensorTrialJob?.cancel() }
-    fun startAlarmDemo() {
+    fun runSensorDemo() {
         if (WifiApHub.state.value.phase in setOf(ApPhase.STARTING, ApPhase.RUNNING)) {
             updateState { it.copy(sensorTrial = it.sensorTrial.copy(error = "AP 종료 후 알림 시연을 시작해 주세요. 실제 수신 경보를 우선합니다.")) }
             return
         }
-        runCatching { GasAlarmDemoService.send(appContext, _uiState.value.sensorTrial.input) }.onFailure { error ->
-            updateState { it.copy(sensorTrial = it.sensorTrial.copy(error = error.message ?: "알림 시연을 시작하지 못했어요.")) }
-        }
+        runSensorTrial(applyToDemo = true)
     }
-    fun stopAlarmDemo() = GasAlarmDemoService.stop(appContext)
+    fun stopAlarmDemo() {
+        sensorTrialJob?.cancel()
+        updateState { it.copy(sensorTrial = it.sensorTrial.copy(runId = it.sensorTrial.runId + 1,
+            pending = false, result = null, preview = "", status = "시연을 종료했어요.")) }
+        GasAlarmDemoService.stop(appContext)
+    }
     fun alarmDemoPermissionDenied() = updateState { it.copy(sensorTrial = it.sensorTrial.copy(error = "앱 알림 권한을 허용한 뒤 알림 시연을 시작해 주세요.")) }
-    fun runSensorTrial() {
+    fun runSensorTrial() = runSensorTrial(applyToDemo = false)
+    private fun runSensorTrial(applyToDemo: Boolean) {
         val trial = _uiState.value.sensorTrial
         if (trial.pending || _uiState.value.isAnswering) return
         val error = runCatching { trial.input.values(); require(trial.question.isNotBlank()) { "상황 질문을 입력해 주세요." } }.exceptionOrNull()
@@ -644,26 +651,36 @@ class FieldGuardViewModel(application: Application) : AndroidViewModel(applicati
         val runId = trial.runId + 1
         val started = SystemClock.elapsedRealtime()
         updateState { it.copy(sensorTrial = it.sensorTrial.copy(runId = runId, startedAtMillis = started,
-            pending = true, result = null, error = null, preview = "", status = "가스 기준과 대응 절차 검색 중")) }
+            pending = true, result = null, error = null, preview = "",
+            status = if (applyToDemo) "시연값 적용 중" else "가스 기준과 대응 절차 검색 중")) }
+        fun updateTrial(change: (SensorTrialUi) -> SensorTrialUi) = updateState {
+            if (it.sensorTrial.runId != runId) it else it.copy(sensorTrial = change(it.sensorTrial))
+        }
         sensorTrialJob = viewModelScope.launch(Dispatchers.Default) {
             try {
+                val submitted = if (applyToDemo) {
+                    val requestId = java.util.UUID.randomUUID().toString()
+                    applyGasDemoInput(trial.input, requestId, GasAlarmDemoHub.state) {
+                        GasAlarmDemoService.send(appContext, trial.input, requestId)
+                    }.also { applied -> updateTrial { it.copy(demoEventId = applied.event?.id) } }.current
+                } else GasAlarmDemoHub.state.value.current.takeIf { GasAlarmDemoHub.state.value.running }
                 sensorExplanationJob?.cancelAndJoin()
                 resourceRelease?.join()
                 idlePreparation?.join()
-                val assessment = GasAlarmDemoHub.state.value.current.takeIf { GasAlarmDemoHub.state.value.running }
-                    ?: trial.input.assess(sensorPolicy, System.currentTimeMillis())
+                val assessment = submitted ?: trial.input.assess(sensorPolicy, System.currentTimeMillis())
+                updateTrial { it.copy(status = "가스 기준과 대응 절차 검색 중") }
                 val result = sensorAnswerPipeline.answer(assessment, trial.question,
                     modelReady = modelPreferences.status().phase == ModelPhase.READY, submittedAtMillis = started) { update ->
-                    updateState { state -> state.copy(sensorTrial = state.sensorTrial.copy(status = update.status,
-                        preview = update.preview.ifBlank { state.sensorTrial.preview })) }
+                    updateTrial { it.copy(status = update.status, preview = update.preview.ifBlank { it.preview }) }
                 }
-                updateState { state -> state.copy(sensorTrial = state.sensorTrial.copy(pending = false, preview = "", result = result,
-                    status = result.notice, runs = (listOf(result) + state.sensorTrial.runs).take(12))) }
+                updateTrial { it.copy(pending = false, preview = "", result = result,
+                    status = result.notice, runs = (listOf(result) + it.runs).take(12)) }
             } catch (cancelled: CancellationException) {
-                updateState { it.copy(sensorTrial = it.sensorTrial.copy(pending = false, preview = "", status = "생성을 취소했어요. SLM 성공 측정에 포함하지 않습니다.")) }
+                updateTrial { it.copy(pending = false, preview = "", status = "답변 생성을 취소했어요. 실행 중인 경보는 유지됩니다.") }
                 throw cancelled
-            } catch (_: Exception) {
-                updateState { it.copy(sensorTrial = it.sensorTrial.copy(pending = false, preview = "", status = "상황 판단을 완료하지 못했어요. 문서와 모델 준비 상태를 확인해 주세요.")) }
+            } catch (error: Exception) {
+                updateTrial { it.copy(pending = false, preview = "", error = if (error is IllegalStateException) error.message else null,
+                    status = "상황 판단을 완료하지 못했어요. 문서와 모델 준비 상태를 확인해 주세요.") }
             }
         }
     }
@@ -718,7 +735,8 @@ class FieldGuardViewModel(application: Application) : AndroidViewModel(applicati
             state.isAnswering || state.sensorTrial.pending || state.sensorExplanation.pending || state.sensorExplanation.result != null) return
         val event = GasAlarmDemoHub.state.value.takeIf { it.running }?.event
             ?: GasMonitoringHub.state.value.eventFor(WifiApHub.state.value.selectedDeviceId)
-        if (event?.assessment?.urgent == true) explainSensorEvent(event)
+        if (event?.assessment?.urgent == true && !(GasAlarmDemoHub.state.value.running && state.sensorTrial.demoEventId == event.id))
+            explainSensorEvent(event)
     }
 
     fun onAppBackground() {

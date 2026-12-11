@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-11",
+  "scope": "unified synthetic sensing demo UI; APK and JVM checks",
+  "gradle": "BUILD SUCCESSFUL",
+  "jvm": {
+    "suites": 49,
+    "passed": 273,
+    "tests": 284,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 11
+  },
+  "lint": {
+    "Error": 0,
+    "Fatal": 0,
+    "Warning": 46
+  },
+  "apk": [
+    {
+      "kind": "worker",
+      "path": "app/build/outputs/apk/debug/app-debug.apk",
+      "bytes": 219982554,
+      "sha256": "d2029786af9bf27e7baf56989e7aaeaeb5f155d9a05ac5129aad89cbcba91509"
+    },
+    {
+      "kind": "supervisor",
+      "path": "app/build/outputs/apk/supervisor/app-supervisor.apk",
+      "bytes": 222091764,
+      "sha256": "34925934f9b0855ee698450dbadd46bfd592ebcff24fc79eb5b93575bed20282"
+    },
+    {
+      "kind": "androidTest",
+      "path": "app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk",
+      "bytes": 1433471,
+      "sha256": "a11df0f99211c792d6ce226976221e5f5fe4485a5a345d1d3dcb0c8ae93dfa53"
+    }
+  ],
+  "certificateSha256": "1f0702b54e9ede30e833c2732a20590c55b5664b7955a8b644c295035a2152b9",
+  "packaging": {
+    "unifiedUiAndSubmissionCoordinator": true,
+    "sensorDemoUiTestPackaged": true
+  },
+  "androidUiFixtures": {
+    "compiled": 3,
+    "executed": false
+  },
+  "deviceExecution": "not run",
+  "modelInferenceAndLatency": "not measured",
+  "nodeTests": "not rerun; sender/server unchanged",
+  "evacuationRouteAnd3DGS": "discussion only; not implemented"
+}

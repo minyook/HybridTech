@@ -601,8 +601,18 @@ internal fun WifiApSensorScreen(
 ) {
     val ap = state.wifiAp
     val now = currentTimeTick()
+    var showConnection by remember { mutableStateOf(ap.phase != ApPhase.OFF) }
+    val connectionVisible = showConnection || ap.phase in setOf(ApPhase.STARTING, ApPhase.RUNNING)
     WorkspacePage {
-        if (ap.phase != ApPhase.RUNNING) SensorTrialPanel(state, actions)
+        if (!connectionVisible) {
+            SensorTrialPanel(state, actions)
+            TextButton(onClick = { showConnection = true }, modifier = Modifier.testTag("showMeterConnection")) {
+                Text("실제 측정기 연결")
+            }
+        } else {
+        if (ap.phase !in setOf(ApPhase.STARTING, ApPhase.RUNNING)) {
+            TextButton(onClick = { showConnection = false }, modifier = Modifier.testTag("showSensorDemo")) { Text("센싱 시연으로 돌아가기") }
+        }
         WorkspaceStatusHeading("측정기 연결", ap.status)
         if (activeWork != null) WorkspaceListGroup("진행 중인 작업") {
             val evacuating = activeWork.status == WorkStatus.ALARM
@@ -630,7 +640,6 @@ internal fun WifiApSensorScreen(
             Text("감지기를 휴대폰 Wi-Fi에 연결해 값을 받아요. 통신 규격은 장비 연동 전 시험 버전이에요.", style = MaterialTheme.typography.bodySmall)
         }
         GasRiskPanel(state, actions)
-        if (ap.phase == ApPhase.RUNNING) SensorTrialPanel(state, actions)
         if(ap.phase == ApPhase.RUNNING) {
             WorkspaceCard {
                 Text("감지기에 입력할 연결 정보", style = MaterialTheme.typography.titleMedium)
@@ -670,5 +679,6 @@ internal fun WifiApSensorScreen(
             }
         }
         Text("감지기마다 수치를 따로 표시해요. 연결 상태는 작업 승인이나 안전 판정이 아니에요.", style = MaterialTheme.typography.bodySmall)
+        }
     }
 }
