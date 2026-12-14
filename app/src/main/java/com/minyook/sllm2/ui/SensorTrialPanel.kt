@@ -155,6 +155,7 @@ internal fun SensorPendingStatus(status: String, started: Long) {
 
 @Composable
 internal fun SensorAnswerMeasurements(result: SensorAnswerResult) {
+    Text("생성 방식 · ${result.mode.description}", style = MaterialTheme.typography.bodySmall)
     Text("문서 검색 ${seconds(result.timing.searchMs)}${if (result.timing.searchCacheHit) " · 근거 재사용" else ""} · 모델 호출 ${result.timing.generationMs?.let(::seconds) ?: "—"}", style = MaterialTheme.typography.bodySmall)
     Text("입력 → 첫 조치 ${result.timing.firstActionMs?.let(::seconds) ?: "—"} · 전체 ${seconds(result.timing.totalMs)}", style = MaterialTheme.typography.bodySmall)
     result.metrics?.let { metrics ->

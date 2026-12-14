@@ -27,6 +27,7 @@ data class SensorAnswerResult(
     val rejectedGeneration: String? = null,
     val missingActions: List<String> = emptyList(),
     val evacuationAdvice: SensorEvacuationAdvice? = null,
+    val mode: SensorAnswerMode = SensorAnswerMode.INDEPENDENT,
 ) {
     val modelAccepted get() = origin == "model"
 }
@@ -36,6 +37,7 @@ internal data class SensorAnswerUpdate(val status: String, val preview: String =
 internal data class SensorGenerationRequest(
     val question: String, val evidence: String, val detailed: Boolean,
     val onPartial: (String) -> Unit, val onMetrics: (GenerationMetrics) -> Unit,
+    val mode: SensorAnswerMode = SensorAnswerMode.INDEPENDENT,
 )
 
 /** Shared by manual trials, real sensor events and explicit current-situation questions.
@@ -47,6 +49,7 @@ internal class SensorAnswerPipeline(
     private val sourceRevision: (() -> Any)? = null,
     private val onResult: (SensorAnswerResult) -> Unit = {},
     private val evacuationGuide: () -> SensorEvacuationGuide? = { null },
+    private val defaultMode: SensorAnswerMode = SensorAnswerMode.INDEPENDENT,
 ) {
     private data class Cached(val revision: Any, val results: List<SearchResolution>)
     @Volatile private var cached: Cached? = null
@@ -76,6 +79,7 @@ internal class SensorAnswerPipeline(
         asked: String = "현재 가스 측정값에서 경보가 필요한가요? 대피 여부와 지금 해야 할 행동을 알려 주세요.",
         modelReady: Boolean,
         submittedAtMillis: Long? = null,
+        mode: SensorAnswerMode = defaultMode,
         onUpdate: (SensorAnswerUpdate) -> Unit = {},
     ): SensorAnswerResult {
         val started = submittedAtMillis ?: clock()
@@ -95,13 +99,14 @@ internal class SensorAnswerPipeline(
             metrics = metrics, origin = origin, notice = notice, rejectionReason = rejection,
             rejectedGeneration = generated?.takeIf { assessment.simulated },
             missingActions = if (rejection == "missing-urgent-action" && generated != null) SensorDecisionFormat.missingUrgentActions(generated) else emptyList(),
-            evacuationAdvice = evacuationAdvice))
+            evacuationAdvice = evacuationAdvice, mode = mode))
         onUpdate(SensorAnswerUpdate("가스 기준과 대응 절차 검색 중"))
         val evidence = try {
             val (resolutions, reused) = loadEvidence()
             cacheHit = reused
             searchMs = clock() - searchStarted
-            SensorRagEvidence.select(assessment, resolutions, detailed).also { sources = it.sources }
+            SensorRagEvidence.select(assessment, resolutions, detailed,
+                includeDemoPolicy = mode == SensorAnswerMode.INDEPENDENT).also { sources = it.sources }
         } catch (cancelled: CancellationException) { throw cancelled }
         catch (_: Exception) {
             currentCoroutineContext().ensureActive()
@@ -113,18 +118,20 @@ internal class SensorAnswerPipeline(
             return reference("missing-evidence", "확인된 문서 기준으로 안내합니다.")
         }
         if (!modelReady) return reference("no-model", "모델 준비 전 · 문서 기준으로 안내합니다.")
-        onUpdate(SensorAnswerUpdate("EXAONE 상황 판단 생성 중"))
+        onUpdate(SensorAnswerUpdate(if (mode == SensorAnswerMode.GROUNDED) "확정된 측정 사실의 문서 설명 생성 중" else "EXAONE 상황 판단 생성 중"))
         var firstActionMs: Long? = null
         val generationStarted = clock()
         return try {
-            val raw = generate(SensorGenerationRequest(SensorDecisionFormat.question(assessment, asked), evidence.context, detailed, { partial ->
+            val question = if (mode == SensorAnswerMode.GROUNDED) SensorGroundedContext.question(assessment, asked)
+                else SensorDecisionFormat.question(assessment, asked)
+            val raw = generate(SensorGenerationRequest(question, evidence.context, detailed, { partial ->
                 if (firstActionMs == null) {
                     SensorDecisionFormat.parse(partial, assessment, complete = false, requireExplanation = detailed)?.let { decision ->
                         firstActionMs = clock() - started
                         onUpdate(SensorAnswerUpdate("첫 조치 문장 확인 · 이유 생성 중", decision.text))
                     }
                 }
-            }, { metrics = it }))
+            }, { metrics = it }, mode))
             generationMs = clock() - generationStarted
             currentCoroutineContext().ensureActive()
             onUpdate(SensorAnswerUpdate("대응 안내 정리 중"))
@@ -137,7 +144,7 @@ internal class SensorAnswerPipeline(
             report(SensorAnswerResult(assessment, decision.text, decision, sources,
                 SensorAnswerTiming(searchMs, generationMs, firstActionMs ?: completed, completed, cacheHit,
                     preparationWaitMs = (searchStarted - started).coerceAtLeast(0)), metrics,
-                "model", "문서 기반 답변", evacuationAdvice = evacuationAdvice))
+                "model", "문서 기반 답변", evacuationAdvice = evacuationAdvice, mode = mode))
         } catch (cancelled: CancellationException) { throw cancelled }
         catch (_: Exception) {
             generationMs = clock() - generationStarted

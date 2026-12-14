@@ -101,6 +101,7 @@ class LocalModelRuntime(
         sensorExplanation: Boolean = false,
         sensorDecision: Boolean = false,
         sensorDecisionDetail: Boolean = true,
+        sensorAnswerMode: com.minyook.sllm2.data.SensorAnswerMode = com.minyook.sllm2.data.SensorAnswerMode.INDEPENDENT,
     ): String = withContext(Dispatchers.Default) {
         generationMutex.withLock {
             val startedAt = SystemClock.elapsedRealtime()
@@ -115,7 +116,9 @@ class LocalModelRuntime(
             // Native tokenization subtracts the actual prompt from the context window.
             val outputLimit = if (maximizeOutput) settings.contextTokens else configuredLimit
             val basePrompt = if (sensorDecision) {
-                com.minyook.sllm2.data.SensorDecisionFormat.prompt(question, evidence, sensorDecisionDetail)
+                if (sensorAnswerMode == com.minyook.sllm2.data.SensorAnswerMode.GROUNDED)
+                    com.minyook.sllm2.data.SensorGroundedContext.prompt(question, evidence, sensorDecisionDetail)
+                else com.minyook.sllm2.data.SensorDecisionFormat.prompt(question, evidence, sensorDecisionDetail)
             } else if (sensorExplanation) {
                 com.minyook.sllm2.data.SensorExplanation.generationPrompt(question, evidence)
             } else if (generalKnowledge) {

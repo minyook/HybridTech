@@ -7,6 +7,7 @@ import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.lifecycle.ViewModelProvider
 import androidx.test.platform.app.InstrumentationRegistry
 import com.minyook.sllm2.model.ModelPhase
+import com.minyook.sllm2.data.SensorAnswerMode
 import com.minyook.sllm2.ui.AppDestination
 import com.minyook.sllm2.ui.FieldGuardViewModel
 import org.json.JSONArray
@@ -26,6 +27,9 @@ class SensorTrialDeviceTest {
     @Test fun compareBriefAndDetailedForSameSnapshots() {
         val args = InstrumentationRegistry.getArguments()
         assumeTrue(args.getString("runSensorComparison") == "1")
+        assumeTrue("Stop the alarm simulator first", !com.minyook.sllm2.gas.GasAlarmDemoHub.state.value.running)
+        assumeTrue("Stop actual AP reception first", com.minyook.sllm2.gas.WifiApHub.state.value.phase !in
+            setOf(com.minyook.sllm2.gas.ApPhase.STARTING, com.minyook.sllm2.gas.ApPhase.RUNNING))
         val vm = compose.runOnIdle { ViewModelProvider(compose.activity)[FieldGuardViewModel::class.java] }
         compose.waitUntil(30_000) { vm.uiState.value.documents.isNotEmpty() }
         assumeTrue("Install the EXAONE model first", vm.uiState.value.modelStatus.phase == ModelPhase.READY)
@@ -46,7 +50,7 @@ class SensorTrialDeviceTest {
                     compose.runOnIdle {
                         vm.selectSensorTrialPreset(preset)
                         vm.changeSensorTrialQuestion(questions.getValue(mode))
-                        vm.runSensorTrial()
+                        vm.runSensorTrialForEvaluation(SensorAnswerMode.INDEPENDENT)
                     }
                     compose.waitUntil(240_000) { !vm.uiState.value.sensorTrial.pending }
                     val r = requireNotNull(vm.uiState.value.sensorTrial.result) { vm.uiState.value.sensorTrial.error.orEmpty() }
@@ -65,6 +69,64 @@ class SensorTrialDeviceTest {
             }
             assertEquals(rounds * presets.size * 2, rows.length())
             assertTrue("All measured answers must be accepted model answers", (0 until rows.length()).all { rows.getJSONObject(it).getBoolean("accepted") })
+        } finally {
+            compose.runOnIdle {
+                vm.changeSensorTrialQuestion(saved.question)
+                com.minyook.sllm2.gas.GasChannel.entries.forEach { vm.changeSensorTrialValue(it, saved.input.text(it)) }
+            }
+        }
+    }
+
+    /** Both paths use the unchanged validator. A copied confirmed verdict is not an independent
+     * model risk judgment. All runs, including rejected generations, are written before assertions. */
+    @Test fun compareIndependentAndGroundedSnapshots() {
+        val args = InstrumentationRegistry.getArguments()
+        assumeTrue(args.getString("runGroundedComparison") == "1")
+        assumeTrue("Stop the alarm simulator first", !com.minyook.sllm2.gas.GasAlarmDemoHub.state.value.running)
+        assumeTrue("Stop actual AP reception first", com.minyook.sllm2.gas.WifiApHub.state.value.phase !in
+            setOf(com.minyook.sllm2.gas.ApPhase.STARTING, com.minyook.sllm2.gas.ApPhase.RUNNING))
+        val vm = compose.runOnIdle { ViewModelProvider(compose.activity)[FieldGuardViewModel::class.java] }
+        compose.waitUntil(30_000) { vm.uiState.value.documents.isNotEmpty() }
+        assumeTrue("Install EXAONE before measuring", vm.uiState.value.modelStatus.phase == ModelPhase.READY)
+        compose.runOnIdle { vm.completeOnboarding(); vm.navigate(AppDestination.SENSOR) }
+        compose.waitUntil(120_000) { vm.uiState.value.sensorPreparation.let { !it.pending && it.startedAtMillis > 0 } }
+        val saved = vm.uiState.value.sensorTrial
+        val presets = args.getString("comparisonPresets")?.split(',') ?: com.minyook.sllm2.data.SensorTrialInput.presets.keys.toList()
+        val rounds = args.getString("comparisonRounds")?.toInt() ?: 2
+        require(rounds in 1..4 && presets.isNotEmpty() && presets.all { it in com.minyook.sllm2.data.SensorTrialInput.presets })
+        val folder = File(compose.activity.filesDir, "validation-grounded-comparison").apply { mkdirs() }
+        val rows = JSONArray()
+        try {
+            for (round in 1..rounds) for (preset in presets) {
+                for (mode in if (round % 2 == 1) SensorAnswerMode.entries else SensorAnswerMode.entries.reversed()) {
+                    compose.runOnIdle {
+                        vm.selectSensorTrialPreset(preset)
+                        vm.changeSensorTrialQuestion("현재 측정값에서 어떤 가스가 문제인지 이유를 설명하고, 지금 해야 할 조치를 알려 주세요.")
+                        vm.runSensorTrialForEvaluation(mode)
+                    }
+                    compose.waitUntil(240_000) { !vm.uiState.value.sensorTrial.pending }
+                    val r = requireNotNull(vm.uiState.value.sensorTrial.result)
+                    assertEquals(mode, r.mode)
+                    assertEquals("Benchmark must use the requested snapshot", com.minyook.sllm2.data.SensorTrialInput.presets.getValue(preset).values(),
+                        r.assessment.channels.associate { it.criterion.channel to it.value })
+                    rows.put(JSONObject().put("round", round).put("preset", preset).put("mode", mode.name)
+                        .put("independentJudgment", mode == SensorAnswerMode.INDEPENDENT)
+                        .put("accepted", r.modelAccepted).put("origin", r.origin).put("rejection", r.rejectionReason)
+                        .put("rawRejected", r.rejectedGeneration).put("text", r.text)
+                        .put("snapshotValues", JSONObject(r.assessment.channels.associate { it.criterion.channel.name to (it.value ?: JSONObject.NULL) }))
+                        .put("searchMs", r.timing.searchMs).put("firstActionMs", r.timing.firstActionMs)
+                        .put("generationMs", r.timing.generationMs).put("totalMs", r.timing.totalMs)
+                        .put("backend", r.metrics?.backend).put("reusedEngine", r.metrics?.reusedEngine)
+                        .put("initializationMs", r.metrics?.initializationMs).put("prefillTokens", r.metrics?.prefillTokens)
+                        .put("decodeTokens", r.metrics?.decodeTokens).put("maxDecodeTokens", r.metrics?.maxDecodeTokens)
+                        .put("outputLimitReached", r.metrics?.outputLimitReached))
+                    File(folder, "results.json").writeText(JSONObject().put("simulated", true).put("cases", rows)
+                        .put("groundedIsIndependentJudgment", false).toString(2))
+                }
+            }
+            assertEquals(rounds * presets.size * 2, rows.length())
+            val grounded = (0 until rows.length()).map { rows.getJSONObject(it) }.filter { it.getString("mode") == "GROUNDED" }
+            assertTrue("Grounded explanation must pass the original validator; inspect every rejected row", grounded.all { it.getBoolean("accepted") })
         } finally {
             compose.runOnIdle {
                 vm.changeSensorTrialQuestion(saved.question)

@@ -110,13 +110,14 @@ class FieldGuardViewModel(application: Application) : AndroidViewModel(applicati
             if (!canKeepSearchSession()) semanticEncoder.release()
             runtime.generate(request.question, request.evidence, onPartialAnswer = request.onPartial,
                 onMetrics = { metrics -> recordInferenceMetrics(metrics); request.onMetrics(metrics) },
-                sensorDecision = true, sensorDecisionDetail = request.detailed)
+                sensorDecision = true, sensorDecisionDetail = request.detailed, sensorAnswerMode = request.mode)
         },
         clock = SystemClock::elapsedRealtime,
         sourceRevision = { repository.searchRevision(questionSearchIndex) },
         evacuationGuide = { sensorEvacuationGuide },
+        defaultMode = com.minyook.sllm2.data.SensorAnswerMode.GROUNDED,
         onResult = { result ->
-            android.util.Log.i("FieldGuardSensor", "origin=${result.origin} rejection=${result.rejectionReason ?: "none"} " +
+            android.util.Log.i("FieldGuardSensor", "mode=${result.mode} origin=${result.origin} rejection=${result.rejectionReason ?: "none"} " +
                 "searchMs=${result.timing.searchMs} cached=${result.timing.searchCacheHit} firstActionMs=${result.timing.firstActionMs} " +
                 "totalMs=${result.timing.totalMs} backend=${result.metrics?.backend} initializationMs=${result.metrics?.initializationMs} " +
                 "prefillTokens=${result.metrics?.prefillTokens} outputTokens=${result.metrics?.decodeTokens}")
@@ -645,7 +646,8 @@ class FieldGuardViewModel(application: Application) : AndroidViewModel(applicati
     }
     fun alarmDemoPermissionDenied() = updateState { it.copy(sensorTrial = it.sensorTrial.copy(error = "앱 알림 권한을 허용한 뒤 알림 시연을 시작해 주세요.")) }
     fun runSensorTrial() = runSensorTrial(applyToDemo = false)
-    private fun runSensorTrial(applyToDemo: Boolean) {
+    internal fun runSensorTrialForEvaluation(mode: com.minyook.sllm2.data.SensorAnswerMode) = runSensorTrial(false, mode)
+    private fun runSensorTrial(applyToDemo: Boolean, mode: com.minyook.sllm2.data.SensorAnswerMode = com.minyook.sllm2.data.SensorAnswerMode.GROUNDED) {
         val trial = _uiState.value.sensorTrial
         if (trial.pending || _uiState.value.isAnswering) return
         val error = runCatching { trial.input.values(); require(trial.question.isNotBlank()) { "상황 질문을 입력해 주세요." } }.exceptionOrNull()
@@ -675,7 +677,7 @@ class FieldGuardViewModel(application: Application) : AndroidViewModel(applicati
                 val assessment = submitted ?: trial.input.assess(sensorPolicy, System.currentTimeMillis())
                 updateTrial { it.copy(status = "가스 기준과 대응 절차 검색 중") }
                 val result = sensorAnswerPipeline.answer(assessment, trial.question,
-                    modelReady = modelPreferences.status().phase == ModelPhase.READY, submittedAtMillis = started) { update ->
+                    modelReady = modelPreferences.status().phase == ModelPhase.READY, submittedAtMillis = started, mode = mode) { update ->
                     updateTrial { it.copy(status = update.status, preview = update.preview.ifBlank { it.preview }) }
                 }
                 updateTrial { it.copy(pending = false, preview = "", result = result,

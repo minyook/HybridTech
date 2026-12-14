@@ -12,7 +12,7 @@ internal object SensorRagEvidence {
     )
     data class Evidence(val sources: List<RetrievedChunk>, val context: String, val missing: List<String>)
 
-    fun select(a: GasRiskAssessment, results: List<SearchResolution>, detailed: Boolean = true): Evidence {
+    fun select(a: GasRiskAssessment, results: List<SearchResolution>, detailed: Boolean = true, includeDemoPolicy: Boolean = true): Evidence {
         val allowed = a.channels.map { it.criterion.evidence.documentId }.toSet() + "confined_space_checklist_2026"
         val sources = results.flatMap { it.sources }.filter { it.chunk.documentId in allowed }
             .groupBy { it.chunk.id }.values.map { group -> group.first().copy(
@@ -35,6 +35,6 @@ internal object SensorRagEvidence {
         } + "\n\n" + actions.take(if (detailed) 4 else 2).joinToString("\n") { (source, p) ->
             if (detailed) "${source.chunk.documentTitle} ${source.chunk.pageNumber}쪽: ${p.text}" else p.text
         }
-        return Evidence(sources, context + a.demoPolicyText.takeIf(String::isNotBlank)?.let { "\n\n$it" }.orEmpty(), missing)
+        return Evidence(sources, context + a.demoPolicyText.takeIf { includeDemoPolicy && it.isNotBlank() }?.let { "\n\n$it" }.orEmpty(), missing)
     }
 }
