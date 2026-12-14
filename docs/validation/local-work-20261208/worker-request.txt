@@ -1,0 +1,8 @@
+
+com.minyook.sllm2.SeparatedWorkAppsTest:.
+
+Time: 0.05
+
+OK (1 test)
+
+

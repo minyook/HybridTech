@@ -1,0 +1,92 @@
+{
+  "date": "2026-12-09",
+  "build": "BUILD SUCCESSFUL",
+  "jvm": {
+    "tests": 247,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 11,
+    "passed": 236
+  },
+  "lint": {
+    "errors": 0,
+    "warnings": 42
+  },
+  "artifacts": [
+    {
+      "role": "worker",
+      "applicationId": "com.minyook.sllm2",
+      "bytes": 219844321,
+      "sha256": "b22ea59f20c58ea83afc5477e9bef6e138c31dd07f1f284b3308f259f03d607c",
+      "path": "app/build/outputs/apk/debug/app-debug.apk",
+      "frozenPath": "tmp/sensor-fix-20261209/worker-debug.apk",
+      "checks": {
+        "sensorSafetyLanguage": true,
+        "sensorPreparationUi": true,
+        "briefNativeFormat": true,
+        "detailedNativeFormat": true,
+        "oldServerAbsent": true
+      }
+    },
+    {
+      "role": "supervisor",
+      "applicationId": "com.minyook.sllm2.supervisor",
+      "bytes": 221520750,
+      "sha256": "c2e98632254fd0f7be1012e07c72d8572231d360eb14dd0310dd760d98d8d783",
+      "path": "app/build/outputs/apk/supervisor/app-supervisor.apk",
+      "frozenPath": "tmp/sensor-fix-20261209/supervisor.apk",
+      "checks": {
+        "sensorSafetyLanguage": true,
+        "sensorPreparationUi": true,
+        "briefNativeFormat": true,
+        "detailedNativeFormat": true,
+        "oldServerAbsent": true
+      }
+    }
+  ],
+  "signatureVerified": true,
+  "certificateSha256": "1f0702b54e9ede30e833c2732a20590c55b5664b7955a8b644c295035a2152b9",
+  "unchanged": [
+    "EXAONE model",
+    "EmbeddingGemma ONNX model",
+    "NPU -> GPU -> CPU order",
+    "maximum output token policy",
+    "application IDs and versionCode 2"
+  ],
+  "userReportedBeforeChange": {
+    "provenance": "user, not independent measurement",
+    "backend": "NPU",
+    "firstTotalMs": 7580,
+    "warmSearchMs": 170,
+    "warmModelMs": [
+      2680,
+      3730
+    ]
+  },
+  "changes": [
+    "Correct narrow validation false positives without allowing work clearance",
+    "Default brief verdict/action, detailed reason on request",
+    "Shorter verified evidence context for brief answers",
+    "Visible HOME/SENSOR source/model preparation; remaining wait counted",
+    "Corpus/index revision-bound evidence cache; new generation for each snapshot",
+    "Categorized validation reason and no raw question/output default logs"
+  ],
+  "finalDeviceMeasurement": {
+    "status": "not_run",
+    "reason": "Continuing user instruction to validate with APK",
+    "speedImprovementMeasured": false,
+    "reportedRejectionExactRawOutputCaptured": false
+  },
+  "fastrpc": {
+    "code": "0x80000414",
+    "singleLineCannotProveFatalNpuFailure": true,
+    "upstreamSource": "https://github.com/qualcomm/fastrpc/issues/342",
+    "vendorDriverModified": false
+  },
+  "limits": [
+    "Final generated-answer quality and elapsed-time improvement need device remeasurement",
+    "11 conditional JVM tests skipped",
+    "42 existing Android Lint warnings"
+  ],
+  "git": "No commit or push; existing unrelated changes preserved"
+}

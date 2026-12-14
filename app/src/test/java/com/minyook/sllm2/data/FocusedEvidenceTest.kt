@@ -9,6 +9,15 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class FocusedEvidenceTest {
+    @Test fun contentQuestionsPreferChecklistItemsAndFormQuestionsCanStillFindSignatureFields() {
+        val cover = page(1, "장비 점검표 사업장명 대표자 소재지 담당자명 전화번호 점검일자 성명 서명 서명 서명")
+        val content = page(2, "▶ 장비 점검사항 • 전원을 켠 뒤 표시등과 경보 상태를 확인합니다. • 이상 소음이 발생하면 사용을 중단합니다.")
+        val retriever = FocusedRetriever(listOf(cover, content))
+        assertTrue(FocusedEvidence.isCoverForm(cover))
+        assertEquals(2L, retriever.retrieve("장비 점검표 확인사항 알려줘").first().chunk.id)
+        assertEquals(1L, retriever.retrieve("장비 점검표 대표자 성명 서명 작성란").first().chunk.id)
+    }
+
     private fun page(id: Long, body: String) = KnowledgeChunk(id = id, documentId = "test", documentTitle = "테스트 원문", sourceKind = "가이드", pageNumber = id.toInt(), body = body, searchableText = body)
     @Test fun directNounBeatsGenericMeasurementsAndTheStoredPageIsUntouched() {
         val source = page(1, "▶ 사전준비 • 산소 농도를 확인합니다. ▶ 측정방법 • 수직 및 수평 방향으로 측정합니다. ▶ 사용시 주의사항 • 어두운 공간에서 전등을 사용하는 경우 가연성가스 때문에 방폭구조의 전등을 사용합니다.")

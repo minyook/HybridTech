@@ -88,6 +88,8 @@ internal class GasDescriptionAnswer(private val chunks:List<KnowledgeChunk>) {
     }.map{chunk to it}}}
 
     fun resolve(question:String):SearchResolution? {
+        val subjects = GasQuestionFocus.named(question)
+        if (subjects.size > 1) return combinedCriteria(question, subjects)
         val request=GasQuestionFocus.parse(question)?:return null
         val subject=request.subject
         val pieces=mutableListOf<RetrievedChunk>()
@@ -119,5 +121,20 @@ internal class GasDescriptionAnswer(private val chunks:List<KnowledgeChunk>) {
         if(pieces.isEmpty())return null
         val sources=pieces.groupBy{it.chunk.id}.values.map{group->group.first().copy(evidence=group.flatMap{it.evidence.orEmpty()}.distinctBy{it.order})}
         return SearchResolution(question,sources,status="answered",message="",method="gas-description",searchComplete=true,answerBody=FocusedEvidence.format(pieces))
+    }
+
+    private fun combinedCriteria(question: String, subjects: List<GasQuestionFocus.Subject>): SearchResolution? {
+        val attribute = subjects.fold(question) { text, subject -> text.replace(subject.forms, " ") }
+            .replace(Regex("(?<![가-힣])(?:그리고|및|와|과)(?![가-힣])"), " ")
+        val requests = subjects.map { GasQuestionFocus.parse("${it.name} $attribute") ?: return null }
+        if (requests.any { it.attribute != GasQuestionFocus.Attribute.CRITERIA }) return null
+        val answers = requests.map { resolve(it.query) ?: return null }
+        val sources = answers.flatMap { it.sources }.groupBy { it.chunk.id }.values.map { group ->
+            group.first().copy(evidence = group.flatMap(FocusedEvidence::selected).distinctBy { it.order to it.section })
+        }
+        return SearchResolution(
+            question, sources, status = "answered", message = "", method = "gas-description",
+            searchComplete = true, answerBody = answers.mapNotNull { it.answerBody }.joinToString("\n\n"),
+        )
     }
 }

@@ -14,6 +14,14 @@ data class EvidencePassage(val text: String, val section: String, val order: Int
  * DocumentAnswerPlan의 화면 본문과 모델 근거가 같은 선택 문단을 공유한다. 원문 DB/PDF 쪽은 바꾸지 않는다.
  */
 object FocusedEvidence {
+    private val formLabels = Regex("사업장\\s*명|대표\\s*자|소\\s*재\\s*지|담당자\\s*명|성\\s*명|서\\s*명|점검\\s*일자|전\\s*화\\s*(?:번호|호)")
+    private val formRequest = Regex("표지|서식|양식|작성|기재|서명|성명|대표자|소재지|사업장명|점검일자|전화|연락처")
+    private val formInstructions = Regex("하여야|해야|여부|반드시|금지|준수사항|점검사항|확인사항")
+
+    internal fun isCoverForm(chunk: KnowledgeChunk) =
+        formLabels.findAll(chunk.body).count() >= 6 && !formInstructions.containsMatchIn(chunk.body)
+    internal fun asksForForm(question: String) = formRequest.containsMatchIn(question)
+
     fun pageBody(chunk: KnowledgeChunk): String = chunk.body
         .replace(Regex("^제1장\\s*질식과\\s*밀폐공간제2장[\\s\\S]*?안전작업\\s*가이드\\s*\\d+\\s*"), "")
         .replace(Regex("^\\d+\\s+"), "").replace(Regex("<[^<>\\n]{1,80}>"), "\n")
@@ -22,6 +30,7 @@ object FocusedEvidence {
         .replace(Regex("\\s+심폐소생술\\s+\\d+\\s*$"), "").trim()
 
     fun units(chunk: KnowledgeChunk): List<EvidencePassage> {
+        SmartIntersectionDocument.units(chunk)?.let { return it }
         val body = pageBody(chunk)
         val structured = if (Regex("^순\\s*서\\s*실\\s*시\\s*방\\s*법").containsMatchIn(body)) body.replace(Regex("([.!?])\\s+([^.!?•▶\\n]{1,32})\\s*(?=•)"), "$1\n$2\n") else body
         val lines = structured.replace(Regex("([▶•◆※☞])"), "\n$1")
@@ -70,6 +79,7 @@ internal class FocusedRetriever(chunks: List<KnowledgeChunk>) {
     private data class Page(val chunk: KnowledgeChunk, val body: String, val text: String, val opening: String, val units: List<EvidencePassage>) {
         val groups = units.groupBy { it.group }.values.toList()
         val procedure = Regex("^순\\s*서\\s*실\\s*시\\s*방\\s*법").containsMatchIn(body)
+        val coverForm = FocusedEvidence.isCoverForm(chunk)
     }
     private val pages = chunks.map { val body = FocusedEvidence.pageBody(it); Page(it, body, EvidenceLanguage.searchable(body), EvidenceLanguage.searchable(body.take(180)), FocusedEvidence.units(it)) }
     private data class GroupText(val local:String,val heading:String,val length:Int)
@@ -115,16 +125,18 @@ internal class FocusedRetriever(chunks: List<KnowledgeChunk>) {
             if (Regex("제\\d장").findAll(page.body).count() >= 3 && "목차" !in question) score *= .15
             if (Regex("\\(\\s*\\)").findAll(page.body).count() >= 4 && !Regex("허가|양식|신청|작성").containsMatchIn(question)) score *= .6
             if ("점검표" in page.chunk.sourceKind && !Regex("점검표|체크리스트|준수사항").containsMatchIn(question)) score *= .65
+            if (page.coverForm && !FocusedEvidence.asksForForm(question)) return@mapNotNull null
             if (Regex("확인\\s*부탁|(?:^|\\s)질의(?:\\s|[:：])|문의드립니다").containsMatchIn(page.body) && !Regex("사례|질의|해석|여부|반드시|항상|무조건").containsMatchIn(question)) score *= .65
             if (Regex("┃사례|\\[답변|\\(\\d+\\)[^()]{0,60}사망").containsMatchIn(page.body) && !Regex("사례|질의|해석|여부").containsMatchIn(question)) score *= .4
             RetrievedChunk(page.chunk, score * coverage * if (text.length < 100) .3 else 1.0)
         }.sortedWith(compareByDescending<RetrievedChunk> { it.score }.thenBy { it.chunk.pageNumber })
     }
-    fun retrieve(question: String, limit: Int = 3, splitQuestion: Boolean = true): List<RetrievedChunk> {
+    fun retrieve(question: String, limit: Int = 3, splitQuestion: Boolean = true, documentIds: Set<String>? = null): List<RetrievedChunk> {
         if (Regex("(?:우리|현재|지금).*(?:승인|허가).*(?:됐|되었|받았|상태)").containsMatchIn(question)) return emptyList()
         var subjects = if(splitQuestion) aspects(question).take(8) else listOf(question)
         if (subjects.size > 1 && subjects.dropLast(1).all { Regex("^(?:산소|유해가스|일산화탄소|이산화탄소|황화수소)$").matches(EvidenceLanguage.compact(it)) } && EvidenceLanguage.terms(subjects.last()).any { it in setOf("측정", "농도", "기준") }) subjects = listOf(question)
-        val rankings = subjects.map(::rank); val selected = linkedMapOf<Long, RetrievedChunk>()
+        val rankings = subjects.map { subject -> rank(subject).filter { documentIds == null || it.chunk.documentId in documentIds } }
+        val selected = linkedMapOf<Long, RetrievedChunk>()
         fun page(source: RetrievedChunk) = pages.first { it.chunk === source.chunk }
         rankings.forEach { ranking -> ranking.firstOrNull()?.let { selected[it.chunk.id] = it } }
         for (ranking in rankings) {

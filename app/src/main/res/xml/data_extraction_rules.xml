@@ -10,6 +10,7 @@ Android 데이터 추출/전송의 백업 제외 계약. Manifest의 참조와 �
 <data-extraction-rules>
     <cloud-backup>
         <exclude domain="sharedpref" path="model_download_access.xml"/>
+        <exclude domain="sharedpref" path="field_guard_network_work.xml"/>
         <!-- TODO: Use <include> and <exclude> to control what is backed up.
         <include .../>
         <exclude .../>
@@ -17,6 +18,7 @@ Android 데이터 추출/전송의 백업 제외 계약. Manifest의 참조와 �
     </cloud-backup>
     <device-transfer>
         <exclude domain="sharedpref" path="model_download_access.xml"/>
+        <exclude domain="sharedpref" path="field_guard_network_work.xml"/>
     </device-transfer>
     <!--
     <device-transfer>

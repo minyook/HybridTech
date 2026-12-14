@@ -1,0 +1,70 @@
+{
+  "simulated": true,
+  "cases": [
+    {
+      "stage": 4,
+      "title": "시연 · 4 단계 · 위험·즉시 대피 · 알림 시연 송신기",
+      "channelImportance": 4,
+      "ongoing": true,
+      "systemUiPopupText": "시연 · 4 단계 · 위험·즉시 대피 · 알림 시연 송신기\n작업을 즉시 중단하고 현장 비상절차에 따라 밀폐공간 밖으로 대피하세요. 외부 감시인에게 일산화탄소 측정값 정보를 알리고 퇴장 인원을 확인하세요.",
+      "cycles": [
+        {
+          "cycle": 1,
+          "elapsedMs": 0,
+          "output": "한국어 음성·사이렌 준비됨"
+        },
+        {
+          "cycle": 2,
+          "elapsedMs": 4016,
+          "output": "한국어 음성·사이렌 준비됨"
+        },
+        {
+          "cycle": 3,
+          "elapsedMs": 10573,
+          "output": "한국어 음성·사이렌 준비됨"
+        },
+        {
+          "cycle": 4,
+          "elapsedMs": 17065,
+          "output": "한국어 음성·사이렌 준비됨"
+        }
+      ],
+      "homeWidgetText": "시연 · 4 단계 · 위험·즉시 대피 · 경보 유지\n알림 시연 · 실제 측정값 아님"
+    },
+    {
+      "stage": 5,
+      "title": "시연 · 5 단계 · 고위험·비상 대응 · 알림 시연 송신기",
+      "channelImportance": 4,
+      "ongoing": true,
+      "systemUiPopupText": "시연 · 5 단계 · 고위험·비상 대응 · 알림 시연 송신기\n작업을 즉시 중단하고 밀폐공간 밖으로 대피하세요. 측정을 더 하려고 내부에 머무르지 마세요. 감시인·감독관에게 일산화탄소의 고위험 상황을 긴급 전파하고 대피 인원 확인·추가 출입 통제를 요청하세요. 재해자를 발견하면 119에 신고하세요. 공기 상태가 확인되지 않거나 적절한 호흡용 보호구가 없으면 구조하러 들어가지 마세요.",
+      "cycles": [
+        {
+          "cycle": 6,
+          "elapsedMs": 0,
+          "output": "한국어 음성·사이렌 준비됨"
+        },
+        {
+          "cycle": 7,
+          "elapsedMs": 3969,
+          "output": "한국어 음성·사이렌 준비됨"
+        },
+        {
+          "cycle": 8,
+          "elapsedMs": 10658,
+          "output": "한국어 음성·사이렌 준비됨"
+        },
+        {
+          "cycle": 9,
+          "elapsedMs": 17455,
+          "output": "한국어 음성·사이렌 준비됨"
+        }
+      ],
+      "homeWidgetText": "시연 · 5 단계 · 고위험·비상 대응 · 경보 유지\n알림 시연 · 실제 측정값 아님"
+    }
+  ],
+  "initialWidgetLayoutRegistered": true,
+  "phase": "passed",
+  "missingPreservesAlarm": true,
+  "recoveryStopsRepeating": true,
+  "realMeterStoreUnchanged": true
+}

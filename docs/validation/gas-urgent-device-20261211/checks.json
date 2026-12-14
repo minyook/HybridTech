@@ -1,0 +1,91 @@
+{
+  "date": "2026-12-11",
+  "syntheticOnly": true,
+  "device": {
+    "model": "SM-S928N",
+    "androidRelease": "17",
+    "api": 37,
+    "oneUiCode": "90000"
+  },
+  "pc": {
+    "apkBuilds": 3,
+    "jvm": {
+      "tests": 306,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 11,
+      "passed": 295
+    },
+    "lint": {
+      "Fatal": 0,
+      "Error": 0,
+      "Warning": 46
+    }
+  },
+  "observedAlarmChecks": {
+    "notificationStages": [
+      4,
+      5
+    ],
+    "channelImportance": 4,
+    "repeatedCycles": true,
+    "userConfirmedSirenAndVoice": true,
+    "missingKeepsAlarm": true,
+    "fiveSecondRecoveryStopsAlarm": true,
+    "realMeterStoreUnchanged": true
+  },
+  "strictVisualCheck": {
+    "status": "pending-usb-reconnection",
+    "reason": "Earlier harness read off-screen widget nodes. Missing initial widget layout found on real launcher and corrected. Final fixed APK install was interrupted by USB disconnect.",
+    "appNotificationStyleChangedTo": "detailed popup (this app only)"
+  },
+  "sensorModelAccuracy": {
+    "status": "failed",
+    "calls": 12,
+    "accepted": 2,
+    "rejected": 10,
+    "backend": "NPU · Hexagon",
+    "briefTotalMs": [
+      1632,
+      1741
+    ],
+    "detailedTotalMs": [
+      3681,
+      3904
+    ],
+    "searchMs": [
+      3,
+      9
+    ],
+    "outputLimitReached": false,
+    "unsuccessfulPromptExperimentReverted": true
+  },
+  "apks": [
+    {
+      "path": "app/build/outputs/apk/debug/app-debug.apk",
+      "bytes": 220339458,
+      "sha256": "a174229af28097fbb7b20c82fed74edba893ea2a9daaebdd20b318f50a186cd4",
+      "signatureVerified": true,
+      "certificateSha256": "1f0702b54e9ede30e833c2732a20590c55b5664b7955a8b644c295035a2152b9"
+    },
+    {
+      "path": "app/build/outputs/apk/supervisor/app-supervisor.apk",
+      "bytes": 222100241,
+      "sha256": "a23b95135e9698f421288f58e35d42e1bd3ff4d78cc1d3f18426fd5f6026aef5",
+      "signatureVerified": true,
+      "certificateSha256": "1f0702b54e9ede30e833c2732a20590c55b5664b7955a8b644c295035a2152b9"
+    },
+    {
+      "path": "app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk",
+      "bytes": 1450583,
+      "sha256": "0c441e21a7f644e5aed39b9a1d9c986f913ac9889e78658f71e77a7e6c438178",
+      "signatureVerified": true,
+      "certificateSha256": "1f0702b54e9ede30e833c2732a20590c55b5664b7955a8b644c295035a2152b9"
+    }
+  ],
+  "remaining": [
+    "최종 수정 APK 설치 및 실제 보이는 상단 팝업·홈 위젯 재검사",
+    "상세 센싱 생성의 수치·단계·조치 정확도 개선",
+    "잠금 화면·통화·다른 기기의 오디오 전환"
+  ]
+}

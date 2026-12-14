@@ -1,0 +1,5154 @@
+{
+  "runLabel": "sis-20261207-offline-v2",
+  "startedAt": "2026-12-07T02:10:08.917508Z",
+  "phase": "complete",
+  "device": "samsung SM-S928N",
+  "android": "17",
+  "firmware": "CP2A.260605.016.S928NKSU6EZIF",
+  "scope": "Real installed Compose chat, production search/generation/verification and clicked PDF; no code-path override. State timing, not screen-frame timing. Author-written functional rubric, not independent generated-answer accuracy.",
+  "timingDefinition": "appCompletionMs: submit-to-final app state. observedFirstBodyMs: first nonempty answer state observed by instrumentation. nativeFirstTextMs starts at model call; do not subtract these different clocks.",
+  "repeatProtocol": "Each question starts a new chat; its identical question is repeated immediately in three separate chats. Follow-up case runs its setup anew. Default embedding cache and engine reuse remain enabled. No answer-quality fixes during collection.",
+  "questionCount": 20,
+  "repeats": 3,
+  "results": [
+    {
+      "id": "sis01",
+      "repeat": 1,
+      "question": "SIS가 교차로에서 모으는 교통 데이터에는 어떤 것들이 있어?",
+      "observedAt": "2026-12-07T02:10:16.527388Z",
+      "appCompletionMs": 7090,
+      "observedFirstBodyMs": 7042,
+      "driverElapsedMs": 7553,
+      "answer": "### 1.개요 가 .대상장비\n\n- ○ 교차로의 이용 효율을 증대시키기 위하여 교통량 ,차종 ,대기행렬 등의 교통 자료를 수집하는 “스마트교차로 시스템 ”(SmartIntersectionSystem,이하 “SIS”이라 한다 )을 대상으로 한다 .\n\n- ○ ″차로당 방향별 교통량 ″이라 함은 교차로를 통과하는 차량을 차로 (1차로, 2차로, 3차로 등) 및 진행방향 (유턴 ,좌회전 ,직진, 우회전 등)으로 교통량을 구분한 것을 말한다 .",
+      "status": "answered",
+      "sources": [
+        {
+          "documentId": "its_sis_performance_2023",
+          "page": 1,
+          "label": "스마트교차로 성능평가 기준 · 1쪽"
+        }
+      ],
+      "resolvedQuestion": "SIS가 교차로에서 모으는 교통 데이터에는 어떤 것들이 있어?",
+      "validatedNetworks": 0,
+      "modelReadyPhase": "READY",
+      "networks": [
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": true,
+          "ethernet": false,
+          "vpn": false
+        },
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": false,
+          "ethernet": false,
+          "vpn": false
+        }
+      ],
+      "generationCalled": true,
+      "nativeMetrics": {
+        "backend": "NPU · Hexagon",
+        "initializationMs": 1900,
+        "nativeFirstTextMs": 2300,
+        "generationMs": 5231,
+        "inputTokens": 481,
+        "outputTokens": 99,
+        "contextTokens": 4096,
+        "modelId": "exaone-4.0-1.2b-q4-k-m",
+        "reusedEngine": false,
+        "fallbackReason": "",
+        "outputLimitReached": false
+      },
+      "processPssBeforeKb": 302610,
+      "processPssAfterKb": 395494,
+      "thermalStatus": 0,
+      "category": "definition",
+      "expectedPageGroups": [
+        [
+          1
+        ]
+      ],
+      "requiredGroups": [
+        [
+          "교통량"
+        ],
+        [
+          "차종"
+        ],
+        [
+          "대기행렬"
+        ]
+      ],
+      "pagePass": true,
+      "missingRequiredGroups": [],
+      "contentPass": true,
+      "rubricPass": true,
+      "pdfCheck": {
+        "opened": true,
+        "documentId": "its_sis_performance_2023",
+        "page": 1,
+        "driverOpenMs": 460
+      },
+      "searchMs": 1791,
+      "embeddingWorkMs": 1483,
+      "retrievalMs": 308,
+      "firstBodyStateMs": 7039,
+      "answerMs": 7030,
+      "origin": "document-fallback"
+    },
+    {
+      "id": "sis01",
+      "repeat": 2,
+      "question": "SIS가 교차로에서 모으는 교통 데이터에는 어떤 것들이 있어?",
+      "observedAt": "2026-12-07T02:10:22.731933Z",
+      "appCompletionMs": 3703,
+      "observedFirstBodyMs": 3713,
+      "driverElapsedMs": 4709,
+      "answer": "### 1.개요 가 .대상장비\n\n- ○ 교차로의 이용 효율을 증대시키기 위하여 교통량 ,차종 ,대기행렬 등의 교통 자료를 수집하는 “스마트교차로 시스템 ”(SmartIntersectionSystem,이하 “SIS”이라 한다 )을 대상으로 한다 .\n\n- ○ ″차로당 방향별 교통량 ″이라 함은 교차로를 통과하는 차량을 차로 (1차로, 2차로, 3차로 등) 및 진행방향 (유턴 ,좌회전 ,직진, 우회전 등)으로 교통량을 구분한 것을 말한다 .",
+      "status": "answered",
+      "sources": [
+        {
+          "documentId": "its_sis_performance_2023",
+          "page": 1,
+          "label": "스마트교차로 성능평가 기준 · 1쪽"
+        }
+      ],
+      "resolvedQuestion": "SIS가 교차로에서 모으는 교통 데이터에는 어떤 것들이 있어?",
+      "validatedNetworks": 0,
+      "modelReadyPhase": "READY",
+      "networks": [
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": true,
+          "ethernet": false,
+          "vpn": false
+        },
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": false,
+          "ethernet": false,
+          "vpn": false
+        }
+      ],
+      "generationCalled": true,
+      "nativeMetrics": {
+        "backend": "NPU · Hexagon",
+        "initializationMs": 2,
+        "nativeFirstTextMs": 385,
+        "generationMs": 3440,
+        "inputTokens": 481,
+        "outputTokens": 99,
+        "contextTokens": 4096,
+        "modelId": "exaone-4.0-1.2b-q4-k-m",
+        "reusedEngine": true,
+        "fallbackReason": "",
+        "outputLimitReached": false
+      },
+      "processPssBeforeKb": 538483,
+      "processPssAfterKb": 549409,
+      "thermalStatus": 0,
+      "category": "definition",
+      "expectedPageGroups": [
+        [
+          1
+        ]
+      ],
+      "requiredGroups": [
+        [
+          "교통량"
+        ],
+        [
+          "차종"
+        ],
+        [
+          "대기행렬"
+        ]
+      ],
+      "pagePass": true,
+      "missingRequiredGroups": [],
+      "contentPass": true,
+      "rubricPass": true,
+      "searchMs": 208,
+      "embeddingWorkMs": 0,
+      "retrievalMs": 208,
+      "firstBodyStateMs": 3683,
+      "answerMs": 3677,
+      "origin": "document-fallback"
+    },
+    {
+      "id": "sis01",
+      "repeat": 3,
+      "question": "SIS가 교차로에서 모으는 교통 데이터에는 어떤 것들이 있어?",
+      "observedAt": "2026-12-07T02:10:27.520140Z",
+      "appCompletionMs": 3649,
+      "observedFirstBodyMs": 3659,
+      "driverElapsedMs": 4631,
+      "answer": "### 1.개요 가 .대상장비\n\n- ○ 교차로의 이용 효율을 증대시키기 위하여 교통량 ,차종 ,대기행렬 등의 교통 자료를 수집하는 “스마트교차로 시스템 ”(SmartIntersectionSystem,이하 “SIS”이라 한다 )을 대상으로 한다 .\n\n- ○ ″차로당 방향별 교통량 ″이라 함은 교차로를 통과하는 차량을 차로 (1차로, 2차로, 3차로 등) 및 진행방향 (유턴 ,좌회전 ,직진, 우회전 등)으로 교통량을 구분한 것을 말한다 .",
+      "status": "answered",
+      "sources": [
+        {
+          "documentId": "its_sis_performance_2023",
+          "page": 1,
+          "label": "스마트교차로 성능평가 기준 · 1쪽"
+        }
+      ],
+      "resolvedQuestion": "SIS가 교차로에서 모으는 교통 데이터에는 어떤 것들이 있어?",
+      "validatedNetworks": 0,
+      "modelReadyPhase": "READY",
+      "networks": [
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": true,
+          "ethernet": false,
+          "vpn": false
+        },
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": false,
+          "ethernet": false,
+          "vpn": false
+        }
+      ],
+      "generationCalled": true,
+      "nativeMetrics": {
+        "backend": "NPU · Hexagon",
+        "initializationMs": 1,
+        "nativeFirstTextMs": 383,
+        "generationMs": 3392,
+        "inputTokens": 481,
+        "outputTokens": 99,
+        "contextTokens": 4096,
+        "modelId": "exaone-4.0-1.2b-q4-k-m",
+        "reusedEngine": true,
+        "fallbackReason": "",
+        "outputLimitReached": false
+      },
+      "processPssBeforeKb": 550513,
+      "processPssAfterKb": 623688,
+      "thermalStatus": 0,
+      "category": "definition",
+      "expectedPageGroups": [
+        [
+          1
+        ]
+      ],
+      "requiredGroups": [
+        [
+          "교통량"
+        ],
+        [
+          "차종"
+        ],
+        [
+          "대기행렬"
+        ]
+      ],
+      "pagePass": true,
+      "missingRequiredGroups": [],
+      "contentPass": true,
+      "rubricPass": true,
+      "searchMs": 220,
+      "embeddingWorkMs": 0,
+      "retrievalMs": 220,
+      "firstBodyStateMs": 3633,
+      "answerMs": 3626,
+      "origin": "document-fallback"
+    },
+    {
+      "id": "sis02",
+      "repeat": 1,
+      "question": "기본성능평가용 카메라는 지면에서 적어도 몇 m 높이에 설치해야 해?",
+      "observedAt": "2026-12-07T02:10:30.887345Z",
+      "appCompletionMs": 2171,
+      "observedFirstBodyMs": 2171,
+      "driverElapsedMs": 3201,
+      "answer": "### 1)기본성능평가 방법\n\n- <표 28>기본성능평가 수행을 위한 공용도로 요구사항\n\n- 구 분 공용도로 요구사항\n\n- ․ 시스템 검지영역 확인 시 외부요인(가로수, 도로표지 등)으로 평가영역이 손실되지\n\n- 않아야 함\n\n- 도로 ․ 직진,좌회전, 우회전, 유턴이 모두 가능한 교차로여야 함\n\n- 인프라 ․ 카메라 설치 높이는 최소 4.5m이상이여야 함\n\n- ․ 공사,사고, 차단 등이 없이 차량이 정상 주행 중인 교차로여야 함\n\n- ․ 다양한 차종(소형, 대형,버스 등)이 통행하는 교차로여야 함\n\n- ․ 평가구간에 정지한 차량을 육안으로 확인할 수 있는 화각으로 설치하여야 함\n\n- 기반 ․ 장비 설치를 위한 현장구조물(폴대, 갠트리 등)이 있어야 함\n\n- 인프라 ․ 평가데이터 전송을 위한 네트워크 설비가 있어야 함\n\n- ․ 전원공급을 위한 설비가 있어야 함",
+      "status": "answered",
+      "sources": [
+        {
+          "documentId": "its_sis_performance_2023",
+          "page": 6,
+          "label": "스마트교차로 성능평가 기준 · 6쪽"
+        }
+      ],
+      "resolvedQuestion": "기본성능평가용 카메라는 지면에서 적어도 몇 m 높이에 설치해야 해?",
+      "validatedNetworks": 0,
+      "modelReadyPhase": "READY",
+      "networks": [
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": true,
+          "ethernet": false,
+          "vpn": false
+        },
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": false,
+          "ethernet": false,
+          "vpn": false
+        }
+      ],
+      "generationCalled": true,
+      "nativeMetrics": {
+        "backend": "NPU · Hexagon",
+        "initializationMs": 2,
+        "nativeFirstTextMs": 481,
+        "generationMs": 1578,
+        "inputTokens": 586,
+        "outputTokens": 35,
+        "contextTokens": 4096,
+        "modelId": "exaone-4.0-1.2b-q4-k-m",
+        "reusedEngine": true,
+        "fallbackReason": "",
+        "outputLimitReached": false
+      },
+      "processPssBeforeKb": 548796,
+      "processPssAfterKb": 406302,
+      "thermalStatus": 0,
+      "category": "number-condition",
+      "expectedPageGroups": [
+        [
+          6
+        ]
+      ],
+      "requiredGroups": [
+        [
+          "4.5"
+        ],
+        [
+          "이상",
+          "≧",
+          "≥"
+        ]
+      ],
+      "pagePass": true,
+      "missingRequiredGroups": [],
+      "contentPass": true,
+      "rubricPass": true,
+      "pdfCheck": {
+        "opened": false,
+        "error": "AssertionError: Action performScrollTo() failed.\nReason: Expected exactly '1' node but could not find any node that satisfies: (Text + InputText + EditableText contains '스마트교차로 성능평가 기준 · 6쪽' (ignoreCase: false))\n",
+        "selectedDocumentId": "its_sis_performance_2023",
+        "selectedPage": 1
+      },
+      "searchMs": 563,
+      "embeddingWorkMs": 408,
+      "retrievalMs": 155,
+      "firstBodyStateMs": 2164,
+      "answerMs": 2157,
+      "origin": "document-fallback"
+    },
+    {
+      "id": "sis02",
+      "repeat": 2,
+      "question": "기본성능평가용 카메라는 지면에서 적어도 몇 m 높이에 설치해야 해?",
+      "observedAt": "2026-12-07T02:10:34.290527Z",
+      "appCompletionMs": 1781,
+      "observedFirstBodyMs": 1731,
+      "driverElapsedMs": 2480,
+      "answer": "### 1)기본성능평가 방법\n\n- <표 28>기본성능평가 수행을 위한 공용도로 요구사항\n\n- 구 분 공용도로 요구사항\n\n- ․ 시스템 검지영역 확인 시 외부요인(가로수, 도로표지 등)으로 평가영역이 손실되지\n\n- 않아야 함\n\n- 도로 ․ 직진,좌회전, 우회전, 유턴이 모두 가능한 교차로여야 함\n\n- 인프라 ․ 카메라 설치 높이는 최소 4.5m이상이여야 함\n\n- ․ 공사,사고, 차단 등이 없이 차량이 정상 주행 중인 교차로여야 함\n\n- ․ 다양한 차종(소형, 대형,버스 등)이 통행하는 교차로여야 함\n\n- ․ 평가구간에 정지한 차량을 육안으로 확인할 수 있는 화각으로 설치하여야 함\n\n- 기반 ․ 장비 설치를 위한 현장구조물(폴대, 갠트리 등)이 있어야 함\n\n- 인프라 ․ 평가데이터 전송을 위한 네트워크 설비가 있어야 함\n\n- ․ 전원공급을 위한 설비가 있어야 함",
+      "status": "answered",
+      "sources": [
+        {
+          "documentId": "its_sis_performance_2023",
+          "page": 6,
+          "label": "스마트교차로 성능평가 기준 · 6쪽"
+        }
+      ],
+      "resolvedQuestion": "기본성능평가용 카메라는 지면에서 적어도 몇 m 높이에 설치해야 해?",
+      "validatedNetworks": 0,
+      "modelReadyPhase": "READY",
+      "networks": [
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": true,
+          "ethernet": false,
+          "vpn": false
+        },
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": false,
+          "ethernet": false,
+          "vpn": false
+        }
+      ],
+      "generationCalled": true,
+      "nativeMetrics": {
+        "backend": "NPU · Hexagon",
+        "initializationMs": 1,
+        "nativeFirstTextMs": 474,
+        "generationMs": 1560,
+        "inputTokens": 586,
+        "outputTokens": 35,
+        "contextTokens": 4096,
+        "modelId": "exaone-4.0-1.2b-q4-k-m",
+        "reusedEngine": true,
+        "fallbackReason": "",
+        "outputLimitReached": false
+      },
+      "processPssBeforeKb": 503422,
+      "processPssAfterKb": 555322,
+      "thermalStatus": 0,
+      "category": "number-condition",
+      "expectedPageGroups": [
+        [
+          6
+        ]
+      ],
+      "requiredGroups": [
+        [
+          "4.5"
+        ],
+        [
+          "이상",
+          "≧",
+          "≥"
+        ]
+      ],
+      "pagePass": true,
+      "missingRequiredGroups": [],
+      "contentPass": true,
+      "rubricPass": true,
+      "searchMs": 158,
+      "embeddingWorkMs": 0,
+      "retrievalMs": 158,
+      "firstBodyStateMs": 1731,
+      "answerMs": 1727,
+      "origin": "document-fallback"
+    },
+    {
+      "id": "sis02",
+      "repeat": 3,
+      "question": "기본성능평가용 카메라는 지면에서 적어도 몇 m 높이에 설치해야 해?",
+      "observedAt": "2026-12-07T02:10:36.931060Z",
+      "appCompletionMs": 1767,
+      "observedFirstBodyMs": 1719,
+      "driverElapsedMs": 2470,
+      "answer": "### 1)기본성능평가 방법\n\n- <표 28>기본성능평가 수행을 위한 공용도로 요구사항\n\n- 구 분 공용도로 요구사항\n\n- ․ 시스템 검지영역 확인 시 외부요인(가로수, 도로표지 등)으로 평가영역이 손실되지\n\n- 않아야 함\n\n- 도로 ․ 직진,좌회전, 우회전, 유턴이 모두 가능한 교차로여야 함\n\n- 인프라 ․ 카메라 설치 높이는 최소 4.5m이상이여야 함\n\n- ․ 공사,사고, 차단 등이 없이 차량이 정상 주행 중인 교차로여야 함\n\n- ․ 다양한 차종(소형, 대형,버스 등)이 통행하는 교차로여야 함\n\n- ․ 평가구간에 정지한 차량을 육안으로 확인할 수 있는 화각으로 설치하여야 함\n\n- 기반 ․ 장비 설치를 위한 현장구조물(폴대, 갠트리 등)이 있어야 함\n\n- 인프라 ․ 평가데이터 전송을 위한 네트워크 설비가 있어야 함\n\n- ․ 전원공급을 위한 설비가 있어야 함",
+      "status": "answered",
+      "sources": [
+        {
+          "documentId": "its_sis_performance_2023",
+          "page": 6,
+          "label": "스마트교차로 성능평가 기준 · 6쪽"
+        }
+      ],
+      "resolvedQuestion": "기본성능평가용 카메라는 지면에서 적어도 몇 m 높이에 설치해야 해?",
+      "validatedNetworks": 0,
+      "modelReadyPhase": "READY",
+      "networks": [
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": true,
+          "ethernet": false,
+          "vpn": false
+        },
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": false,
+          "ethernet": false,
+          "vpn": false
+        }
+      ],
+      "generationCalled": true,
+      "nativeMetrics": {
+        "backend": "NPU · Hexagon",
+        "initializationMs": 1,
+        "nativeFirstTextMs": 468,
+        "generationMs": 1556,
+        "inputTokens": 586,
+        "outputTokens": 35,
+        "contextTokens": 4096,
+        "modelId": "exaone-4.0-1.2b-q4-k-m",
+        "reusedEngine": true,
+        "fallbackReason": "",
+        "outputLimitReached": false
+      },
+      "processPssBeforeKb": 556886,
+      "processPssAfterKb": 424502,
+      "thermalStatus": 0,
+      "category": "number-condition",
+      "expectedPageGroups": [
+        [
+          6
+        ]
+      ],
+      "requiredGroups": [
+        [
+          "4.5"
+        ],
+        [
+          "이상",
+          "≧",
+          "≥"
+        ]
+      ],
+      "pagePass": true,
+      "missingRequiredGroups": [],
+      "contentPass": true,
+      "rubricPass": true,
+      "searchMs": 148,
+      "embeddingWorkMs": 0,
+      "retrievalMs": 148,
+      "firstBodyStateMs": 1717,
+      "answerMs": 1712,
+      "origin": "document-fallback"
+    },
+    {
+      "id": "sis03",
+      "repeat": 1,
+      "question": "SIS 기본성능평가를 수행하는 날짜 수와 시간대는 어떻게 정해져 있어?",
+      "observedAt": "2026-12-07T02:10:43.254845Z",
+      "appCompletionMs": 5477,
+      "observedFirstBodyMs": 1094,
+      "driverElapsedMs": 6169,
+      "answer": "> **일반 지식 안내**: 제공 문서로 확인한 사실과 구분되는 AI의 일반 설명입니다.\n\nSIS 기본성능평가 수행 일정은 다음과 같습니다:\n\n1. **평가 대상 범위**  - 모든 제품라인에 대한 평가가 원칙적으로 필요한 경우  2. **평가 주기**  - 제품별 주기는 일반적으로 1년 단위로 설정되나, 특정 조건에 따라 분기별(6개월) 평가도 가능  3. **평가 기간**  - 평일(월·수) 오전 9시~오후 5시 사이에 진행되며, 공휴일 및 휴일일 제외  4. **평가 인원**  - 평가 대상 제품 수에 따라 현장 방문 횟수가 결정되며, 소규모 제품군은 1회 평가로 대체 가능  5. **필수 조건**  - 평가 전 제품 설치 상태 확인 및 필요 시 현장 검증 절차 필수",
+      "status": "no-evidence",
+      "sources": [],
+      "resolvedQuestion": "SIS 기본성능평가를 수행하는 날짜 수와 시간대는 어떻게 정해져 있어?",
+      "validatedNetworks": 0,
+      "modelReadyPhase": "READY",
+      "networks": [
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": true,
+          "ethernet": false,
+          "vpn": false
+        },
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": false,
+          "ethernet": false,
+          "vpn": false
+        }
+      ],
+      "generationCalled": true,
+      "nativeMetrics": {
+        "backend": "NPU · Hexagon",
+        "initializationMs": 1,
+        "nativeFirstTextMs": 252,
+        "generationMs": 5057,
+        "inputTokens": 275,
+        "outputTokens": 165,
+        "contextTokens": 4096,
+        "modelId": "exaone-4.0-1.2b-q4-k-m",
+        "reusedEngine": true,
+        "fallbackReason": "",
+        "outputLimitReached": false
+      },
+      "processPssBeforeKb": 425202,
+      "processPssAfterKb": 366980,
+      "thermalStatus": 0,
+      "category": "duration",
+      "expectedPageGroups": [
+        [
+          6
+        ]
+      ],
+      "requiredGroups": [
+        [
+          "3일"
+        ],
+        [
+          "일출"
+        ],
+        [
+          "주간"
+        ],
+        [
+          "일몰"
+        ],
+        [
+          "야간"
+        ]
+      ],
+      "pagePass": false,
+      "missingRequiredGroups": [
+        [
+          "3일"
+        ],
+        [
+          "일출"
+        ],
+        [
+          "주간"
+        ],
+        [
+          "일몰"
+        ],
+        [
+          "야간"
+        ]
+      ],
+      "contentPass": false,
+      "rubricPass": false,
+      "searchMs": 375,
+      "embeddingWorkMs": 338,
+      "retrievalMs": 37,
+      "firstBodyStateMs": 1088,
+      "answerMs": 5456,
+      "origin": "general-or-mixed"
+    },
+    {
+      "id": "sis03",
+      "repeat": 2,
+      "question": "SIS 기본성능평가를 수행하는 날짜 수와 시간대는 어떻게 정해져 있어?",
+      "observedAt": "2026-12-07T02:10:49.588823Z",
+      "appCompletionMs": 5121,
+      "observedFirstBodyMs": 728,
+      "driverElapsedMs": 6141,
+      "answer": "> **일반 지식 안내**: 제공 문서로 확인한 사실과 구분되는 AI의 일반 설명입니다.\n\nSIS 기본성능평가 수행 일정은 다음과 같습니다:\n\n1. **평가 대상 범위**  - 모든 제품라인에 대한 평가가 원칙적으로 필요한 경우  2. **평가 주기**  - 제품별 주기는 일반적으로 1년 단위로 설정되나, 특정 조건에 따라 분기별(6개월) 평가도 가능  3. **평가 기간**  - 평일(월·수) 오전 9시~오후 5시 사이에 진행되며, 공휴일 및 휴일일 제외  4. **평가 인원**  - 평가 대상 제품 수에 따라 현장 방문 횟수가 결정되며, 소규모 제품군은 1회 평가로 대체 가능  5. **필수 조건**  - 평가 전 제품 설치 상태 확인 및 필요 시 현장 검증 절차 필수",
+      "status": "no-evidence",
+      "sources": [],
+      "resolvedQuestion": "SIS 기본성능평가를 수행하는 날짜 수와 시간대는 어떻게 정해져 있어?",
+      "validatedNetworks": 0,
+      "modelReadyPhase": "READY",
+      "networks": [
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": true,
+          "ethernet": false,
+          "vpn": false
+        },
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": false,
+          "ethernet": false,
+          "vpn": false
+        }
+      ],
+      "generationCalled": true,
+      "nativeMetrics": {
+        "backend": "NPU · Hexagon",
+        "initializationMs": 1,
+        "nativeFirstTextMs": 248,
+        "generationMs": 5052,
+        "inputTokens": 275,
+        "outputTokens": 165,
+        "contextTokens": 4096,
+        "modelId": "exaone-4.0-1.2b-q4-k-m",
+        "reusedEngine": true,
+        "fallbackReason": "",
+        "outputLimitReached": false
+      },
+      "processPssBeforeKb": 368784,
+      "processPssAfterKb": 378168,
+      "thermalStatus": 0,
+      "category": "duration",
+      "expectedPageGroups": [
+        [
+          6
+        ]
+      ],
+      "requiredGroups": [
+        [
+          "3일"
+        ],
+        [
+          "일출"
+        ],
+        [
+          "주간"
+        ],
+        [
+          "일몰"
+        ],
+        [
+          "야간"
+        ]
+      ],
+      "pagePass": false,
+      "missingRequiredGroups": [
+        [
+          "3일"
+        ],
+        [
+          "일출"
+        ],
+        [
+          "주간"
+        ],
+        [
+          "일몰"
+        ],
+        [
+          "야간"
+        ]
+      ],
+      "contentPass": false,
+      "rubricPass": false,
+      "searchMs": 38,
+      "embeddingWorkMs": 0,
+      "retrievalMs": 38,
+      "firstBodyStateMs": 719,
+      "answerMs": 5099,
+      "origin": "general-or-mixed"
+    },
+    {
+      "id": "sis03",
+      "repeat": 3,
+      "question": "SIS 기본성능평가를 수행하는 날짜 수와 시간대는 어떻게 정해져 있어?",
+      "observedAt": "2026-12-07T02:10:55.885528Z",
+      "appCompletionMs": 5087,
+      "observedFirstBodyMs": 738,
+      "driverElapsedMs": 6106,
+      "answer": "> **일반 지식 안내**: 제공 문서로 확인한 사실과 구분되는 AI의 일반 설명입니다.\n\nSIS 기본성능평가 수행 일정은 다음과 같습니다:\n\n1. **평가 대상 범위**  - 모든 제품라인에 대한 평가가 원칙적으로 필요한 경우  2. **평가 주기**  - 제품별 주기는 일반적으로 1년 단위로 설정되나, 특정 조건에 따라 분기별(6개월) 평가도 가능  3. **평가 기간**  - 평일(월·수) 오전 9시~오후 5시 사이에 진행되며, 공휴일 및 휴일일 제외  4. **평가 인원**  - 평가 대상 제품 수에 따라 현장 방문 횟수가 결정되며, 소규모 제품군은 1회 평가로 대체 가능  5. **필수 조건**  - 평가 전 제품 설치 상태 확인 및 필요 시 현장 검증 절차 필수",
+      "status": "no-evidence",
+      "sources": [],
+      "resolvedQuestion": "SIS 기본성능평가를 수행하는 날짜 수와 시간대는 어떻게 정해져 있어?",
+      "validatedNetworks": 0,
+      "modelReadyPhase": "READY",
+      "networks": [
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": true,
+          "ethernet": false,
+          "vpn": false
+        },
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": false,
+          "ethernet": false,
+          "vpn": false
+        }
+      ],
+      "generationCalled": true,
+      "nativeMetrics": {
+        "backend": "NPU · Hexagon",
+        "initializationMs": 1,
+        "nativeFirstTextMs": 255,
+        "generationMs": 5013,
+        "inputTokens": 275,
+        "outputTokens": 165,
+        "contextTokens": 4096,
+        "modelId": "exaone-4.0-1.2b-q4-k-m",
+        "reusedEngine": true,
+        "fallbackReason": "",
+        "outputLimitReached": false
+      },
+      "processPssBeforeKb": 379624,
+      "processPssAfterKb": 390884,
+      "thermalStatus": 1,
+      "category": "duration",
+      "expectedPageGroups": [
+        [
+          6
+        ]
+      ],
+      "requiredGroups": [
+        [
+          "3일"
+        ],
+        [
+          "일출"
+        ],
+        [
+          "주간"
+        ],
+        [
+          "일몰"
+        ],
+        [
+          "야간"
+        ]
+      ],
+      "pagePass": false,
+      "missingRequiredGroups": [
+        [
+          "3일"
+        ],
+        [
+          "일출"
+        ],
+        [
+          "주간"
+        ],
+        [
+          "일몰"
+        ],
+        [
+          "야간"
+        ]
+      ],
+      "contentPass": false,
+      "rubricPass": false,
+      "searchMs": 37,
+      "embeddingWorkMs": 0,
+      "retrievalMs": 37,
+      "firstBodyStateMs": 728,
+      "answerMs": 5060,
+      "origin": "general-or-mixed"
+    },
+    {
+      "id": "sis04",
+      "repeat": 1,
+      "question": "스마트교차로 정기평가는 준공 몇 년 뒤에 시작하고 매년 몇 %씩 평가하며 몇 년 주기로 반복해?",
+      "observedAt": "2026-12-07T02:11:00.321535Z",
+      "appCompletionMs": 3240,
+      "observedFirstBodyMs": 3198,
+      "driverElapsedMs": 4248,
+      "answer": "### 2)준공평가, 변경/이설평가, 정기평가 방법\n\n- ○ 준공평가, 변경/이설평가, 정기평가는 주간(일출 **30분** 후-일몰 **30분** 전), 야간 (일몰 **30분** 후-일출 **30분** 전) 각각에 대하여 10주기 이상 동안 수행한다.\n\n- 단, 10주기 동안 최소 평가 대상차량을 만족하지 못한 경우에는 최대 10주기를 추가로 연장하여 평가할 수 있다.\n\n- ○ 정기평가는 준공 후 2년이 지난 모든 SIS를 대상으로 하며, 준공 2년 후 1년 단위로 총 평가 대상장비의 **25%**를 추출하여 윤번제로 수행하되 4년 주기로 반복한다.",
+      "status": "answered",
+      "sources": [
+        {
+          "documentId": "its_sis_performance_2023",
+          "page": 7,
+          "label": "스마트교차로 성능평가 기준 · 7쪽"
+        }
+      ],
+      "resolvedQuestion": "스마트교차로 정기평가는 준공 몇 년 뒤에 시작하고 매년 몇 %씩 평가하며 몇 년 주기로 반복해?",
+      "validatedNetworks": 0,
+      "modelReadyPhase": "READY",
+      "networks": [
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": true,
+          "ethernet": false,
+          "vpn": false
+        },
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": false,
+          "ethernet": false,
+          "vpn": false
+        }
+      ],
+      "generationCalled": true,
+      "nativeMetrics": {
+        "backend": "NPU · Hexagon",
+        "initializationMs": 1,
+        "nativeFirstTextMs": 458,
+        "generationMs": 2535,
+        "inputTokens": 531,
+        "outputTokens": 67,
+        "contextTokens": 4096,
+        "modelId": "exaone-4.0-1.2b-q4-k-m",
+        "reusedEngine": true,
+        "fallbackReason": "",
+        "outputLimitReached": false
+      },
+      "processPssBeforeKb": 392516,
+      "processPssAfterKb": 357189,
+      "thermalStatus": 1,
+      "category": "multiple-conditions",
+      "expectedPageGroups": [
+        [
+          7
+        ]
+      ],
+      "requiredGroups": [
+        [
+          "2년"
+        ],
+        [
+          "25%"
+        ],
+        [
+          "4년"
+        ]
+      ],
+      "pagePass": true,
+      "missingRequiredGroups": [],
+      "contentPass": true,
+      "rubricPass": true,
+      "pdfCheck": {
+        "opened": true,
+        "documentId": "its_sis_performance_2023",
+        "page": 7,
+        "driverOpenMs": 196
+      },
+      "searchMs": 628,
+      "embeddingWorkMs": 401,
+      "retrievalMs": 227,
+      "firstBodyStateMs": 3195,
+      "answerMs": 3191,
+      "origin": "document-fallback"
+    },
+    {
+      "id": "sis04",
+      "repeat": 2,
+      "question": "스마트교차로 정기평가는 준공 몇 년 뒤에 시작하고 매년 몇 %씩 평가하며 몇 년 주기로 반복해?",
+      "observedAt": "2026-12-07T02:11:05.587321Z",
+      "appCompletionMs": 2828,
+      "observedFirstBodyMs": 2794,
+      "driverElapsedMs": 3812,
+      "answer": "### 2)준공평가, 변경/이설평가, 정기평가 방법\n\n- ○ 준공평가, 변경/이설평가, 정기평가는 주간(일출 **30분** 후-일몰 **30분** 전), 야간 (일몰 **30분** 후-일출 **30분** 전) 각각에 대하여 10주기 이상 동안 수행한다.\n\n- 단, 10주기 동안 최소 평가 대상차량을 만족하지 못한 경우에는 최대 10주기를 추가로 연장하여 평가할 수 있다.\n\n- ○ 정기평가는 준공 후 2년이 지난 모든 SIS를 대상으로 하며, 준공 2년 후 1년 단위로 총 평가 대상장비의 **25%**를 추출하여 윤번제로 수행하되 4년 주기로 반복한다.",
+      "status": "answered",
+      "sources": [
+        {
+          "documentId": "its_sis_performance_2023",
+          "page": 7,
+          "label": "스마트교차로 성능평가 기준 · 7쪽"
+        }
+      ],
+      "resolvedQuestion": "스마트교차로 정기평가는 준공 몇 년 뒤에 시작하고 매년 몇 %씩 평가하며 몇 년 주기로 반복해?",
+      "validatedNetworks": 0,
+      "modelReadyPhase": "READY",
+      "networks": [
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": true,
+          "ethernet": false,
+          "vpn": false
+        },
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": false,
+          "ethernet": false,
+          "vpn": false
+        }
+      ],
+      "generationCalled": true,
+      "nativeMetrics": {
+        "backend": "NPU · Hexagon",
+        "initializationMs": 1,
+        "nativeFirstTextMs": 470,
+        "generationMs": 2541,
+        "inputTokens": 531,
+        "outputTokens": 67,
+        "contextTokens": 4096,
+        "modelId": "exaone-4.0-1.2b-q4-k-m",
+        "reusedEngine": true,
+        "fallbackReason": "",
+        "outputLimitReached": false
+      },
+      "processPssBeforeKb": 485337,
+      "processPssAfterKb": 552426,
+      "thermalStatus": 1,
+      "category": "multiple-conditions",
+      "expectedPageGroups": [
+        [
+          7
+        ]
+      ],
+      "requiredGroups": [
+        [
+          "2년"
+        ],
+        [
+          "25%"
+        ],
+        [
+          "4년"
+        ]
+      ],
+      "pagePass": true,
+      "missingRequiredGroups": [],
+      "contentPass": true,
+      "rubricPass": true,
+      "searchMs": 234,
+      "embeddingWorkMs": 0,
+      "retrievalMs": 234,
+      "firstBodyStateMs": 2790,
+      "answerMs": 2787,
+      "origin": "document-fallback"
+    },
+    {
+      "id": "sis04",
+      "repeat": 3,
+      "question": "스마트교차로 정기평가는 준공 몇 년 뒤에 시작하고 매년 몇 %씩 평가하며 몇 년 주기로 반복해?",
+      "observedAt": "2026-12-07T02:11:09.242737Z",
+      "appCompletionMs": 2839,
+      "observedFirstBodyMs": 2806,
+      "driverElapsedMs": 3528,
+      "answer": "### 2)준공평가, 변경/이설평가, 정기평가 방법\n\n- ○ 준공평가, 변경/이설평가, 정기평가는 주간(일출 **30분** 후-일몰 **30분** 전), 야간 (일몰 **30분** 후-일출 **30분** 전) 각각에 대하여 10주기 이상 동안 수행한다.\n\n- 단, 10주기 동안 최소 평가 대상차량을 만족하지 못한 경우에는 최대 10주기를 추가로 연장하여 평가할 수 있다.\n\n- ○ 정기평가는 준공 후 2년이 지난 모든 SIS를 대상으로 하며, 준공 2년 후 1년 단위로 총 평가 대상장비의 **25%**를 추출하여 윤번제로 수행하되 4년 주기로 반복한다.",
+      "status": "answered",
+      "sources": [
+        {
+          "documentId": "its_sis_performance_2023",
+          "page": 7,
+          "label": "스마트교차로 성능평가 기준 · 7쪽"
+        }
+      ],
+      "resolvedQuestion": "스마트교차로 정기평가는 준공 몇 년 뒤에 시작하고 매년 몇 %씩 평가하며 몇 년 주기로 반복해?",
+      "validatedNetworks": 0,
+      "modelReadyPhase": "READY",
+      "networks": [
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": true,
+          "ethernet": false,
+          "vpn": false
+        },
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": false,
+          "ethernet": false,
+          "vpn": false
+        }
+      ],
+      "generationCalled": true,
+      "nativeMetrics": {
+        "backend": "NPU · Hexagon",
+        "initializationMs": 1,
+        "nativeFirstTextMs": 460,
+        "generationMs": 2539,
+        "inputTokens": 531,
+        "outputTokens": 67,
+        "contextTokens": 4096,
+        "modelId": "exaone-4.0-1.2b-q4-k-m",
+        "reusedEngine": true,
+        "fallbackReason": "",
+        "outputLimitReached": false
+      },
+      "processPssBeforeKb": 553442,
+      "processPssAfterKb": 442770,
+      "thermalStatus": 1,
+      "category": "multiple-conditions",
+      "expectedPageGroups": [
+        [
+          7
+        ]
+      ],
+      "requiredGroups": [
+        [
+          "2년"
+        ],
+        [
+          "25%"
+        ],
+        [
+          "4년"
+        ]
+      ],
+      "pagePass": true,
+      "missingRequiredGroups": [],
+      "contentPass": true,
+      "rubricPass": true,
+      "searchMs": 249,
+      "embeddingWorkMs": 0,
+      "retrievalMs": 249,
+      "firstBodyStateMs": 2802,
+      "answerMs": 2798,
+      "origin": "document-fallback"
+    },
+    {
+      "id": "sis05",
+      "repeat": 1,
+      "question": "SIS 성능평가 등급 중 최상급으로 분류되는 정확도의 하한을 알려줘.",
+      "observedAt": "2026-12-07T02:11:12.273008Z",
+      "appCompletionMs": 2201,
+      "observedFirstBodyMs": 2152,
+      "driverElapsedMs": 2905,
+      "answer": "### 라. 성능기준\n\n- <표 27>SIS성능평가의 평가등급별 성능기준\n\n- 평가항목 차로당 방향별 차로당 방향별 차로별 대기행렬\n\n- 교통량 정확도(%) 차종분류 정확도(%) 교통량 정확도(%)\n\n- 최상급 ≧**95%** ≧**95%** ≧**95%**\n\n- 평가 상급 95>,≧**90%** 95>,≧**90%** 95>,≧**90%**\n\n- 등급 중급 90>,≧**80%** 90>,≧**80%** 90>,≧**80%**\n\n- 중하급 **80%**> **80%**> **80%**>",
+      "status": "answered",
+      "sources": [
+        {
+          "documentId": "its_sis_performance_2023",
+          "page": 5,
+          "label": "스마트교차로 성능평가 기준 · 5쪽"
+        }
+      ],
+      "resolvedQuestion": "SIS 성능평가 등급 중 최상급으로 분류되는 정확도의 하한을 알려줘.",
+      "validatedNetworks": 0,
+      "modelReadyPhase": "READY",
+      "networks": [
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": true,
+          "ethernet": false,
+          "vpn": false
+        },
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": false,
+          "ethernet": false,
+          "vpn": false
+        }
+      ],
+      "generationCalled": true,
+      "nativeMetrics": {
+        "backend": "NPU · Hexagon",
+        "initializationMs": 2,
+        "nativeFirstTextMs": 469,
+        "generationMs": 1630,
+        "inputTokens": 535,
+        "outputTokens": 37,
+        "contextTokens": 4096,
+        "modelId": "exaone-4.0-1.2b-q4-k-m",
+        "reusedEngine": true,
+        "fallbackReason": "",
+        "outputLimitReached": false
+      },
+      "processPssBeforeKb": 443790,
+      "processPssAfterKb": 396890,
+      "thermalStatus": 1,
+      "category": "table",
+      "expectedPageGroups": [
+        [
+          5
+        ]
+      ],
+      "requiredGroups": [
+        [
+          "95"
+        ],
+        [
+          "최상급"
+        ]
+      ],
+      "pagePass": true,
+      "missingRequiredGroups": [],
+      "contentPass": true,
+      "rubricPass": true,
+      "searchMs": 492,
+      "embeddingWorkMs": 389,
+      "retrievalMs": 103,
+      "firstBodyStateMs": 2151,
+      "answerMs": 2147,
+      "origin": "document-fallback"
+    },
+    {
+      "id": "sis05",
+      "repeat": 2,
+      "question": "SIS 성능평가 등급 중 최상급으로 분류되는 정확도의 하한을 알려줘.",
+      "observedAt": "2026-12-07T02:11:14.876777Z",
+      "appCompletionMs": 1783,
+      "observedFirstBodyMs": 1792,
+      "driverElapsedMs": 2460,
+      "answer": "### 라. 성능기준\n\n- <표 27>SIS성능평가의 평가등급별 성능기준\n\n- 평가항목 차로당 방향별 차로당 방향별 차로별 대기행렬\n\n- 교통량 정확도(%) 차종분류 정확도(%) 교통량 정확도(%)\n\n- 최상급 ≧**95%** ≧**95%** ≧**95%**\n\n- 평가 상급 95>,≧**90%** 95>,≧**90%** 95>,≧**90%**\n\n- 등급 중급 90>,≧**80%** 90>,≧**80%** 90>,≧**80%**\n\n- 중하급 **80%**> **80%**> **80%**>",
+      "status": "answered",
+      "sources": [
+        {
+          "documentId": "its_sis_performance_2023",
+          "page": 5,
+          "label": "스마트교차로 성능평가 기준 · 5쪽"
+        }
+      ],
+      "resolvedQuestion": "SIS 성능평가 등급 중 최상급으로 분류되는 정확도의 하한을 알려줘.",
+      "validatedNetworks": 0,
+      "modelReadyPhase": "READY",
+      "networks": [
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": true,
+          "ethernet": false,
+          "vpn": false
+        },
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": false,
+          "ethernet": false,
+          "vpn": false
+        }
+      ],
+      "generationCalled": true,
+      "nativeMetrics": {
+        "backend": "NPU · Hexagon",
+        "initializationMs": 1,
+        "nativeFirstTextMs": 466,
+        "generationMs": 1620,
+        "inputTokens": 535,
+        "outputTokens": 37,
+        "contextTokens": 4096,
+        "modelId": "exaone-4.0-1.2b-q4-k-m",
+        "reusedEngine": true,
+        "fallbackReason": "",
+        "outputLimitReached": false
+      },
+      "processPssBeforeKb": 398138,
+      "processPssAfterKb": 424666,
+      "thermalStatus": 1,
+      "category": "table",
+      "expectedPageGroups": [
+        [
+          5
+        ]
+      ],
+      "requiredGroups": [
+        [
+          "95"
+        ],
+        [
+          "최상급"
+        ]
+      ],
+      "pagePass": true,
+      "missingRequiredGroups": [],
+      "contentPass": true,
+      "rubricPass": true,
+      "searchMs": 108,
+      "embeddingWorkMs": 0,
+      "retrievalMs": 108,
+      "firstBodyStateMs": 1741,
+      "answerMs": 1737,
+      "origin": "document-fallback"
+    },
+    {
+      "id": "sis05",
+      "repeat": 3,
+      "question": "SIS 성능평가 등급 중 최상급으로 분류되는 정확도의 하한을 알려줘.",
+      "observedAt": "2026-12-07T02:11:17.533157Z",
+      "appCompletionMs": 1751,
+      "observedFirstBodyMs": 1760,
+      "driverElapsedMs": 2522,
+      "answer": "### 라. 성능기준\n\n- <표 27>SIS성능평가의 평가등급별 성능기준\n\n- 평가항목 차로당 방향별 차로당 방향별 차로별 대기행렬\n\n- 교통량 정확도(%) 차종분류 정확도(%) 교통량 정확도(%)\n\n- 최상급 ≧**95%** ≧**95%** ≧**95%**\n\n- 평가 상급 95>,≧**90%** 95>,≧**90%** 95>,≧**90%**\n\n- 등급 중급 90>,≧**80%** 90>,≧**80%** 90>,≧**80%**\n\n- 중하급 **80%**> **80%**> **80%**>",
+      "status": "answered",
+      "sources": [
+        {
+          "documentId": "its_sis_performance_2023",
+          "page": 5,
+          "label": "스마트교차로 성능평가 기준 · 5쪽"
+        }
+      ],
+      "resolvedQuestion": "SIS 성능평가 등급 중 최상급으로 분류되는 정확도의 하한을 알려줘.",
+      "validatedNetworks": 0,
+      "modelReadyPhase": "READY",
+      "networks": [
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": true,
+          "ethernet": false,
+          "vpn": false
+        },
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": false,
+          "ethernet": false,
+          "vpn": false
+        }
+      ],
+      "generationCalled": true,
+      "nativeMetrics": {
+        "backend": "NPU · Hexagon",
+        "initializationMs": 1,
+        "nativeFirstTextMs": 465,
+        "generationMs": 1613,
+        "inputTokens": 535,
+        "outputTokens": 37,
+        "contextTokens": 4096,
+        "modelId": "exaone-4.0-1.2b-q4-k-m",
+        "reusedEngine": true,
+        "fallbackReason": "",
+        "outputLimitReached": false
+      },
+      "processPssBeforeKb": 426078,
+      "processPssAfterKb": 447450,
+      "thermalStatus": 1,
+      "category": "table",
+      "expectedPageGroups": [
+        [
+          5
+        ]
+      ],
+      "requiredGroups": [
+        [
+          "95"
+        ],
+        [
+          "최상급"
+        ]
+      ],
+      "pagePass": true,
+      "missingRequiredGroups": [],
+      "contentPass": true,
+      "rubricPass": true,
+      "searchMs": 112,
+      "embeddingWorkMs": 0,
+      "retrievalMs": 112,
+      "firstBodyStateMs": 1737,
+      "answerMs": 1735,
+      "origin": "document-fallback"
+    },
+    {
+      "id": "sis06",
+      "repeat": 1,
+      "question": "평가 중 스마트교차로 장비가 연속해서 한 시간 이상 멈췄다면 합격 처리는 어떻게 돼?",
+      "observedAt": "2026-12-07T02:11:24.129760Z",
+      "appCompletionMs": 5756,
+      "observedFirstBodyMs": 5722,
+      "driverElapsedMs": 6437,
+      "answer": "### 평가자료와 기준자료 수집\n\n- ○ 평가기간 중 평가대상 장비의 이상으로 연속적으로 **1시간 이상** 가동이 중단되는 경우에는 합격기준을 통과하지 못한 것으로 간주하여 처리한다.",
+      "status": "answered",
+      "sources": [
+        {
+          "documentId": "its_sis_performance_2023",
+          "page": 8,
+          "label": "스마트교차로 성능평가 기준 · 8쪽"
+        }
+      ],
+      "resolvedQuestion": "평가 중 스마트교차로 장비가 연속해서 한 시간 이상 멈췄다면 합격 처리는 어떻게 돼?",
+      "validatedNetworks": 0,
+      "modelReadyPhase": "READY",
+      "networks": [
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": true,
+          "ethernet": false,
+          "vpn": false
+        },
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": false,
+          "ethernet": false,
+          "vpn": false
+        }
+      ],
+      "generationCalled": true,
+      "nativeMetrics": {
+        "backend": "NPU · Hexagon",
+        "initializationMs": 1,
+        "nativeFirstTextMs": 353,
+        "generationMs": 5107,
+        "inputTokens": 398,
+        "outputTokens": 158,
+        "contextTokens": 4096,
+        "modelId": "exaone-4.0-1.2b-q4-k-m",
+        "reusedEngine": true,
+        "fallbackReason": "",
+        "outputLimitReached": false
+      },
+      "processPssBeforeKb": 449542,
+      "processPssAfterKb": 386170,
+      "thermalStatus": 1,
+      "category": "exception",
+      "expectedPageGroups": [
+        [
+          8
+        ]
+      ],
+      "requiredGroups": [
+        [
+          "1시간",
+          "한시간"
+        ],
+        [
+          "통과하지못",
+          "불합격",
+          "미통과"
+        ]
+      ],
+      "pagePass": true,
+      "missingRequiredGroups": [],
+      "contentPass": true,
+      "rubricPass": true,
+      "searchMs": 582,
+      "embeddingWorkMs": 378,
+      "retrievalMs": 204,
+      "firstBodyStateMs": 5722,
+      "answerMs": 5718,
+      "origin": "document-fallback"
+    },
+    {
+      "id": "sis06",
+      "repeat": 2,
+      "question": "평가 중 스마트교차로 장비가 연속해서 한 시간 이상 멈췄다면 합격 처리는 어떻게 돼?",
+      "observedAt": "2026-12-07T02:11:30.542675Z",
+      "appCompletionMs": 5296,
+      "observedFirstBodyMs": 5305,
+      "driverElapsedMs": 6278,
+      "answer": "### 평가자료와 기준자료 수집\n\n- ○ 평가기간 중 평가대상 장비의 이상으로 연속적으로 **1시간 이상** 가동이 중단되는 경우에는 합격기준을 통과하지 못한 것으로 간주하여 처리한다.",
+      "status": "answered",
+      "sources": [
+        {
+          "documentId": "its_sis_performance_2023",
+          "page": 8,
+          "label": "스마트교차로 성능평가 기준 · 8쪽"
+        }
+      ],
+      "resolvedQuestion": "평가 중 스마트교차로 장비가 연속해서 한 시간 이상 멈췄다면 합격 처리는 어떻게 돼?",
+      "validatedNetworks": 0,
+      "modelReadyPhase": "READY",
+      "networks": [
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": true,
+          "ethernet": false,
+          "vpn": false
+        },
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": false,
+          "ethernet": false,
+          "vpn": false
+        }
+      ],
+      "generationCalled": true,
+      "nativeMetrics": {
+        "backend": "NPU · Hexagon",
+        "initializationMs": 1,
+        "nativeFirstTextMs": 354,
+        "generationMs": 5086,
+        "inputTokens": 398,
+        "outputTokens": 158,
+        "contextTokens": 4096,
+        "modelId": "exaone-4.0-1.2b-q4-k-m",
+        "reusedEngine": true,
+        "fallbackReason": "",
+        "outputLimitReached": false
+      },
+      "processPssBeforeKb": 386238,
+      "processPssAfterKb": 435601,
+      "thermalStatus": 1,
+      "category": "exception",
+      "expectedPageGroups": [
+        [
+          8
+        ]
+      ],
+      "requiredGroups": [
+        [
+          "1시간",
+          "한시간"
+        ],
+        [
+          "통과하지못",
+          "불합격",
+          "미통과"
+        ]
+      ],
+      "pagePass": true,
+      "missingRequiredGroups": [],
+      "contentPass": true,
+      "rubricPass": true,
+      "searchMs": 183,
+      "embeddingWorkMs": 0,
+      "retrievalMs": 183,
+      "firstBodyStateMs": 5288,
+      "answerMs": 5284,
+      "origin": "document-fallback"
+    },
+    {
+      "id": "sis06",
+      "repeat": 3,
+      "question": "평가 중 스마트교차로 장비가 연속해서 한 시간 이상 멈췄다면 합격 처리는 어떻게 돼?",
+      "observedAt": "2026-12-07T02:11:37.018901Z",
+      "appCompletionMs": 5324,
+      "observedFirstBodyMs": 5334,
+      "driverElapsedMs": 6352,
+      "answer": "### 평가자료와 기준자료 수집\n\n- ○ 평가기간 중 평가대상 장비의 이상으로 연속적으로 **1시간 이상** 가동이 중단되는 경우에는 합격기준을 통과하지 못한 것으로 간주하여 처리한다.",
+      "status": "answered",
+      "sources": [
+        {
+          "documentId": "its_sis_performance_2023",
+          "page": 8,
+          "label": "스마트교차로 성능평가 기준 · 8쪽"
+        }
+      ],
+      "resolvedQuestion": "평가 중 스마트교차로 장비가 연속해서 한 시간 이상 멈췄다면 합격 처리는 어떻게 돼?",
+      "validatedNetworks": 0,
+      "modelReadyPhase": "READY",
+      "networks": [
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": true,
+          "ethernet": false,
+          "vpn": false
+        },
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": false,
+          "ethernet": false,
+          "vpn": false
+        }
+      ],
+      "generationCalled": true,
+      "nativeMetrics": {
+        "backend": "NPU · Hexagon",
+        "initializationMs": 1,
+        "nativeFirstTextMs": 351,
+        "generationMs": 5115,
+        "inputTokens": 398,
+        "outputTokens": 158,
+        "contextTokens": 4096,
+        "modelId": "exaone-4.0-1.2b-q4-k-m",
+        "reusedEngine": true,
+        "fallbackReason": "",
+        "outputLimitReached": false
+      },
+      "processPssBeforeKb": 437017,
+      "processPssAfterKb": 486637,
+      "thermalStatus": 1,
+      "category": "exception",
+      "expectedPageGroups": [
+        [
+          8
+        ]
+      ],
+      "requiredGroups": [
+        [
+          "1시간",
+          "한시간"
+        ],
+        [
+          "통과하지못",
+          "불합격",
+          "미통과"
+        ]
+      ],
+      "pagePass": true,
+      "missingRequiredGroups": [],
+      "contentPass": true,
+      "rubricPass": true,
+      "searchMs": 183,
+      "embeddingWorkMs": 0,
+      "retrievalMs": 183,
+      "firstBodyStateMs": 5314,
+      "answerMs": 5312,
+      "origin": "document-fallback"
+    },
+    {
+      "id": "sis07",
+      "repeat": 1,
+      "question": "평가용 시계와 대상장비의 시간이 1초 이상 어긋나면 평가자는 무엇을 해야 해?",
+      "observedAt": "2026-12-07T02:11:40.200484Z",
+      "appCompletionMs": 2063,
+      "observedFirstBodyMs": 2072,
+      "driverElapsedMs": 3043,
+      "answer": "### 평가자료 수집과 시간 동기화\n\n- ○ 평가기준 자료 수집을 위해 사용되는 평가용 시계 및 영상자료 수집장치는 평가 전 평가 대상장비와 시간을 동기화하며, 평가자는 평가기간 동안 수시로 시간동기 여부를 확인하여 **1초 이상** 시간차이가 발생할 경우, 시간동기화를 다시 하거나 이를 점검하여 평가에 반영해야 한다.",
+      "status": "answered",
+      "sources": [
+        {
+          "documentId": "its_sis_performance_2023",
+          "page": 9,
+          "label": "스마트교차로 성능평가 기준 · 9쪽"
+        }
+      ],
+      "resolvedQuestion": "평가용 시계와 대상장비의 시간이 1초 이상 어긋나면 평가자는 무엇을 해야 해?",
+      "validatedNetworks": 0,
+      "modelReadyPhase": "READY",
+      "networks": [
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": true,
+          "ethernet": false,
+          "vpn": false
+        },
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": false,
+          "ethernet": false,
+          "vpn": false
+        }
+      ],
+      "generationCalled": true,
+      "nativeMetrics": {
+        "backend": "NPU · Hexagon",
+        "initializationMs": 1,
+        "nativeFirstTextMs": 367,
+        "generationMs": 1525,
+        "inputTokens": 437,
+        "outputTokens": 39,
+        "contextTokens": 4096,
+        "modelId": "exaone-4.0-1.2b-q4-k-m",
+        "reusedEngine": true,
+        "fallbackReason": "",
+        "outputLimitReached": false
+      },
+      "processPssBeforeKb": 488053,
+      "processPssAfterKb": 369037,
+      "thermalStatus": 1,
+      "category": "number-condition",
+      "expectedPageGroups": [
+        [
+          9
+        ]
+      ],
+      "requiredGroups": [
+        [
+          "1초"
+        ],
+        [
+          "동기"
+        ]
+      ],
+      "pagePass": true,
+      "missingRequiredGroups": [],
+      "contentPass": true,
+      "rubricPass": true,
+      "pdfCheck": {
+        "opened": true,
+        "documentId": "its_sis_performance_2023",
+        "page": 9,
+        "driverOpenMs": 124
+      },
+      "searchMs": 500,
+      "embeddingWorkMs": 416,
+      "retrievalMs": 84,
+      "firstBodyStateMs": 2056,
+      "answerMs": 2052,
+      "origin": "document-fallback"
+    },
+    {
+      "id": "sis07",
+      "repeat": 2,
+      "question": "평가용 시계와 대상장비의 시간이 1초 이상 어긋나면 평가자는 무엇을 해야 해?",
+      "observedAt": "2026-12-07T02:11:43.502511Z",
+      "appCompletionMs": 1620,
+      "observedFirstBodyMs": 1629,
+      "driverElapsedMs": 2292,
+      "answer": "### 평가자료 수집과 시간 동기화\n\n- ○ 평가기준 자료 수집을 위해 사용되는 평가용 시계 및 영상자료 수집장치는 평가 전 평가 대상장비와 시간을 동기화하며, 평가자는 평가기간 동안 수시로 시간동기 여부를 확인하여 **1초 이상** 시간차이가 발생할 경우, 시간동기화를 다시 하거나 이를 점검하여 평가에 반영해야 한다.",
+      "status": "answered",
+      "sources": [
+        {
+          "documentId": "its_sis_performance_2023",
+          "page": 9,
+          "label": "스마트교차로 성능평가 기준 · 9쪽"
+        }
+      ],
+      "resolvedQuestion": "평가용 시계와 대상장비의 시간이 1초 이상 어긋나면 평가자는 무엇을 해야 해?",
+      "validatedNetworks": 0,
+      "modelReadyPhase": "READY",
+      "networks": [
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": true,
+          "ethernet": false,
+          "vpn": false
+        },
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": false,
+          "ethernet": false,
+          "vpn": false
+        }
+      ],
+      "generationCalled": true,
+      "nativeMetrics": {
+        "backend": "NPU · Hexagon",
+        "initializationMs": 1,
+        "nativeFirstTextMs": 364,
+        "generationMs": 1528,
+        "inputTokens": 437,
+        "outputTokens": 39,
+        "contextTokens": 4096,
+        "modelId": "exaone-4.0-1.2b-q4-k-m",
+        "reusedEngine": true,
+        "fallbackReason": "",
+        "outputLimitReached": false
+      },
+      "processPssBeforeKb": 498165,
+      "processPssAfterKb": 510805,
+      "thermalStatus": 1,
+      "category": "number-condition",
+      "expectedPageGroups": [
+        [
+          9
+        ]
+      ],
+      "requiredGroups": [
+        [
+          "1초"
+        ],
+        [
+          "동기"
+        ]
+      ],
+      "pagePass": true,
+      "missingRequiredGroups": [],
+      "contentPass": true,
+      "rubricPass": true,
+      "searchMs": 63,
+      "embeddingWorkMs": 0,
+      "retrievalMs": 63,
+      "firstBodyStateMs": 1609,
+      "answerMs": 1606,
+      "origin": "document-fallback"
+    },
+    {
+      "id": "sis07",
+      "repeat": 3,
+      "question": "평가용 시계와 대상장비의 시간이 1초 이상 어긋나면 평가자는 무엇을 해야 해?",
+      "observedAt": "2026-12-07T02:11:45.912015Z",
+      "appCompletionMs": 1623,
+      "observedFirstBodyMs": 1603,
+      "driverElapsedMs": 2286,
+      "answer": "### 평가자료 수집과 시간 동기화\n\n- ○ 평가기준 자료 수집을 위해 사용되는 평가용 시계 및 영상자료 수집장치는 평가 전 평가 대상장비와 시간을 동기화하며, 평가자는 평가기간 동안 수시로 시간동기 여부를 확인하여 **1초 이상** 시간차이가 발생할 경우, 시간동기화를 다시 하거나 이를 점검하여 평가에 반영해야 한다.",
+      "status": "answered",
+      "sources": [
+        {
+          "documentId": "its_sis_performance_2023",
+          "page": 9,
+          "label": "스마트교차로 성능평가 기준 · 9쪽"
+        }
+      ],
+      "resolvedQuestion": "평가용 시계와 대상장비의 시간이 1초 이상 어긋나면 평가자는 무엇을 해야 해?",
+      "validatedNetworks": 0,
+      "modelReadyPhase": "READY",
+      "networks": [
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": true,
+          "ethernet": false,
+          "vpn": false
+        },
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": false,
+          "ethernet": false,
+          "vpn": false
+        }
+      ],
+      "generationCalled": true,
+      "nativeMetrics": {
+        "backend": "NPU · Hexagon",
+        "initializationMs": 0,
+        "nativeFirstTextMs": 357,
+        "generationMs": 1511,
+        "inputTokens": 437,
+        "outputTokens": 39,
+        "contextTokens": 4096,
+        "modelId": "exaone-4.0-1.2b-q4-k-m",
+        "reusedEngine": true,
+        "fallbackReason": "",
+        "outputLimitReached": false
+      },
+      "processPssBeforeKb": 512197,
+      "processPssAfterKb": 526593,
+      "thermalStatus": 1,
+      "category": "number-condition",
+      "expectedPageGroups": [
+        [
+          9
+        ]
+      ],
+      "requiredGroups": [
+        [
+          "1초"
+        ],
+        [
+          "동기"
+        ]
+      ],
+      "pagePass": true,
+      "missingRequiredGroups": [],
+      "contentPass": true,
+      "rubricPass": true,
+      "searchMs": 69,
+      "embeddingWorkMs": 0,
+      "retrievalMs": 69,
+      "firstBodyStateMs": 1598,
+      "answerMs": 1594,
+      "origin": "document-fallback"
+    },
+    {
+      "id": "sis08",
+      "repeat": 1,
+      "question": "교통 검지에서 미검지는 어떤 경우를 뜻하는 용어야?",
+      "observedAt": "2026-12-07T02:11:49.324877Z",
+      "appCompletionMs": 2660,
+      "observedFirstBodyMs": 2669,
+      "driverElapsedMs": 3302,
+      "answer": "### 용어정의와 성능평가 항목\n\n- 결과가 없는 경우(미검지 포함)를 말한다.\n\n- ○ ″미검지″라 함은 평가대상 차로를 주행한 차량에 대해 검지한 기록이 없는 경우를 말한다.\n\n### 1.개요 가 .대상장비\n\n- ○ ″미분류 ″라 함은 평가대상 차로를 주행하는 차량의 차종을 분류하지 못하여",
+      "status": "answered",
+      "sources": [
+        {
+          "documentId": "its_sis_performance_2023",
+          "page": 2,
+          "label": "스마트교차로 성능평가 기준 · 2쪽"
+        },
+        {
+          "documentId": "its_sis_performance_2023",
+          "page": 1,
+          "label": "스마트교차로 성능평가 기준 · 1쪽"
+        }
+      ],
+      "resolvedQuestion": "교통 검지에서 미검지는 어떤 경우를 뜻하는 용어야?",
+      "validatedNetworks": 0,
+      "modelReadyPhase": "READY",
+      "networks": [
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": true,
+          "ethernet": false,
+          "vpn": false
+        },
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": false,
+          "ethernet": false,
+          "vpn": false
+        }
+      ],
+      "generationCalled": true,
+      "nativeMetrics": {
+        "backend": "NPU · Hexagon",
+        "initializationMs": 2,
+        "nativeFirstTextMs": 363,
+        "generationMs": 1991,
+        "inputTokens": 445,
+        "outputTokens": 55,
+        "contextTokens": 4096,
+        "modelId": "exaone-4.0-1.2b-q4-k-m",
+        "reusedEngine": true,
+        "fallbackReason": "",
+        "outputLimitReached": false
+      },
+      "processPssBeforeKb": 527821,
+      "processPssAfterKb": 448529,
+      "thermalStatus": 1,
+      "category": "definition",
+      "expectedPageGroups": [
+        [
+          2
+        ]
+      ],
+      "requiredGroups": [
+        [
+          "기록이없는",
+          "기록이없",
+          "기록없",
+          "검지하지못"
+        ]
+      ],
+      "pagePass": true,
+      "missingRequiredGroups": [],
+      "contentPass": true,
+      "rubricPass": true,
+      "searchMs": 593,
+      "embeddingWorkMs": 386,
+      "retrievalMs": 207,
+      "firstBodyStateMs": 2619,
+      "answerMs": 2615,
+      "origin": "document-fallback"
+    },
+    {
+      "id": "sis08",
+      "repeat": 2,
+      "question": "교통 검지에서 미검지는 어떤 경우를 뜻하는 용어야?",
+      "observedAt": "2026-12-07T02:11:52.687574Z",
+      "appCompletionMs": 2234,
+      "observedFirstBodyMs": 2243,
+      "driverElapsedMs": 3245,
+      "answer": "### 용어정의와 성능평가 항목\n\n- 결과가 없는 경우(미검지 포함)를 말한다.\n\n- ○ ″미검지″라 함은 평가대상 차로를 주행한 차량에 대해 검지한 기록이 없는 경우를 말한다.\n\n### 1.개요 가 .대상장비\n\n- ○ ″미분류 ″라 함은 평가대상 차로를 주행하는 차량의 차종을 분류하지 못하여",
+      "status": "answered",
+      "sources": [
+        {
+          "documentId": "its_sis_performance_2023",
+          "page": 2,
+          "label": "스마트교차로 성능평가 기준 · 2쪽"
+        },
+        {
+          "documentId": "its_sis_performance_2023",
+          "page": 1,
+          "label": "스마트교차로 성능평가 기준 · 1쪽"
+        }
+      ],
+      "resolvedQuestion": "교통 검지에서 미검지는 어떤 경우를 뜻하는 용어야?",
+      "validatedNetworks": 0,
+      "modelReadyPhase": "READY",
+      "networks": [
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": true,
+          "ethernet": false,
+          "vpn": false
+        },
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": false,
+          "ethernet": false,
+          "vpn": false
+        }
+      ],
+      "generationCalled": true,
+      "nativeMetrics": {
+        "backend": "NPU · Hexagon",
+        "initializationMs": 1,
+        "nativeFirstTextMs": 363,
+        "generationMs": 2005,
+        "inputTokens": 445,
+        "outputTokens": 55,
+        "contextTokens": 4096,
+        "modelId": "exaone-4.0-1.2b-q4-k-m",
+        "reusedEngine": true,
+        "fallbackReason": "",
+        "outputLimitReached": false
+      },
+      "processPssBeforeKb": 444877,
+      "processPssAfterKb": 429205,
+      "thermalStatus": 1,
+      "category": "definition",
+      "expectedPageGroups": [
+        [
+          2
+        ]
+      ],
+      "requiredGroups": [
+        [
+          "기록이없는",
+          "기록이없",
+          "기록없",
+          "검지하지못"
+        ]
+      ],
+      "pagePass": true,
+      "missingRequiredGroups": [],
+      "contentPass": true,
+      "rubricPass": true,
+      "searchMs": 207,
+      "embeddingWorkMs": 0,
+      "retrievalMs": 207,
+      "firstBodyStateMs": 2226,
+      "answerMs": 2222,
+      "origin": "document-fallback"
+    },
+    {
+      "id": "sis08",
+      "repeat": 3,
+      "question": "교통 검지에서 미검지는 어떤 경우를 뜻하는 용어야?",
+      "observedAt": "2026-12-07T02:11:55.730530Z",
+      "appCompletionMs": 2235,
+      "observedFirstBodyMs": 2244,
+      "driverElapsedMs": 2906,
+      "answer": "### 용어정의와 성능평가 항목\n\n- 결과가 없는 경우(미검지 포함)를 말한다.\n\n- ○ ″미검지″라 함은 평가대상 차로를 주행한 차량에 대해 검지한 기록이 없는 경우를 말한다.\n\n### 1.개요 가 .대상장비\n\n- ○ ″미분류 ″라 함은 평가대상 차로를 주행하는 차량의 차종을 분류하지 못하여",
+      "status": "answered",
+      "sources": [
+        {
+          "documentId": "its_sis_performance_2023",
+          "page": 2,
+          "label": "스마트교차로 성능평가 기준 · 2쪽"
+        },
+        {
+          "documentId": "its_sis_performance_2023",
+          "page": 1,
+          "label": "스마트교차로 성능평가 기준 · 1쪽"
+        }
+      ],
+      "resolvedQuestion": "교통 검지에서 미검지는 어떤 경우를 뜻하는 용어야?",
+      "validatedNetworks": 0,
+      "modelReadyPhase": "READY",
+      "networks": [
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": true,
+          "ethernet": false,
+          "vpn": false
+        },
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": false,
+          "ethernet": false,
+          "vpn": false
+        }
+      ],
+      "generationCalled": true,
+      "nativeMetrics": {
+        "backend": "NPU · Hexagon",
+        "initializationMs": 1,
+        "nativeFirstTextMs": 367,
+        "generationMs": 1992,
+        "inputTokens": 445,
+        "outputTokens": 55,
+        "contextTokens": 4096,
+        "modelId": "exaone-4.0-1.2b-q4-k-m",
+        "reusedEngine": true,
+        "fallbackReason": "",
+        "outputLimitReached": false
+      },
+      "processPssBeforeKb": 430985,
+      "processPssAfterKb": 498603,
+      "thermalStatus": 1,
+      "category": "definition",
+      "expectedPageGroups": [
+        [
+          2
+        ]
+      ],
+      "requiredGroups": [
+        [
+          "기록이없는",
+          "기록이없",
+          "기록없",
+          "검지하지못"
+        ]
+      ],
+      "pagePass": true,
+      "missingRequiredGroups": [],
+      "contentPass": true,
+      "rubricPass": true,
+      "searchMs": 218,
+      "embeddingWorkMs": 1,
+      "retrievalMs": 217,
+      "firstBodyStateMs": 2226,
+      "answerMs": 2222,
+      "origin": "document-fallback"
+    },
+    {
+      "id": "sis09",
+      "repeat": 1,
+      "question": "스마트교차로의 과검지에는 어떤 두 가지 경우가 포함돼?",
+      "observedAt": "2026-12-07T02:12:00.241645Z",
+      "appCompletionMs": 3691,
+      "observedFirstBodyMs": 3669,
+      "driverElapsedMs": 4359,
+      "answer": "### 용어정의와 성능평가 항목\n\n- ○ ″과검지″라 함은 평가대상 차로를 주행하는 1대의 차량을 두 번 이상 중복검지 하거나 대상차로를 주행한 차량이 없음에도 검지한 기록이 있는 경우를 말한다.",
+      "status": "answered",
+      "sources": [
+        {
+          "documentId": "its_sis_performance_2023",
+          "page": 2,
+          "label": "스마트교차로 성능평가 기준 · 2쪽"
+        }
+      ],
+      "resolvedQuestion": "스마트교차로의 과검지에는 어떤 두 가지 경우가 포함돼?",
+      "validatedNetworks": 0,
+      "modelReadyPhase": "READY",
+      "networks": [
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": true,
+          "ethernet": false,
+          "vpn": false
+        },
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": false,
+          "ethernet": false,
+          "vpn": false
+        }
+      ],
+      "generationCalled": true,
+      "nativeMetrics": {
+        "backend": "NPU · Hexagon",
+        "initializationMs": 1,
+        "nativeFirstTextMs": 364,
+        "generationMs": 3140,
+        "inputTokens": 413,
+        "outputTokens": 93,
+        "contextTokens": 4096,
+        "modelId": "exaone-4.0-1.2b-q4-k-m",
+        "reusedEngine": true,
+        "fallbackReason": "",
+        "outputLimitReached": false
+      },
+      "processPssBeforeKb": 500471,
+      "processPssAfterKb": 390783,
+      "thermalStatus": 1,
+      "category": "definition",
+      "expectedPageGroups": [
+        [
+          2
+        ]
+      ],
+      "requiredGroups": [
+        [
+          "중복",
+          "두번"
+        ],
+        [
+          "없음에도",
+          "없는차량",
+          "차량이없"
+        ]
+      ],
+      "pagePass": true,
+      "missingRequiredGroups": [],
+      "contentPass": true,
+      "rubricPass": true,
+      "searchMs": 499,
+      "embeddingWorkMs": 390,
+      "retrievalMs": 109,
+      "firstBodyStateMs": 3666,
+      "answerMs": 3662,
+      "origin": "document-fallback"
+    },
+    {
+      "id": "sis09",
+      "repeat": 2,
+      "question": "스마트교차로의 과검지에는 어떤 두 가지 경우가 포함돼?",
+      "observedAt": "2026-12-07T02:12:04.289397Z",
+      "appCompletionMs": 3284,
+      "observedFirstBodyMs": 3262,
+      "driverElapsedMs": 3929,
+      "answer": "### 용어정의와 성능평가 항목\n\n- ○ ″과검지″라 함은 평가대상 차로를 주행하는 1대의 차량을 두 번 이상 중복검지 하거나 대상차로를 주행한 차량이 없음에도 검지한 기록이 있는 경우를 말한다.",
+      "status": "answered",
+      "sources": [
+        {
+          "documentId": "its_sis_performance_2023",
+          "page": 2,
+          "label": "스마트교차로 성능평가 기준 · 2쪽"
+        }
+      ],
+      "resolvedQuestion": "스마트교차로의 과검지에는 어떤 두 가지 경우가 포함돼?",
+      "validatedNetworks": 0,
+      "modelReadyPhase": "READY",
+      "networks": [
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": true,
+          "ethernet": false,
+          "vpn": false
+        },
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": false,
+          "ethernet": false,
+          "vpn": false
+        }
+      ],
+      "generationCalled": true,
+      "nativeMetrics": {
+        "backend": "NPU · Hexagon",
+        "initializationMs": 1,
+        "nativeFirstTextMs": 358,
+        "generationMs": 3124,
+        "inputTokens": 413,
+        "outputTokens": 93,
+        "contextTokens": 4096,
+        "modelId": "exaone-4.0-1.2b-q4-k-m",
+        "reusedEngine": true,
+        "fallbackReason": "",
+        "outputLimitReached": false
+      },
+      "processPssBeforeKb": 392055,
+      "processPssAfterKb": 421839,
+      "thermalStatus": 2,
+      "category": "definition",
+      "expectedPageGroups": [
+        [
+          2
+        ]
+      ],
+      "requiredGroups": [
+        [
+          "중복",
+          "두번"
+        ],
+        [
+          "없음에도",
+          "없는차량",
+          "차량이없"
+        ]
+      ],
+      "pagePass": true,
+      "missingRequiredGroups": [],
+      "contentPass": true,
+      "rubricPass": true,
+      "searchMs": 121,
+      "embeddingWorkMs": 0,
+      "retrievalMs": 121,
+      "firstBodyStateMs": 3255,
+      "answerMs": 3252,
+      "origin": "document-fallback"
+    },
+    {
+      "id": "sis09",
+      "repeat": 3,
+      "question": "스마트교차로의 과검지에는 어떤 두 가지 경우가 포함돼?",
+      "observedAt": "2026-12-07T02:12:08.374794Z",
+      "appCompletionMs": 3283,
+      "observedFirstBodyMs": 3256,
+      "driverElapsedMs": 3967,
+      "answer": "### 용어정의와 성능평가 항목\n\n- ○ ″과검지″라 함은 평가대상 차로를 주행하는 1대의 차량을 두 번 이상 중복검지 하거나 대상차로를 주행한 차량이 없음에도 검지한 기록이 있는 경우를 말한다.",
+      "status": "answered",
+      "sources": [
+        {
+          "documentId": "its_sis_performance_2023",
+          "page": 2,
+          "label": "스마트교차로 성능평가 기준 · 2쪽"
+        }
+      ],
+      "resolvedQuestion": "스마트교차로의 과검지에는 어떤 두 가지 경우가 포함돼?",
+      "validatedNetworks": 0,
+      "modelReadyPhase": "READY",
+      "networks": [
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": true,
+          "ethernet": false,
+          "vpn": false
+        },
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": false,
+          "ethernet": false,
+          "vpn": false
+        }
+      ],
+      "generationCalled": true,
+      "nativeMetrics": {
+        "backend": "NPU · Hexagon",
+        "initializationMs": 2,
+        "nativeFirstTextMs": 362,
+        "generationMs": 3125,
+        "inputTokens": 413,
+        "outputTokens": 93,
+        "contextTokens": 4096,
+        "modelId": "exaone-4.0-1.2b-q4-k-m",
+        "reusedEngine": true,
+        "fallbackReason": "",
+        "outputLimitReached": false
+      },
+      "processPssBeforeKb": 423207,
+      "processPssAfterKb": 455355,
+      "thermalStatus": 2,
+      "category": "definition",
+      "expectedPageGroups": [
+        [
+          2
+        ]
+      ],
+      "requiredGroups": [
+        [
+          "중복",
+          "두번"
+        ],
+        [
+          "없음에도",
+          "없는차량",
+          "차량이없"
+        ]
+      ],
+      "pagePass": true,
+      "missingRequiredGroups": [],
+      "contentPass": true,
+      "rubricPass": true,
+      "searchMs": 118,
+      "embeddingWorkMs": 0,
+      "retrievalMs": 118,
+      "firstBodyStateMs": 3253,
+      "answerMs": 3249,
+      "origin": "document-fallback"
+    },
+    {
+      "id": "sis10",
+      "repeat": 1,
+      "question": "대기행렬 교통량 정확도는 기본성능평가와 준공평가에서 각각 필수야 선택이야?",
+      "observedAt": "2026-12-07T02:12:11.545241Z",
+      "appCompletionMs": 2361,
+      "observedFirstBodyMs": 2370,
+      "driverElapsedMs": 3039,
+      "answer": "### 결론\n\n대기행렬 교통량 정확도는 기본성능평가에서는 필수적이지만, 준공평가에서는 선택적입니다.",
+      "status": "answered",
+      "sources": [
+        {
+          "documentId": "its_sis_performance_2023",
+          "page": 2,
+          "label": "스마트교차로 성능평가 기준 · 2쪽"
+        }
+      ],
+      "resolvedQuestion": "대기행렬 교통량 정확도는 기본성능평가와 준공평가에서 각각 필수야 선택이야?",
+      "validatedNetworks": 0,
+      "modelReadyPhase": "READY",
+      "networks": [
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": true,
+          "ethernet": false,
+          "vpn": false
+        },
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": false,
+          "ethernet": false,
+          "vpn": false
+        }
+      ],
+      "generationCalled": true,
+      "nativeMetrics": {
+        "backend": "NPU · Hexagon",
+        "initializationMs": 2,
+        "nativeFirstTextMs": 470,
+        "generationMs": 1381,
+        "inputTokens": 558,
+        "outputTokens": 29,
+        "contextTokens": 4096,
+        "modelId": "exaone-4.0-1.2b-q4-k-m",
+        "reusedEngine": true,
+        "fallbackReason": "",
+        "outputLimitReached": false
+      },
+      "processPssBeforeKb": 456691,
+      "processPssAfterKb": 468239,
+      "thermalStatus": 2,
+      "category": "table-condition",
+      "expectedPageGroups": [
+        [
+          2
+        ]
+      ],
+      "requiredGroups": [
+        [
+          "필수"
+        ],
+        [
+          "선택"
+        ]
+      ],
+      "pagePass": true,
+      "missingRequiredGroups": [],
+      "contentPass": true,
+      "rubricPass": true,
+      "searchMs": 941,
+      "embeddingWorkMs": 460,
+      "retrievalMs": 481,
+      "firstBodyStateMs": 2356,
+      "answerMs": 2352,
+      "origin": "document-generated"
+    },
+    {
+      "id": "sis10",
+      "repeat": 2,
+      "question": "대기행렬 교통량 정확도는 기본성능평가와 준공평가에서 각각 필수야 선택이야?",
+      "observedAt": "2026-12-07T02:12:14.187277Z",
+      "appCompletionMs": 1825,
+      "observedFirstBodyMs": 1833,
+      "driverElapsedMs": 2503,
+      "answer": "### 결론\n\n대기행렬 교통량 정확도는 기본성능평가에서는 필수적이지만, 준공평가에서는 선택적입니다.",
+      "status": "answered",
+      "sources": [
+        {
+          "documentId": "its_sis_performance_2023",
+          "page": 2,
+          "label": "스마트교차로 성능평가 기준 · 2쪽"
+        }
+      ],
+      "resolvedQuestion": "대기행렬 교통량 정확도는 기본성능평가와 준공평가에서 각각 필수야 선택이야?",
+      "validatedNetworks": 0,
+      "modelReadyPhase": "READY",
+      "networks": [
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": true,
+          "ethernet": false,
+          "vpn": false
+        },
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": false,
+          "ethernet": false,
+          "vpn": false
+        }
+      ],
+      "generationCalled": true,
+      "nativeMetrics": {
+        "backend": "NPU · Hexagon",
+        "initializationMs": 1,
+        "nativeFirstTextMs": 472,
+        "generationMs": 1379,
+        "inputTokens": 558,
+        "outputTokens": 29,
+        "contextTokens": 4096,
+        "modelId": "exaone-4.0-1.2b-q4-k-m",
+        "reusedEngine": true,
+        "fallbackReason": "",
+        "outputLimitReached": false
+      },
+      "processPssBeforeKb": 469999,
+      "processPssAfterKb": 591515,
+      "thermalStatus": 2,
+      "category": "table-condition",
+      "expectedPageGroups": [
+        [
+          2
+        ]
+      ],
+      "requiredGroups": [
+        [
+          "필수"
+        ],
+        [
+          "선택"
+        ]
+      ],
+      "pagePass": true,
+      "missingRequiredGroups": [],
+      "contentPass": true,
+      "rubricPass": true,
+      "searchMs": 423,
+      "embeddingWorkMs": 0,
+      "retrievalMs": 423,
+      "firstBodyStateMs": 1820,
+      "answerMs": 1816,
+      "origin": "document-generated"
+    },
+    {
+      "id": "sis10",
+      "repeat": 3,
+      "question": "대기행렬 교통량 정확도는 기본성능평가와 준공평가에서 각각 필수야 선택이야?",
+      "observedAt": "2026-12-07T02:12:16.850659Z",
+      "appCompletionMs": 1834,
+      "observedFirstBodyMs": 1843,
+      "driverElapsedMs": 2513,
+      "answer": "### 결론\n\n대기행렬 교통량 정확도는 기본성능평가에서는 필수적이지만, 준공평가에서는 선택적입니다.",
+      "status": "answered",
+      "sources": [
+        {
+          "documentId": "its_sis_performance_2023",
+          "page": 2,
+          "label": "스마트교차로 성능평가 기준 · 2쪽"
+        }
+      ],
+      "resolvedQuestion": "대기행렬 교통량 정확도는 기본성능평가와 준공평가에서 각각 필수야 선택이야?",
+      "validatedNetworks": 0,
+      "modelReadyPhase": "READY",
+      "networks": [
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": true,
+          "ethernet": false,
+          "vpn": false
+        },
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": false,
+          "ethernet": false,
+          "vpn": false
+        }
+      ],
+      "generationCalled": true,
+      "nativeMetrics": {
+        "backend": "NPU · Hexagon",
+        "initializationMs": 0,
+        "nativeFirstTextMs": 472,
+        "generationMs": 1381,
+        "inputTokens": 558,
+        "outputTokens": 29,
+        "contextTokens": 4096,
+        "modelId": "exaone-4.0-1.2b-q4-k-m",
+        "reusedEngine": true,
+        "fallbackReason": "",
+        "outputLimitReached": false
+      },
+      "processPssBeforeKb": 593227,
+      "processPssAfterKb": 485599,
+      "thermalStatus": 2,
+      "category": "table-condition",
+      "expectedPageGroups": [
+        [
+          2
+        ]
+      ],
+      "requiredGroups": [
+        [
+          "필수"
+        ],
+        [
+          "선택"
+        ]
+      ],
+      "pagePass": true,
+      "missingRequiredGroups": [],
+      "contentPass": true,
+      "rubricPass": true,
+      "searchMs": 427,
+      "embeddingWorkMs": 0,
+      "retrievalMs": 427,
+      "firstBodyStateMs": 1829,
+      "answerMs": 1824,
+      "origin": "document-generated"
+    },
+    {
+      "id": "sis11",
+      "repeat": 1,
+      "question": "성능평가에서 말하는 유효차량에 자전거나 손수레도 들어가? 제외 기준을 알려줘.",
+      "observedAt": "2026-12-07T02:12:20.035827Z",
+      "appCompletionMs": 2402,
+      "observedFirstBodyMs": 2412,
+      "driverElapsedMs": 3039,
+      "answer": "### 용어정의와 성능평가 항목\n\n- ○ ″유효차량″이라 함은 도로를 운행하는 차량 중 자전거, 손수레 등 사륜 미만 차량을 제외한 차량을 말한다.",
+      "status": "answered",
+      "sources": [
+        {
+          "documentId": "its_sis_performance_2023",
+          "page": 2,
+          "label": "스마트교차로 성능평가 기준 · 2쪽"
+        }
+      ],
+      "resolvedQuestion": "성능평가에서 말하는 유효차량에 자전거나 손수레도 들어가? 제외 기준을 알려줘.",
+      "validatedNetworks": 0,
+      "modelReadyPhase": "READY",
+      "networks": [
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": true,
+          "ethernet": false,
+          "vpn": false
+        },
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": false,
+          "ethernet": false,
+          "vpn": false
+        }
+      ],
+      "generationCalled": true,
+      "nativeMetrics": {
+        "backend": "NPU · Hexagon",
+        "initializationMs": 1,
+        "nativeFirstTextMs": 358,
+        "generationMs": 1571,
+        "inputTokens": 399,
+        "outputTokens": 41,
+        "contextTokens": 4096,
+        "modelId": "exaone-4.0-1.2b-q4-k-m",
+        "reusedEngine": true,
+        "fallbackReason": "",
+        "outputLimitReached": false
+      },
+      "processPssBeforeKb": 487319,
+      "processPssAfterKb": 442351,
+      "thermalStatus": 2,
+      "category": "definition-exclusion",
+      "expectedPageGroups": [
+        [
+          2
+        ]
+      ],
+      "requiredGroups": [
+        [
+          "자전거"
+        ],
+        [
+          "손수레"
+        ],
+        [
+          "제외"
+        ]
+      ],
+      "pagePass": true,
+      "missingRequiredGroups": [],
+      "contentPass": true,
+      "rubricPass": true,
+      "searchMs": 794,
+      "embeddingWorkMs": 445,
+      "retrievalMs": 349,
+      "firstBodyStateMs": 2397,
+      "answerMs": 2393,
+      "origin": "document-fallback"
+    },
+    {
+      "id": "sis11",
+      "repeat": 2,
+      "question": "성능평가에서 말하는 유효차량에 자전거나 손수레도 들어가? 제외 기준을 알려줘.",
+      "observedAt": "2026-12-07T02:12:23.437623Z",
+      "appCompletionMs": 2623,
+      "observedFirstBodyMs": 2630,
+      "driverElapsedMs": 3238,
+      "answer": "### 용어정의와 성능평가 항목\n\n- ○ ″유효차량″이라 함은 도로를 운행하는 차량 중 자전거, 손수레 등 사륜 미만 차량을 제외한 차량을 말한다.",
+      "status": "answered",
+      "sources": [
+        {
+          "documentId": "its_sis_performance_2023",
+          "page": 2,
+          "label": "스마트교차로 성능평가 기준 · 2쪽"
+        }
+      ],
+      "resolvedQuestion": "성능평가에서 말하는 유효차량에 자전거나 손수레도 들어가? 제외 기준을 알려줘.",
+      "validatedNetworks": 0,
+      "modelReadyPhase": "READY",
+      "networks": [
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": true,
+          "ethernet": false,
+          "vpn": false
+        },
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": false,
+          "ethernet": false,
+          "vpn": false
+        }
+      ],
+      "generationCalled": true,
+      "nativeMetrics": {
+        "backend": "NPU · Hexagon",
+        "initializationMs": 0,
+        "nativeFirstTextMs": 356,
+        "generationMs": 2290,
+        "inputTokens": 399,
+        "outputTokens": 65,
+        "contextTokens": 4096,
+        "modelId": "exaone-4.0-1.2b-q4-k-m",
+        "reusedEngine": true,
+        "fallbackReason": "",
+        "outputLimitReached": false
+      },
+      "processPssBeforeKb": 442035,
+      "processPssAfterKb": 518239,
+      "thermalStatus": 2,
+      "category": "definition-exclusion",
+      "expectedPageGroups": [
+        [
+          2
+        ]
+      ],
+      "requiredGroups": [
+        [
+          "자전거"
+        ],
+        [
+          "손수레"
+        ],
+        [
+          "제외"
+        ]
+      ],
+      "pagePass": true,
+      "missingRequiredGroups": [],
+      "contentPass": true,
+      "rubricPass": true,
+      "searchMs": 296,
+      "embeddingWorkMs": 0,
+      "retrievalMs": 296,
+      "firstBodyStateMs": 2597,
+      "answerMs": 2593,
+      "origin": "document-fallback"
+    },
+    {
+      "id": "sis11",
+      "repeat": 3,
+      "question": "성능평가에서 말하는 유효차량에 자전거나 손수레도 들어가? 제외 기준을 알려줘.",
+      "observedAt": "2026-12-07T02:12:26.839877Z",
+      "appCompletionMs": 2632,
+      "observedFirstBodyMs": 2607,
+      "driverElapsedMs": 3277,
+      "answer": "### 용어정의와 성능평가 항목\n\n- ○ ″유효차량″이라 함은 도로를 운행하는 차량 중 자전거, 손수레 등 사륜 미만 차량을 제외한 차량을 말한다.",
+      "status": "answered",
+      "sources": [
+        {
+          "documentId": "its_sis_performance_2023",
+          "page": 2,
+          "label": "스마트교차로 성능평가 기준 · 2쪽"
+        }
+      ],
+      "resolvedQuestion": "성능평가에서 말하는 유효차량에 자전거나 손수레도 들어가? 제외 기준을 알려줘.",
+      "validatedNetworks": 0,
+      "modelReadyPhase": "READY",
+      "networks": [
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": true,
+          "ethernet": false,
+          "vpn": false
+        },
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": false,
+          "ethernet": false,
+          "vpn": false
+        }
+      ],
+      "generationCalled": true,
+      "nativeMetrics": {
+        "backend": "NPU · Hexagon",
+        "initializationMs": 0,
+        "nativeFirstTextMs": 341,
+        "generationMs": 2267,
+        "inputTokens": 399,
+        "outputTokens": 65,
+        "contextTokens": 4096,
+        "modelId": "exaone-4.0-1.2b-q4-k-m",
+        "reusedEngine": true,
+        "fallbackReason": "",
+        "outputLimitReached": false
+      },
+      "processPssBeforeKb": 519655,
+      "processPssAfterKb": 375113,
+      "thermalStatus": 2,
+      "category": "definition-exclusion",
+      "expectedPageGroups": [
+        [
+          2
+        ]
+      ],
+      "requiredGroups": [
+        [
+          "자전거"
+        ],
+        [
+          "손수레"
+        ],
+        [
+          "제외"
+        ]
+      ],
+      "pagePass": true,
+      "missingRequiredGroups": [],
+      "contentPass": true,
+      "rubricPass": true,
+      "searchMs": 327,
+      "embeddingWorkMs": 0,
+      "retrievalMs": 327,
+      "firstBodyStateMs": 2606,
+      "answerMs": 2602,
+      "origin": "document-fallback"
+    },
+    {
+      "id": "sis12",
+      "repeat": 1,
+      "question": "차종분류 정확도를 평가할 때 차량을 어떤 차종들로 나누는지 알려줘.",
+      "observedAt": "2026-12-07T02:12:30.182017Z",
+      "appCompletionMs": 2562,
+      "observedFirstBodyMs": 2535,
+      "driverElapsedMs": 3221,
+      "answer": "### 평가항목과 평가척도 분석방법\n\n- ○차로당 방향별 차종분류 정확도는 교차로 차로(1차로,2차로,3차로 등)별로 통과하 는 차량을 진행방향(유턴,좌회전,직진,우회전 등)으로 구분한 차종분류의 정확도를 평가한다.\n\n- 차종은 소형,대형,버스로 분류한다.단,사업시행자는 교통류 및 시스템 특성에 따라 별도의 차종 분류 기준을 제시할 수 있으며,관련 근거자료를 남겨야 한다.",
+      "status": "answered",
+      "sources": [
+        {
+          "documentId": "its_sis_performance_2023",
+          "page": 3,
+          "label": "스마트교차로 성능평가 기준 · 3쪽"
+        }
+      ],
+      "resolvedQuestion": "차종분류 정확도를 평가할 때 차량을 어떤 차종들로 나누는지 알려줘.",
+      "validatedNetworks": 0,
+      "modelReadyPhase": "READY",
+      "networks": [
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": true,
+          "ethernet": false,
+          "vpn": false
+        },
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": false,
+          "ethernet": false,
+          "vpn": false
+        }
+      ],
+      "generationCalled": true,
+      "nativeMetrics": {
+        "backend": "NPU · Hexagon",
+        "initializationMs": 1,
+        "nativeFirstTextMs": 383,
+        "generationMs": 1367,
+        "inputTokens": 470,
+        "outputTokens": 33,
+        "contextTokens": 4096,
+        "modelId": "exaone-4.0-1.2b-q4-k-m",
+        "reusedEngine": true,
+        "fallbackReason": "",
+        "outputLimitReached": false
+      },
+      "processPssBeforeKb": 373689,
+      "processPssAfterKb": 409789,
+      "thermalStatus": 2,
+      "category": "list",
+      "expectedPageGroups": [
+        [
+          1,
+          3
+        ]
+      ],
+      "requiredGroups": [
+        [
+          "소형"
+        ],
+        [
+          "대형"
+        ],
+        [
+          "버스"
+        ]
+      ],
+      "pagePass": true,
+      "missingRequiredGroups": [],
+      "contentPass": true,
+      "rubricPass": true,
+      "searchMs": 1114,
+      "embeddingWorkMs": 434,
+      "retrievalMs": 680,
+      "firstBodyStateMs": 2529,
+      "answerMs": 2526,
+      "origin": "document-fallback"
+    },
+    {
+      "id": "sis12",
+      "repeat": 2,
+      "question": "차종분류 정확도를 평가할 때 차량을 어떤 차종들로 나누는지 알려줘.",
+      "observedAt": "2026-12-07T02:12:33.262150Z",
+      "appCompletionMs": 1946,
+      "observedFirstBodyMs": 1920,
+      "driverElapsedMs": 2917,
+      "answer": "### 평가항목과 평가척도 분석방법\n\n- ○차로당 방향별 차종분류 정확도는 교차로 차로(1차로,2차로,3차로 등)별로 통과하 는 차량을 진행방향(유턴,좌회전,직진,우회전 등)으로 구분한 차종분류의 정확도를 평가한다.\n\n- 차종은 소형,대형,버스로 분류한다.단,사업시행자는 교통류 및 시스템 특성에 따라 별도의 차종 분류 기준을 제시할 수 있으며,관련 근거자료를 남겨야 한다.",
+      "status": "answered",
+      "sources": [
+        {
+          "documentId": "its_sis_performance_2023",
+          "page": 3,
+          "label": "스마트교차로 성능평가 기준 · 3쪽"
+        }
+      ],
+      "resolvedQuestion": "차종분류 정확도를 평가할 때 차량을 어떤 차종들로 나누는지 알려줘.",
+      "validatedNetworks": 0,
+      "modelReadyPhase": "READY",
+      "networks": [
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": true,
+          "ethernet": false,
+          "vpn": false
+        },
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": false,
+          "ethernet": false,
+          "vpn": false
+        }
+      ],
+      "generationCalled": true,
+      "nativeMetrics": {
+        "backend": "NPU · Hexagon",
+        "initializationMs": 0,
+        "nativeFirstTextMs": 367,
+        "generationMs": 1329,
+        "inputTokens": 470,
+        "outputTokens": 33,
+        "contextTokens": 4096,
+        "modelId": "exaone-4.0-1.2b-q4-k-m",
+        "reusedEngine": true,
+        "fallbackReason": "",
+        "outputLimitReached": false
+      },
+      "processPssBeforeKb": 411413,
+      "processPssAfterKb": 374797,
+      "thermalStatus": 2,
+      "category": "list",
+      "expectedPageGroups": [
+        [
+          1,
+          3
+        ]
+      ],
+      "requiredGroups": [
+        [
+          "소형"
+        ],
+        [
+          "대형"
+        ],
+        [
+          "버스"
+        ]
+      ],
+      "pagePass": true,
+      "missingRequiredGroups": [],
+      "contentPass": true,
+      "rubricPass": true,
+      "searchMs": 580,
+      "embeddingWorkMs": 0,
+      "retrievalMs": 580,
+      "firstBodyStateMs": 1920,
+      "answerMs": 1916,
+      "origin": "document-fallback"
+    },
+    {
+      "id": "sis12",
+      "repeat": 3,
+      "question": "차종분류 정확도를 평가할 때 차량을 어떤 차종들로 나누는지 알려줘.",
+      "observedAt": "2026-12-07T02:12:36.062065Z",
+      "appCompletionMs": 1974,
+      "observedFirstBodyMs": 1947,
+      "driverElapsedMs": 2677,
+      "answer": "### 평가항목과 평가척도 분석방법\n\n- ○차로당 방향별 차종분류 정확도는 교차로 차로(1차로,2차로,3차로 등)별로 통과하 는 차량을 진행방향(유턴,좌회전,직진,우회전 등)으로 구분한 차종분류의 정확도를 평가한다.\n\n- 차종은 소형,대형,버스로 분류한다.단,사업시행자는 교통류 및 시스템 특성에 따라 별도의 차종 분류 기준을 제시할 수 있으며,관련 근거자료를 남겨야 한다.",
+      "status": "answered",
+      "sources": [
+        {
+          "documentId": "its_sis_performance_2023",
+          "page": 3,
+          "label": "스마트교차로 성능평가 기준 · 3쪽"
+        }
+      ],
+      "resolvedQuestion": "차종분류 정확도를 평가할 때 차량을 어떤 차종들로 나누는지 알려줘.",
+      "validatedNetworks": 0,
+      "modelReadyPhase": "READY",
+      "networks": [
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": true,
+          "ethernet": false,
+          "vpn": false
+        },
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": false,
+          "ethernet": false,
+          "vpn": false
+        }
+      ],
+      "generationCalled": true,
+      "nativeMetrics": {
+        "backend": "NPU · Hexagon",
+        "initializationMs": 0,
+        "nativeFirstTextMs": 366,
+        "generationMs": 1343,
+        "inputTokens": 470,
+        "outputTokens": 33,
+        "contextTokens": 4096,
+        "modelId": "exaone-4.0-1.2b-q4-k-m",
+        "reusedEngine": true,
+        "fallbackReason": "",
+        "outputLimitReached": false
+      },
+      "processPssBeforeKb": 375637,
+      "processPssAfterKb": 369485,
+      "thermalStatus": 2,
+      "category": "list",
+      "expectedPageGroups": [
+        [
+          1,
+          3
+        ]
+      ],
+      "requiredGroups": [
+        [
+          "소형"
+        ],
+        [
+          "대형"
+        ],
+        [
+          "버스"
+        ]
+      ],
+      "pagePass": true,
+      "missingRequiredGroups": [],
+      "contentPass": true,
+      "rubricPass": true,
+      "searchMs": 589,
+      "embeddingWorkMs": 0,
+      "retrievalMs": 589,
+      "firstBodyStateMs": 1942,
+      "answerMs": 1940,
+      "origin": "document-fallback"
+    },
+    {
+      "id": "sis13",
+      "repeat": 1,
+      "question": "스마트교차로 성능평가 결과의 소수점은 어느 자리에서 반올림해서 표기해야 해?",
+      "observedAt": "2026-12-07T02:12:38.673222Z",
+      "appCompletionMs": 1795,
+      "observedFirstBodyMs": 1783,
+      "driverElapsedMs": 2478,
+      "answer": "### 결론  \n스마트교차로 성능평가 결과의 소수점 첫째 자리에서 반올림하여 정수로 표기해야 합니다.",
+      "status": "answered",
+      "sources": [
+        {
+          "documentId": "its_sis_performance_2023",
+          "page": 4,
+          "label": "스마트교차로 성능평가 기준 · 4쪽"
+        }
+      ],
+      "resolvedQuestion": "스마트교차로 성능평가 결과의 소수점은 어느 자리에서 반올림해서 표기해야 해?",
+      "validatedNetworks": 0,
+      "modelReadyPhase": "READY",
+      "networks": [
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": true,
+          "ethernet": false,
+          "vpn": false
+        },
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": false,
+          "ethernet": false,
+          "vpn": false
+        }
+      ],
+      "generationCalled": true,
+      "nativeMetrics": {
+        "backend": "NPU · Hexagon",
+        "initializationMs": 1,
+        "nativeFirstTextMs": 296,
+        "generationMs": 1049,
+        "inputTokens": 381,
+        "outputTokens": 25,
+        "contextTokens": 4096,
+        "modelId": "exaone-4.0-1.2b-q4-k-m",
+        "reusedEngine": true,
+        "fallbackReason": "",
+        "outputLimitReached": false
+      },
+      "processPssBeforeKb": 368361,
+      "processPssAfterKb": 441341,
+      "thermalStatus": 2,
+      "category": "rounding",
+      "expectedPageGroups": [
+        [
+          4
+        ]
+      ],
+      "requiredGroups": [
+        [
+          "첫째"
+        ],
+        [
+          "반올림"
+        ],
+        [
+          "정수"
+        ]
+      ],
+      "pagePass": true,
+      "missingRequiredGroups": [],
+      "contentPass": true,
+      "rubricPass": true,
+      "searchMs": 700,
+      "embeddingWorkMs": 438,
+      "retrievalMs": 262,
+      "firstBodyStateMs": 1780,
+      "answerMs": 1776,
+      "origin": "document-generated"
+    },
+    {
+      "id": "sis13",
+      "repeat": 2,
+      "question": "스마트교차로 성능평가 결과의 소수점은 어느 자리에서 반올림해서 표기해야 해?",
+      "observedAt": "2026-12-07T02:12:40.793343Z",
+      "appCompletionMs": 1295,
+      "observedFirstBodyMs": 1304,
+      "driverElapsedMs": 1974,
+      "answer": "### 결론  \n스마트교차로 성능평가 결과의 소수점 첫째 자리에서 반올림하여 정수로 표기해야 합니다.",
+      "status": "answered",
+      "sources": [
+        {
+          "documentId": "its_sis_performance_2023",
+          "page": 4,
+          "label": "스마트교차로 성능평가 기준 · 4쪽"
+        }
+      ],
+      "resolvedQuestion": "스마트교차로 성능평가 결과의 소수점은 어느 자리에서 반올림해서 표기해야 해?",
+      "validatedNetworks": 0,
+      "modelReadyPhase": "READY",
+      "networks": [
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": true,
+          "ethernet": false,
+          "vpn": false
+        },
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": false,
+          "ethernet": false,
+          "vpn": false
+        }
+      ],
+      "generationCalled": true,
+      "nativeMetrics": {
+        "backend": "NPU · Hexagon",
+        "initializationMs": 1,
+        "nativeFirstTextMs": 287,
+        "generationMs": 1001,
+        "inputTokens": 381,
+        "outputTokens": 25,
+        "contextTokens": 4096,
+        "modelId": "exaone-4.0-1.2b-q4-k-m",
+        "reusedEngine": true,
+        "fallbackReason": "",
+        "outputLimitReached": false
+      },
+      "processPssBeforeKb": 443457,
+      "processPssAfterKb": 369741,
+      "thermalStatus": 2,
+      "category": "rounding",
+      "expectedPageGroups": [
+        [
+          4
+        ]
+      ],
+      "requiredGroups": [
+        [
+          "첫째"
+        ],
+        [
+          "반올림"
+        ],
+        [
+          "정수"
+        ]
+      ],
+      "pagePass": true,
+      "missingRequiredGroups": [],
+      "contentPass": true,
+      "rubricPass": true,
+      "searchMs": 273,
+      "embeddingWorkMs": 0,
+      "retrievalMs": 273,
+      "firstBodyStateMs": 1289,
+      "answerMs": 1285,
+      "origin": "document-generated"
+    },
+    {
+      "id": "sis13",
+      "repeat": 3,
+      "question": "스마트교차로 성능평가 결과의 소수점은 어느 자리에서 반올림해서 표기해야 해?",
+      "observedAt": "2026-12-07T02:12:43.019611Z",
+      "appCompletionMs": 1326,
+      "observedFirstBodyMs": 1335,
+      "driverElapsedMs": 2078,
+      "answer": "### 결론  \n스마트교차로 성능평가 결과의 소수점 첫째 자리에서 반올림하여 정수로 표기해야 합니다.",
+      "status": "answered",
+      "sources": [
+        {
+          "documentId": "its_sis_performance_2023",
+          "page": 4,
+          "label": "스마트교차로 성능평가 기준 · 4쪽"
+        }
+      ],
+      "resolvedQuestion": "스마트교차로 성능평가 결과의 소수점은 어느 자리에서 반올림해서 표기해야 해?",
+      "validatedNetworks": 0,
+      "modelReadyPhase": "READY",
+      "networks": [
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": true,
+          "ethernet": false,
+          "vpn": false
+        },
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": false,
+          "ethernet": false,
+          "vpn": false
+        }
+      ],
+      "generationCalled": true,
+      "nativeMetrics": {
+        "backend": "NPU · Hexagon",
+        "initializationMs": 0,
+        "nativeFirstTextMs": 293,
+        "generationMs": 1035,
+        "inputTokens": 381,
+        "outputTokens": 25,
+        "contextTokens": 4096,
+        "modelId": "exaone-4.0-1.2b-q4-k-m",
+        "reusedEngine": true,
+        "fallbackReason": "",
+        "outputLimitReached": false
+      },
+      "processPssBeforeKb": 371833,
+      "processPssAfterKb": 436589,
+      "thermalStatus": 2,
+      "category": "rounding",
+      "expectedPageGroups": [
+        [
+          4
+        ]
+      ],
+      "requiredGroups": [
+        [
+          "첫째"
+        ],
+        [
+          "반올림"
+        ],
+        [
+          "정수"
+        ]
+      ],
+      "pagePass": true,
+      "missingRequiredGroups": [],
+      "contentPass": true,
+      "rubricPass": true,
+      "searchMs": 267,
+      "embeddingWorkMs": 0,
+      "retrievalMs": 267,
+      "firstBodyStateMs": 1320,
+      "answerMs": 1316,
+      "origin": "document-generated"
+    },
+    {
+      "id": "sis14",
+      "repeat": 1,
+      "question": "교통량 정확도의 100에서 APE를 뺀 값이 음수가 되면 최종 평가값을 얼마로 정해?",
+      "observedAt": "2026-12-07T02:12:47.023173Z",
+      "appCompletionMs": 3215,
+      "observedFirstBodyMs": 3223,
+      "driverElapsedMs": 3858,
+      "answer": "### 1)차로당 방향별 교통량 정확도,차로별 대기행렬 교통량 정확도\n\n- ○100(%)－절대오차백분율(APE)이 음수(-)인 경우에는 평가 결과를 “0”으로 산정한다.",
+      "status": "answered",
+      "sources": [
+        {
+          "documentId": "its_sis_performance_2023",
+          "page": 3,
+          "label": "스마트교차로 성능평가 기준 · 3쪽"
+        }
+      ],
+      "resolvedQuestion": "교통량 정확도의 100에서 APE를 뺀 값이 음수가 되면 최종 평가값을 얼마로 정해?",
+      "validatedNetworks": 0,
+      "modelReadyPhase": "READY",
+      "networks": [
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": true,
+          "ethernet": false,
+          "vpn": false
+        },
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": false,
+          "ethernet": false,
+          "vpn": false
+        }
+      ],
+      "generationCalled": true,
+      "nativeMetrics": {
+        "backend": "NPU · Hexagon",
+        "initializationMs": 1,
+        "nativeFirstTextMs": 361,
+        "generationMs": 1765,
+        "inputTokens": 420,
+        "outputTokens": 47,
+        "contextTokens": 4096,
+        "modelId": "exaone-4.0-1.2b-q4-k-m",
+        "reusedEngine": true,
+        "fallbackReason": "",
+        "outputLimitReached": false
+      },
+      "processPssBeforeKb": 438857,
+      "processPssAfterKb": 537593,
+      "thermalStatus": 2,
+      "category": "calculation-condition",
+      "expectedPageGroups": [
+        [
+          3
+        ]
+      ],
+      "requiredGroups": [
+        [
+          "음수"
+        ],
+        [
+          "0"
+        ]
+      ],
+      "pagePass": true,
+      "missingRequiredGroups": [],
+      "contentPass": true,
+      "rubricPass": true,
+      "searchMs": 1387,
+      "embeddingWorkMs": 453,
+      "retrievalMs": 934,
+      "firstBodyStateMs": 3187,
+      "answerMs": 3184,
+      "origin": "document-fallback"
+    },
+    {
+      "id": "sis14",
+      "repeat": 2,
+      "question": "교통량 정확도의 100에서 APE를 뺀 값이 음수가 되면 최종 평가값을 얼마로 정해?",
+      "observedAt": "2026-12-07T02:12:50.475937Z",
+      "appCompletionMs": 2649,
+      "observedFirstBodyMs": 2657,
+      "driverElapsedMs": 3316,
+      "answer": "### 1)차로당 방향별 교통량 정확도,차로별 대기행렬 교통량 정확도\n\n- ○100(%)－절대오차백분율(APE)이 음수(-)인 경우에는 평가 결과를 “0”으로 산정한다.",
+      "status": "answered",
+      "sources": [
+        {
+          "documentId": "its_sis_performance_2023",
+          "page": 3,
+          "label": "스마트교차로 성능평가 기준 · 3쪽"
+        }
+      ],
+      "resolvedQuestion": "교통량 정확도의 100에서 APE를 뺀 값이 음수가 되면 최종 평가값을 얼마로 정해?",
+      "validatedNetworks": 0,
+      "modelReadyPhase": "READY",
+      "networks": [
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": true,
+          "ethernet": false,
+          "vpn": false
+        },
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": false,
+          "ethernet": false,
+          "vpn": false
+        }
+      ],
+      "generationCalled": true,
+      "nativeMetrics": {
+        "backend": "NPU · Hexagon",
+        "initializationMs": 1,
+        "nativeFirstTextMs": 358,
+        "generationMs": 1748,
+        "inputTokens": 420,
+        "outputTokens": 47,
+        "contextTokens": 4096,
+        "modelId": "exaone-4.0-1.2b-q4-k-m",
+        "reusedEngine": true,
+        "fallbackReason": "",
+        "outputLimitReached": false
+      },
+      "processPssBeforeKb": 539549,
+      "processPssAfterKb": 472489,
+      "thermalStatus": 2,
+      "category": "calculation-condition",
+      "expectedPageGroups": [
+        [
+          3
+        ]
+      ],
+      "requiredGroups": [
+        [
+          "음수"
+        ],
+        [
+          "0"
+        ]
+      ],
+      "pagePass": true,
+      "missingRequiredGroups": [],
+      "contentPass": true,
+      "rubricPass": true,
+      "searchMs": 880,
+      "embeddingWorkMs": 0,
+      "retrievalMs": 880,
+      "firstBodyStateMs": 2638,
+      "answerMs": 2634,
+      "origin": "document-fallback"
+    },
+    {
+      "id": "sis14",
+      "repeat": 3,
+      "question": "교통량 정확도의 100에서 APE를 뺀 값이 음수가 되면 최종 평가값을 얼마로 정해?",
+      "observedAt": "2026-12-07T02:12:54.248529Z",
+      "appCompletionMs": 2631,
+      "observedFirstBodyMs": 2610,
+      "driverElapsedMs": 3612,
+      "answer": "### 1)차로당 방향별 교통량 정확도,차로별 대기행렬 교통량 정확도\n\n- ○100(%)－절대오차백분율(APE)이 음수(-)인 경우에는 평가 결과를 “0”으로 산정한다.",
+      "status": "answered",
+      "sources": [
+        {
+          "documentId": "its_sis_performance_2023",
+          "page": 3,
+          "label": "스마트교차로 성능평가 기준 · 3쪽"
+        }
+      ],
+      "resolvedQuestion": "교통량 정확도의 100에서 APE를 뺀 값이 음수가 되면 최종 평가값을 얼마로 정해?",
+      "validatedNetworks": 0,
+      "modelReadyPhase": "READY",
+      "networks": [
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": true,
+          "ethernet": false,
+          "vpn": false
+        },
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": false,
+          "ethernet": false,
+          "vpn": false
+        }
+      ],
+      "generationCalled": true,
+      "nativeMetrics": {
+        "backend": "NPU · Hexagon",
+        "initializationMs": 0,
+        "nativeFirstTextMs": 359,
+        "generationMs": 1751,
+        "inputTokens": 420,
+        "outputTokens": 47,
+        "contextTokens": 4096,
+        "modelId": "exaone-4.0-1.2b-q4-k-m",
+        "reusedEngine": true,
+        "fallbackReason": "",
+        "outputLimitReached": false
+      },
+      "processPssBeforeKb": 473793,
+      "processPssAfterKb": 441917,
+      "thermalStatus": 2,
+      "category": "calculation-condition",
+      "expectedPageGroups": [
+        [
+          3
+        ]
+      ],
+      "requiredGroups": [
+        [
+          "음수"
+        ],
+        [
+          "0"
+        ]
+      ],
+      "pagePass": true,
+      "missingRequiredGroups": [],
+      "contentPass": true,
+      "rubricPass": true,
+      "searchMs": 846,
+      "embeddingWorkMs": 0,
+      "retrievalMs": 846,
+      "firstBodyStateMs": 2607,
+      "answerMs": 2604,
+      "origin": "document-fallback"
+    },
+    {
+      "id": "sis15",
+      "repeat": 1,
+      "question": "대기행렬 교통량 평가를 할 때 유턴 전용차로도 평가 대상에 넣어?",
+      "observedAt": "2026-12-07T02:13:00.368421Z",
+      "appCompletionMs": 4961,
+      "observedFirstBodyMs": 4971,
+      "driverElapsedMs": 5952,
+      "answer": "### 평가항목과 평가척도 분석방법\n\n- ○차로별 대기행렬 교통량 정확도는 교차로의 차로(1차로,2차로,3차로 등)별로 검지영역 내 대기하고 있는 교통량의 정확도를 평가한다.\n\n- 유턴 전용차로는 평가에서 제외한다.\n\n- ○교차로의 차로별로 진행방향과 다르게 교차로를 통과한 차량은 평가대상에서 제외한다.\n\n### 1)차로당 방향별 교통량 정확도,차로별 대기행렬 교통량 정확도\n\n- ○차로당 방향별 교통량 정확도,차로별 대기행렬 교통량 정확도의 평가척도는 (식 19)를 사용하여 계산한다.\n\n- 차로별 대기행렬 교통량 정확도 :분석시간동안 측정된 대기행렬 유효차량의 합",
+      "status": "answered",
+      "sources": [
+        {
+          "documentId": "its_sis_performance_2023",
+          "page": 3,
+          "label": "스마트교차로 성능평가 기준 · 3쪽"
+        }
+      ],
+      "resolvedQuestion": "대기행렬 교통량 평가를 할 때 유턴 전용차로도 평가 대상에 넣어?",
+      "validatedNetworks": 0,
+      "modelReadyPhase": "READY",
+      "networks": [
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": true,
+          "ethernet": false,
+          "vpn": false
+        },
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": false,
+          "ethernet": false,
+          "vpn": false
+        }
+      ],
+      "generationCalled": true,
+      "nativeMetrics": {
+        "backend": "NPU · Hexagon",
+        "initializationMs": 2,
+        "nativeFirstTextMs": 464,
+        "generationMs": 3637,
+        "inputTokens": 530,
+        "outputTokens": 102,
+        "contextTokens": 4096,
+        "modelId": "exaone-4.0-1.2b-q4-k-m",
+        "reusedEngine": true,
+        "fallbackReason": "",
+        "outputLimitReached": false
+      },
+      "processPssBeforeKb": 441529,
+      "processPssAfterKb": 443669,
+      "thermalStatus": 2,
+      "category": "exception",
+      "expectedPageGroups": [
+        [
+          3
+        ]
+      ],
+      "requiredGroups": [
+        [
+          "유턴"
+        ],
+        [
+          "제외"
+        ]
+      ],
+      "pagePass": true,
+      "missingRequiredGroups": [],
+      "contentPass": true,
+      "rubricPass": true,
+      "searchMs": 1272,
+      "embeddingWorkMs": 431,
+      "retrievalMs": 841,
+      "firstBodyStateMs": 4950,
+      "answerMs": 4947,
+      "origin": "document-fallback"
+    },
+    {
+      "id": "sis15",
+      "repeat": 2,
+      "question": "대기행렬 교통량 평가를 할 때 유턴 전용차로도 평가 대상에 넣어?",
+      "observedAt": "2026-12-07T02:13:05.967786Z",
+      "appCompletionMs": 4404,
+      "observedFirstBodyMs": 4414,
+      "driverElapsedMs": 5415,
+      "answer": "### 평가항목과 평가척도 분석방법\n\n- ○차로별 대기행렬 교통량 정확도는 교차로의 차로(1차로,2차로,3차로 등)별로 검지영역 내 대기하고 있는 교통량의 정확도를 평가한다.\n\n- 유턴 전용차로는 평가에서 제외한다.\n\n- ○교차로의 차로별로 진행방향과 다르게 교차로를 통과한 차량은 평가대상에서 제외한다.\n\n### 1)차로당 방향별 교통량 정확도,차로별 대기행렬 교통량 정확도\n\n- ○차로당 방향별 교통량 정확도,차로별 대기행렬 교통량 정확도의 평가척도는 (식 19)를 사용하여 계산한다.\n\n- 차로별 대기행렬 교통량 정확도 :분석시간동안 측정된 대기행렬 유효차량의 합",
+      "status": "answered",
+      "sources": [
+        {
+          "documentId": "its_sis_performance_2023",
+          "page": 3,
+          "label": "스마트교차로 성능평가 기준 · 3쪽"
+        }
+      ],
+      "resolvedQuestion": "대기행렬 교통량 평가를 할 때 유턴 전용차로도 평가 대상에 넣어?",
+      "validatedNetworks": 0,
+      "modelReadyPhase": "READY",
+      "networks": [
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": true,
+          "ethernet": false,
+          "vpn": false
+        },
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": false,
+          "ethernet": false,
+          "vpn": false
+        }
+      ],
+      "generationCalled": true,
+      "nativeMetrics": {
+        "backend": "NPU · Hexagon",
+        "initializationMs": 1,
+        "nativeFirstTextMs": 457,
+        "generationMs": 3618,
+        "inputTokens": 530,
+        "outputTokens": 102,
+        "contextTokens": 4096,
+        "modelId": "exaone-4.0-1.2b-q4-k-m",
+        "reusedEngine": true,
+        "fallbackReason": "",
+        "outputLimitReached": false
+      },
+      "processPssBeforeKb": 446501,
+      "processPssAfterKb": 386669,
+      "thermalStatus": 2,
+      "category": "exception",
+      "expectedPageGroups": [
+        [
+          3
+        ]
+      ],
+      "requiredGroups": [
+        [
+          "유턴"
+        ],
+        [
+          "제외"
+        ]
+      ],
+      "pagePass": true,
+      "missingRequiredGroups": [],
+      "contentPass": true,
+      "rubricPass": true,
+      "searchMs": 737,
+      "embeddingWorkMs": 0,
+      "retrievalMs": 737,
+      "firstBodyStateMs": 4371,
+      "answerMs": 4365,
+      "origin": "document-fallback"
+    },
+    {
+      "id": "sis15",
+      "repeat": 3,
+      "question": "대기행렬 교통량 평가를 할 때 유턴 전용차로도 평가 대상에 넣어?",
+      "observedAt": "2026-12-07T02:13:11.505721Z",
+      "appCompletionMs": 4391,
+      "observedFirstBodyMs": 4363,
+      "driverElapsedMs": 5364,
+      "answer": "### 평가항목과 평가척도 분석방법\n\n- ○차로별 대기행렬 교통량 정확도는 교차로의 차로(1차로,2차로,3차로 등)별로 검지영역 내 대기하고 있는 교통량의 정확도를 평가한다.\n\n- 유턴 전용차로는 평가에서 제외한다.\n\n- ○교차로의 차로별로 진행방향과 다르게 교차로를 통과한 차량은 평가대상에서 제외한다.\n\n### 1)차로당 방향별 교통량 정확도,차로별 대기행렬 교통량 정확도\n\n- ○차로당 방향별 교통량 정확도,차로별 대기행렬 교통량 정확도의 평가척도는 (식 19)를 사용하여 계산한다.\n\n- 차로별 대기행렬 교통량 정확도 :분석시간동안 측정된 대기행렬 유효차량의 합",
+      "status": "answered",
+      "sources": [
+        {
+          "documentId": "its_sis_performance_2023",
+          "page": 3,
+          "label": "스마트교차로 성능평가 기준 · 3쪽"
+        }
+      ],
+      "resolvedQuestion": "대기행렬 교통량 평가를 할 때 유턴 전용차로도 평가 대상에 넣어?",
+      "validatedNetworks": 0,
+      "modelReadyPhase": "READY",
+      "networks": [
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": true,
+          "ethernet": false,
+          "vpn": false
+        },
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": false,
+          "ethernet": false,
+          "vpn": false
+        }
+      ],
+      "generationCalled": true,
+      "nativeMetrics": {
+        "backend": "NPU · Hexagon",
+        "initializationMs": 0,
+        "nativeFirstTextMs": 456,
+        "generationMs": 3613,
+        "inputTokens": 530,
+        "outputTokens": 102,
+        "contextTokens": 4096,
+        "modelId": "exaone-4.0-1.2b-q4-k-m",
+        "reusedEngine": true,
+        "fallbackReason": "",
+        "outputLimitReached": false
+      },
+      "processPssBeforeKb": 389161,
+      "processPssAfterKb": 376260,
+      "thermalStatus": 2,
+      "category": "exception",
+      "expectedPageGroups": [
+        [
+          3
+        ]
+      ],
+      "requiredGroups": [
+        [
+          "유턴"
+        ],
+        [
+          "제외"
+        ]
+      ],
+      "pagePass": true,
+      "missingRequiredGroups": [],
+      "contentPass": true,
+      "rubricPass": true,
+      "searchMs": 730,
+      "embeddingWorkMs": 0,
+      "retrievalMs": 730,
+      "firstBodyStateMs": 4357,
+      "answerMs": 4352,
+      "origin": "document-fallback"
+    },
+    {
+      "id": "sis16",
+      "repeat": 1,
+      "question": "기본성능평가의 시간대별 최소 대상차량 수와 차종별 최소 차량 수는 각각 몇 대야?",
+      "observedAt": "2026-12-07T02:13:16.231844Z",
+      "appCompletionMs": 3594,
+      "observedFirstBodyMs": 3605,
+      "driverElapsedMs": 4564,
+      "answer": "### 1)기본성능평가 방법\n\n- 차로당 방향별 차종분류 정확도 평가 시 차로별로 최소 평가 대상차량은 차종별로 60대 이상이어야 한다.\n\n- 단,20주기 동안 최소 평가 대상차량을 만족하지 못한 경우에는 최대 20주기를\n\n### 준공평가·변경/이설평가·정기평가 방법\n\n- 추가로 연장하여 평가할 수 있다.",
+      "status": "answered",
+      "sources": [
+        {
+          "documentId": "its_sis_performance_2023",
+          "page": 6,
+          "label": "스마트교차로 성능평가 기준 · 6쪽"
+        },
+        {
+          "documentId": "its_sis_performance_2023",
+          "page": 7,
+          "label": "스마트교차로 성능평가 기준 · 7쪽"
+        }
+      ],
+      "resolvedQuestion": "기본성능평가의 시간대별 최소 대상차량 수와 차종별 최소 차량 수는 각각 몇 대야?",
+      "validatedNetworks": 0,
+      "modelReadyPhase": "READY",
+      "networks": [
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": true,
+          "ethernet": false,
+          "vpn": false
+        },
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": false,
+          "ethernet": false,
+          "vpn": false
+        }
+      ],
+      "generationCalled": true,
+      "nativeMetrics": {
+        "backend": "NPU · Hexagon",
+        "initializationMs": 1,
+        "nativeFirstTextMs": 357,
+        "generationMs": 2756,
+        "inputTokens": 444,
+        "outputTokens": 80,
+        "contextTokens": 4096,
+        "modelId": "exaone-4.0-1.2b-q4-k-m",
+        "reusedEngine": true,
+        "fallbackReason": "",
+        "outputLimitReached": false
+      },
+      "processPssBeforeKb": 377928,
+      "processPssAfterKb": 371580,
+      "thermalStatus": 2,
+      "category": "minimum-samples",
+      "expectedPageGroups": [
+        [
+          6
+        ]
+      ],
+      "requiredGroups": [
+        [
+          "600대"
+        ],
+        [
+          "60대"
+        ]
+      ],
+      "pagePass": true,
+      "missingRequiredGroups": [
+        [
+          "600대"
+        ]
+      ],
+      "contentPass": false,
+      "rubricPass": false,
+      "searchMs": 776,
+      "embeddingWorkMs": 445,
+      "retrievalMs": 331,
+      "firstBodyStateMs": 3565,
+      "answerMs": 3560,
+      "origin": "document-fallback"
+    },
+    {
+      "id": "sis16",
+      "repeat": 2,
+      "question": "기본성능평가의 시간대별 최소 대상차량 수와 차종별 최소 차량 수는 각각 몇 대야?",
+      "observedAt": "2026-12-07T02:13:20.481799Z",
+      "appCompletionMs": 3139,
+      "observedFirstBodyMs": 3146,
+      "driverElapsedMs": 4096,
+      "answer": "### 1)기본성능평가 방법\n\n- 차로당 방향별 차종분류 정확도 평가 시 차로별로 최소 평가 대상차량은 차종별로 60대 이상이어야 한다.\n\n- 단,20주기 동안 최소 평가 대상차량을 만족하지 못한 경우에는 최대 20주기를\n\n### 준공평가·변경/이설평가·정기평가 방법\n\n- 추가로 연장하여 평가할 수 있다.",
+      "status": "answered",
+      "sources": [
+        {
+          "documentId": "its_sis_performance_2023",
+          "page": 6,
+          "label": "스마트교차로 성능평가 기준 · 6쪽"
+        },
+        {
+          "documentId": "its_sis_performance_2023",
+          "page": 7,
+          "label": "스마트교차로 성능평가 기준 · 7쪽"
+        }
+      ],
+      "resolvedQuestion": "기본성능평가의 시간대별 최소 대상차량 수와 차종별 최소 차량 수는 각각 몇 대야?",
+      "validatedNetworks": 0,
+      "modelReadyPhase": "READY",
+      "networks": [
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": true,
+          "ethernet": false,
+          "vpn": false
+        },
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": false,
+          "ethernet": false,
+          "vpn": false
+        }
+      ],
+      "generationCalled": true,
+      "nativeMetrics": {
+        "backend": "NPU · Hexagon",
+        "initializationMs": 1,
+        "nativeFirstTextMs": 368,
+        "generationMs": 2779,
+        "inputTokens": 444,
+        "outputTokens": 80,
+        "contextTokens": 4096,
+        "modelId": "exaone-4.0-1.2b-q4-k-m",
+        "reusedEngine": true,
+        "fallbackReason": "",
+        "outputLimitReached": false
+      },
+      "processPssBeforeKb": 372144,
+      "processPssAfterKb": 457124,
+      "thermalStatus": 2,
+      "category": "minimum-samples",
+      "expectedPageGroups": [
+        [
+          6
+        ]
+      ],
+      "requiredGroups": [
+        [
+          "600대"
+        ],
+        [
+          "60대"
+        ]
+      ],
+      "pagePass": true,
+      "missingRequiredGroups": [
+        [
+          "600대"
+        ]
+      ],
+      "contentPass": false,
+      "rubricPass": false,
+      "searchMs": 337,
+      "embeddingWorkMs": 0,
+      "retrievalMs": 337,
+      "firstBodyStateMs": 3133,
+      "answerMs": 3129,
+      "origin": "document-fallback"
+    },
+    {
+      "id": "sis16",
+      "repeat": 3,
+      "question": "기본성능평가의 시간대별 최소 대상차량 수와 차종별 최소 차량 수는 각각 몇 대야?",
+      "observedAt": "2026-12-07T02:13:24.388057Z",
+      "appCompletionMs": 3111,
+      "observedFirstBodyMs": 3120,
+      "driverElapsedMs": 3760,
+      "answer": "### 1)기본성능평가 방법\n\n- 차로당 방향별 차종분류 정확도 평가 시 차로별로 최소 평가 대상차량은 차종별로 60대 이상이어야 한다.\n\n- 단,20주기 동안 최소 평가 대상차량을 만족하지 못한 경우에는 최대 20주기를\n\n### 준공평가·변경/이설평가·정기평가 방법\n\n- 추가로 연장하여 평가할 수 있다.",
+      "status": "answered",
+      "sources": [
+        {
+          "documentId": "its_sis_performance_2023",
+          "page": 6,
+          "label": "스마트교차로 성능평가 기준 · 6쪽"
+        },
+        {
+          "documentId": "its_sis_performance_2023",
+          "page": 7,
+          "label": "스마트교차로 성능평가 기준 · 7쪽"
+        }
+      ],
+      "resolvedQuestion": "기본성능평가의 시간대별 최소 대상차량 수와 차종별 최소 차량 수는 각각 몇 대야?",
+      "validatedNetworks": 0,
+      "modelReadyPhase": "READY",
+      "networks": [
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": true,
+          "ethernet": false,
+          "vpn": false
+        },
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": false,
+          "ethernet": false,
+          "vpn": false
+        }
+      ],
+      "generationCalled": true,
+      "nativeMetrics": {
+        "backend": "NPU · Hexagon",
+        "initializationMs": 0,
+        "nativeFirstTextMs": 356,
+        "generationMs": 2741,
+        "inputTokens": 444,
+        "outputTokens": 80,
+        "contextTokens": 4096,
+        "modelId": "exaone-4.0-1.2b-q4-k-m",
+        "reusedEngine": true,
+        "fallbackReason": "",
+        "outputLimitReached": false
+      },
+      "processPssBeforeKb": 459732,
+      "processPssAfterKb": 378160,
+      "thermalStatus": 2,
+      "category": "minimum-samples",
+      "expectedPageGroups": [
+        [
+          6
+        ]
+      ],
+      "requiredGroups": [
+        [
+          "600대"
+        ],
+        [
+          "60대"
+        ]
+      ],
+      "pagePass": true,
+      "missingRequiredGroups": [
+        [
+          "600대"
+        ]
+      ],
+      "contentPass": false,
+      "rubricPass": false,
+      "searchMs": 342,
+      "embeddingWorkMs": 0,
+      "retrievalMs": 342,
+      "firstBodyStateMs": 3104,
+      "answerMs": 3100,
+      "origin": "document-fallback"
+    },
+    {
+      "id": "sis17",
+      "repeat": 1,
+      "question": "SIS 카메라 최소 설치 높이 그리고 기본성능평가 수행 기간을 함께 알려줘.",
+      "observedAt": "2026-12-07T02:13:28.832802Z",
+      "appCompletionMs": 3624,
+      "observedFirstBodyMs": 3635,
+      "driverElapsedMs": 4298,
+      "answer": "**SIS 카메라 최소 설치 높이**\n\n### 1)기본성능평가 방법\n\n- <표 28>기본성능평가 수행을 위한 공용도로 요구사항\n\n- 구 분 공용도로 요구사항\n\n- ․ 시스템 검지영역 확인 시 외부요인(가로수, 도로표지 등)으로 평가영역이 손실되지\n\n- 않아야 함\n\n- 도로 ․ 직진,좌회전, 우회전, 유턴이 모두 가능한 교차로여야 함\n\n- 인프라 ․ 카메라 설치 높이는 최소 4.5m이상이여야 함\n\n- ․ 공사,사고, 차단 등이 없이 차량이 정상 주행 중인 교차로여야 함\n\n- ․ 다양한 차종(소형, 대형,버스 등)이 통행하는 교차로여야 함\n\n- ․ 평가구간에 정지한 차량을 육안으로 확인할 수 있는 화각으로 설치하여야 함\n\n- 기반 ․ 장비 설치를 위한 현장구조물(폴대, 갠트리 등)이 있어야 함\n\n- 인프라 ․ 평가데이터 전송을 위한 네트워크 설비가 있어야 함\n\n- ․ 전원공급을 위한 설비가 있어야 함\n\n**기본성능평가 수행 기간을 함께 알려줘**\n\n### 1)기본성능평가 방법\n\n- ○ 기본성능평가는 3일 동안 매일 일출(기상청 예보기준의 전후 **30분**), 주간(일출 **30분** 후-일몰 **30분** 전),일몰(기상청 예보기준의 전후 **30분**),야간(일몰 **30분** 후-일출 **30분** 전) 각각에 대하여 20주기 이상 동안 수행한다.",
+      "status": "answered",
+      "sources": [
+        {
+          "documentId": "its_sis_performance_2023",
+          "page": 6,
+          "label": "스마트교차로 성능평가 기준 · 6쪽"
+        }
+      ],
+      "resolvedQuestion": "SIS 카메라 최소 설치 높이 그리고 기본성능평가 수행 기간을 함께 알려줘.",
+      "validatedNetworks": 0,
+      "modelReadyPhase": "READY",
+      "networks": [
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": true,
+          "ethernet": false,
+          "vpn": false
+        },
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": false,
+          "ethernet": false,
+          "vpn": false
+        }
+      ],
+      "generationCalled": true,
+      "nativeMetrics": {
+        "backend": "NPU · Hexagon",
+        "initializationMs": 2,
+        "nativeFirstTextMs": 586,
+        "generationMs": 2209,
+        "inputTokens": 711,
+        "outputTokens": 52,
+        "contextTokens": 4096,
+        "modelId": "exaone-4.0-1.2b-q4-k-m",
+        "reusedEngine": true,
+        "fallbackReason": "",
+        "outputLimitReached": false
+      },
+      "processPssBeforeKb": 377044,
+      "processPssAfterKb": 440248,
+      "thermalStatus": 2,
+      "category": "compound",
+      "expectedPageGroups": [
+        [
+          6
+        ]
+      ],
+      "requiredGroups": [
+        [
+          "4.5"
+        ],
+        [
+          "3일"
+        ]
+      ],
+      "pagePass": true,
+      "missingRequiredGroups": [],
+      "contentPass": true,
+      "rubricPass": true,
+      "pdfCheck": {
+        "opened": false,
+        "error": "AssertionError: Action performScrollTo() failed.\nReason: Expected exactly '1' node but could not find any node that satisfies: (Text + InputText + EditableText contains '스마트교차로 성능평가 기준 · 6쪽' (ignoreCase: false))\n",
+        "selectedDocumentId": "its_sis_performance_2023",
+        "selectedPage": 9
+      },
+      "searchMs": 1325,
+      "embeddingWorkMs": 466,
+      "retrievalMs": 859,
+      "firstBodyStateMs": 3584,
+      "answerMs": 3580,
+      "origin": "document-fallback"
+    },
+    {
+      "id": "sis17",
+      "repeat": 2,
+      "question": "SIS 카메라 최소 설치 높이 그리고 기본성능평가 수행 기간을 함께 알려줘.",
+      "observedAt": "2026-12-07T02:13:34.098960Z",
+      "appCompletionMs": 2983,
+      "observedFirstBodyMs": 2992,
+      "driverElapsedMs": 3956,
+      "answer": "**SIS 카메라 최소 설치 높이**\n\n### 1)기본성능평가 방법\n\n- <표 28>기본성능평가 수행을 위한 공용도로 요구사항\n\n- 구 분 공용도로 요구사항\n\n- ․ 시스템 검지영역 확인 시 외부요인(가로수, 도로표지 등)으로 평가영역이 손실되지\n\n- 않아야 함\n\n- 도로 ․ 직진,좌회전, 우회전, 유턴이 모두 가능한 교차로여야 함\n\n- 인프라 ․ 카메라 설치 높이는 최소 4.5m이상이여야 함\n\n- ․ 공사,사고, 차단 등이 없이 차량이 정상 주행 중인 교차로여야 함\n\n- ․ 다양한 차종(소형, 대형,버스 등)이 통행하는 교차로여야 함\n\n- ․ 평가구간에 정지한 차량을 육안으로 확인할 수 있는 화각으로 설치하여야 함\n\n- 기반 ․ 장비 설치를 위한 현장구조물(폴대, 갠트리 등)이 있어야 함\n\n- 인프라 ․ 평가데이터 전송을 위한 네트워크 설비가 있어야 함\n\n- ․ 전원공급을 위한 설비가 있어야 함\n\n**기본성능평가 수행 기간을 함께 알려줘**\n\n### 1)기본성능평가 방법\n\n- ○ 기본성능평가는 3일 동안 매일 일출(기상청 예보기준의 전후 **30분**), 주간(일출 **30분** 후-일몰 **30분** 전),일몰(기상청 예보기준의 전후 **30분**),야간(일몰 **30분** 후-일출 **30분** 전) 각각에 대하여 20주기 이상 동안 수행한다.",
+      "status": "answered",
+      "sources": [
+        {
+          "documentId": "its_sis_performance_2023",
+          "page": 6,
+          "label": "스마트교차로 성능평가 기준 · 6쪽"
+        }
+      ],
+      "resolvedQuestion": "SIS 카메라 최소 설치 높이 그리고 기본성능평가 수행 기간을 함께 알려줘.",
+      "validatedNetworks": 0,
+      "modelReadyPhase": "READY",
+      "networks": [
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": true,
+          "ethernet": false,
+          "vpn": false
+        },
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": false,
+          "ethernet": false,
+          "vpn": false
+        }
+      ],
+      "generationCalled": true,
+      "nativeMetrics": {
+        "backend": "NPU · Hexagon",
+        "initializationMs": 1,
+        "nativeFirstTextMs": 575,
+        "generationMs": 2197,
+        "inputTokens": 711,
+        "outputTokens": 52,
+        "contextTokens": 4096,
+        "modelId": "exaone-4.0-1.2b-q4-k-m",
+        "reusedEngine": true,
+        "fallbackReason": "",
+        "outputLimitReached": false
+      },
+      "processPssBeforeKb": 560860,
+      "processPssAfterKb": 496052,
+      "thermalStatus": 2,
+      "category": "compound",
+      "expectedPageGroups": [
+        [
+          6
+        ]
+      ],
+      "requiredGroups": [
+        [
+          "4.5"
+        ],
+        [
+          "3일"
+        ]
+      ],
+      "pagePass": true,
+      "missingRequiredGroups": [],
+      "contentPass": true,
+      "rubricPass": true,
+      "searchMs": 760,
+      "embeddingWorkMs": 0,
+      "retrievalMs": 760,
+      "firstBodyStateMs": 2974,
+      "answerMs": 2970,
+      "origin": "document-fallback"
+    },
+    {
+      "id": "sis17",
+      "repeat": 3,
+      "question": "SIS 카메라 최소 설치 높이 그리고 기본성능평가 수행 기간을 함께 알려줘.",
+      "observedAt": "2026-12-07T02:13:38.265103Z",
+      "appCompletionMs": 2994,
+      "observedFirstBodyMs": 3003,
+      "driverElapsedMs": 3990,
+      "answer": "**SIS 카메라 최소 설치 높이**\n\n### 1)기본성능평가 방법\n\n- <표 28>기본성능평가 수행을 위한 공용도로 요구사항\n\n- 구 분 공용도로 요구사항\n\n- ․ 시스템 검지영역 확인 시 외부요인(가로수, 도로표지 등)으로 평가영역이 손실되지\n\n- 않아야 함\n\n- 도로 ․ 직진,좌회전, 우회전, 유턴이 모두 가능한 교차로여야 함\n\n- 인프라 ․ 카메라 설치 높이는 최소 4.5m이상이여야 함\n\n- ․ 공사,사고, 차단 등이 없이 차량이 정상 주행 중인 교차로여야 함\n\n- ․ 다양한 차종(소형, 대형,버스 등)이 통행하는 교차로여야 함\n\n- ․ 평가구간에 정지한 차량을 육안으로 확인할 수 있는 화각으로 설치하여야 함\n\n- 기반 ․ 장비 설치를 위한 현장구조물(폴대, 갠트리 등)이 있어야 함\n\n- 인프라 ․ 평가데이터 전송을 위한 네트워크 설비가 있어야 함\n\n- ․ 전원공급을 위한 설비가 있어야 함\n\n**기본성능평가 수행 기간을 함께 알려줘**\n\n### 1)기본성능평가 방법\n\n- ○ 기본성능평가는 3일 동안 매일 일출(기상청 예보기준의 전후 **30분**), 주간(일출 **30분** 후-일몰 **30분** 전),일몰(기상청 예보기준의 전후 **30분**),야간(일몰 **30분** 후-일출 **30분** 전) 각각에 대하여 20주기 이상 동안 수행한다.",
+      "status": "answered",
+      "sources": [
+        {
+          "documentId": "its_sis_performance_2023",
+          "page": 6,
+          "label": "스마트교차로 성능평가 기준 · 6쪽"
+        }
+      ],
+      "resolvedQuestion": "SIS 카메라 최소 설치 높이 그리고 기본성능평가 수행 기간을 함께 알려줘.",
+      "validatedNetworks": 0,
+      "modelReadyPhase": "READY",
+      "networks": [
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": true,
+          "ethernet": false,
+          "vpn": false
+        },
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": false,
+          "ethernet": false,
+          "vpn": false
+        }
+      ],
+      "generationCalled": true,
+      "nativeMetrics": {
+        "backend": "NPU · Hexagon",
+        "initializationMs": 1,
+        "nativeFirstTextMs": 583,
+        "generationMs": 2192,
+        "inputTokens": 711,
+        "outputTokens": 52,
+        "contextTokens": 4096,
+        "modelId": "exaone-4.0-1.2b-q4-k-m",
+        "reusedEngine": true,
+        "fallbackReason": "",
+        "outputLimitReached": false
+      },
+      "processPssBeforeKb": 497976,
+      "processPssAfterKb": 473636,
+      "thermalStatus": 2,
+      "category": "compound",
+      "expectedPageGroups": [
+        [
+          6
+        ]
+      ],
+      "requiredGroups": [
+        [
+          "4.5"
+        ],
+        [
+          "3일"
+        ]
+      ],
+      "pagePass": true,
+      "missingRequiredGroups": [],
+      "contentPass": true,
+      "rubricPass": true,
+      "searchMs": 774,
+      "embeddingWorkMs": 0,
+      "retrievalMs": 774,
+      "firstBodyStateMs": 2983,
+      "answerMs": 2979,
+      "origin": "document-fallback"
+    },
+    {
+      "id": "sis18",
+      "repeat": 1,
+      "question": "스마트교차로 정기평가의 반복 주기 그리고 평가 중 연속 1시간 가동 중단 시 처리를 알려줘.",
+      "observedAt": "2026-12-07T02:13:49.024145Z",
+      "appCompletionMs": 9942,
+      "observedFirstBodyMs": 9950,
+      "driverElapsedMs": 10557,
+      "answer": "**스마트교차로 정기평가의 반복 주기**\n\n### 2)준공평가, 변경/이설평가, 정기평가 방법\n\n- ○ 준공평가, 변경/이설평가, 정기평가는 주간(일출 **30분** 후-일몰 **30분** 전), 야간 (일몰 **30분** 후-일출 **30분** 전) 각각에 대하여 10주기 이상 동안 수행한다.\n\n- 단, 10주기 동안 최소 평가 대상차량을 만족하지 못한 경우에는 최대 10주기를 추가로 연장하여 평가할 수 있다.\n\n- ○ 정기평가는 준공 후 2년이 지난 모든 SIS를 대상으로 하며, 준공 2년 후 1년 단위로 총 평가 대상장비의 **25%**를 추출하여 윤번제로 수행하되 4년 주기로 반복한다.\n\n**평가 중 연속 1시간 가동 중단 시 처리를 알려줘**\n\n### 평가자료와 기준자료 수집\n\n- ○ 평가기간 중 평가대상 장비의 이상으로 연속적으로 **1시간 이상** 가동이 중단되는 경우에는 합격기준을 통과하지 못한 것으로 간주하여 처리한다.",
+      "status": "answered",
+      "sources": [
+        {
+          "documentId": "its_sis_performance_2023",
+          "page": 7,
+          "label": "스마트교차로 성능평가 기준 · 7쪽"
+        },
+        {
+          "documentId": "its_sis_performance_2023",
+          "page": 8,
+          "label": "스마트교차로 성능평가 기준 · 8쪽"
+        }
+      ],
+      "resolvedQuestion": "스마트교차로 정기평가의 반복 주기 그리고 평가 중 연속 1시간 가동 중단 시 처리를 알려줘.",
+      "validatedNetworks": 0,
+      "modelReadyPhase": "READY",
+      "networks": [
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": true,
+          "ethernet": false,
+          "vpn": false
+        },
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": false,
+          "ethernet": false,
+          "vpn": false
+        }
+      ],
+      "generationCalled": true,
+      "nativeMetrics": {
+        "backend": "NPU · Hexagon",
+        "initializationMs": 0,
+        "nativeFirstTextMs": 488,
+        "generationMs": 8861,
+        "inputTokens": 627,
+        "outputTokens": 262,
+        "contextTokens": 4096,
+        "modelId": "exaone-4.0-1.2b-q4-k-m",
+        "reusedEngine": true,
+        "fallbackReason": "",
+        "outputLimitReached": false
+      },
+      "processPssBeforeKb": 475792,
+      "processPssAfterKb": 389296,
+      "thermalStatus": 2,
+      "category": "compound",
+      "expectedPageGroups": [
+        [
+          7
+        ],
+        [
+          8
+        ]
+      ],
+      "requiredGroups": [
+        [
+          "4년"
+        ],
+        [
+          "1시간",
+          "한시간"
+        ],
+        [
+          "통과하지못",
+          "불합격",
+          "미통과"
+        ]
+      ],
+      "pagePass": true,
+      "missingRequiredGroups": [],
+      "contentPass": true,
+      "rubricPass": true,
+      "searchMs": 1035,
+      "embeddingWorkMs": 479,
+      "retrievalMs": 556,
+      "firstBodyStateMs": 9934,
+      "answerMs": 9930,
+      "origin": "document-fallback"
+    },
+    {
+      "id": "sis18",
+      "repeat": 2,
+      "question": "스마트교차로 정기평가의 반복 주기 그리고 평가 중 연속 1시간 가동 중단 시 처리를 알려줘.",
+      "observedAt": "2026-12-07T02:13:59.905789Z",
+      "appCompletionMs": 9458,
+      "observedFirstBodyMs": 9468,
+      "driverElapsedMs": 10077,
+      "answer": "**스마트교차로 정기평가의 반복 주기**\n\n### 2)준공평가, 변경/이설평가, 정기평가 방법\n\n- ○ 준공평가, 변경/이설평가, 정기평가는 주간(일출 **30분** 후-일몰 **30분** 전), 야간 (일몰 **30분** 후-일출 **30분** 전) 각각에 대하여 10주기 이상 동안 수행한다.\n\n- 단, 10주기 동안 최소 평가 대상차량을 만족하지 못한 경우에는 최대 10주기를 추가로 연장하여 평가할 수 있다.\n\n- ○ 정기평가는 준공 후 2년이 지난 모든 SIS를 대상으로 하며, 준공 2년 후 1년 단위로 총 평가 대상장비의 **25%**를 추출하여 윤번제로 수행하되 4년 주기로 반복한다.\n\n**평가 중 연속 1시간 가동 중단 시 처리를 알려줘**\n\n### 평가자료와 기준자료 수집\n\n- ○ 평가기간 중 평가대상 장비의 이상으로 연속적으로 **1시간 이상** 가동이 중단되는 경우에는 합격기준을 통과하지 못한 것으로 간주하여 처리한다.",
+      "status": "answered",
+      "sources": [
+        {
+          "documentId": "its_sis_performance_2023",
+          "page": 7,
+          "label": "스마트교차로 성능평가 기준 · 7쪽"
+        },
+        {
+          "documentId": "its_sis_performance_2023",
+          "page": 8,
+          "label": "스마트교차로 성능평가 기준 · 8쪽"
+        }
+      ],
+      "resolvedQuestion": "스마트교차로 정기평가의 반복 주기 그리고 평가 중 연속 1시간 가동 중단 시 처리를 알려줘.",
+      "validatedNetworks": 0,
+      "modelReadyPhase": "READY",
+      "networks": [
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": true,
+          "ethernet": false,
+          "vpn": false
+        },
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": false,
+          "ethernet": false,
+          "vpn": false
+        }
+      ],
+      "generationCalled": true,
+      "nativeMetrics": {
+        "backend": "NPU · Hexagon",
+        "initializationMs": 1,
+        "nativeFirstTextMs": 481,
+        "generationMs": 8865,
+        "inputTokens": 627,
+        "outputTokens": 262,
+        "contextTokens": 4096,
+        "modelId": "exaone-4.0-1.2b-q4-k-m",
+        "reusedEngine": true,
+        "fallbackReason": "",
+        "outputLimitReached": false
+      },
+      "processPssBeforeKb": 471888,
+      "processPssAfterKb": 436620,
+      "thermalStatus": 2,
+      "category": "compound",
+      "expectedPageGroups": [
+        [
+          7
+        ],
+        [
+          8
+        ]
+      ],
+      "requiredGroups": [
+        [
+          "4년"
+        ],
+        [
+          "1시간",
+          "한시간"
+        ],
+        [
+          "통과하지못",
+          "불합격",
+          "미통과"
+        ]
+      ],
+      "pagePass": true,
+      "missingRequiredGroups": [],
+      "contentPass": true,
+      "rubricPass": true,
+      "searchMs": 549,
+      "embeddingWorkMs": 0,
+      "retrievalMs": 549,
+      "firstBodyStateMs": 9432,
+      "answerMs": 9428,
+      "origin": "document-fallback"
+    },
+    {
+      "id": "sis18",
+      "repeat": 3,
+      "question": "스마트교차로 정기평가의 반복 주기 그리고 평가 중 연속 1시간 가동 중단 시 처리를 알려줘.",
+      "observedAt": "2026-12-07T02:14:10.519644Z",
+      "appCompletionMs": 9474,
+      "observedFirstBodyMs": 9446,
+      "driverElapsedMs": 10448,
+      "answer": "**스마트교차로 정기평가의 반복 주기**\n\n### 2)준공평가, 변경/이설평가, 정기평가 방법\n\n- ○ 준공평가, 변경/이설평가, 정기평가는 주간(일출 **30분** 후-일몰 **30분** 전), 야간 (일몰 **30분** 후-일출 **30분** 전) 각각에 대하여 10주기 이상 동안 수행한다.\n\n- 단, 10주기 동안 최소 평가 대상차량을 만족하지 못한 경우에는 최대 10주기를 추가로 연장하여 평가할 수 있다.\n\n- ○ 정기평가는 준공 후 2년이 지난 모든 SIS를 대상으로 하며, 준공 2년 후 1년 단위로 총 평가 대상장비의 **25%**를 추출하여 윤번제로 수행하되 4년 주기로 반복한다.\n\n**평가 중 연속 1시간 가동 중단 시 처리를 알려줘**\n\n### 평가자료와 기준자료 수집\n\n- ○ 평가기간 중 평가대상 장비의 이상으로 연속적으로 **1시간 이상** 가동이 중단되는 경우에는 합격기준을 통과하지 못한 것으로 간주하여 처리한다.",
+      "status": "answered",
+      "sources": [
+        {
+          "documentId": "its_sis_performance_2023",
+          "page": 7,
+          "label": "스마트교차로 성능평가 기준 · 7쪽"
+        },
+        {
+          "documentId": "its_sis_performance_2023",
+          "page": 8,
+          "label": "스마트교차로 성능평가 기준 · 8쪽"
+        }
+      ],
+      "resolvedQuestion": "스마트교차로 정기평가의 반복 주기 그리고 평가 중 연속 1시간 가동 중단 시 처리를 알려줘.",
+      "validatedNetworks": 0,
+      "modelReadyPhase": "READY",
+      "networks": [
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": true,
+          "ethernet": false,
+          "vpn": false
+        },
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": false,
+          "ethernet": false,
+          "vpn": false
+        }
+      ],
+      "generationCalled": true,
+      "nativeMetrics": {
+        "backend": "NPU · Hexagon",
+        "initializationMs": 2,
+        "nativeFirstTextMs": 488,
+        "generationMs": 8870,
+        "inputTokens": 627,
+        "outputTokens": 262,
+        "contextTokens": 4096,
+        "modelId": "exaone-4.0-1.2b-q4-k-m",
+        "reusedEngine": true,
+        "fallbackReason": "",
+        "outputLimitReached": false
+      },
+      "processPssBeforeKb": 439612,
+      "processPssAfterKb": 377124,
+      "thermalStatus": 2,
+      "category": "compound",
+      "expectedPageGroups": [
+        [
+          7
+        ],
+        [
+          8
+        ]
+      ],
+      "requiredGroups": [
+        [
+          "4년"
+        ],
+        [
+          "1시간",
+          "한시간"
+        ],
+        [
+          "통과하지못",
+          "불합격",
+          "미통과"
+        ]
+      ],
+      "pagePass": true,
+      "missingRequiredGroups": [],
+      "contentPass": true,
+      "rubricPass": true,
+      "searchMs": 558,
+      "embeddingWorkMs": 0,
+      "retrievalMs": 558,
+      "firstBodyStateMs": 9445,
+      "answerMs": 9442,
+      "origin": "document-fallback"
+    },
+    {
+      "id": "sis19",
+      "repeat": 1,
+      "question": "그럼 몇 년 주기로 반복해?",
+      "observedAt": "2026-12-07T02:14:18.759361Z",
+      "appCompletionMs": 4817,
+      "observedFirstBodyMs": 4827,
+      "driverElapsedMs": 5528,
+      "answer": "### 2)준공평가, 변경/이설평가, 정기평가 방법\n\n- ○ 준공평가, 변경/이설평가, 정기평가는 주간(일출 **30분** 후-일몰 **30분** 전), 야간 (일몰 **30분** 후-일출 **30분** 전) 각각에 대하여 10주기 이상 동안 수행한다.\n\n- 단, 10주기 동안 최소 평가 대상차량을 만족하지 못한 경우에는 최대 10주기를 추가로 연장하여 평가할 수 있다.\n\n- ○ 정기평가는 준공 후 2년이 지난 모든 SIS를 대상으로 하며, 준공 2년 후 1년 단위로 총 평가 대상장비의 **25%**를 추출하여 윤번제로 수행하되 4년 주기로 반복한다.",
+      "status": "answered",
+      "sources": [
+        {
+          "documentId": "its_sis_performance_2023",
+          "page": 7,
+          "label": "스마트교차로 성능평가 기준 · 7쪽"
+        }
+      ],
+      "resolvedQuestion": "스마트교차로 정기평가는 언제부터 시행하나요? 몇 년 주기로 반복해",
+      "validatedNetworks": 0,
+      "modelReadyPhase": "READY",
+      "networks": [
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": true,
+          "ethernet": false,
+          "vpn": false
+        },
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": false,
+          "ethernet": false,
+          "vpn": false
+        }
+      ],
+      "generationCalled": true,
+      "nativeMetrics": {
+        "backend": "NPU · Hexagon",
+        "initializationMs": 1,
+        "nativeFirstTextMs": 521,
+        "generationMs": 4120,
+        "inputTokens": 641,
+        "outputTokens": 116,
+        "contextTokens": 4096,
+        "modelId": "exaone-4.0-1.2b-q4-k-m",
+        "reusedEngine": true,
+        "fallbackReason": "",
+        "outputLimitReached": false
+      },
+      "processPssBeforeKb": 469196,
+      "processPssAfterKb": 372640,
+      "thermalStatus": 2,
+      "category": "follow-up",
+      "expectedPageGroups": [
+        [
+          7
+        ]
+      ],
+      "requiredGroups": [
+        [
+          "4년"
+        ]
+      ],
+      "pagePass": true,
+      "missingRequiredGroups": [],
+      "contentPass": true,
+      "rubricPass": true,
+      "searchMs": 640,
+      "embeddingWorkMs": 446,
+      "retrievalMs": 194,
+      "firstBodyStateMs": 4794,
+      "answerMs": 4790,
+      "origin": "document-fallback"
+    },
+    {
+      "id": "sis19",
+      "repeat": 2,
+      "question": "그럼 몇 년 주기로 반복해?",
+      "observedAt": "2026-12-07T02:14:26.241875Z",
+      "appCompletionMs": 4352,
+      "observedFirstBodyMs": 4361,
+      "driverElapsedMs": 5036,
+      "answer": "### 2)준공평가, 변경/이설평가, 정기평가 방법\n\n- ○ 준공평가, 변경/이설평가, 정기평가는 주간(일출 **30분** 후-일몰 **30분** 전), 야간 (일몰 **30분** 후-일출 **30분** 전) 각각에 대하여 10주기 이상 동안 수행한다.\n\n- 단, 10주기 동안 최소 평가 대상차량을 만족하지 못한 경우에는 최대 10주기를 추가로 연장하여 평가할 수 있다.\n\n- ○ 정기평가는 준공 후 2년이 지난 모든 SIS를 대상으로 하며, 준공 2년 후 1년 단위로 총 평가 대상장비의 **25%**를 추출하여 윤번제로 수행하되 4년 주기로 반복한다.",
+      "status": "answered",
+      "sources": [
+        {
+          "documentId": "its_sis_performance_2023",
+          "page": 7,
+          "label": "스마트교차로 성능평가 기준 · 7쪽"
+        }
+      ],
+      "resolvedQuestion": "스마트교차로 정기평가는 언제부터 시행하나요? 몇 년 주기로 반복해",
+      "validatedNetworks": 0,
+      "modelReadyPhase": "READY",
+      "networks": [
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": true,
+          "ethernet": false,
+          "vpn": false
+        },
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": false,
+          "ethernet": false,
+          "vpn": false
+        }
+      ],
+      "generationCalled": true,
+      "nativeMetrics": {
+        "backend": "NPU · Hexagon",
+        "initializationMs": 1,
+        "nativeFirstTextMs": 527,
+        "generationMs": 4126,
+        "inputTokens": 641,
+        "outputTokens": 116,
+        "contextTokens": 4096,
+        "modelId": "exaone-4.0-1.2b-q4-k-m",
+        "reusedEngine": true,
+        "fallbackReason": "",
+        "outputLimitReached": false
+      },
+      "processPssBeforeKb": 482876,
+      "processPssAfterKb": 534516,
+      "thermalStatus": 2,
+      "category": "follow-up",
+      "expectedPageGroups": [
+        [
+          7
+        ]
+      ],
+      "requiredGroups": [
+        [
+          "4년"
+        ]
+      ],
+      "pagePass": true,
+      "missingRequiredGroups": [],
+      "contentPass": true,
+      "rubricPass": true,
+      "searchMs": 202,
+      "embeddingWorkMs": 0,
+      "retrievalMs": 202,
+      "firstBodyStateMs": 4340,
+      "answerMs": 4337,
+      "origin": "document-fallback"
+    },
+    {
+      "id": "sis19",
+      "repeat": 3,
+      "question": "그럼 몇 년 주기로 반복해?",
+      "observedAt": "2026-12-07T02:14:33.513827Z",
+      "appCompletionMs": 4338,
+      "observedFirstBodyMs": 4348,
+      "driverElapsedMs": 5010,
+      "answer": "### 2)준공평가, 변경/이설평가, 정기평가 방법\n\n- ○ 준공평가, 변경/이설평가, 정기평가는 주간(일출 **30분** 후-일몰 **30분** 전), 야간 (일몰 **30분** 후-일출 **30분** 전) 각각에 대하여 10주기 이상 동안 수행한다.\n\n- 단, 10주기 동안 최소 평가 대상차량을 만족하지 못한 경우에는 최대 10주기를 추가로 연장하여 평가할 수 있다.\n\n- ○ 정기평가는 준공 후 2년이 지난 모든 SIS를 대상으로 하며, 준공 2년 후 1년 단위로 총 평가 대상장비의 **25%**를 추출하여 윤번제로 수행하되 4년 주기로 반복한다.",
+      "status": "answered",
+      "sources": [
+        {
+          "documentId": "its_sis_performance_2023",
+          "page": 7,
+          "label": "스마트교차로 성능평가 기준 · 7쪽"
+        }
+      ],
+      "resolvedQuestion": "스마트교차로 정기평가는 언제부터 시행하나요? 몇 년 주기로 반복해",
+      "validatedNetworks": 0,
+      "modelReadyPhase": "READY",
+      "networks": [
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": true,
+          "ethernet": false,
+          "vpn": false
+        },
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": false,
+          "ethernet": false,
+          "vpn": false
+        }
+      ],
+      "generationCalled": true,
+      "nativeMetrics": {
+        "backend": "NPU · Hexagon",
+        "initializationMs": 1,
+        "nativeFirstTextMs": 528,
+        "generationMs": 4117,
+        "inputTokens": 641,
+        "outputTokens": 116,
+        "contextTokens": 4096,
+        "modelId": "exaone-4.0-1.2b-q4-k-m",
+        "reusedEngine": true,
+        "fallbackReason": "",
+        "outputLimitReached": false
+      },
+      "processPssBeforeKb": 438008,
+      "processPssAfterKb": 420571,
+      "thermalStatus": 2,
+      "category": "follow-up",
+      "expectedPageGroups": [
+        [
+          7
+        ]
+      ],
+      "requiredGroups": [
+        [
+          "4년"
+        ]
+      ],
+      "pagePass": true,
+      "missingRequiredGroups": [],
+      "contentPass": true,
+      "rubricPass": true,
+      "searchMs": 198,
+      "embeddingWorkMs": 0,
+      "retrievalMs": 198,
+      "firstBodyStateMs": 4327,
+      "answerMs": 4322,
+      "origin": "document-fallback"
+    },
+    {
+      "id": "sis20",
+      "repeat": 1,
+      "question": "이 문서에 스마트교차로 장비 구입 가격이 얼마라고 나와 있어?",
+      "observedAt": "2026-12-07T02:14:36.776662Z",
+      "appCompletionMs": 2137,
+      "observedFirstBodyMs": 1637,
+      "driverElapsedMs": 3101,
+      "answer": "> **일반 지식 안내**: 제공 문서로 확인한 사실과 구분되는 AI의 일반 설명입니다.\n\n문서에 스마트교차로 장비 구입 가격이 명시되어 있지 않습니다. 필요한 경우 구체적인 모델명이나 설치 조건을 추가로 요청해 주세요.",
+      "status": "no-evidence",
+      "sources": [],
+      "resolvedQuestion": "이 문서에 스마트교차로 장비 구입 가격이 얼마라고 나와 있어?",
+      "validatedNetworks": 0,
+      "modelReadyPhase": "READY",
+      "networks": [
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": true,
+          "ethernet": false,
+          "vpn": false
+        },
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": false,
+          "ethernet": false,
+          "vpn": false
+        }
+      ],
+      "generationCalled": true,
+      "nativeMetrics": {
+        "backend": "NPU · Hexagon",
+        "initializationMs": 2,
+        "nativeFirstTextMs": 252,
+        "generationMs": 1246,
+        "inputTokens": 273,
+        "outputTokens": 35,
+        "contextTokens": 4096,
+        "modelId": "exaone-4.0-1.2b-q4-k-m",
+        "reusedEngine": true,
+        "fallbackReason": "",
+        "outputLimitReached": false
+      },
+      "processPssBeforeKb": 423399,
+      "processPssAfterKb": 382175,
+      "thermalStatus": 2,
+      "category": "out-of-document",
+      "expectedPageGroups": [],
+      "requiredGroups": [],
+      "pagePass": true,
+      "missingRequiredGroups": [],
+      "contentPass": true,
+      "rubricPass": true,
+      "searchMs": 830,
+      "embeddingWorkMs": 549,
+      "retrievalMs": 281,
+      "firstBodyStateMs": 1634,
+      "answerMs": 2119,
+      "origin": "general-or-mixed"
+    },
+    {
+      "id": "sis20",
+      "repeat": 2,
+      "question": "이 문서에 스마트교차로 장비 구입 가격이 얼마라고 나와 있어?",
+      "observedAt": "2026-12-07T02:14:39.534340Z",
+      "appCompletionMs": 1584,
+      "observedFirstBodyMs": 1114,
+      "driverElapsedMs": 2245,
+      "answer": "> **일반 지식 안내**: 제공 문서로 확인한 사실과 구분되는 AI의 일반 설명입니다.\n\n문서에 스마트교차로 장비 구입 가격이 명시되어 있지 않습니다. 필요한 경우 구체적인 모델명이나 설치 조건을 추가로 요청해 주세요.",
+      "status": "no-evidence",
+      "sources": [],
+      "resolvedQuestion": "이 문서에 스마트교차로 장비 구입 가격이 얼마라고 나와 있어?",
+      "validatedNetworks": 0,
+      "modelReadyPhase": "READY",
+      "networks": [
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": true,
+          "ethernet": false,
+          "vpn": false
+        },
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": false,
+          "ethernet": false,
+          "vpn": false
+        }
+      ],
+      "generationCalled": true,
+      "nativeMetrics": {
+        "backend": "NPU · Hexagon",
+        "initializationMs": 1,
+        "nativeFirstTextMs": 257,
+        "generationMs": 1264,
+        "inputTokens": 273,
+        "outputTokens": 35,
+        "contextTokens": 4096,
+        "modelId": "exaone-4.0-1.2b-q4-k-m",
+        "reusedEngine": true,
+        "fallbackReason": "",
+        "outputLimitReached": false
+      },
+      "processPssBeforeKb": 460135,
+      "processPssAfterKb": 513435,
+      "thermalStatus": 2,
+      "category": "out-of-document",
+      "expectedPageGroups": [],
+      "requiredGroups": [],
+      "pagePass": true,
+      "missingRequiredGroups": [],
+      "contentPass": true,
+      "rubricPass": true,
+      "searchMs": 296,
+      "embeddingWorkMs": 0,
+      "retrievalMs": 296,
+      "firstBodyStateMs": 1080,
+      "answerMs": 1566,
+      "origin": "general-or-mixed"
+    },
+    {
+      "id": "sis20",
+      "repeat": 3,
+      "question": "이 문서에 스마트교차로 장비 구입 가격이 얼마라고 나와 있어?",
+      "observedAt": "2026-12-07T02:14:41.920542Z",
+      "appCompletionMs": 1566,
+      "observedFirstBodyMs": 1074,
+      "driverElapsedMs": 2252,
+      "answer": "> **일반 지식 안내**: 제공 문서로 확인한 사실과 구분되는 AI의 일반 설명입니다.\n\n문서에 스마트교차로 장비 구입 가격이 명시되어 있지 않습니다. 필요한 경우 구체적인 모델명이나 설치 조건을 추가로 요청해 주세요.",
+      "status": "no-evidence",
+      "sources": [],
+      "resolvedQuestion": "이 문서에 스마트교차로 장비 구입 가격이 얼마라고 나와 있어?",
+      "validatedNetworks": 0,
+      "modelReadyPhase": "READY",
+      "networks": [
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": true,
+          "ethernet": false,
+          "vpn": false
+        },
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": false,
+          "ethernet": false,
+          "vpn": false
+        }
+      ],
+      "generationCalled": true,
+      "nativeMetrics": {
+        "backend": "NPU · Hexagon",
+        "initializationMs": 0,
+        "nativeFirstTextMs": 253,
+        "generationMs": 1244,
+        "inputTokens": 273,
+        "outputTokens": 35,
+        "contextTokens": 4096,
+        "modelId": "exaone-4.0-1.2b-q4-k-m",
+        "reusedEngine": true,
+        "fallbackReason": "",
+        "outputLimitReached": false
+      },
+      "processPssBeforeKb": 515847,
+      "processPssAfterKb": 437567,
+      "thermalStatus": 2,
+      "category": "out-of-document",
+      "expectedPageGroups": [],
+      "requiredGroups": [],
+      "pagePass": true,
+      "missingRequiredGroups": [],
+      "contentPass": true,
+      "rubricPass": true,
+      "searchMs": 297,
+      "embeddingWorkMs": 0,
+      "retrievalMs": 297,
+      "firstBodyStateMs": 1072,
+      "answerMs": 1546,
+      "origin": "general-or-mixed"
+    }
+  ],
+  "fixtureSha256": "2fb47d8bf69aa80577dbef333cff66945dc30c14653e6cb2a6ee38f5224d65cf",
+  "corpusSha256": "29dae77fa035bcf1386f4f12c6b6eec6679ad76e60b82143cf93944b62d67e11",
+  "settings": {
+    "contextTokens": 4096,
+    "responseTokens": 2048,
+    "automaticAnswerLength": true
+  },
+  "validatedNetworksAtStart": 0,
+  "networkDefinition": "Validated networks with NET_CAPABILITY_INTERNET; IMS-only networks are excluded.",
+  "networksAtStart": [
+    {
+      "internet": false,
+      "validated": true,
+      "active": false,
+      "wifi": false,
+      "cellular": true,
+      "ethernet": false,
+      "vpn": false
+    },
+    {
+      "internet": false,
+      "validated": true,
+      "active": false,
+      "wifi": false,
+      "cellular": false,
+      "ethernet": false,
+      "vpn": false
+    }
+  ],
+  "completed": 60,
+  "activeCase": "sis20",
+  "activeRepeat": 3,
+  "historyRestored": true,
+  "settingsUnchanged": true,
+  "finishedAt": "2026-12-07T02:14:41.967287Z",
+  "validatedNetworksAtEnd": 0
+}

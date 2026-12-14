@@ -46,7 +46,7 @@ import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.minyook.sllm2.data.ChatHistoryStore
-import com.minyook.sllm2.data.GeneralKnowledgeAnswer
+import com.minyook.sllm2.data.AnswerMarkdown
 import com.minyook.sllm2.model.ModelPhase
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.Job
@@ -141,11 +141,11 @@ import java.util.Locale
     val showScrollLatest by remember(list) {
         derivedStateOf { list.canScrollForward && (!follow || !autoScrolling) }
     }
-    Box(Modifier.fillMaxSize(),contentAlignment=Alignment.TopCenter){
+    Box(Modifier.fillMaxSize().background(Color.White),contentAlignment=Alignment.TopCenter){
         Column(Modifier.widthIn(max=1260.dp).fillMaxSize().padding(horizontal=workspacePadding()).padding(bottom=if(imeVisible)8.dp else 0.dp)){
             Box(Modifier.weight(1f)){
             if (voiceMode && !showTranscript) {
-                VoiceSessionStatus(voice, Modifier.fillMaxSize())
+                VoiceSessionStatus(voice, conversation.lastOrNull(), Modifier.fillMaxSize())
             } else {
             LazyColumn(state=list,modifier=Modifier.fillMaxSize().onSizeChanged{viewportHeight=it.height}.nestedScroll(scrollConnection).testTag("conversationList"),contentPadding=PaddingValues(top=if(imeVisible)12.dp else 26.dp,bottom=16.dp)){
                 item(key="heading"){
@@ -178,7 +178,7 @@ import java.util.Locale
                     Box(Modifier.fillMaxWidth().testTag("chatRow:${row.key}"),contentAlignment=Alignment.TopCenter){Column(Modifier.widthIn(max=820.dp).fillMaxWidth()){
                         when(row){
                             is ChatTimelineRow.Question->WorkspaceQuestion(row.message)
-                            is ChatTimelineRow.Header->WorkspaceAnswerHeader(row.message)
+                            is ChatTimelineRow.Progress->WorkspaceAnswerProgress(row)
                             is ChatTimelineRow.Body->MarkdownBlockText(row.block)
                             is ChatTimelineRow.Footer->WorkspaceAnswerFooter(row.message,actions)
                         }
@@ -288,11 +288,12 @@ private fun VoiceControls(
     }
 }
 
-@Composable private fun VoiceSessionStatus(voice: VoiceUiState, modifier: Modifier = Modifier) {
+@Composable private fun VoiceSessionStatus(voice: VoiceUiState, latest: ChatMessageUi?, modifier: Modifier = Modifier) {
+    val pending = latest?.takeIf { voice.waitingForAnswer && it.pending }
     val status = when {
         voice.error != null -> "음성 대화 오류"
         voice.speaking -> "답변 읽는 중"
-        voice.waitingForAnswer -> "답변 준비 중"
+        voice.waitingForAnswer -> pending?.progress?.label ?: "답변 준비 중"
         voice.listening -> "듣는 중"
         voice.awaitingWakeWord -> "호출 대기"
         voice.conversationEnabled -> "음성 대화 연결 중"
@@ -325,6 +326,7 @@ private fun VoiceControls(
                     textAlign = TextAlign.Center,
                 )
             }
+            if (pending != null) AnswerElapsedLabel(pending.startedAtElapsedRealtime)
             if (voice.lastHeard.isNotBlank()) {
                 Text(voice.lastHeard, style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center, maxLines = 3)
             }
@@ -336,27 +338,49 @@ private fun VoiceControls(
         Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.End){Surface(color=Color(0xFFE8F2FF),shape=RoundedCornerShape(topStart=17.dp,topEnd=17.dp,bottomStart=17.dp,bottomEnd=4.dp),modifier=Modifier.widthIn(max=700.dp)){Text(message.text,fontSize=14.sp,lineHeight=24.sp,color=Color(0xFF316BB9),modifier=Modifier.padding(horizontal=19.dp,vertical=14.dp))}}
     }
 }
-@Composable private fun WorkspaceAnswerHeader(message:ChatMessageUi){
-    val context=LocalContext.current
-    var copied by remember(message.id,message.text){mutableStateOf(false)}
-    val origin=when{message.answerStatus?.startsWith("conversation-")==true||message.answerStatus=="no-more"->"대화 이어가기";GeneralKnowledgeAnswer.isGeneral(message.text)->"일반 지식 답변";GeneralKnowledgeAnswer.containsGeneral(message.text)->"문서 · 일반 지식 답변";message.sourceIds.isEmpty()&&message.text.isNotBlank()->"문서 검색 안내";else->"문서 근거 답변"}
-        Row(Modifier.fillMaxWidth().padding(top=20.dp,bottom=12.dp),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(9.dp)){
-            if(message.pending)CircularProgressIndicator(Modifier.size(22.dp),strokeWidth=2.dp)
-            Text(if(message.pending){if(message.text.isBlank())"문서 검색 중" else "$origin · 작성 중"}else origin,fontSize=13.sp,fontWeight=FontWeight.SemiBold,modifier=Modifier.weight(1f).semantics{liveRegion=LiveRegionMode.Polite})
-            if(!message.pending&&message.text.isNotBlank())TextButton(onClick={context.getSystemService(android.content.ClipboardManager::class.java).setPrimaryClip(android.content.ClipData.newPlainText("Field Guard 답변",message.text));copied=true},modifier=Modifier.testTag("copyAnswer:${message.id}").semantics{contentDescription="답변 복사"}){Text(if(copied)"복사됨" else "복사",fontSize=11.sp)}
-        }
+@Composable private fun WorkspaceAnswerProgress(progress: ChatTimelineRow.Progress) {
+    Row(Modifier.fillMaxWidth().padding(vertical = 12.dp), verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(9.dp)) {
+        CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp)
+        Text(progress.stage.label, fontSize = 13.sp, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
+        AnswerElapsedLabel(progress.startedAt)
+    }
 }
+
+@Composable private fun AnswerElapsedLabel(startedAt: Long) {
+    if (startedAt > 0L) {
+        Text("${answerElapsedTime(startedAt)} 경과", color = WorkspaceDesign.Muted, fontSize = 12.sp)
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
 @Composable private fun WorkspaceAnswerFooter(message: ChatMessageUi, actions: FieldGuardActions) {
-    if (message.sourceIds.isEmpty()) return
-    Column(Modifier.padding(vertical = 12.dp)) {
-        WorkspaceListGroup("참조한 문서") {
-            message.sourceIds.forEachIndexed { index, id ->
-                if (index > 0) WorkspaceRowDivider()
-                WorkspaceActionRow(WorkspaceSymbol.BOOK, message.sourceLabels[id] ?: "근거 ${index + 1} 원문 보기") {
-                    actions.onOpenSource(id)
+    val clipboard = LocalContext.current.getSystemService(android.content.ClipboardManager::class.java)
+    var copied by remember(message.id, message.text) { mutableStateOf(false) }
+    Column(Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 5.dp)) {
+        if (message.sourceIds.isNotEmpty()) {
+            Text("참조한 문서", color = WorkspaceDesign.Muted, fontSize = 12.sp)
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                message.sourceIds.forEachIndexed { index, id ->
+                    WorkspaceSourceLink(message.sourceLabels[id] ?: "원문 ${index + 1} 보기", { actions.onOpenSource(id) })
                 }
             }
         }
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            IconButton(onClick = {
+                val text = AnswerMarkdown.withoutResponseLabels(message.text)
+                clipboard.setPrimaryClip(android.content.ClipData.newPlainText("Field Guard 답변", text))
+                copied = true
+            }, modifier = Modifier.testTag("copyAnswer:${message.id}").semantics {
+                contentDescription = if (copied) "답변 복사됨" else "답변 복사"
+            }) {
+                WorkspaceIcon(if (copied) WorkspaceSymbol.CHECK else WorkspaceSymbol.COPY, Modifier.size(17.dp))
+            }
+            message.completedInMillis?.let { millis ->
+                Text("${formatAnswerDuration(millis)} 소요", color = WorkspaceDesign.Muted, fontSize = 12.sp)
+            }
+        }
+        message.sensorAnswer?.let { SensorAnswerMeasurements(it) }
     }
 }
 

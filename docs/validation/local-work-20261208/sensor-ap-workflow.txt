@@ -1,0 +1,8 @@
+
+com.minyook.sllm2.LocalSensingDeviceTest:.
+
+Time: 19.375
+
+OK (1 test)
+
+

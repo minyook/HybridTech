@@ -11,6 +11,7 @@
 -->
 <full-backup-content>
     <exclude domain="sharedpref" path="model_download_access.xml"/>
+    <exclude domain="sharedpref" path="field_guard_network_work.xml"/>
     <!--
    <include domain="sharedpref" path="."/>
    <exclude domain="sharedpref" path="device.xml"/>

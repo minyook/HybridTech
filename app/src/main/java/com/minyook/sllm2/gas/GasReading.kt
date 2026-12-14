@@ -19,9 +19,10 @@ data class GasReading(
     val source: GasReadingSource = GasReadingSource.NONE,
     val sessionActive: Boolean = true,
     val freshnessMs: Long = 60_000L,
+    val carbonDioxidePercent: Double? = null,
 ) {
     val hasValues: Boolean
-        get() = oxygenPercent != null || h2sPpm != null || carbonMonoxidePpm != null || lelPercent != null
+        get() = oxygenPercent != null || h2sPpm != null || carbonMonoxidePpm != null || lelPercent != null || carbonDioxidePercent != null
 
     fun isFresh(nowMillis: Long = System.currentTimeMillis()): Boolean =
         source != GasReadingSource.NONE && sessionActive && hasValues && receivedAtMillis > 0L && nowMillis >= receivedAtMillis && nowMillis - receivedAtMillis < freshnessMs
@@ -50,6 +51,7 @@ object GasReadingStore {
             h2sPpm = values.doubleOrNull(KEY_H2S),
             carbonMonoxidePpm = values.doubleOrNull(KEY_CO),
             lelPercent = values.doubleOrNull(KEY_LEL),
+            carbonDioxidePercent = values.doubleOrNull("co2"),
             receivedAtMillis = values.getLong(KEY_TIME, 0L),
             deviceName = values.getString(KEY_DEVICE, null),
             sessionActive = values.getBoolean("active", false) && WifiApHub.state.value.phase == ApPhase.RUNNING,
@@ -68,6 +70,7 @@ object GasReadingStore {
             .putNullableDouble(KEY_H2S, reading.h2sPpm)
             .putNullableDouble(KEY_CO, reading.carbonMonoxidePpm)
             .putNullableDouble(KEY_LEL, reading.lelPercent)
+            .putNullableDouble("co2", reading.carbonDioxidePercent)
             .putBoolean("active", reading.sessionActive)
             .putLong("freshness", reading.freshnessMs)
             .putLong(KEY_TIME, reading.receivedAtMillis)

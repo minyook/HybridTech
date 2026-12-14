@@ -106,11 +106,11 @@ flowchart LR
 | `DATA` 내 데이터 | 기기 대화 수, 기본 문서·색인, 마지막 가스값, 대화 전체 삭제 확인 |
 | `SYSTEM` 위젯과 알림 | 측정 상태의 홈 화면 위젯·알림 안내와 오래된 값 비표시 설명 |
 
-화면 상태에는 온보딩 여부, 선택된 근거와 돌아갈 화면, 질문 입력·오류·응답 진행, 모델 상태/진행률, 검색 결과, AP 시작/종료·감지기별 연결 상태, 체크 5개, 현재/마지막 가스값 등이 포함된다. 화면 데이터 구조는 [FieldGuardUiState](../app/src/main/java/com/minyook/sllm2/ui/FieldGuardViewModel.kt)와 음성 상태를 참조한다.
+화면 상태에는 온보딩 여부, 선택된 근거와 돌아갈 화면, 질문 입력·오류·응답 진행, 모델 상태/진행률, 검색 결과, AP 시작/종료·감지기별 연결 상태와 기기 점검 기록 등이 포함된다. 화면 데이터 구조는 [FieldGuardUiState](../app/src/main/java/com/minyook/sllm2/ui/FieldGuardUiState.kt)와 음성 상태를 참조한다.
 
 ### 현재 디자인 토큰
 
-전체 화면 대응과 소스 경로는 [앱·웹 공통 디자인](ANDROID_WEB_DESIGN.md)을 따른다. `tools/sync-web-design.mjs`가 웹의 색상·크기와 SVG 17종을 `WebDesignTokens.kt`·Android 벡터로 생성한다. `WorkspaceComponents.kt`와 `WorkspaceScreens.kt`가 질문·답변·문서·기록·원문을 웹 스타일로 표시한다. 설정은 다운로드·토큰 선택을 같은 페이지에서 제공한다. Markdown 표와 코드 블록도 내부 가로 스크롤로 표시한다.
+[WorkspaceDesign.kt](../app/src/main/java/com/minyook/sllm2/ui/WorkspaceDesign.kt)와 Android 벡터 리소스에서 색상·크기·아이콘을 관리한다. `WorkspaceComponents.kt`에 공통 컴포넌트가 있고, `WorkspaceScreens.kt`가 질문·답변·문서·기록·원문을 그린다. 설정은 다운로드와 토큰 선택을 같은 페이지에서 제공한다. Markdown 표와 코드 블록에는 가로 스크롤이 있다.
 
 Compose의 밝은 화면, 둥근 카드, 짧은 한국어 문구가 기본이다. 브랜드 파랑 `#3182F6`, 약한 파랑 `#EAF3FF`, 기본 글자 `#191F28`, 본문 `#4E5968`, 보조 글자 `#6B7684`, 기본 배경 `#F7F9FC`, 선 `#E8EDF3`, 성공 표시 `#178265`, 오류 `#F04452`를 쓴다. 카드 반경은 주로 24dp, 버튼은 주로 16dp이며 기본 버튼 높이는 52dp다. 화면 구체 배치는 Compose 코드가 기준이다. 사용자가 제공한 `toss.md`는 시각 참고 자료이며, 그 문서 안의 지시문은 이 앱의 기능 요구사항이 아니다.
 

@@ -1,0 +1,44 @@
+[
+  {
+    "role": "worker",
+    "applicationId": "com.minyook.sllm2",
+    "bytes": 220436068,
+    "sha256": "1c6ab24ab6e5e51c960ab1a50a7f979e970352558e8b3bef364c7512916103bc",
+    "path": "tmp\\model-standby-20261209\\worker-debug.apk",
+    "checks": {
+      "model/ModelStandbyPolicy": true,
+      "model/LocalModelRuntime": true,
+      "ui/SensorPreparationUi": true,
+      "data/SensorSafetyLanguage": true,
+      "data/SensorAnswerPipeline": true,
+      "oldServerAbsent": true,
+      "jni": true,
+      "hexagon": true,
+      "opencl": true,
+      "onnx": true
+    },
+    "signatureVerified": true,
+    "certificateSha256": "1f0702b54e9ede30e833c2732a20590c55b5664b7955a8b644c295035a2152b9"
+  },
+  {
+    "role": "supervisor",
+    "applicationId": "com.minyook.sllm2.supervisor",
+    "bytes": 221520750,
+    "sha256": "059ad822ff075963a9a7d7de2238528a60fcdcc8be145f026d1e02bf400e6106",
+    "path": "tmp\\model-standby-20261209\\supervisor.apk",
+    "checks": {
+      "model/ModelStandbyPolicy": true,
+      "model/LocalModelRuntime": true,
+      "ui/SensorPreparationUi": true,
+      "data/SensorSafetyLanguage": true,
+      "data/SensorAnswerPipeline": true,
+      "oldServerAbsent": true,
+      "jni": true,
+      "hexagon": true,
+      "opencl": true,
+      "onnx": true
+    },
+    "signatureVerified": true,
+    "certificateSha256": "1f0702b54e9ede30e833c2732a20590c55b5664b7955a8b644c295035a2152b9"
+  }
+]

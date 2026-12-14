@@ -27,3 +27,9 @@ internal fun answerElapsedTime(startedAtElapsedRealtime: Long): String {
     } else 0L
     return "%02d:%02d".format(seconds / 60L, seconds % 60L)
 }
+
+internal fun formatAnswerDuration(millis: Long): String {
+    val seconds = millis / 1_000L
+    return if (seconds >= 60L) "${seconds / 60L}분 ${seconds % 60L}초"
+    else "${seconds}.${millis / 100L % 10L}초"
+}

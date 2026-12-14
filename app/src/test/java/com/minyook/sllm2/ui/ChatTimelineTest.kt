@@ -51,8 +51,31 @@ class ChatTimelineTest {
         val body = rows.filterIsInstance<ChatTimelineRow.Body>()
         assertEquals(1000, body.count { (it.block as? MarkdownBlock.Line)?.text?.startsWith("- ") == true })
         assertTrue(body.all { (it.block as MarkdownBlock.Line).text.length < 100 })
-        assertTrue(rows.first() is ChatTimelineRow.Header)
+        assertTrue(rows.first() is ChatTimelineRow.Body)
         assertTrue(rows.last() is ChatTimelineRow.Footer)
+    }
+
+    @Test fun generalGenerationRetainsProgressAfterTheFirstTextUntilTheAnswerCompletes() {
+        val builder = ChatTimelineBuilder()
+        val searching = ChatMessageUi(id = "a", text = "", fromWorker = false, pending = true, startedAtElapsedRealtime = 123L)
+        val firstRow = builder.build(listOf(searching)).single() as ChatTimelineRow.Progress
+        assertEquals(AnswerProgress.SEARCHING, firstRow.stage)
+
+        val generating = searching.copy(progress = AnswerProgress.GENERATING_GENERAL)
+        val waiting = builder.build(listOf(generating)).single() as ChatTimelineRow.Progress
+        val streaming = builder.build(listOf(generating.copy(text = "직접 생성한 답변의 첫 문장")))
+        assertTrue(streaming.first() is ChatTimelineRow.Body)
+        assertEquals(waiting, streaming.last())
+        assertEquals(AnswerProgress.GENERATING_GENERAL, waiting.stage)
+        assertEquals(firstRow.key, waiting.key)
+        assertEquals(firstRow.startedAt, waiting.startedAt)
+
+        val finished = generating.copy(text = "완성된 답변", pending = false, progress = null, completedInMillis = 5_678L)
+        val rows = builder.build(listOf(finished))
+        assertTrue(rows.none { it is ChatTimelineRow.Progress })
+        assertEquals(5_678L, (rows.last() as ChatTimelineRow.Footer).message.completedInMillis)
+        val revealing = builder.build(listOf(finished.copy(pending = true)))
+        assertTrue(revealing.single() is ChatTimelineRow.Body)
     }
 
     @Test fun removedConversationsAndClearedAnswersReleaseTheirParsedBlocks() {
@@ -63,8 +86,9 @@ class ChatTimelineTest {
         assertTrue(builder.build(emptyList()).isEmpty())
         builder.build(listOf(answer))
         assertEquals(2, parses)
-        val pending = builder.build(listOf(answer.copy(text = "", pending = true)))
+        val pending = builder.build(listOf(answer.copy(text = "", pending = true, progress = AnswerProgress.SEARCHING)))
         assertTrue(pending.none { it is ChatTimelineRow.Body })
+        assertTrue(pending.single() is ChatTimelineRow.Progress)
         builder.build(listOf(answer))
         assertEquals(3, parses)
     }

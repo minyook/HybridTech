@@ -1,0 +1,35 @@
+{
+  "simulated": true,
+  "cases": [
+    {
+      "preset": "기준 이내",
+      "mode": "brief",
+      "rejection": "risk-mismatch",
+      "rejectedGeneration": "위험 — 경보 필요\n작업을 중단하고 즉시 대피하세요."
+    },
+    {
+      "preset": "기준 이내",
+      "mode": "detailed",
+      "rejection": "risk-mismatch",
+      "rejectedGeneration": "위험 — 경보 필요\n작업을 중단하고 즉시 대피하세요.\n산소 농도 20.9%는 시연 산소 구간 1단계 기준 이내(18% 이상 22% 미만)에 해당하며, 산소 부족 위험으로 인한 즉각적인 대피 조치 필요."
+    },
+    {
+      "preset": "위험",
+      "mode": "detailed",
+      "rejection": "unsupported-gas-quantity",
+      "rejectedGeneration": "위험 — 경보 필요\n작업을 중단하고 즉시 대피하세요.\n산소 농도 20.9%는 시연 산소 구간 1단계 기준 이내(20% 이상 22% 미만)에 해당하며, 산소 부족 위험으로 주의 수준이 필요합니다."
+    },
+    {
+      "preset": "복합 위험",
+      "mode": "brief",
+      "rejection": "risk-mismatch",
+      "rejectedGeneration": "위험 — 경보 필요\n작업을 중단하고 즉시 대피하세요."
+    },
+    {
+      "preset": "복합 위험",
+      "mode": "detailed",
+      "rejection": "risk-mismatch",
+      "rejectedGeneration": "위험 — 경보 필요\n작업을 중단하고 즉시 대피하세요.\n산소 농도 17.5%는 산소 기준(18% 이상) 이내이지만 황화수소 12ppm은 기준(10ppm 미만)을 초과하여 위험 수준에 해당합니다."
+    }
+  ]
+}

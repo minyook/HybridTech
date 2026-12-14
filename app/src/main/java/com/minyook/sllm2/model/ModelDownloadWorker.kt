@@ -238,7 +238,6 @@ object ModelNotifications {
     const val NOTIFICATION_ID = 4102
 
     fun createChannel(context: Context) {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
         val manager = context.getSystemService(NotificationManager::class.java)
         manager.createNotificationChannel(
             NotificationChannel(CHANNEL_ID, "오프라인 모델 다운로드", NotificationManager.IMPORTANCE_LOW),

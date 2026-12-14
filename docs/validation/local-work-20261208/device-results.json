@@ -1,0 +1,49 @@
+{
+  "transport": "on-device client -> actual AP-bound TCP service",
+  "simulated": true,
+  "task": "local-work-20261208-phone6",
+  "stages": [
+    {
+      "name": "within",
+      "level": "WITHIN",
+      "observedDecisionMs": 24
+    },
+    {
+      "name": "warning",
+      "level": "WARNING",
+      "observedDecisionMs": 540
+    },
+    {
+      "name": "danger",
+      "level": "DANGER",
+      "observedDecisionMs": 563
+    },
+    {
+      "name": "recovered",
+      "level": "WITHIN",
+      "observedDecisionMs": 144
+    },
+    {
+      "name": "stale",
+      "level": "UNKNOWN",
+      "observedDecisionMs": 2766
+    },
+    {
+      "name": "resumed",
+      "level": "WITHIN",
+      "observedDecisionMs": 518
+    }
+  ],
+  "systemDangerNotification": true,
+  "obsoleteServerQueueArchived": true,
+  "explanationStatus": "EXAONE 문서 설명",
+  "explanation": "### 현재 작업자 센싱 상태 및 조치 안내  \n\n**측정 결과 및 기준 비교**  \n- 산소 농도: 17.5% (기준: 18% 이상 → 23.5% 미만) → 하한 미달  \n- 황화수소 농도: 12ppm (기준: 10ppm 미만) → 상한 초과  \n- 일산화탄소 농도: 35ppm (기준: 30ppm 미만) → 상한 초과  \n- 이산화탄소 농도: 1.6% (기준: 1.5% 미만) → 상한 초과  \n- 가연성가스(LEL) 농도: 12% (기준: 10% 미만) → 상한 초과  \n\n**위험 판정 및 즉각적 조치**  \n산소 부족으로 질식 위험 발생 가능성이 있으며, 다른 유해가스 농도도도 허용 기준을 초과하여 밀폐공간 내 폭발·중독 위험이 있습니다.  \n\n작업자 즉시 작업 중단 및 현장 비상절차에 따라 대피해야 합니다. 외부 감시인 및 감독관에게 상황을 즉시 보고하고, 대피 후 집결 위치를 확인한 후 안전 점검을 완료해야 합니다.  \n\n이 정보는 시연용 임의 데이터이며 실제 측정 결과와 다를 수 있습니다.",
+  "explanationMs": 10685,
+  "inference": "GenerationMetrics(backend=NPU · Hexagon, initializationMs=2, firstChunkMs=738, totalMs=9921, promptBytes=3222, prefillTokens=773, decodeTokens=275, decodeTokensPerSecond=29.943868856743087, modelId=exaone-4.0-1.2b-q4-k-m, reusedEngine=true, modelFileName=EXAONE-4.0-1.2B-Q4_K_M.gguf, effectiveContextTokens=4096, fallbackReason=, maxDecodeTokens=3323, outputLimitReached=false)",
+  "voiceStatus": "기기 내 한국어 음성 경보 준비됨",
+  "pdfPage": 24,
+  "sourceDocument": "confined_space_safety_guide_2022",
+  "workerStatus": "EVACUATED",
+  "orderId": "a02e4c04-d339-410b-944c-68e578bb3d12",
+  "passed": true
+}

@@ -10,6 +10,7 @@ import ai.onnxruntime.OnnxTensor
 import ai.onnxruntime.OrtEnvironment
 import ai.onnxruntime.OrtSession
 import java.io.File
+import java.lang.ref.WeakReference
 import kotlin.math.sqrt
 
 /**
@@ -19,9 +20,18 @@ import kotlin.math.sqrt
  * 생성 모델(LocalModelRuntime)과 독립적인 자원이며 인코딩 실패는 Coordinator가 검색 오류로 처리한다.
  */
 class SemanticEncoder(private val context: Context) {
-    private val tokenizer by lazy { SemanticTokenizer(context.assets.open("semantic-model/tokenizer.json").bufferedReader().use { it.readText() }) }
+    private val tokenizer by lazy { sharedTokenizer(context) }
     private val vectors=object:LinkedHashMap<String,FloatArray>(16,.75f,true){override fun removeEldestEntry(eldest:MutableMap.MutableEntry<String,FloatArray>?)=size>16}
     private var session:OrtSession?=null
+
+    private companion object {
+        private var tokenizerReference = WeakReference<SemanticTokenizer>(null)
+
+        @Synchronized
+        private fun sharedTokenizer(context: Context): SemanticTokenizer = tokenizerReference.get()
+            ?: context.assets.open("semantic-model/tokenizer.json").bufferedReader().use { SemanticTokenizer(it) }
+                .also { tokenizerReference = WeakReference(it) }
+    }
     @Synchronized fun cachedVector(question:String):FloatArray?=vectors[question]?.copyOf()
     @Synchronized fun release(){session?.close();session=null}
     @Synchronized fun prepare() {

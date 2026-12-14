@@ -1,0 +1,97 @@
+{
+  "date": "2026-12-14",
+  "scope": "Hardware-free simulation and grounded sensing explanation implementation; PC verification only",
+  "baselineCommit": "90705b2853a42e0b74162013672b093b87c8c62d",
+  "defaultAppMode": "GROUNDED",
+  "independentEvaluationPreserved": true,
+  "validationRulesRelaxed": false,
+  "pc": {
+    "gradle": "BUILD SUCCESSFUL in 3m 32s",
+    "tasks": [
+      ":app:testDebugUnitTest",
+      ":app:assembleDebug",
+      ":app:assembleSupervisor",
+      ":app:assembleDebugAndroidTest",
+      ":app:lintDebug"
+    ],
+    "jvm": {
+      "tests": 316,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 11,
+      "passed": 305
+    },
+    "newGroundedContractTests": 10,
+    "node": {
+      "tests": 3,
+      "passed": 3,
+      "failed": 0
+    },
+    "lint": {
+      "fatal": 0,
+      "error": 0,
+      "warning": 46
+    }
+  },
+  "android": {
+    "deviceConnectedAtStart": false,
+    "executed": false,
+    "status": "미검증",
+    "preparedTests": [
+      "GasUrgentAlarmDeviceTest",
+      "GasScreenOffAlarmDeviceTest",
+      "SensorTrialDeviceTest#compareIndependentAndGroundedSnapshots"
+    ],
+    "newModeModelQualityAndLatencyMeasured": false
+  },
+  "physicalGasMeter": {
+    "available": false,
+    "used": false,
+    "excludedChecks": [
+      "actual manufacturer AP transmission",
+      "calibration",
+      "meter alarm setpoints and operating policy verification"
+    ]
+  },
+  "apks": [
+    {
+      "path": "app/build/outputs/apk/debug/app-debug.apk",
+      "bytes": 220343255,
+      "sha256": "dc9d332cc99fba71873ec5edb7fe8653e59014854316d70ca8f98f7278a40560",
+      "signatureVerified": true,
+      "certificateSha256": "1f0702b54e9ede30e833c2732a20590c55b5664b7955a8b644c295035a2152b9",
+      "package": "package: name='com.minyook.sllm2' versionCode='2' versionName='1.1' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCodename='17'"
+    },
+    {
+      "path": "app/build/outputs/apk/supervisor/app-supervisor.apk",
+      "bytes": 222100632,
+      "sha256": "9e6669f291bb76c4183c155cc2af48c46deeb5cbbd78367fc84022b510349f46",
+      "signatureVerified": true,
+      "certificateSha256": "1f0702b54e9ede30e833c2732a20590c55b5664b7955a8b644c295035a2152b9",
+      "package": "package: name='com.minyook.sllm2.supervisor' versionCode='2' versionName='1.1-supervisor' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCodename='17'"
+    },
+    {
+      "path": "app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk",
+      "bytes": 1460780,
+      "sha256": "970709989b15f6b66a4568cdd9658ae415870b96e6fb7f6b8a412a9bd228c3c7",
+      "signatureVerified": true,
+      "certificateSha256": "1f0702b54e9ede30e833c2732a20590c55b5664b7955a8b644c295035a2152b9",
+      "package": "package: name='com.minyook.sllm2.test' versionCode='' versionName='' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCodename='17'"
+    }
+  ],
+  "unchanged": [
+    "EXAONE file and revision",
+    "EmbeddingGemma ONNX retrieval",
+    "NPU → GPU → CPU",
+    "maximum output policy",
+    "application IDs and signing",
+    "database schema"
+  ],
+  "remaining": [
+    "Actual EXAONE A/B quality and latency",
+    "Visible popup, widget and locked-screen text",
+    "Physical sound and vibration while noninteractive",
+    "Long-running thermal, memory and audio interruption checks",
+    "Actual meter integration when hardware becomes available"
+  ]
+}

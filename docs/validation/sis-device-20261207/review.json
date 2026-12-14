@@ -1,0 +1,821 @@
+{
+  "dateKST": "2026-12-07",
+  "mainRun": "sis-20261207-offline-v2",
+  "pdfFollowupRun": "sis-20261207-pdf-check",
+  "scope": "Additional author-written functional validation of the installed APK, no answer-code change, no independent full-answer accuracy or CPU/NPU controlled comparison.",
+  "installedApkSha256": "cadb7cf1f2fde39047a4fc8490bac637facb4167b2ee37ed510922e6c0152926",
+  "testApkSha256Main": "44749D75ED4C96B2BA71FAED48B9C0B6F623FB6FC4EBEE0DD1B9EE26E0E5087F",
+  "testApkSha256PdfFollowup": "0D78104CC0B2E38EE51FE1AE47731D9D60E71ED3E308FB91A7D71EC8B6629B58",
+  "mainSummary": {
+    "runLabel": "sis-20261207-offline-v2",
+    "phase": "complete",
+    "device": "samsung SM-S928N",
+    "android": "17",
+    "questionCount": 20,
+    "runCount": 60,
+    "automaticPagePasses": 57,
+    "automaticRequiredTermPasses": 54,
+    "automaticRubricPasses": 54,
+    "questionsPassingAllCollectedRepeats": 18,
+    "scope": "Author-written fixed functional rubric. Page/required-term checks are not full generated-answer accuracy or an unseen benchmark. Timings include unchanged cache and engine reuse; PSS snapshots are not peak memory.",
+    "networkValidatedCounts": [
+      0
+    ],
+    "historyRestored": true,
+    "settingsUnchanged": true,
+    "actualGenerationBackends": {
+      "NPU · Hexagon": 60
+    },
+    "finalAnswerOrigins": {
+      "document-fallback": 48,
+      "general-or-mixed": 6,
+      "document-generated": 6
+    },
+    "allAppCompletionMs": {
+      "n": 60,
+      "median": 2833.5,
+      "min": 1295,
+      "max": 9942
+    },
+    "firstAttemptAppCompletionMs": {
+      "n": 20,
+      "median": 3227.5,
+      "min": 1795,
+      "max": 9942
+    },
+    "immediateRepeatAppCompletionMs": {
+      "n": 40,
+      "median": 2738.5,
+      "min": 1295,
+      "max": 9474
+    },
+    "pdfChecks": [
+      {
+        "id": "sis01",
+        "opened": true,
+        "documentId": "its_sis_performance_2023",
+        "page": 1,
+        "driverOpenMs": 460
+      },
+      {
+        "id": "sis02",
+        "opened": false,
+        "error": "AssertionError: Action performScrollTo() failed.\nReason: Expected exactly '1' node but could not find any node that satisfies: (Text + InputText + EditableText contains '스마트교차로 성능평가 기준 · 6쪽' (ignoreCase: false))\n",
+        "selectedDocumentId": "its_sis_performance_2023",
+        "selectedPage": 1
+      },
+      {
+        "id": "sis04",
+        "opened": true,
+        "documentId": "its_sis_performance_2023",
+        "page": 7,
+        "driverOpenMs": 196
+      },
+      {
+        "id": "sis07",
+        "opened": true,
+        "documentId": "its_sis_performance_2023",
+        "page": 9,
+        "driverOpenMs": 124
+      },
+      {
+        "id": "sis17",
+        "opened": false,
+        "error": "AssertionError: Action performScrollTo() failed.\nReason: Expected exactly '1' node but could not find any node that satisfies: (Text + InputText + EditableText contains '스마트교차로 성능평가 기준 · 6쪽' (ignoreCase: false))\n",
+        "selectedDocumentId": "its_sis_performance_2023",
+        "selectedPage": 9
+      }
+    ],
+    "questions": [
+      {
+        "id": "sis01",
+        "question": "SIS가 교차로에서 모으는 교통 데이터에는 어떤 것들이 있어?",
+        "category": "definition",
+        "n": 3,
+        "pagePassCount": 3,
+        "requiredTermPassCount": 3,
+        "rubricPassCount": 3,
+        "appCompletionMs": {
+          "n": 3,
+          "median": 3703,
+          "min": 3649,
+          "max": 7090
+        },
+        "origins": [
+          "document-fallback",
+          "document-fallback",
+          "document-fallback"
+        ],
+        "actualGenerationBackends": [
+          "NPU · Hexagon",
+          "NPU · Hexagon",
+          "NPU · Hexagon"
+        ]
+      },
+      {
+        "id": "sis02",
+        "question": "기본성능평가용 카메라는 지면에서 적어도 몇 m 높이에 설치해야 해?",
+        "category": "number-condition",
+        "n": 3,
+        "pagePassCount": 3,
+        "requiredTermPassCount": 3,
+        "rubricPassCount": 3,
+        "appCompletionMs": {
+          "n": 3,
+          "median": 1781,
+          "min": 1767,
+          "max": 2171
+        },
+        "origins": [
+          "document-fallback",
+          "document-fallback",
+          "document-fallback"
+        ],
+        "actualGenerationBackends": [
+          "NPU · Hexagon",
+          "NPU · Hexagon",
+          "NPU · Hexagon"
+        ]
+      },
+      {
+        "id": "sis03",
+        "question": "SIS 기본성능평가를 수행하는 날짜 수와 시간대는 어떻게 정해져 있어?",
+        "category": "duration",
+        "n": 3,
+        "pagePassCount": 0,
+        "requiredTermPassCount": 0,
+        "rubricPassCount": 0,
+        "appCompletionMs": {
+          "n": 3,
+          "median": 5121,
+          "min": 5087,
+          "max": 5477
+        },
+        "origins": [
+          "general-or-mixed",
+          "general-or-mixed",
+          "general-or-mixed"
+        ],
+        "actualGenerationBackends": [
+          "NPU · Hexagon",
+          "NPU · Hexagon",
+          "NPU · Hexagon"
+        ]
+      },
+      {
+        "id": "sis04",
+        "question": "스마트교차로 정기평가는 준공 몇 년 뒤에 시작하고 매년 몇 %씩 평가하며 몇 년 주기로 반복해?",
+        "category": "multiple-conditions",
+        "n": 3,
+        "pagePassCount": 3,
+        "requiredTermPassCount": 3,
+        "rubricPassCount": 3,
+        "appCompletionMs": {
+          "n": 3,
+          "median": 2839,
+          "min": 2828,
+          "max": 3240
+        },
+        "origins": [
+          "document-fallback",
+          "document-fallback",
+          "document-fallback"
+        ],
+        "actualGenerationBackends": [
+          "NPU · Hexagon",
+          "NPU · Hexagon",
+          "NPU · Hexagon"
+        ]
+      },
+      {
+        "id": "sis05",
+        "question": "SIS 성능평가 등급 중 최상급으로 분류되는 정확도의 하한을 알려줘.",
+        "category": "table",
+        "n": 3,
+        "pagePassCount": 3,
+        "requiredTermPassCount": 3,
+        "rubricPassCount": 3,
+        "appCompletionMs": {
+          "n": 3,
+          "median": 1783,
+          "min": 1751,
+          "max": 2201
+        },
+        "origins": [
+          "document-fallback",
+          "document-fallback",
+          "document-fallback"
+        ],
+        "actualGenerationBackends": [
+          "NPU · Hexagon",
+          "NPU · Hexagon",
+          "NPU · Hexagon"
+        ]
+      },
+      {
+        "id": "sis06",
+        "question": "평가 중 스마트교차로 장비가 연속해서 한 시간 이상 멈췄다면 합격 처리는 어떻게 돼?",
+        "category": "exception",
+        "n": 3,
+        "pagePassCount": 3,
+        "requiredTermPassCount": 3,
+        "rubricPassCount": 3,
+        "appCompletionMs": {
+          "n": 3,
+          "median": 5324,
+          "min": 5296,
+          "max": 5756
+        },
+        "origins": [
+          "document-fallback",
+          "document-fallback",
+          "document-fallback"
+        ],
+        "actualGenerationBackends": [
+          "NPU · Hexagon",
+          "NPU · Hexagon",
+          "NPU · Hexagon"
+        ]
+      },
+      {
+        "id": "sis07",
+        "question": "평가용 시계와 대상장비의 시간이 1초 이상 어긋나면 평가자는 무엇을 해야 해?",
+        "category": "number-condition",
+        "n": 3,
+        "pagePassCount": 3,
+        "requiredTermPassCount": 3,
+        "rubricPassCount": 3,
+        "appCompletionMs": {
+          "n": 3,
+          "median": 1623,
+          "min": 1620,
+          "max": 2063
+        },
+        "origins": [
+          "document-fallback",
+          "document-fallback",
+          "document-fallback"
+        ],
+        "actualGenerationBackends": [
+          "NPU · Hexagon",
+          "NPU · Hexagon",
+          "NPU · Hexagon"
+        ]
+      },
+      {
+        "id": "sis08",
+        "question": "교통 검지에서 미검지는 어떤 경우를 뜻하는 용어야?",
+        "category": "definition",
+        "n": 3,
+        "pagePassCount": 3,
+        "requiredTermPassCount": 3,
+        "rubricPassCount": 3,
+        "appCompletionMs": {
+          "n": 3,
+          "median": 2235,
+          "min": 2234,
+          "max": 2660
+        },
+        "origins": [
+          "document-fallback",
+          "document-fallback",
+          "document-fallback"
+        ],
+        "actualGenerationBackends": [
+          "NPU · Hexagon",
+          "NPU · Hexagon",
+          "NPU · Hexagon"
+        ]
+      },
+      {
+        "id": "sis09",
+        "question": "스마트교차로의 과검지에는 어떤 두 가지 경우가 포함돼?",
+        "category": "definition",
+        "n": 3,
+        "pagePassCount": 3,
+        "requiredTermPassCount": 3,
+        "rubricPassCount": 3,
+        "appCompletionMs": {
+          "n": 3,
+          "median": 3284,
+          "min": 3283,
+          "max": 3691
+        },
+        "origins": [
+          "document-fallback",
+          "document-fallback",
+          "document-fallback"
+        ],
+        "actualGenerationBackends": [
+          "NPU · Hexagon",
+          "NPU · Hexagon",
+          "NPU · Hexagon"
+        ]
+      },
+      {
+        "id": "sis10",
+        "question": "대기행렬 교통량 정확도는 기본성능평가와 준공평가에서 각각 필수야 선택이야?",
+        "category": "table-condition",
+        "n": 3,
+        "pagePassCount": 3,
+        "requiredTermPassCount": 3,
+        "rubricPassCount": 3,
+        "appCompletionMs": {
+          "n": 3,
+          "median": 1834,
+          "min": 1825,
+          "max": 2361
+        },
+        "origins": [
+          "document-generated",
+          "document-generated",
+          "document-generated"
+        ],
+        "actualGenerationBackends": [
+          "NPU · Hexagon",
+          "NPU · Hexagon",
+          "NPU · Hexagon"
+        ]
+      },
+      {
+        "id": "sis11",
+        "question": "성능평가에서 말하는 유효차량에 자전거나 손수레도 들어가? 제외 기준을 알려줘.",
+        "category": "definition-exclusion",
+        "n": 3,
+        "pagePassCount": 3,
+        "requiredTermPassCount": 3,
+        "rubricPassCount": 3,
+        "appCompletionMs": {
+          "n": 3,
+          "median": 2623,
+          "min": 2402,
+          "max": 2632
+        },
+        "origins": [
+          "document-fallback",
+          "document-fallback",
+          "document-fallback"
+        ],
+        "actualGenerationBackends": [
+          "NPU · Hexagon",
+          "NPU · Hexagon",
+          "NPU · Hexagon"
+        ]
+      },
+      {
+        "id": "sis12",
+        "question": "차종분류 정확도를 평가할 때 차량을 어떤 차종들로 나누는지 알려줘.",
+        "category": "list",
+        "n": 3,
+        "pagePassCount": 3,
+        "requiredTermPassCount": 3,
+        "rubricPassCount": 3,
+        "appCompletionMs": {
+          "n": 3,
+          "median": 1974,
+          "min": 1946,
+          "max": 2562
+        },
+        "origins": [
+          "document-fallback",
+          "document-fallback",
+          "document-fallback"
+        ],
+        "actualGenerationBackends": [
+          "NPU · Hexagon",
+          "NPU · Hexagon",
+          "NPU · Hexagon"
+        ]
+      },
+      {
+        "id": "sis13",
+        "question": "스마트교차로 성능평가 결과의 소수점은 어느 자리에서 반올림해서 표기해야 해?",
+        "category": "rounding",
+        "n": 3,
+        "pagePassCount": 3,
+        "requiredTermPassCount": 3,
+        "rubricPassCount": 3,
+        "appCompletionMs": {
+          "n": 3,
+          "median": 1326,
+          "min": 1295,
+          "max": 1795
+        },
+        "origins": [
+          "document-generated",
+          "document-generated",
+          "document-generated"
+        ],
+        "actualGenerationBackends": [
+          "NPU · Hexagon",
+          "NPU · Hexagon",
+          "NPU · Hexagon"
+        ]
+      },
+      {
+        "id": "sis14",
+        "question": "교통량 정확도의 100에서 APE를 뺀 값이 음수가 되면 최종 평가값을 얼마로 정해?",
+        "category": "calculation-condition",
+        "n": 3,
+        "pagePassCount": 3,
+        "requiredTermPassCount": 3,
+        "rubricPassCount": 3,
+        "appCompletionMs": {
+          "n": 3,
+          "median": 2649,
+          "min": 2631,
+          "max": 3215
+        },
+        "origins": [
+          "document-fallback",
+          "document-fallback",
+          "document-fallback"
+        ],
+        "actualGenerationBackends": [
+          "NPU · Hexagon",
+          "NPU · Hexagon",
+          "NPU · Hexagon"
+        ]
+      },
+      {
+        "id": "sis15",
+        "question": "대기행렬 교통량 평가를 할 때 유턴 전용차로도 평가 대상에 넣어?",
+        "category": "exception",
+        "n": 3,
+        "pagePassCount": 3,
+        "requiredTermPassCount": 3,
+        "rubricPassCount": 3,
+        "appCompletionMs": {
+          "n": 3,
+          "median": 4404,
+          "min": 4391,
+          "max": 4961
+        },
+        "origins": [
+          "document-fallback",
+          "document-fallback",
+          "document-fallback"
+        ],
+        "actualGenerationBackends": [
+          "NPU · Hexagon",
+          "NPU · Hexagon",
+          "NPU · Hexagon"
+        ]
+      },
+      {
+        "id": "sis16",
+        "question": "기본성능평가의 시간대별 최소 대상차량 수와 차종별 최소 차량 수는 각각 몇 대야?",
+        "category": "minimum-samples",
+        "n": 3,
+        "pagePassCount": 3,
+        "requiredTermPassCount": 0,
+        "rubricPassCount": 0,
+        "appCompletionMs": {
+          "n": 3,
+          "median": 3139,
+          "min": 3111,
+          "max": 3594
+        },
+        "origins": [
+          "document-fallback",
+          "document-fallback",
+          "document-fallback"
+        ],
+        "actualGenerationBackends": [
+          "NPU · Hexagon",
+          "NPU · Hexagon",
+          "NPU · Hexagon"
+        ]
+      },
+      {
+        "id": "sis17",
+        "question": "SIS 카메라 최소 설치 높이 그리고 기본성능평가 수행 기간을 함께 알려줘.",
+        "category": "compound",
+        "n": 3,
+        "pagePassCount": 3,
+        "requiredTermPassCount": 3,
+        "rubricPassCount": 3,
+        "appCompletionMs": {
+          "n": 3,
+          "median": 2994,
+          "min": 2983,
+          "max": 3624
+        },
+        "origins": [
+          "document-fallback",
+          "document-fallback",
+          "document-fallback"
+        ],
+        "actualGenerationBackends": [
+          "NPU · Hexagon",
+          "NPU · Hexagon",
+          "NPU · Hexagon"
+        ]
+      },
+      {
+        "id": "sis18",
+        "question": "스마트교차로 정기평가의 반복 주기 그리고 평가 중 연속 1시간 가동 중단 시 처리를 알려줘.",
+        "category": "compound",
+        "n": 3,
+        "pagePassCount": 3,
+        "requiredTermPassCount": 3,
+        "rubricPassCount": 3,
+        "appCompletionMs": {
+          "n": 3,
+          "median": 9474,
+          "min": 9458,
+          "max": 9942
+        },
+        "origins": [
+          "document-fallback",
+          "document-fallback",
+          "document-fallback"
+        ],
+        "actualGenerationBackends": [
+          "NPU · Hexagon",
+          "NPU · Hexagon",
+          "NPU · Hexagon"
+        ]
+      },
+      {
+        "id": "sis19",
+        "question": "그럼 몇 년 주기로 반복해?",
+        "category": "follow-up",
+        "n": 3,
+        "pagePassCount": 3,
+        "requiredTermPassCount": 3,
+        "rubricPassCount": 3,
+        "appCompletionMs": {
+          "n": 3,
+          "median": 4352,
+          "min": 4338,
+          "max": 4817
+        },
+        "origins": [
+          "document-fallback",
+          "document-fallback",
+          "document-fallback"
+        ],
+        "actualGenerationBackends": [
+          "NPU · Hexagon",
+          "NPU · Hexagon",
+          "NPU · Hexagon"
+        ]
+      },
+      {
+        "id": "sis20",
+        "question": "이 문서에 스마트교차로 장비 구입 가격이 얼마라고 나와 있어?",
+        "category": "out-of-document",
+        "n": 3,
+        "pagePassCount": 3,
+        "requiredTermPassCount": 3,
+        "rubricPassCount": 3,
+        "appCompletionMs": {
+          "n": 3,
+          "median": 1584,
+          "min": 1566,
+          "max": 2137
+        },
+        "origins": [
+          "general-or-mixed",
+          "general-or-mixed",
+          "general-or-mixed"
+        ],
+        "actualGenerationBackends": [
+          "NPU · Hexagon",
+          "NPU · Hexagon",
+          "NPU · Hexagon"
+        ]
+      }
+    ],
+    "grounded": {
+      "questionCount": 19,
+      "runCount": 57,
+      "pagePasses": 54,
+      "requiredTermPasses": 51,
+      "rubricPasses": 51,
+      "questionsPassingAllRepeats": 17
+    },
+    "outOfDocument": {
+      "runCount": 3,
+      "noEvidencePasses": 3
+    }
+  },
+  "pdfFollowupSummary": {
+    "runLabel": "sis-20261207-pdf-check",
+    "phase": "complete",
+    "device": "samsung SM-S928N",
+    "android": "17",
+    "questionCount": 5,
+    "runCount": 5,
+    "automaticPagePasses": 5,
+    "automaticRequiredTermPasses": 5,
+    "automaticRubricPasses": 5,
+    "questionsPassingAllCollectedRepeats": 5,
+    "scope": "Author-written fixed functional rubric. Page/required-term checks are not full generated-answer accuracy or an unseen benchmark. Timings include unchanged cache and engine reuse; PSS snapshots are not peak memory.",
+    "networkValidatedCounts": [
+      0
+    ],
+    "historyRestored": true,
+    "settingsUnchanged": true,
+    "actualGenerationBackends": {
+      "NPU · Hexagon": 5
+    },
+    "finalAnswerOrigins": {
+      "document-fallback": 5
+    },
+    "allAppCompletionMs": {
+      "n": 5,
+      "median": 3462,
+      "min": 1916,
+      "max": 7165
+    },
+    "firstAttemptAppCompletionMs": {
+      "n": 5,
+      "median": 3462,
+      "min": 1916,
+      "max": 7165
+    },
+    "immediateRepeatAppCompletionMs": {
+      "n": 0
+    },
+    "pdfChecks": [
+      {
+        "id": "sis01",
+        "opened": true,
+        "documentId": "its_sis_performance_2023",
+        "page": 1,
+        "driverOpenMs": 476
+      },
+      {
+        "id": "sis02",
+        "opened": true,
+        "documentId": "its_sis_performance_2023",
+        "page": 6,
+        "driverOpenMs": 482
+      },
+      {
+        "id": "sis04",
+        "opened": true,
+        "documentId": "its_sis_performance_2023",
+        "page": 7,
+        "driverOpenMs": 216
+      },
+      {
+        "id": "sis07",
+        "opened": true,
+        "documentId": "its_sis_performance_2023",
+        "page": 9,
+        "driverOpenMs": 157
+      },
+      {
+        "id": "sis17",
+        "opened": true,
+        "documentId": "its_sis_performance_2023",
+        "page": 6,
+        "driverOpenMs": 553
+      }
+    ],
+    "questions": [
+      {
+        "id": "sis01",
+        "question": "SIS가 교차로에서 모으는 교통 데이터에는 어떤 것들이 있어?",
+        "category": "definition",
+        "n": 1,
+        "pagePassCount": 1,
+        "requiredTermPassCount": 1,
+        "rubricPassCount": 1,
+        "appCompletionMs": {
+          "n": 1,
+          "median": 7165,
+          "min": 7165,
+          "max": 7165
+        },
+        "origins": [
+          "document-fallback"
+        ],
+        "actualGenerationBackends": [
+          "NPU · Hexagon"
+        ]
+      },
+      {
+        "id": "sis02",
+        "question": "기본성능평가용 카메라는 지면에서 적어도 몇 m 높이에 설치해야 해?",
+        "category": "number-condition",
+        "n": 1,
+        "pagePassCount": 1,
+        "requiredTermPassCount": 1,
+        "rubricPassCount": 1,
+        "appCompletionMs": {
+          "n": 1,
+          "median": 1916,
+          "min": 1916,
+          "max": 1916
+        },
+        "origins": [
+          "document-fallback"
+        ],
+        "actualGenerationBackends": [
+          "NPU · Hexagon"
+        ]
+      },
+      {
+        "id": "sis04",
+        "question": "스마트교차로 정기평가는 준공 몇 년 뒤에 시작하고 매년 몇 %씩 평가하며 몇 년 주기로 반복해?",
+        "category": "multiple-conditions",
+        "n": 1,
+        "pagePassCount": 1,
+        "requiredTermPassCount": 1,
+        "rubricPassCount": 1,
+        "appCompletionMs": {
+          "n": 1,
+          "median": 3462,
+          "min": 3462,
+          "max": 3462
+        },
+        "origins": [
+          "document-fallback"
+        ],
+        "actualGenerationBackends": [
+          "NPU · Hexagon"
+        ]
+      },
+      {
+        "id": "sis07",
+        "question": "평가용 시계와 대상장비의 시간이 1초 이상 어긋나면 평가자는 무엇을 해야 해?",
+        "category": "number-condition",
+        "n": 1,
+        "pagePassCount": 1,
+        "requiredTermPassCount": 1,
+        "rubricPassCount": 1,
+        "appCompletionMs": {
+          "n": 1,
+          "median": 2109,
+          "min": 2109,
+          "max": 2109
+        },
+        "origins": [
+          "document-fallback"
+        ],
+        "actualGenerationBackends": [
+          "NPU · Hexagon"
+        ]
+      },
+      {
+        "id": "sis17",
+        "question": "SIS 카메라 최소 설치 높이 그리고 기본성능평가 수행 기간을 함께 알려줘.",
+        "category": "compound",
+        "n": 1,
+        "pagePassCount": 1,
+        "requiredTermPassCount": 1,
+        "rubricPassCount": 1,
+        "appCompletionMs": {
+          "n": 1,
+          "median": 3642,
+          "min": 3642,
+          "max": 3642
+        },
+        "origins": [
+          "document-fallback"
+        ],
+        "actualGenerationBackends": [
+          "NPU · Hexagon"
+        ]
+      }
+    ],
+    "grounded": {
+      "questionCount": 5,
+      "runCount": 5,
+      "pagePasses": 5,
+      "requiredTermPasses": 5,
+      "rubricPasses": 5,
+      "questionsPassingAllRepeats": 5
+    },
+    "outOfDocument": {
+      "runCount": 0,
+      "noEvidencePasses": 0
+    }
+  },
+  "findings": [
+    {
+      "id": "sis03",
+      "observed": "No document evidence returned; general-knowledge route supplied unsupported product schedule instead of the SIS 3-day / four-time-band requirement. Reproduced in all three runs.",
+      "classification": "retrieval miss with unsupported general explanation"
+    },
+    {
+      "id": "sis16",
+      "observed": "PDF page 6 was included, but final source fallback included the 60-vehicles-per-class clause and omitted the requested 600-vehicles-per-time-band clause. Reproduced in all three runs.",
+      "classification": "incomplete evidence selection"
+    },
+    {
+      "scope": "display routes",
+      "observed": "All 60 runs called Hexagon NPU; final answer displayed generated document text 6 times, source fallback 48 times, and general-or-mixed text 6 times. Source fallback is distinct from a hardware backend fallback."
+    }
+  ],
+  "collectionNotes": [
+    "Preliminary smoke and interrupted 7-run collection are preserved under tmp; excluded from the 60-run cohort.",
+    "Touch-click delivery and offscreen citation selection in the instrumentation were corrected. Production answer code and fixed questions/required contents were not changed.",
+    "PDF follow-up corrects the instrumentation scroll issue and is reported separately (5 cases, one run each); do not merge its timings with the 60-run cohort.",
+    "Only screenshot/report files of this test were exported. User chat-history XML was not exported. The private history snapshot and original connectivity were restored."
+  ]
+}

@@ -1,0 +1,533 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="1152pt" height="504pt" viewBox="0 0 1152 504" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-07T11:18:07.878793</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 504 
+L 1152 504 
+L 1152 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 103.68 347.76 
+L 1117.44 347.76 
+L 1117.44 141.12 
+L 103.68 141.12 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g clip-path="url(#pd613255824)">
+    <image xlink:href="data:image/png;base64,
+iVBORw0KGgoAAAANSUhEUgAACecAAAIFCAYAAABSqtQFAAAZBUlEQVR4nO3aMQ0CARREQaBEAwpOAK4uoccECa4QgAI00IKJl3xyzCjYbP32y3X97IC/cX++picwZF1OvgcAAAAAgB90Oz6mJzDk8j77HgA27DA9AAAAAAAAAAAAALZGnAcAAAAAAAAAAAAxcR4AAAAAAAAAAADExHkAAAAAAAAAAAAQE+cBAAAAAAAAAABATJwHAAAAAAAAAAAAMXEeAAAAAAAAAAAAxMR5AAAAAAAAAAAAEBPnAQAAAAAAAAAAQEycBwAAAAAAAAAAADFxHgAAAAAAAAAAAMTEeQAAAAAAAAAAABAT5wEAAAAAAAAAAEBMnAcAAAAAAAAAAAAxcR4AAAAAAAAAAADExHkAAAAAAAAAAAAQE+cBAAAAAAAAAABATJwHAAAAAAAAAAAAMXEeAAAAAAAAAAAAxMR5AAAAAAAAAAAAEBPnAQAAAAAAAAAAQEycBwAAAAAAAAAAADFxHgAAAAAAAAAAAMTEeQAAAAAAAAAAABAT5wEAAAAAAAAAAEBMnAcAAAAAAAAAAAAxcR4AAAAAAAAAAADExHkAAAAAAAAAAAAQE+cBAAAAAAAAAABATJwHAAAAAAAAAAAAMXEeAAAAAAAAAAAAxMR5AAAAAAAAAAAAEBPnAQAAAAAAAAAAQEycBwAAAAAAAAAAADFxHgAAAAAAAAAAAMTEeQAAAAAAAAAAABAT5wEAAAAAAAAAAEBMnAcAAAAAAAAAAAAxcR4AAAAAAAAAAADExHkAAAAAAAAAAAAQE+cBAAAAAAAAAABATJwHAAAAAAAAAAAAMXEeAAAAAAAAAAAAxMR5AAAAAAAAAAAAEBPnAQAAAAAAAAAAQEycBwAAAAAAAAAAADFxHgAAAAAAAAAAAMTEeQAAAAAAAAAAABAT5wEAAAAAAAAAAEBMnAcAAAAAAAAAAAAxcR4AAAAAAAAAAADExHkAAAAAAAAAAAAQE+cBAAAAAAAAAABATJwHAAAAAAAAAAAAMXEeAAAAAAAAAAAAxMR5AAAAAAAAAAAAEBPnAQAAAAAAAAAAQEycBwAAAAAAAAAAADFxHgAAAAAAAAAAAMTEeQAAAAAAAAAAABAT5wEAAAAAAAAAAEBMnAcAAAAAAAAAAAAxcR4AAAAAAAAAAADExHkAAAAAAAAAAAAQE+cBAAAAAAAAAABATJwHAAAAAAAAAAAAMXEeAAAAAAAAAAAAxMR5AAAAAAAAAAAAEBPnAQAAAAAAAAAAQEycBwAAAAAAAAAAADFxHgAAAAAAAAAAAMTEeQAAAAAAAAAAABAT5wEAAAAAAAAAAEBMnAcAAAAAAAAAAAAxcR4AAAAAAAAAAADExHkAAAAAAAAAAAAQE+cBAAAAAAAAAABATJwHAAAAAAAAAAAAMXEeAAAAAAAAAAAAxMR5AAAAAAAAAAAAEBPnAQAAAAAAAAAAQEycBwAAAAAAAAAAADFxHgAAAAAAAAAAAMTEeQAAAAAAAAAAABAT5wEAAAAAAAAAAEBMnAcAAAAAAAAAAAAxcR4AAAAAAAAAAADExHkAAAAAAAAAAAAQE+cBAAAAAAAAAABATJwHAAAAAAAAAAAAMXEeAAAAAAAAAAAAxMR5AAAAAAAAAAAAEBPnAQAAAAAAAAAAQEycBwAAAAAAAAAAADFxHgAAAAAAAAAAAMTEeQAAAAAAAAAAABAT5wEAAAAAAAAAAEBMnAcAAAAAAAAAAAAxcR4AAAAAAAAAAADExHkAAAAAAAAAAAAQE+cBAAAAAAAAAABATJwHAAAAAAAAAAAAMXEeAAAAAAAAAAAAxMR5AAAAAAAAAAAAEBPnAQAAAAAAAAAAQEycBwAAAAAAAAAAADFxHgAAAAAAAAAAAMTEeQAAAAAAAAAAABAT5wEAAAAAAAAAAEBMnAcAAAAAAAAAAAAxcR4AAAAAAAAAAADExHkAAAAAAAAAAAAQE+cBAAAAAAAAAABATJwHAAAAAAAAAAAAMXEeAAAAAAAAAAAAxMR5AAAAAAAAAAAAEBPnAQAAAAAAAAAAQEycBwAAAAAAAAAAADFxHgAAAAAAAAAAAMTEeQAAAAAAAAAAABAT5wEAAAAAAAAAAEBMnAcAAAAAAAAAAAAxcR4AAAAAAAAAAADExHkAAAAAAAAAAAAQE+cBAAAAAAAAAABATJwHAAAAAAAAAAAAMXEeAAAAAAAAAAAAxMR5AAAAAAAAAAAAEBPnAQAAAAAAAAAAQEycBwAAAAAAAAAAADFxHgAAAAAAAAAAAMTEeQAAAAAAAAAAABAT5wEAAAAAAAAAAEBMnAcAAAAAAAAAAAAxcR4AAAAAAAAAAADExHkAAAAAAAAAAAAQE+cBAAAAAAAAAABATJwHAAAAAAAAAAAAMXEeAAAAAAAAAAAAxMR5AAAAAAAAAAAAEBPnAQAAAAAAAAAAQEycBwAAAAAAAAAAADFxHgAAAAAAAAAAAMTEeQAAAAAAAAAAABAT5wEAAAAAAAAAAEBMnAcAAAAAAAAAAAAxcR4AAAAAAAAAAADExHkAAAAAAAAAAAAQE+cBAAAAAAAAAABATJwHAAAAAAAAAAAAMXEeAAAAAAAAAAAAxMR5AAAAAAAAAAAAEBPnAQAAAAAAAAAAQEycBwAAAAAAAAAAADFxHgAAAAAAAAAAAMTEeQAAAAAAAAAAABAT5wEAAAAAAAAAAEBMnAcAAAAAAAAAAAAxcR4AAAAAAAAAAADExHkAAAAAAAAAAAAQE+cBAAAAAAAAAABATJwHAAAAAAAAAAAAMXEeAAAAAAAAAAAAxMR5AAAAAAAAAAAAEBPnAQAAAAAAAAAAQEycBwAAAAAAAAAAADFxHgAAAAAAAAAAAMTEeQAAAAAAAAAAABAT5wEAAAAAAAAAAEBMnAcAAAAAAAAAAAAxcR4AAAAAAAAAAADExHkAAAAAAAAAAAAQE+cBAAAAAAAAAABATJwHAAAAAAAAAAAAMXEeAAAAAAAAAAAAxMR5AAAAAAAAAAAAEBPnAQAAAAAAAAAAQEycBwAAAAAAAAAAADFxHgAAAAAAAAAAAMTEeQAAAAAAAAAAABAT5wEAAAAAAAAAAEBMnAcAAAAAAAAAAAAxcR4AAAAAAAAAAADExHkAAAAAAAAAAAAQE+cBAAAAAAAAAABATJwHAAAAAAAAAAAAMXEeAAAAAAAAAAAAxMR5AAAAAAAAAAAAEBPnAQAAAAAAAAAAQEycBwAAAAAAAAAAADFxHgAAAAAAAAAAAMTEeQAAAAAAAAAAABAT5wEAAAAAAAAAAEBMnAcAAAAAAAAAAAAxcR4AAAAAAAAAAADExHkAAAAAAAAAAAAQE+cBAAAAAAAAAABATJwHAAAAAAAAAAAAMXEeAAAAAAAAAAAAxMR5AAAAAAAAAAAAEBPnAQAAAAAAAAAAQEycBwAAAAAAAAAAADFxHgAAAAAAAAAAAMTEeQAAAAAAAAAAABAT5wEAAAAAAAAAAEBMnAcAAAAAAAAAAAAxcR4AAAAAAAAAAADExHkAAAAAAAAAAAAQE+cBAAAAAAAAAABATJwHAAAAAAAAAAAAMXEeAAAAAAAAAAAAxMR5AAAAAAAAAAAAEBPnAQAAAAAAAAAAQEycBwAAAAAAAAAAADFxHgAAAAAAAAAAAMTEeQAAAAAAAAAAABAT5wEAAAAAAAAAAEBMnAcAAAAAAAAAAAAxcR4AAAAAAAAAAADExHkAAAAAAAAAAAAQE+cBAAAAAAAAAABATJwHAAAAAAAAAAAAMXEeAAAAAAAAAAAAxMR5AAAAAAAAAAAAEBPnAQAAAAAAAAAAQEycBwAAAAAAAAAAADFxHgAAAAAAAAAAAMTEeQAAAAAAAAAAABAT5wEAAAAAAAAAAEBMnAcAAAAAAAAAAAAxcR4AAAAAAAAAAADExHkAAAAAAAAAAAAQE+cBAAAAAAAAAABATJwHAAAAAAAAAAAAMXEeAAAAAAAAAAAAxMR5AAAAAAAAAAAAEBPnAQAAAAAAAAAAQEycBwAAAAAAAAAAADFxHgAAAAAAAAAAAMTEeQAAAAAAAAAAABAT5wEAAAAAAAAAAEBMnAcAAAAAAAAAAAAxcR4AAAAAAAAAAADExHkAAAAAAAAAAAAQE+cBAAAAAAAAAABATJwHAAAAAAAAAAAAMXEeAAAAAAAAAAAAxMR5AAAAAAAAAAAAEBPnAQAAAAAAAAAAQEycBwAAAAAAAAAAADFxHgAAAAAAAAAAAMTEeQAAAAAAAAAAABAT5wEAAAAAAAAAAEBMnAcAAAAAAAAAAAAxcR4AAAAAAAAAAADExHkAAAAAAAAAAAAQE+cBAAAAAAAAAABATJwHAAAAAAAAAAAAMXEeAAAAAAAAAAAAxMR5AAAAAAAAAAAAEBPnAQAAAAAAAAAAQEycBwAAAAAAAAAAADFxHgAAAAAAAAAAAMTEeQAAAAAAAAAAABAT5wEAAAAAAAAAAEBMnAcAAAAAAAAAAAAxcR4AAAAAAAAAAADExHkAAAAAAAAAAAAQE+cBAAAAAAAAAABATJwHAAAAAAAAAAAAMXEeAAAAAAAAAAAAxMR5AAAAAAAAAAAAEBPnAQAAAAAAAAAAQEycBwAAAAAAAAAAADFxHgAAAAAAAAAAAMTEeQAAAAAAAAAAABAT5wEAAAAAAAAAAEBMnAcAAAAAAAAAAAAxcR4AAAAAAAAAAADExHkAAAAAAAAAAAAQE+cBAAAAAAAAAABATJwHAAAAAAAAAAAAMXEeAAAAAAAAAAAAxMR5AAAAAAAAAAAAEBPnAQAAAAAAAAAAQEycBwAAAAAAAAAAADFxHgAAAAAAAAAAAMTEeQAAAAAAAAAAABAT5wEAAAAAAAAAAEBMnAcAAAAAAAAAAAAxcR4AAAAAAAAAAADExHkAAAAAAAAAAAAQE+cBAAAAAAAAAABATJwHAAAAAAAAAAAAMXEeAAAAAAAAAAAAxMR5AAAAAAAAAAAAEBPnAQAAAAAAAAAAQEycBwAAAAAAAAAAADFxHgAAAAAAAAAAAMTEeQAAAAAAAAAAABAT5wEAAAAAAAAAAEBMnAcAAAAAAAAAAAAxcR4AAAAAAAAAAADExHkAAAAAAAAAAAAQE+cBAAAAAAAAAABATJwHAAAAAAAAAAAAMXEeAAAAAAAAAAAAxMR5AAAAAAAAAAAAEBPnAQAAAAAAAAAAQEycBwAAAAAAAAAAADFxHgAAAAAAAAAAAMTEeQAAAAAAAAAAABAT5wEAAAAAAAAAAEBMnAcAAAAAAAAAAAAxcR4AAAAAAAAAAADExHkAAAAAAAAAAAAQE+cBAAAAAAAAAABATJwHAAAAAAAAAAAAMXEeAAAAAAAAAAAAxMR5AAAAAAAAAAAAEBPnAQAAAAAAAAAAQEycBwAAAAAAAAAAADFxHgAAAAAAAAAAAMTEeQAAAAAAAAAAABAT5wEAAAAAAAAAAEBMnAcAAAAAAAAAAAAxcR4AAAAAAAAAAADExHkAAAAAAAAAAAAQE+cBAAAAAAAAAABATJwHAAAAAAAAAAAAMXEeAAAAAAAAAAAAxMR5AAAAAAAAAAAAEBPnAQAAAAAAAAAAQEycBwAAAAAAAAAAADFxHgAAAAAAAAAAAMTEeQAAAAAAAAAAABAT5wEAAAAAAAAAAEBMnAcAAAAAAAAAAAAxcR4AAAAAAAAAAADExHkAAAAAAAAAAAAQE+cBAAAAAAAAAABATJwHAAAAAAAAAAAAMXEeAAAAAAAAAAAAxMR5AAAAAAAAAAAAEBPnAQAAAAAAAAAAQEycBwAAAAAAAAAAADFxHgAAAAAAAAAAAMTEeQAAAAAAAAAAABAT5wEAAAAAAAAAAEBMnAcAAAAAAAAAAAAxcR4AAAAAAAAAAADExHkAAAAAAAAAAAAQE+cBAAAAAAAAAABATJwHAAAAAAAAAAAAMXEeAAAAAAAAAAAAxMR5AAAAAAAAAAAAEBPnAQAAAAAAAAAAQEycBwAAAAAAAAAAADFxHgAAAAAAAAAAAMTEeQAAAAAAAAAAABAT5wEAAAAAAAAAAEBMnAcAAAAAAAAAAAAxcR4AAAAAAAAAAADExHkAAAAAAAAAAAAQE+cBAAAAAAAAAABATJwHAAAAAAAAAAAAMXEeAAAAAAAAAAAAxMR5AAAAAAAAAAAAEBPnAQAAAAAAAAAAQEycBwAAAAAAAAAAADFxHgAAAAAAAAAAAMTEeQAAAAAAAAAAABAT5wEAAAAAAAAAAEBMnAcAAAAAAAAAAAAxcR4AAAAAAAAAAADExHkAAAAAAAAAAAAQE+cBAAAAAAAAAABATJwHAAAAAAAAAAAAMXEeAAAAAAAAAAAAxMR5AAAAAAAAAAAAEBPnAQAAAAAAAAAAQEycBwAAAAAAAAAAADFxHgAAAAAAAAAAAMTEeQAAAAAAAAAAABAT5wEAAAAAAAAAAEBMnAcAAAAAAAAAAAAxcR4AAAAAAAAAAADExHkAAAAAAAAAAAAQE+cBAAAAAAAAAABATJwHAAAAAAAAAAAAMXEeAAAAAAAAAAAAxMR5AAAAAAAAAAAAEBPnAQAAAAAAAAAAQEycBwAAAAAAAAAAADFxHgAAAAAAAAAAAMTEeQAAAAAAAAAAABAT5wEAAAAAAAAAAEBMnAcAAAAAAAAAAAAxcR4AAAAAAAAAAADExHkAAAAAAAAAAAAQE+cBAAAAAAAAAABATJwHAAAAAAAAAAAAMXEeAAAAAAAAAAAAxMR5AAAAAAAAAAAAEBPnAQAAAAAAAAAAQEycBwAAAAAAAAAAADFxHgAAAAAAAAAAAMTEeQAAAAAAAAAAABAT5wEAAAAAAAAAAEBMnAcAAAAAAAAAAAAxcR4AAAAAAAAAAADExHkAAAAAAAAAAAAQE+cBAAAAAAAAAABATJwHAAAAAAAAAAAAMXEeAAAAAAAAAAAAxMR5AAAAAAAAAAAAEBPnAQAAAAAAAAAAQEycBwAAAAAAAAAAADFxHgAAAAAAAAAAAMTEeQAAAAAAAAAAABAT5wEAAAAAAAAAAEBMnAcAAAAAAAAAAAAxcR4AAAAAAAAAAADExHkAAAAAAAAAAAAQE+cBAAAAAAAAAABATJwHAAAAAAAAAAAAMXEeAAAAAAAAAAAAxMR5AAAAAAAAAAAAEBPnAQAAAAAAAAAAQEycBwAAAAAAAAAAADFxHgAAAAAAAAAAAMTEeQAAAAAAAAAAABAT5wEAAAAAAAAAAEBMnAcAAAAAAAAAAAAxcR4AAAAAAAAAAADExHkAAAAAAAAAAAAQE+cBAAAAAAAAAABATJwHAAAAAAAAAAAAMXEeAAAAAAAAAAAAxMR5AAAAAAAAAAAAEBPnAQAAAAAAAAAAQEycBwAAAAAAAAAAADFxHgAAAAAAAAAAAMTEeQAAAAAAAAAAABAT5wEAAAAAAAAAAEBMnAcAAAAAAAAAAAAxcR4AAAAAAAAAAADExHkAAAAAAAAAAAAQE+cBAAAAAAAAAABATJwHAAAAAAAAAAAAMXEeAAAAAAAAAAAAxMR5AAAAAAAAAAAAEBPnAQAAAAAAAAAAQEycBwAAAAAAAAAAADFxHgAAAAAAAAAAAMTEeQAAAAAAAAAAABAT5wEAAAAAAAAAAEBMnAcAAAAAAAAAAAAxcR4AAAAAAAAAAADExHkAAAAAAAAAAAAQE+cBAAAAAAAAAABATJwHAAAAAAAAAAAAMXEeAAAAAAAAAAAAxMR5AAAAAAAAAAAAEBPnAQAAAAAAAAAAQEycBwAAAAAAAAAAADFxHgAAAAAAAAAAAMTEeQAAAAAAAAAAABAT5wEAAAAAAAAAAEBMnAcAAAAAAAAAAAAxcR4AAAAAAAAAAADExHkAAAAAAAAAAAAQE+cBAAAAAAAAAABATJwHAAAAAAAAAAAAMXEeAAAAAAAAAAAAxMR5AAAAAAAAAAAAEBPnAQAAAAAAAAAAQEycBwAAAAAAAAAAADFxHgAAAAAAAAAAAMTEeQAAAAAAAAAAABAT5wEAAAAAAAAAAEBMnAcAAAAAAAAAAAAxcR4AAAAAAAAAAADExHkAAAAAAAAAAAAQE+cBAAAAAAAAAABATJwHAAAAAAAAAAAAMXEeAAAAAAAAAAAAxMR5AAAAAAAAAAAAEBPnAQAAAAAAAAAAQEycBwAAAAAAAAAAADFxHgAAAAAAAAAAAMTEeQAAAAAAAAAAABAT5wEAAAAAAAAAAEBMnAcAAAAAAAAAAAAxcR4AAAAAAAAAAADExHkAAAAAAAAAAAAQE+cBAAAAAAAAAABATJwHAAAAAAAAAAAAMXEeAAAAAAAAAAAAxMR5AAAAAAAAAAAAEBPnAQAAAAAAAAAAQEycBwAAAAAAAAAAADFxHgAAAAAAAAAAAMTEeQAAAAAAAAAAABAT5wEAAAAAAAAAAEBMnAcAAAAAAAAAAAAxcR4AAAAAAAAAAADExHkAAAAAAAAAAAAQE+cBAAAAAAAAAABATJwHAAAAAAAAAAAAMXEeAAAAAAAAAAAAxMR5AAAAAAAAAAAAEBPnAQAAAAAAAAAAQEycBwAAAAAAAAAAADFxHgAAAAAAAAAAAMTEeQAAAAAAAAAAABD7AlTKDBt43cwuAAAAAElFTkSuQmCC" id="image6bbb0fd5d3" transform="scale(1 -1) translate(0 -206.8)" x="103.68" y="-140.96" width="1014" height="206.8"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <defs>
+       <path id="mbfcd6a14cc" d="M 0 0 
+L 0 3.5 
+" style="stroke: #000000; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#mbfcd6a14cc" x="129.024" y="347.76" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 14px; font-family: 'Malgun Gothic'; text-anchor: middle" x="129.024" y="365.389063" transform="rotate(-0 129.024 365.389063)">01</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2">
+      <g>
+       <use xlink:href="#mbfcd6a14cc" x="179.712" y="347.76" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 14px; font-family: 'Malgun Gothic'; text-anchor: middle" x="179.712" y="365.389063" transform="rotate(-0 179.712 365.389063)">02</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3">
+      <g>
+       <use xlink:href="#mbfcd6a14cc" x="230.4" y="347.76" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 14px; font-family: 'Malgun Gothic'; text-anchor: middle" x="230.4" y="365.389063" transform="rotate(-0 230.4 365.389063)">03</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_4">
+      <g>
+       <use xlink:href="#mbfcd6a14cc" x="281.088" y="347.76" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 14px; font-family: 'Malgun Gothic'; text-anchor: middle" x="281.088" y="365.389063" transform="rotate(-0 281.088 365.389063)">04</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_5">
+      <g>
+       <use xlink:href="#mbfcd6a14cc" x="331.776" y="347.76" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 14px; font-family: 'Malgun Gothic'; text-anchor: middle" x="331.776" y="365.389063" transform="rotate(-0 331.776 365.389063)">05</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_6">
+      <g>
+       <use xlink:href="#mbfcd6a14cc" x="382.464" y="347.76" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <text style="font-size: 14px; font-family: 'Malgun Gothic'; text-anchor: middle" x="382.464" y="365.389063" transform="rotate(-0 382.464 365.389063)">06</text>
+     </g>
+    </g>
+    <g id="xtick_7">
+     <g id="line2d_7">
+      <g>
+       <use xlink:href="#mbfcd6a14cc" x="433.152" y="347.76" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_7">
+      <text style="font-size: 14px; font-family: 'Malgun Gothic'; text-anchor: middle" x="433.152" y="365.389063" transform="rotate(-0 433.152 365.389063)">07</text>
+     </g>
+    </g>
+    <g id="xtick_8">
+     <g id="line2d_8">
+      <g>
+       <use xlink:href="#mbfcd6a14cc" x="483.84" y="347.76" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_8">
+      <text style="font-size: 14px; font-family: 'Malgun Gothic'; text-anchor: middle" x="483.84" y="365.389063" transform="rotate(-0 483.84 365.389063)">08</text>
+     </g>
+    </g>
+    <g id="xtick_9">
+     <g id="line2d_9">
+      <g>
+       <use xlink:href="#mbfcd6a14cc" x="534.528" y="347.76" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_9">
+      <text style="font-size: 14px; font-family: 'Malgun Gothic'; text-anchor: middle" x="534.528" y="365.389063" transform="rotate(-0 534.528 365.389063)">09</text>
+     </g>
+    </g>
+    <g id="xtick_10">
+     <g id="line2d_10">
+      <g>
+       <use xlink:href="#mbfcd6a14cc" x="585.216" y="347.76" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_10">
+      <text style="font-size: 14px; font-family: 'Malgun Gothic'; text-anchor: middle" x="585.216" y="365.389063" transform="rotate(-0 585.216 365.389063)">10</text>
+     </g>
+    </g>
+    <g id="xtick_11">
+     <g id="line2d_11">
+      <g>
+       <use xlink:href="#mbfcd6a14cc" x="635.904" y="347.76" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_11">
+      <text style="font-size: 14px; font-family: 'Malgun Gothic'; text-anchor: middle" x="635.904" y="365.389063" transform="rotate(-0 635.904 365.389063)">11</text>
+     </g>
+    </g>
+    <g id="xtick_12">
+     <g id="line2d_12">
+      <g>
+       <use xlink:href="#mbfcd6a14cc" x="686.592" y="347.76" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_12">
+      <text style="font-size: 14px; font-family: 'Malgun Gothic'; text-anchor: middle" x="686.592" y="365.389063" transform="rotate(-0 686.592 365.389063)">12</text>
+     </g>
+    </g>
+    <g id="xtick_13">
+     <g id="line2d_13">
+      <g>
+       <use xlink:href="#mbfcd6a14cc" x="737.28" y="347.76" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_13">
+      <text style="font-size: 14px; font-family: 'Malgun Gothic'; text-anchor: middle" x="737.28" y="365.389063" transform="rotate(-0 737.28 365.389063)">13</text>
+     </g>
+    </g>
+    <g id="xtick_14">
+     <g id="line2d_14">
+      <g>
+       <use xlink:href="#mbfcd6a14cc" x="787.968" y="347.76" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_14">
+      <text style="font-size: 14px; font-family: 'Malgun Gothic'; text-anchor: middle" x="787.968" y="365.389063" transform="rotate(-0 787.968 365.389063)">14</text>
+     </g>
+    </g>
+    <g id="xtick_15">
+     <g id="line2d_15">
+      <g>
+       <use xlink:href="#mbfcd6a14cc" x="838.656" y="347.76" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_15">
+      <text style="font-size: 14px; font-family: 'Malgun Gothic'; text-anchor: middle" x="838.656" y="365.389063" transform="rotate(-0 838.656 365.389063)">15</text>
+     </g>
+    </g>
+    <g id="xtick_16">
+     <g id="line2d_16">
+      <g>
+       <use xlink:href="#mbfcd6a14cc" x="889.344" y="347.76" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_16">
+      <text style="font-size: 14px; font-family: 'Malgun Gothic'; text-anchor: middle" x="889.344" y="365.389063" transform="rotate(-0 889.344 365.389063)">16</text>
+     </g>
+    </g>
+    <g id="xtick_17">
+     <g id="line2d_17">
+      <g>
+       <use xlink:href="#mbfcd6a14cc" x="940.032" y="347.76" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_17">
+      <text style="font-size: 14px; font-family: 'Malgun Gothic'; text-anchor: middle" x="940.032" y="365.389063" transform="rotate(-0 940.032 365.389063)">17</text>
+     </g>
+    </g>
+    <g id="xtick_18">
+     <g id="line2d_18">
+      <g>
+       <use xlink:href="#mbfcd6a14cc" x="990.72" y="347.76" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_18">
+      <text style="font-size: 14px; font-family: 'Malgun Gothic'; text-anchor: middle" x="990.72" y="365.389063" transform="rotate(-0 990.72 365.389063)">18</text>
+     </g>
+    </g>
+    <g id="xtick_19">
+     <g id="line2d_19">
+      <g>
+       <use xlink:href="#mbfcd6a14cc" x="1041.408" y="347.76" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_19">
+      <text style="font-size: 14px; font-family: 'Malgun Gothic'; text-anchor: middle" x="1041.408" y="365.389063" transform="rotate(-0 1041.408 365.389063)">19</text>
+     </g>
+    </g>
+    <g id="xtick_20">
+     <g id="line2d_20">
+      <g>
+       <use xlink:href="#mbfcd6a14cc" x="1092.096" y="347.76" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_20">
+      <text style="font-size: 14px; font-family: 'Malgun Gothic'; text-anchor: middle" x="1092.096" y="365.389063" transform="rotate(-0 1092.096 365.389063)">20</text>
+     </g>
+    </g>
+    <g id="text_21">
+     <text style="font-size: 15px; font-family: 'Malgun Gothic'; text-anchor: middle" x="610.56" y="392.410469" transform="rotate(-0 610.56 392.410469)">질문 번호 (01–20)</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_21">
+      <defs>
+       <path id="m78cda5f164" d="M 0 0 
+L -3.5 0 
+" style="stroke: #000000; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m78cda5f164" x="103.68" y="175.56" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_22">
+      <text style="font-size: 16px; font-family: 'Malgun Gothic'; text-anchor: end" x="96.68" y="181.63375" transform="rotate(-0 96.68 181.63375)">첫 실행</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_22">
+      <g>
+       <use xlink:href="#m78cda5f164" x="103.68" y="244.44" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_23">
+      <text style="font-size: 16px; font-family: 'Malgun Gothic'; text-anchor: end" x="96.68" y="250.51375" transform="rotate(-0 96.68 250.51375)">즉시 반복 1</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_23">
+      <g>
+       <use xlink:href="#m78cda5f164" x="103.68" y="313.32" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_24">
+      <text style="font-size: 16px; font-family: 'Malgun Gothic'; text-anchor: end" x="96.68" y="319.39375" transform="rotate(-0 96.68 319.39375)">즉시 반복 2</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 103.68 347.76 
+L 103.68 141.12 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 103.68 347.76 
+L 1117.44 347.76 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_25">
+    <text style="font-size: 11px; font-family: 'Malgun Gothic'; text-anchor: middle; fill: #ffffff" x="129.024" y="178.435469" transform="rotate(-0 129.024 178.435469)">충족</text>
+   </g>
+   <g id="text_26">
+    <text style="font-size: 11px; font-family: 'Malgun Gothic'; text-anchor: middle; fill: #ffffff" x="179.712" y="178.435469" transform="rotate(-0 179.712 178.435469)">충족</text>
+   </g>
+   <g id="text_27">
+    <text style="font-size: 11px; font-family: 'Malgun Gothic'; text-anchor: middle; fill: #ffffff" x="230.4" y="178.435469" transform="rotate(-0 230.4 178.435469)">실패</text>
+   </g>
+   <g id="text_28">
+    <text style="font-size: 11px; font-family: 'Malgun Gothic'; text-anchor: middle; fill: #ffffff" x="281.088" y="178.435469" transform="rotate(-0 281.088 178.435469)">충족</text>
+   </g>
+   <g id="text_29">
+    <text style="font-size: 11px; font-family: 'Malgun Gothic'; text-anchor: middle; fill: #ffffff" x="331.776" y="178.435469" transform="rotate(-0 331.776 178.435469)">충족</text>
+   </g>
+   <g id="text_30">
+    <text style="font-size: 11px; font-family: 'Malgun Gothic'; text-anchor: middle; fill: #ffffff" x="382.464" y="178.435469" transform="rotate(-0 382.464 178.435469)">충족</text>
+   </g>
+   <g id="text_31">
+    <text style="font-size: 11px; font-family: 'Malgun Gothic'; text-anchor: middle; fill: #ffffff" x="433.152" y="178.435469" transform="rotate(-0 433.152 178.435469)">충족</text>
+   </g>
+   <g id="text_32">
+    <text style="font-size: 11px; font-family: 'Malgun Gothic'; text-anchor: middle; fill: #ffffff" x="483.84" y="178.435469" transform="rotate(-0 483.84 178.435469)">충족</text>
+   </g>
+   <g id="text_33">
+    <text style="font-size: 11px; font-family: 'Malgun Gothic'; text-anchor: middle; fill: #ffffff" x="534.528" y="178.435469" transform="rotate(-0 534.528 178.435469)">충족</text>
+   </g>
+   <g id="text_34">
+    <text style="font-size: 11px; font-family: 'Malgun Gothic'; text-anchor: middle; fill: #ffffff" x="585.216" y="178.435469" transform="rotate(-0 585.216 178.435469)">충족</text>
+   </g>
+   <g id="text_35">
+    <text style="font-size: 11px; font-family: 'Malgun Gothic'; text-anchor: middle; fill: #ffffff" x="635.904" y="178.435469" transform="rotate(-0 635.904 178.435469)">충족</text>
+   </g>
+   <g id="text_36">
+    <text style="font-size: 11px; font-family: 'Malgun Gothic'; text-anchor: middle; fill: #ffffff" x="686.592" y="178.435469" transform="rotate(-0 686.592 178.435469)">충족</text>
+   </g>
+   <g id="text_37">
+    <text style="font-size: 11px; font-family: 'Malgun Gothic'; text-anchor: middle; fill: #ffffff" x="737.28" y="178.435469" transform="rotate(-0 737.28 178.435469)">충족</text>
+   </g>
+   <g id="text_38">
+    <text style="font-size: 11px; font-family: 'Malgun Gothic'; text-anchor: middle; fill: #ffffff" x="787.968" y="178.435469" transform="rotate(-0 787.968 178.435469)">충족</text>
+   </g>
+   <g id="text_39">
+    <text style="font-size: 11px; font-family: 'Malgun Gothic'; text-anchor: middle; fill: #ffffff" x="838.656" y="178.435469" transform="rotate(-0 838.656 178.435469)">충족</text>
+   </g>
+   <g id="text_40">
+    <text style="font-size: 11px; font-family: 'Malgun Gothic'; text-anchor: middle; fill: #ffffff" x="889.344" y="178.435469" transform="rotate(-0 889.344 178.435469)">누락</text>
+   </g>
+   <g id="text_41">
+    <text style="font-size: 11px; font-family: 'Malgun Gothic'; text-anchor: middle; fill: #ffffff" x="940.032" y="178.435469" transform="rotate(-0 940.032 178.435469)">충족</text>
+   </g>
+   <g id="text_42">
+    <text style="font-size: 11px; font-family: 'Malgun Gothic'; text-anchor: middle; fill: #ffffff" x="990.72" y="178.435469" transform="rotate(-0 990.72 178.435469)">충족</text>
+   </g>
+   <g id="text_43">
+    <text style="font-size: 11px; font-family: 'Malgun Gothic'; text-anchor: middle; fill: #ffffff" x="1041.408" y="178.435469" transform="rotate(-0 1041.408 178.435469)">충족</text>
+   </g>
+   <g id="text_44">
+    <text style="font-size: 11px; font-family: 'Malgun Gothic'; text-anchor: middle; fill: #ffffff" x="1092.096" y="178.435469" transform="rotate(-0 1092.096 178.435469)">충족</text>
+   </g>
+   <g id="text_45">
+    <text style="font-size: 11px; font-family: 'Malgun Gothic'; text-anchor: middle; fill: #ffffff" x="129.024" y="247.315469" transform="rotate(-0 129.024 247.315469)">충족</text>
+   </g>
+   <g id="text_46">
+    <text style="font-size: 11px; font-family: 'Malgun Gothic'; text-anchor: middle; fill: #ffffff" x="179.712" y="247.315469" transform="rotate(-0 179.712 247.315469)">충족</text>
+   </g>
+   <g id="text_47">
+    <text style="font-size: 11px; font-family: 'Malgun Gothic'; text-anchor: middle; fill: #ffffff" x="230.4" y="247.315469" transform="rotate(-0 230.4 247.315469)">실패</text>
+   </g>
+   <g id="text_48">
+    <text style="font-size: 11px; font-family: 'Malgun Gothic'; text-anchor: middle; fill: #ffffff" x="281.088" y="247.315469" transform="rotate(-0 281.088 247.315469)">충족</text>
+   </g>
+   <g id="text_49">
+    <text style="font-size: 11px; font-family: 'Malgun Gothic'; text-anchor: middle; fill: #ffffff" x="331.776" y="247.315469" transform="rotate(-0 331.776 247.315469)">충족</text>
+   </g>
+   <g id="text_50">
+    <text style="font-size: 11px; font-family: 'Malgun Gothic'; text-anchor: middle; fill: #ffffff" x="382.464" y="247.315469" transform="rotate(-0 382.464 247.315469)">충족</text>
+   </g>
+   <g id="text_51">
+    <text style="font-size: 11px; font-family: 'Malgun Gothic'; text-anchor: middle; fill: #ffffff" x="433.152" y="247.315469" transform="rotate(-0 433.152 247.315469)">충족</text>
+   </g>
+   <g id="text_52">
+    <text style="font-size: 11px; font-family: 'Malgun Gothic'; text-anchor: middle; fill: #ffffff" x="483.84" y="247.315469" transform="rotate(-0 483.84 247.315469)">충족</text>
+   </g>
+   <g id="text_53">
+    <text style="font-size: 11px; font-family: 'Malgun Gothic'; text-anchor: middle; fill: #ffffff" x="534.528" y="247.315469" transform="rotate(-0 534.528 247.315469)">충족</text>
+   </g>
+   <g id="text_54">
+    <text style="font-size: 11px; font-family: 'Malgun Gothic'; text-anchor: middle; fill: #ffffff" x="585.216" y="247.315469" transform="rotate(-0 585.216 247.315469)">충족</text>
+   </g>
+   <g id="text_55">
+    <text style="font-size: 11px; font-family: 'Malgun Gothic'; text-anchor: middle; fill: #ffffff" x="635.904" y="247.315469" transform="rotate(-0 635.904 247.315469)">충족</text>
+   </g>
+   <g id="text_56">
+    <text style="font-size: 11px; font-family: 'Malgun Gothic'; text-anchor: middle; fill: #ffffff" x="686.592" y="247.315469" transform="rotate(-0 686.592 247.315469)">충족</text>
+   </g>
+   <g id="text_57">
+    <text style="font-size: 11px; font-family: 'Malgun Gothic'; text-anchor: middle; fill: #ffffff" x="737.28" y="247.315469" transform="rotate(-0 737.28 247.315469)">충족</text>
+   </g>
+   <g id="text_58">
+    <text style="font-size: 11px; font-family: 'Malgun Gothic'; text-anchor: middle; fill: #ffffff" x="787.968" y="247.315469" transform="rotate(-0 787.968 247.315469)">충족</text>
+   </g>
+   <g id="text_59">
+    <text style="font-size: 11px; font-family: 'Malgun Gothic'; text-anchor: middle; fill: #ffffff" x="838.656" y="247.315469" transform="rotate(-0 838.656 247.315469)">충족</text>
+   </g>
+   <g id="text_60">
+    <text style="font-size: 11px; font-family: 'Malgun Gothic'; text-anchor: middle; fill: #ffffff" x="889.344" y="247.315469" transform="rotate(-0 889.344 247.315469)">누락</text>
+   </g>
+   <g id="text_61">
+    <text style="font-size: 11px; font-family: 'Malgun Gothic'; text-anchor: middle; fill: #ffffff" x="940.032" y="247.315469" transform="rotate(-0 940.032 247.315469)">충족</text>
+   </g>
+   <g id="text_62">
+    <text style="font-size: 11px; font-family: 'Malgun Gothic'; text-anchor: middle; fill: #ffffff" x="990.72" y="247.315469" transform="rotate(-0 990.72 247.315469)">충족</text>
+   </g>
+   <g id="text_63">
+    <text style="font-size: 11px; font-family: 'Malgun Gothic'; text-anchor: middle; fill: #ffffff" x="1041.408" y="247.315469" transform="rotate(-0 1041.408 247.315469)">충족</text>
+   </g>
+   <g id="text_64">
+    <text style="font-size: 11px; font-family: 'Malgun Gothic'; text-anchor: middle; fill: #ffffff" x="1092.096" y="247.315469" transform="rotate(-0 1092.096 247.315469)">충족</text>
+   </g>
+   <g id="text_65">
+    <text style="font-size: 11px; font-family: 'Malgun Gothic'; text-anchor: middle; fill: #ffffff" x="129.024" y="316.195469" transform="rotate(-0 129.024 316.195469)">충족</text>
+   </g>
+   <g id="text_66">
+    <text style="font-size: 11px; font-family: 'Malgun Gothic'; text-anchor: middle; fill: #ffffff" x="179.712" y="316.195469" transform="rotate(-0 179.712 316.195469)">충족</text>
+   </g>
+   <g id="text_67">
+    <text style="font-size: 11px; font-family: 'Malgun Gothic'; text-anchor: middle; fill: #ffffff" x="230.4" y="316.195469" transform="rotate(-0 230.4 316.195469)">실패</text>
+   </g>
+   <g id="text_68">
+    <text style="font-size: 11px; font-family: 'Malgun Gothic'; text-anchor: middle; fill: #ffffff" x="281.088" y="316.195469" transform="rotate(-0 281.088 316.195469)">충족</text>
+   </g>
+   <g id="text_69">
+    <text style="font-size: 11px; font-family: 'Malgun Gothic'; text-anchor: middle; fill: #ffffff" x="331.776" y="316.195469" transform="rotate(-0 331.776 316.195469)">충족</text>
+   </g>
+   <g id="text_70">
+    <text style="font-size: 11px; font-family: 'Malgun Gothic'; text-anchor: middle; fill: #ffffff" x="382.464" y="316.195469" transform="rotate(-0 382.464 316.195469)">충족</text>
+   </g>
+   <g id="text_71">
+    <text style="font-size: 11px; font-family: 'Malgun Gothic'; text-anchor: middle; fill: #ffffff" x="433.152" y="316.195469" transform="rotate(-0 433.152 316.195469)">충족</text>
+   </g>
+   <g id="text_72">
+    <text style="font-size: 11px; font-family: 'Malgun Gothic'; text-anchor: middle; fill: #ffffff" x="483.84" y="316.195469" transform="rotate(-0 483.84 316.195469)">충족</text>
+   </g>
+   <g id="text_73">
+    <text style="font-size: 11px; font-family: 'Malgun Gothic'; text-anchor: middle; fill: #ffffff" x="534.528" y="316.195469" transform="rotate(-0 534.528 316.195469)">충족</text>
+   </g>
+   <g id="text_74">
+    <text style="font-size: 11px; font-family: 'Malgun Gothic'; text-anchor: middle; fill: #ffffff" x="585.216" y="316.195469" transform="rotate(-0 585.216 316.195469)">충족</text>
+   </g>
+   <g id="text_75">
+    <text style="font-size: 11px; font-family: 'Malgun Gothic'; text-anchor: middle; fill: #ffffff" x="635.904" y="316.195469" transform="rotate(-0 635.904 316.195469)">충족</text>
+   </g>
+   <g id="text_76">
+    <text style="font-size: 11px; font-family: 'Malgun Gothic'; text-anchor: middle; fill: #ffffff" x="686.592" y="316.195469" transform="rotate(-0 686.592 316.195469)">충족</text>
+   </g>
+   <g id="text_77">
+    <text style="font-size: 11px; font-family: 'Malgun Gothic'; text-anchor: middle; fill: #ffffff" x="737.28" y="316.195469" transform="rotate(-0 737.28 316.195469)">충족</text>
+   </g>
+   <g id="text_78">
+    <text style="font-size: 11px; font-family: 'Malgun Gothic'; text-anchor: middle; fill: #ffffff" x="787.968" y="316.195469" transform="rotate(-0 787.968 316.195469)">충족</text>
+   </g>
+   <g id="text_79">
+    <text style="font-size: 11px; font-family: 'Malgun Gothic'; text-anchor: middle; fill: #ffffff" x="838.656" y="316.195469" transform="rotate(-0 838.656 316.195469)">충족</text>
+   </g>
+   <g id="text_80">
+    <text style="font-size: 11px; font-family: 'Malgun Gothic'; text-anchor: middle; fill: #ffffff" x="889.344" y="316.195469" transform="rotate(-0 889.344 316.195469)">누락</text>
+   </g>
+   <g id="text_81">
+    <text style="font-size: 11px; font-family: 'Malgun Gothic'; text-anchor: middle; fill: #ffffff" x="940.032" y="316.195469" transform="rotate(-0 940.032 316.195469)">충족</text>
+   </g>
+   <g id="text_82">
+    <text style="font-size: 11px; font-family: 'Malgun Gothic'; text-anchor: middle; fill: #ffffff" x="990.72" y="316.195469" transform="rotate(-0 990.72 316.195469)">충족</text>
+   </g>
+   <g id="text_83">
+    <text style="font-size: 11px; font-family: 'Malgun Gothic'; text-anchor: middle; fill: #ffffff" x="1041.408" y="316.195469" transform="rotate(-0 1041.408 316.195469)">충족</text>
+   </g>
+   <g id="text_84">
+    <text style="font-size: 11px; font-family: 'Malgun Gothic'; text-anchor: middle; fill: #ffffff" x="1092.096" y="316.195469" transform="rotate(-0 1092.096 316.195469)">충족</text>
+   </g>
+  </g>
+  <g id="text_85">
+   <text style="font-weight: 700; font-size: 26px; font-family: 'Malgun Gothic'; text-anchor: start; fill: #183554" x="40.32" y="44.939688" transform="rotate(-0 40.32 44.939688)">동일 질문 반복 실행의 근거·필수문구 검사</text>
+  </g>
+  <g id="text_86">
+   <text style="font-size: 17px; font-family: 'Malgun Gothic'; text-anchor: start; fill: #183554" x="40.32" y="85.68" transform="rotate(-0 40.32 85.68)">19개 근거 질문과 1개 문서 밖 질문 · 고정한 검사기준으로 3회씩 확인</text>
+  </g>
+  <g id="text_87">
+   <text style="font-size: 11px; font-family: 'Malgun Gothic'; fill: #596675" transform="translate(40.32 471.137375)">자동 검사는 정답 근거 쪽과 지정 문구를 확인함. 문장 전체의 의미·조건 보존을 보장하지 않음.</text>
+   <text style="font-size: 11px; font-family: 'Malgun Gothic'; fill: #596675" transform="translate(40.32 483.759531)">20번은 문서 밖 질문으로, 문서 근거 없음 처리 여부를 별도 기준으로 검사함.</text>
+  </g>
+  <g id="legend_1">
+   <g id="patch_5">
+    <path d="M 358.827188 413.626719 
+L 384.827188 413.626719 
+L 384.827188 404.526719 
+L 358.827188 404.526719 
+z
+" style="fill: #2a7b6d; stroke: #2a7b6d; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_88">
+    <text style="font-size: 13px; font-family: 'Malgun Gothic'; text-anchor: start" x="395.227188" y="413.626719" transform="rotate(-0 395.227188 413.626719)">기준 충족</text>
+   </g>
+   <g id="patch_6">
+    <path d="M 477.7975 413.626719 
+L 503.7975 413.626719 
+L 503.7975 404.526719 
+L 477.7975 404.526719 
+z
+" style="fill: #ba8537; stroke: #ba8537; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_89">
+    <text style="font-size: 13px; font-family: 'Malgun Gothic'; text-anchor: start" x="514.1975" y="413.626719" transform="rotate(-0 514.1975 413.626719)">근거 쪽 충족·필수문구 누락</text>
+   </g>
+   <g id="patch_7">
+    <path d="M 699.752187 413.626719 
+L 725.752187 413.626719 
+L 725.752187 404.526719 
+L 699.752187 404.526719 
+z
+" style="fill: #bd5151; stroke: #bd5151; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_90">
+    <text style="font-size: 13px; font-family: 'Malgun Gothic'; text-anchor: start" x="736.152187" y="413.626719" transform="rotate(-0 736.152187 413.626719)">출처 처리기준 미충족</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pd613255824">
+   <rect x="103.68" y="141.12" width="1013.76" height="206.64"/>
+  </clipPath>
+ </defs>
+</svg>

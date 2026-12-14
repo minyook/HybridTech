@@ -1,0 +1,110 @@
+{
+  "date": "2026-12-14",
+  "device": {
+    "model": "S24 Ultra / SM-S928N",
+    "androidApi": 37,
+    "data": "synthetic-only",
+    "physicalGasMeterTested": false
+  },
+  "runtimeChanged": false,
+  "instrumentationBuild": {
+    "task": ":app:assembleDebugAndroidTest",
+    "result": "BUILD SUCCESSFUL",
+    "durationSeconds": 116
+  },
+  "jvmNodeLintRerunDuringThisDeviceCheck": false,
+  "previousPcChecks": "../hardware-free-20261214/checks.json",
+  "artifacts": [
+    {
+      "path": "app/build/outputs/apk/debug/app-debug.apk",
+      "bytes": 220343255,
+      "sha256": "dc9d332cc99fba71873ec5edb7fe8653e59014854316d70ca8f98f7278a40560",
+      "signatureVerified": true,
+      "certificateSha256": "1f0702b54e9ede30e833c2732a20590c55b5664b7955a8b644c295035a2152b9"
+    },
+    {
+      "path": "app/build/outputs/apk/supervisor/app-supervisor.apk",
+      "bytes": 222100632,
+      "sha256": "9e6669f291bb76c4183c155cc2af48c46deeb5cbbd78367fc84022b510349f46",
+      "signatureVerified": true,
+      "certificateSha256": "1f0702b54e9ede30e833c2732a20590c55b5664b7955a8b644c295035a2152b9"
+    },
+    {
+      "path": "app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk",
+      "bytes": 1460970,
+      "sha256": "36927a839a4096efc50014e74080d4fc53a66f205eef1325f5629cb3366ecd3d",
+      "signatureVerified": true,
+      "certificateSha256": "1f0702b54e9ede30e833c2732a20590c55b5664b7955a8b644c295035a2152b9"
+    }
+  ],
+  "executions": {
+    "urgentInitial": {
+      "result": "passed",
+      "popup5VisuallyProven": false
+    },
+    "urgentVisibleAssertions": {
+      "result": "passed",
+      "requireHomeWidget": true,
+      "requireHeadsUp": true,
+      "durationSeconds": 82.655
+    },
+    "screenOffInterrupted": {
+      "result": "failed",
+      "reason": "interactive wake during monitoring; user confirmed screen interaction"
+    },
+    "screenOffLockedStart": {
+      "result": "assumption-not-met",
+      "executedBody": false
+    },
+    "screenOffRequiredLockText": {
+      "result": "failed",
+      "reason": "stage text absent on locked screen; minimal notification presentation"
+    },
+    "screenOffBothStages": {
+      "result": "passed-without-lock-text-assertion",
+      "durationSeconds": 66.009,
+      "stage4RepeatAttemptsDuring30s": 4,
+      "stage5RepeatAttemptsDuring30s": 4,
+      "lockTextVerified": false,
+      "stableDisplayObserved": "DOZE_SUSPEND",
+      "fullDisplayOffVerified": false
+    },
+    "groundedComparison": {
+      "result": "externally-stopped-after-nine-completed-runs",
+      "planned": 36,
+      "completed": 9,
+      "finalAssertionReached": false,
+      "independentAccepted": 0,
+      "independentCompleted": 5,
+      "groundedAccepted": 0,
+      "groundedCompleted": 4,
+      "backendAllCompleted": "NPU / Hexagon"
+    }
+  },
+  "humanObservation": {
+    "unlockedStages4And5": "siren, Korean TTS and vibration repeated; user confirmed",
+    "noninteractiveStage4": "siren, Korean TTS and vibration repeated; user confirmed",
+    "noninteractiveStage5": "siren, Korean TTS and vibration repeated; user confirmed"
+  },
+  "phoneSettingsObserved": {
+    "lock_screen_show_notifications": 1,
+    "lock_screen_allow_private_notifications": 1,
+    "lockscreen_minimizing_notification": 1,
+    "changed": false
+  },
+  "finalState": {
+    "volumesUnchanged": {
+      "4": {
+        "current": 1,
+        "min": 1,
+        "max": 15
+      },
+      "5": {
+        "current": 0,
+        "min": 0,
+        "max": 15
+      }
+    },
+    "syntheticServiceStopped": true
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "simulated": true,
+  "cases": [
+    {
+      "stage": 4,
+      "displayStateAfterSleep": 2,
+      "noninteractiveMs": 30063,
+      "newCyclesWhileNoninteractive": 4,
+      "cycleOffsetsMs": [
+        6648,
+        13209,
+        19669,
+        26226
+      ],
+      "outputStatus": "한국어 음성·사이렌 준비됨",
+      "keyguardShowing": true,
+      "visibleSystemUiText": ""
+    }
+  ],
+  "physicalSoundAndVibration": "manual-observation-required",
+  "status": "failed",
+  "failure": "java.lang.AssertionError: Lock screen must expose the stage; check privacy/channel settings"
+}

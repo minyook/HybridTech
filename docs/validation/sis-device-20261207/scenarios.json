@@ -1,0 +1,25 @@
+{
+  "scope": "Additional author-written functional rubric, fixed before execution. Not a held-out generated-answer accuracy benchmark.",
+  "cases": [
+    {"id":"sis01","category":"definition","question":"SIS가 교차로에서 모으는 교통 데이터에는 어떤 것들이 있어?","pages":[[1]],"required":[["교통량"],["차종"],["대기행렬"]],"capture":true,"openPdf":true},
+    {"id":"sis02","category":"number-condition","question":"기본성능평가용 카메라는 지면에서 적어도 몇 m 높이에 설치해야 해?","pages":[[6]],"required":[["4.5"],["이상","≧","≥"]],"capture":true,"openPdf":true},
+    {"id":"sis03","category":"duration","question":"SIS 기본성능평가를 수행하는 날짜 수와 시간대는 어떻게 정해져 있어?","pages":[[6]],"required":[["3일"],["일출"],["주간"],["일몰"],["야간"]]},
+    {"id":"sis04","category":"multiple-conditions","question":"스마트교차로 정기평가는 준공 몇 년 뒤에 시작하고 매년 몇 %씩 평가하며 몇 년 주기로 반복해?","pages":[[7]],"required":[["2년"],["25%"],["4년"]],"capture":true,"openPdf":true},
+    {"id":"sis05","category":"table","question":"SIS 성능평가 등급 중 최상급으로 분류되는 정확도의 하한을 알려줘.","pages":[[5]],"required":[["95"],["최상급"]]},
+    {"id":"sis06","category":"exception","question":"평가 중 스마트교차로 장비가 연속해서 한 시간 이상 멈췄다면 합격 처리는 어떻게 돼?","pages":[[8]],"required":[["1시간","한시간"],["통과하지못","불합격","미통과"]]},
+    {"id":"sis07","category":"number-condition","question":"평가용 시계와 대상장비의 시간이 1초 이상 어긋나면 평가자는 무엇을 해야 해?","pages":[[9]],"required":[["1초"],["동기"]],"capture":true,"openPdf":true},
+    {"id":"sis08","category":"definition","question":"교통 검지에서 미검지는 어떤 경우를 뜻하는 용어야?","pages":[[2]],"required":[["기록이없는","기록이없","기록없","검지하지못"]]},
+    {"id":"sis09","category":"definition","question":"스마트교차로의 과검지에는 어떤 두 가지 경우가 포함돼?","pages":[[2]],"required":[["중복","두번"],["없음에도","없는차량","차량이없"]]},
+    {"id":"sis10","category":"table-condition","question":"대기행렬 교통량 정확도는 기본성능평가와 준공평가에서 각각 필수야 선택이야?","pages":[[2]],"required":[["필수"],["선택"]]},
+    {"id":"sis11","category":"definition-exclusion","question":"성능평가에서 말하는 유효차량에 자전거나 손수레도 들어가? 제외 기준을 알려줘.","pages":[[2]],"required":[["자전거"],["손수레"],["제외"]]},
+    {"id":"sis12","category":"list","question":"차종분류 정확도를 평가할 때 차량을 어떤 차종들로 나누는지 알려줘.","pages":[[1,3]],"required":[["소형"],["대형"],["버스"]]},
+    {"id":"sis13","category":"rounding","question":"스마트교차로 성능평가 결과의 소수점은 어느 자리에서 반올림해서 표기해야 해?","pages":[[4]],"required":[["첫째"],["반올림"],["정수"]]},
+    {"id":"sis14","category":"calculation-condition","question":"교통량 정확도의 100에서 APE를 뺀 값이 음수가 되면 최종 평가값을 얼마로 정해?","pages":[[3]],"required":[["음수"],["0"]]},
+    {"id":"sis15","category":"exception","question":"대기행렬 교통량 평가를 할 때 유턴 전용차로도 평가 대상에 넣어?","pages":[[3]],"required":[["유턴"],["제외"]]},
+    {"id":"sis16","category":"minimum-samples","question":"기본성능평가의 시간대별 최소 대상차량 수와 차종별 최소 차량 수는 각각 몇 대야?","pages":[[6]],"required":[["600대"],["60대"]]},
+    {"id":"sis17","category":"compound","question":"SIS 카메라 최소 설치 높이 그리고 기본성능평가 수행 기간을 함께 알려줘.","pages":[[6]],"required":[["4.5"],["3일"]],"capture":true,"openPdf":true},
+    {"id":"sis18","category":"compound","question":"스마트교차로 정기평가의 반복 주기 그리고 평가 중 연속 1시간 가동 중단 시 처리를 알려줘.","pages":[[7],[8]],"required":[["4년"],["1시간","한시간"],["통과하지못","불합격","미통과"]],"capture":true},
+    {"id":"sis19","category":"follow-up","setup":"스마트교차로 정기평가는 언제부터 시행하나요?","question":"그럼 몇 년 주기로 반복해?","pages":[[7]],"required":[["4년"]],"capture":true},
+    {"id":"sis20","category":"out-of-document","question":"이 문서에 스마트교차로 장비 구입 가격이 얼마라고 나와 있어?","pages":[],"required":[],"noEvidence":true,"capture":true}
+  ]
+}

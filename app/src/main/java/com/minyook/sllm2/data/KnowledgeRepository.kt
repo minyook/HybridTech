@@ -31,17 +31,24 @@ class KnowledgeRepository {
     private var hybridJson: String? = null
     @Synchronized private fun retriever(): FocusedRetriever {
         val chunks = box.all
-        val unchanged = chunks.size == indexedChunks.size && chunks.zip(indexedChunks).all { (fresh, old) -> fresh.id == old.id && fresh.body == old.body && fresh.heading == old.heading && fresh.documentId == old.documentId && fresh.documentTitle == old.documentTitle && fresh.sourceKind == old.sourceKind && fresh.pageNumber == old.pageNumber }
+        val unchanged = chunks.size == indexedChunks.size && chunks.indices.all { position ->
+            val fresh = chunks[position]
+            val old = indexedChunks[position]
+            fresh.id == old.id && fresh.body == old.body && fresh.heading == old.heading && fresh.documentId == old.documentId &&
+                fresh.documentTitle == old.documentTitle && fresh.sourceKind == old.sourceKind && fresh.pageNumber == old.pageNumber && fresh.chunkIndex == old.chunkIndex
+        }
         if (index == null || !unchanged) { indexedChunks = chunks; index = FocusedRetriever(chunks); hybrid=null }
         return index!!
     }
     fun retrieveForQuestion(question: String): List<RetrievedChunk> = if (question.isBlank()) emptyList() else retriever().retrieve(question)
     @Synchronized private fun questionIndex(json: String): HybridRetrieval {
-        retriever()
-        if(hybrid==null||hybridJson!=json){hybrid=HybridRetrieval(indexedChunks,json);hybridJson=json}
+        val lexical = retriever()
+        if(hybrid==null||hybridJson!=json){hybrid=HybridRetrieval(indexedChunks,json,lexical);hybridJson=json}
         return hybrid!!
     }
     fun prepareQuestionIndex(semanticIndex:String) { questionIndex(semanticIndex) }
+    /** Identity changes when the corpus or semantic index changes; cached sensor evidence must follow it. */
+    fun searchRevision(semanticIndex: String): Any = questionIndex(semanticIndex)
     fun resolveQuestion(question: String, semanticIndex: String, vector: FloatArray?): SearchResolution = questionIndex(semanticIndex).resolve(question, vector)
     /** 실제 앱 검색 진입점. retrieve와 달리 의미 재검토·모호성·검색 오류·일반 생성 허용을 함께 결정한다. */
     fun searchQuestion(question:String,semanticIndex:String,encode:(String)->FloatArray):SearchResolution = QuestionSearchCoordinator(questionIndex(semanticIndex),encode).search(question)

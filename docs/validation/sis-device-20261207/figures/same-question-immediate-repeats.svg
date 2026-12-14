@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="864pt" height="504pt" viewBox="0 0 864 504" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-07T11:18:08.114822</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 504 
+L 864 504 
+L 864 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 103.68 398.16 
+L 820.8 398.16 
+L 820.8 120.96 
+L 103.68 120.96 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <defs>
+       <path id="m2bc8bff17b" d="M 0 0 
+L 0 3.5 
+" style="stroke: #000000; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#m2bc8bff17b" x="203.538701" y="398.16" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_1">
+      <text style="font-size: 17px; font-family: 'Malgun Gothic'; text-anchor: middle" x="203.538701" y="418.066719" transform="rotate(-0 203.538701 418.066719)">동일 질문 첫 실행</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2">
+      <g>
+       <use xlink:href="#m2bc8bff17b" x="462.24" y="398.16" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_2">
+      <text style="font-size: 17px; font-family: 'Malgun Gothic'; text-anchor: middle" x="462.24" y="418.066719" transform="rotate(-0 462.24 418.066719)">즉시 반복 1</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3">
+      <g>
+       <use xlink:href="#m2bc8bff17b" x="720.941299" y="398.16" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_3">
+      <text style="font-size: 17px; font-family: 'Malgun Gothic'; text-anchor: middle" x="720.941299" y="418.066719" transform="rotate(-0 720.941299 418.066719)">즉시 반복 2</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_4">
+      <path d="M 103.68 398.16 
+L 820.8 398.16 
+" clip-path="url(#paeb760f180)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.15; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_5">
+      <defs>
+       <path id="mcbadd93fff" d="M 0 0 
+L -3.5 0 
+" style="stroke: #000000; stroke-width: 0.8"/>
+      </defs>
+      <g>
+       <use xlink:href="#mcbadd93fff" x="103.68" y="398.16" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_4">
+      <text style="font-size: 15px; font-family: 'Malgun Gothic'; text-anchor: end" x="96.68" y="403.854141" transform="rotate(-0 96.68 403.854141)">0</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_6">
+      <path d="M 103.68 340.238044 
+L 820.8 340.238044 
+" clip-path="url(#paeb760f180)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.15; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_7">
+      <g>
+       <use xlink:href="#mcbadd93fff" x="103.68" y="340.238044" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_5">
+      <text style="font-size: 15px; font-family: 'Malgun Gothic'; text-anchor: end" x="96.68" y="345.932185" transform="rotate(-0 96.68 345.932185)">2</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_8">
+      <path d="M 103.68 282.316088 
+L 820.8 282.316088 
+" clip-path="url(#paeb760f180)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.15; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_9">
+      <g>
+       <use xlink:href="#mcbadd93fff" x="103.68" y="282.316088" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_6">
+      <text style="font-size: 15px; font-family: 'Malgun Gothic'; text-anchor: end" x="96.68" y="288.010229" transform="rotate(-0 96.68 288.010229)">4</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_10">
+      <path d="M 103.68 224.394133 
+L 820.8 224.394133 
+" clip-path="url(#paeb760f180)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.15; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_11">
+      <g>
+       <use xlink:href="#mcbadd93fff" x="103.68" y="224.394133" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_7">
+      <text style="font-size: 15px; font-family: 'Malgun Gothic'; text-anchor: end" x="96.68" y="230.088273" transform="rotate(-0 96.68 230.088273)">6</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_12">
+      <path d="M 103.68 166.472177 
+L 820.8 166.472177 
+" clip-path="url(#paeb760f180)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.15; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_13">
+      <g>
+       <use xlink:href="#mcbadd93fff" x="103.68" y="166.472177" style="stroke: #000000; stroke-width: 0.8"/>
+      </g>
+     </g>
+     <g id="text_8">
+      <text style="font-size: 15px; font-family: 'Malgun Gothic'; text-anchor: end" x="96.68" y="172.166317" transform="rotate(-0 96.68 172.166317)">8</text>
+     </g>
+    </g>
+    <g id="text_9">
+     <text style="font-size: 16px; font-family: 'Malgun Gothic'; text-anchor: middle" x="80.635781" y="259.56" transform="rotate(-90 80.635781 259.56)">앱 전체 완료시간 (초)</text>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 136.276364 398.16 
+L 270.801039 398.16 
+L 270.801039 192.826667 
+L 136.276364 192.826667 
+z
+" clip-path="url(#paeb760f180)" style="fill: #183554"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 394.977662 398.16 
+L 529.502338 398.16 
+L 529.502338 290.917499 
+L 394.977662 290.917499 
+z
+" clip-path="url(#paeb760f180)" style="fill: #2a7b6d"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 653.678961 398.16 
+L 788.203636 398.16 
+L 788.203636 292.481392 
+L 653.678961 292.481392 
+z
+" clip-path="url(#paeb760f180)" style="fill: #2a7b6d"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 103.68 398.16 
+L 103.68 120.96 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 103.68 398.16 
+L 820.8 398.16 
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 15px; font-family: 'Malgun Gothic'; fill: #183554" transform="translate(182.005498 163.855208)">7.09초</text>
+    <text style="font-size: 15px; font-family: 'Malgun Gothic'; fill: #183554" transform="translate(135.101201 181.06724)">모델 초기화 1.900초</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 15px; font-family: 'Malgun Gothic'; fill: #183554" transform="translate(440.706797 261.94604)">3.70초</text>
+    <text style="font-size: 15px; font-family: 'Malgun Gothic'; fill: #183554" transform="translate(393.8025 279.158072)">모델 초기화 0.002초</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 15px; font-family: 'Malgun Gothic'; fill: #183554" transform="translate(699.408096 263.509933)">3.65초</text>
+    <text style="font-size: 15px; font-family: 'Malgun Gothic'; fill: #183554" transform="translate(652.503799 280.721965)">모델 초기화 0.001초</text>
+   </g>
+  </g>
+  <g id="text_13">
+   <text style="font-weight: 700; font-size: 25px; font-family: 'Malgun Gothic'; text-anchor: start; fill: #183554" x="34.56" y="44.180469" transform="rotate(-0 34.56 44.180469)">같은 질문의 첫 실행과 즉시 반복</text>
+  </g>
+  <g id="text_14">
+   <text style="font-size: 15px; font-family: 'Malgun Gothic'; text-anchor: start; fill: #183554" x="34.56" y="75.6" transform="rotate(-0 34.56 75.6)">질문: SIS가 교차로에서 모으는 교통 데이터에는 어떤 것들이 있어?</text>
+  </g>
+  <g id="text_15">
+   <text style="font-size: 11px; font-family: 'Malgun Gothic'; fill: #596675" transform="translate(30.24 471.137375)">단일 과정에서의 3회 관찰. 검색 벡터 캐시와 생성 엔진 재사용의 영향이 함께 포함됨.</text>
+   <text style="font-size: 11px; font-family: 'Malgun Gothic'; fill: #596675" transform="translate(30.24 483.759531)">모델 초기화 시간은 네이티브 로그 값으로, 앱 전체 지연과 별도의 지표임.</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="paeb760f180">
+   <rect x="103.68" y="120.96" width="717.12" height="277.2"/>
+  </clipPath>
+ </defs>
+</svg>

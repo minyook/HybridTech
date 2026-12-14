@@ -5,9 +5,9 @@ package com.minyook.sllm2.model
 
 import android.content.Context
 
-/** Persistent model choice and execution settings. */
+/** Production uses AUTO. Benchmark runtimes can inject an explicit comparison mode. */
 enum class InferenceBackend(val label: String) {
-    AUTO("자동 · NPU → GPU → CPU"),
+    AUTO("NPU → GPU → CPU"),
     GPU("GPU 우선 · GPU → CPU"),
     CPU("CPU · llama.cpp"),
 
@@ -64,9 +64,6 @@ class InferenceSettingsPreferences(context: Context) {
         val context = preferences.getInt(KEY_CONTEXT_TOKENS, 4_096)
             .coerceIn(ContextTokenPolicy.MIN_CONTEXT_TOKENS, ContextTokenPolicy.deviceLimit(appContext))
         return InferenceSettings(
-            backend = runCatching {
-                InferenceBackend.valueOf(preferences.getString(KEY_BACKEND, InferenceBackend.AUTO.name).orEmpty())
-            }.getOrDefault(InferenceBackend.AUTO),
             contextTokens = context,
             responseTokens = preferences.getInt(KEY_RESPONSE_TOKENS, 512)
                 .coerceIn(ContextTokenPolicy.MIN_RESPONSE_TOKENS, ContextTokenPolicy.responseLimit(context)),
@@ -76,7 +73,7 @@ class InferenceSettingsPreferences(context: Context) {
 
     fun save(settings: InferenceSettings) {
         preferences.edit()
-            .putString(KEY_BACKEND, settings.backend.name)
+            .remove(LEGACY_KEY_BACKEND)
             .putInt(KEY_CONTEXT_TOKENS, settings.contextTokens)
             .putInt(KEY_RESPONSE_TOKENS, settings.responseTokens)
             .putBoolean(KEY_AUTOMATIC_ANSWER_LENGTH, settings.automaticAnswerLength)
@@ -84,7 +81,7 @@ class InferenceSettingsPreferences(context: Context) {
     }
 
     private companion object {
-        const val KEY_BACKEND = "execution_order"
+        const val LEGACY_KEY_BACKEND = "execution_order"
         const val KEY_CONTEXT_TOKENS = "context_tokens"
         const val KEY_RESPONSE_TOKENS = "response_tokens"
         const val KEY_AUTOMATIC_ANSWER_LENGTH = "automatic_answer_length"

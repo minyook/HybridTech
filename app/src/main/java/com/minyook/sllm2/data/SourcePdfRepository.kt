@@ -17,11 +17,13 @@ import kotlin.math.roundToInt
 
 /**
  * SourcePdfPage가 요청한 원본 PDF 한 쪽을 IO 스레드에서 Bitmap으로 렌더링한다.
- * SourcePdfCatalog로 문서/쪽을 확인하고 번들 사본의 해시·전체 쪽수를 검증한 뒤 PdfRenderer를 연다.
+ * SourcePdfCatalog로 문서/쪽을 확인하고 번들 사본이 처음 열리거나 변경됐을 때 해시를 검증한다.
  * descriptor/renderer/page는 요청마다 닫고 렌더 폭을 제한한다. 반환 Bitmap의 화면 수명은 SourcePdfPage가 관리한다.
  * 온라인 PDF를 매번 다운로드하거나 추출한 텍스트를 원본 이미지처럼 표시하지 않는다.
  */
 class SourcePdfRepository(private val context: Context) {
+    private data class VerifiedCopy(val bytes: Long, val modifiedAt: Long, val sha256: String)
+
     suspend fun renderPage(documentId: String, pageNumber: Int, widthPx: Int): Bitmap = withContext(Dispatchers.IO) {
         val source = SourcePdfCatalog.find(documentId) ?: throw IOException("연결된 PDF 원본이 없습니다.")
         val pageIndex = source.pageIndex(pageNumber) ?: throw IOException("PDF에 해당 쪽이 없습니다.")
@@ -44,11 +46,19 @@ class SourcePdfRepository(private val context: Context) {
     private fun ensureBundled(source: SourcePdf): File = synchronized(copyLock) {
         val directory = File(context.noBackupFilesDir, "source-pdfs").apply { mkdirs() }
         val file = File(directory, source.fileName)
-        if (file.isFile && hashMatches(file, source.sha256)) return@synchronized file
+        if (file.isFile) {
+            val stamp = VerifiedCopy(file.length(), file.lastModified(), source.sha256)
+            if (verifiedCopies[file] == stamp || hashMatches(file, source.sha256)) {
+                verifiedCopies[file] = stamp
+                return@synchronized file
+            }
+        }
+        verifiedCopies.remove(file)
         if (file.exists()) file.delete()
 
         val temporary = File(directory, "${source.fileName}.copying")
         try {
+            val digest = MessageDigest.getInstance("SHA-256")
             context.assets.open("source-pdfs/${source.fileName}").use { input ->
                 temporary.outputStream().use { output ->
                     val buffer = ByteArray(16 * 1024)
@@ -58,12 +68,14 @@ class SourcePdfRepository(private val context: Context) {
                         if (read < 0) break
                         total += read
                         if (total > MAX_PDF_BYTES) throw IOException("PDF 파일이 예상보다 큽니다.")
+                        digest.update(buffer, 0, read)
                         output.write(buffer, 0, read)
                     }
                 }
             }
-            if (!hashMatches(temporary, source.sha256)) throw IOException("포함된 PDF가 검색에 사용한 판본과 다릅니다.")
+            if (digest.hexDigest() != source.sha256) throw IOException("포함된 PDF가 검색에 사용한 판본과 다릅니다.")
             if (!temporary.renameTo(file)) throw IOException("PDF를 기기에 저장하지 못했습니다.")
+            verifiedCopies[file] = VerifiedCopy(file.length(), file.lastModified(), source.sha256)
             file
         } finally {
             if (temporary.exists()) temporary.delete()
@@ -80,11 +92,14 @@ class SourcePdfRepository(private val context: Context) {
                 digest.update(buffer, 0, read)
             }
         }
-        return digest.digest().joinToString("") { (it.toInt() and 0xff).toString(16).padStart(2, '0') } == expected
+        return digest.hexDigest() == expected
     }
+
+    private fun MessageDigest.hexDigest() = digest().joinToString("") { (it.toInt() and 0xff).toString(16).padStart(2, '0') }
 
     private companion object {
         val copyLock = Any()
+        val verifiedCopies = mutableMapOf<File, VerifiedCopy>()
         const val MAX_PDF_BYTES = 12L * 1024 * 1024
         const val MAX_RENDER_WIDTH_PX = 1_800
     }

@@ -1,0 +1,499 @@
+{
+  "runLabel": "sis-20261207-pdf-check",
+  "startedAt": "2026-12-07T02:15:37.740206Z",
+  "phase": "complete",
+  "device": "samsung SM-S928N",
+  "android": "17",
+  "firmware": "CP2A.260605.016.S928NKSU6EZIF",
+  "scope": "Real installed Compose chat, production search/generation/verification and clicked PDF; no code-path override. State timing, not screen-frame timing. Author-written functional rubric, not independent generated-answer accuracy.",
+  "timingDefinition": "appCompletionMs: submit-to-final app state. observedFirstBodyMs: first nonempty answer state observed by instrumentation. nativeFirstTextMs starts at model call; do not subtract these different clocks.",
+  "repeatProtocol": "Each question starts a new chat; its identical question is repeated immediately in three separate chats. Follow-up case runs its setup anew. Default embedding cache and engine reuse remain enabled. No answer-quality fixes during collection.",
+  "questionCount": 5,
+  "repeats": 1,
+  "results": [
+    {
+      "id": "sis01",
+      "repeat": 1,
+      "question": "SIS가 교차로에서 모으는 교통 데이터에는 어떤 것들이 있어?",
+      "observedAt": "2026-12-07T02:15:45.855193Z",
+      "appCompletionMs": 7165,
+      "observedFirstBodyMs": 7115,
+      "driverElapsedMs": 8030,
+      "answer": "### 1.개요 가 .대상장비\n\n- ○ 교차로의 이용 효율을 증대시키기 위하여 교통량 ,차종 ,대기행렬 등의 교통 자료를 수집하는 “스마트교차로 시스템 ”(SmartIntersectionSystem,이하 “SIS”이라 한다 )을 대상으로 한다 .\n\n- ○ ″차로당 방향별 교통량 ″이라 함은 교차로를 통과하는 차량을 차로 (1차로, 2차로, 3차로 등) 및 진행방향 (유턴 ,좌회전 ,직진, 우회전 등)으로 교통량을 구분한 것을 말한다 .",
+      "status": "answered",
+      "sources": [
+        {
+          "documentId": "its_sis_performance_2023",
+          "page": 1,
+          "label": "스마트교차로 성능평가 기준 · 1쪽"
+        }
+      ],
+      "resolvedQuestion": "SIS가 교차로에서 모으는 교통 데이터에는 어떤 것들이 있어?",
+      "validatedNetworks": 0,
+      "modelReadyPhase": "READY",
+      "networks": [
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": true,
+          "ethernet": false,
+          "vpn": false
+        },
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": false,
+          "ethernet": false,
+          "vpn": false
+        }
+      ],
+      "generationCalled": true,
+      "nativeMetrics": {
+        "backend": "NPU · Hexagon",
+        "initializationMs": 1947,
+        "nativeFirstTextMs": 2346,
+        "generationMs": 5221,
+        "inputTokens": 481,
+        "outputTokens": 99,
+        "contextTokens": 4096,
+        "modelId": "exaone-4.0-1.2b-q4-k-m",
+        "reusedEngine": false,
+        "fallbackReason": "",
+        "outputLimitReached": false
+      },
+      "processPssBeforeKb": 296467,
+      "processPssAfterKb": 392489,
+      "thermalStatus": 2,
+      "category": "definition",
+      "expectedPageGroups": [
+        [
+          1
+        ]
+      ],
+      "requiredGroups": [
+        [
+          "교통량"
+        ],
+        [
+          "차종"
+        ],
+        [
+          "대기행렬"
+        ]
+      ],
+      "pagePass": true,
+      "missingRequiredGroups": [],
+      "contentPass": true,
+      "rubricPass": true,
+      "pdfCheck": {
+        "opened": true,
+        "documentId": "its_sis_performance_2023",
+        "page": 1,
+        "driverOpenMs": 476
+      },
+      "searchMs": 1871,
+      "embeddingWorkMs": 1529,
+      "retrievalMs": 342,
+      "firstBodyStateMs": 7112,
+      "answerMs": 7102,
+      "origin": "document-fallback"
+    },
+    {
+      "id": "sis02",
+      "repeat": 1,
+      "question": "기본성능평가용 카메라는 지면에서 적어도 몇 m 높이에 설치해야 해?",
+      "observedAt": "2026-12-07T02:15:50.415457Z",
+      "appCompletionMs": 1916,
+      "observedFirstBodyMs": 1925,
+      "driverElapsedMs": 2978,
+      "answer": "### 1)기본성능평가 방법\n\n- <표 28>기본성능평가 수행을 위한 공용도로 요구사항\n\n- 구 분 공용도로 요구사항\n\n- ․ 시스템 검지영역 확인 시 외부요인(가로수, 도로표지 등)으로 평가영역이 손실되지\n\n- 않아야 함\n\n- 도로 ․ 직진,좌회전, 우회전, 유턴이 모두 가능한 교차로여야 함\n\n- 인프라 ․ 카메라 설치 높이는 최소 4.5m이상이여야 함\n\n- ․ 공사,사고, 차단 등이 없이 차량이 정상 주행 중인 교차로여야 함\n\n- ․ 다양한 차종(소형, 대형,버스 등)이 통행하는 교차로여야 함\n\n- ․ 평가구간에 정지한 차량을 육안으로 확인할 수 있는 화각으로 설치하여야 함\n\n- 기반 ․ 장비 설치를 위한 현장구조물(폴대, 갠트리 등)이 있어야 함\n\n- 인프라 ․ 평가데이터 전송을 위한 네트워크 설비가 있어야 함\n\n- ․ 전원공급을 위한 설비가 있어야 함",
+      "status": "answered",
+      "sources": [
+        {
+          "documentId": "its_sis_performance_2023",
+          "page": 6,
+          "label": "스마트교차로 성능평가 기준 · 6쪽"
+        }
+      ],
+      "resolvedQuestion": "기본성능평가용 카메라는 지면에서 적어도 몇 m 높이에 설치해야 해?",
+      "validatedNetworks": 0,
+      "modelReadyPhase": "READY",
+      "networks": [
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": true,
+          "ethernet": false,
+          "vpn": false
+        },
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": false,
+          "ethernet": false,
+          "vpn": false
+        }
+      ],
+      "generationCalled": true,
+      "nativeMetrics": {
+        "backend": "NPU · Hexagon",
+        "initializationMs": 2,
+        "nativeFirstTextMs": 486,
+        "generationMs": 1577,
+        "inputTokens": 586,
+        "outputTokens": 35,
+        "contextTokens": 4096,
+        "modelId": "exaone-4.0-1.2b-q4-k-m",
+        "reusedEngine": true,
+        "fallbackReason": "",
+        "outputLimitReached": false
+      },
+      "processPssBeforeKb": 536855,
+      "processPssAfterKb": 527743,
+      "thermalStatus": 2,
+      "category": "number-condition",
+      "expectedPageGroups": [
+        [
+          6
+        ]
+      ],
+      "requiredGroups": [
+        [
+          "4.5"
+        ],
+        [
+          "이상",
+          "≧",
+          "≥"
+        ]
+      ],
+      "pagePass": true,
+      "missingRequiredGroups": [],
+      "contentPass": true,
+      "rubricPass": true,
+      "pdfCheck": {
+        "opened": true,
+        "documentId": "its_sis_performance_2023",
+        "page": 6,
+        "driverOpenMs": 482
+      },
+      "searchMs": 279,
+      "embeddingWorkMs": 64,
+      "retrievalMs": 215,
+      "firstBodyStateMs": 1898,
+      "answerMs": 1889,
+      "origin": "document-fallback"
+    },
+    {
+      "id": "sis04",
+      "repeat": 1,
+      "question": "스마트교차로 정기평가는 준공 몇 년 뒤에 시작하고 매년 몇 %씩 평가하며 몇 년 주기로 반복해?",
+      "observedAt": "2026-12-07T02:15:56.272001Z",
+      "appCompletionMs": 3462,
+      "observedFirstBodyMs": 3472,
+      "driverElapsedMs": 4188,
+      "answer": "### 2)준공평가, 변경/이설평가, 정기평가 방법\n\n- ○ 준공평가, 변경/이설평가, 정기평가는 주간(일출 **30분** 후-일몰 **30분** 전), 야간 (일몰 **30분** 후-일출 **30분** 전) 각각에 대하여 10주기 이상 동안 수행한다.\n\n- 단, 10주기 동안 최소 평가 대상차량을 만족하지 못한 경우에는 최대 10주기를 추가로 연장하여 평가할 수 있다.\n\n- ○ 정기평가는 준공 후 2년이 지난 모든 SIS를 대상으로 하며, 준공 2년 후 1년 단위로 총 평가 대상장비의 **25%**를 추출하여 윤번제로 수행하되 4년 주기로 반복한다.",
+      "status": "answered",
+      "sources": [
+        {
+          "documentId": "its_sis_performance_2023",
+          "page": 7,
+          "label": "스마트교차로 성능평가 기준 · 7쪽"
+        }
+      ],
+      "resolvedQuestion": "스마트교차로 정기평가는 준공 몇 년 뒤에 시작하고 매년 몇 %씩 평가하며 몇 년 주기로 반복해?",
+      "validatedNetworks": 0,
+      "modelReadyPhase": "READY",
+      "networks": [
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": true,
+          "ethernet": false,
+          "vpn": false
+        },
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": false,
+          "ethernet": false,
+          "vpn": false
+        }
+      ],
+      "generationCalled": true,
+      "nativeMetrics": {
+        "backend": "NPU · Hexagon",
+        "initializationMs": 2,
+        "nativeFirstTextMs": 463,
+        "generationMs": 2534,
+        "inputTokens": 531,
+        "outputTokens": 67,
+        "contextTokens": 4096,
+        "modelId": "exaone-4.0-1.2b-q4-k-m",
+        "reusedEngine": true,
+        "fallbackReason": "",
+        "outputLimitReached": false
+      },
+      "processPssBeforeKb": 585391,
+      "processPssAfterKb": 464181,
+      "thermalStatus": 2,
+      "category": "multiple-conditions",
+      "expectedPageGroups": [
+        [
+          7
+        ]
+      ],
+      "requiredGroups": [
+        [
+          "2년"
+        ],
+        [
+          "25%"
+        ],
+        [
+          "4년"
+        ]
+      ],
+      "pagePass": true,
+      "missingRequiredGroups": [],
+      "contentPass": true,
+      "rubricPass": true,
+      "pdfCheck": {
+        "opened": true,
+        "documentId": "its_sis_performance_2023",
+        "page": 7,
+        "driverOpenMs": 216
+      },
+      "searchMs": 847,
+      "embeddingWorkMs": 563,
+      "retrievalMs": 284,
+      "firstBodyStateMs": 3417,
+      "answerMs": 3410,
+      "origin": "document-fallback"
+    },
+    {
+      "id": "sis07",
+      "repeat": 1,
+      "question": "평가용 시계와 대상장비의 시간이 1초 이상 어긋나면 평가자는 무엇을 해야 해?",
+      "observedAt": "2026-12-07T02:16:00.842474Z",
+      "appCompletionMs": 2109,
+      "observedFirstBodyMs": 2118,
+      "driverElapsedMs": 3114,
+      "answer": "### 평가자료 수집과 시간 동기화\n\n- ○ 평가기준 자료 수집을 위해 사용되는 평가용 시계 및 영상자료 수집장치는 평가 전 평가 대상장비와 시간을 동기화하며, 평가자는 평가기간 동안 수시로 시간동기 여부를 확인하여 **1초 이상** 시간차이가 발생할 경우, 시간동기화를 다시 하거나 이를 점검하여 평가에 반영해야 한다.",
+      "status": "answered",
+      "sources": [
+        {
+          "documentId": "its_sis_performance_2023",
+          "page": 9,
+          "label": "스마트교차로 성능평가 기준 · 9쪽"
+        }
+      ],
+      "resolvedQuestion": "평가용 시계와 대상장비의 시간이 1초 이상 어긋나면 평가자는 무엇을 해야 해?",
+      "validatedNetworks": 0,
+      "modelReadyPhase": "READY",
+      "networks": [
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": true,
+          "ethernet": false,
+          "vpn": false
+        },
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": false,
+          "ethernet": false,
+          "vpn": false
+        }
+      ],
+      "generationCalled": true,
+      "nativeMetrics": {
+        "backend": "NPU · Hexagon",
+        "initializationMs": 2,
+        "nativeFirstTextMs": 364,
+        "generationMs": 1523,
+        "inputTokens": 437,
+        "outputTokens": 39,
+        "contextTokens": 4096,
+        "modelId": "exaone-4.0-1.2b-q4-k-m",
+        "reusedEngine": true,
+        "fallbackReason": "",
+        "outputLimitReached": false
+      },
+      "processPssBeforeKb": 509657,
+      "processPssAfterKb": 528869,
+      "thermalStatus": 2,
+      "category": "number-condition",
+      "expectedPageGroups": [
+        [
+          9
+        ]
+      ],
+      "requiredGroups": [
+        [
+          "1초"
+        ],
+        [
+          "동기"
+        ]
+      ],
+      "pagePass": true,
+      "missingRequiredGroups": [],
+      "contentPass": true,
+      "rubricPass": true,
+      "pdfCheck": {
+        "opened": true,
+        "documentId": "its_sis_performance_2023",
+        "page": 9,
+        "driverOpenMs": 157
+      },
+      "searchMs": 533,
+      "embeddingWorkMs": 439,
+      "retrievalMs": 94,
+      "firstBodyStateMs": 2095,
+      "answerMs": 2088,
+      "origin": "document-fallback"
+    },
+    {
+      "id": "sis17",
+      "repeat": 1,
+      "question": "SIS 카메라 최소 설치 높이 그리고 기본성능평가 수행 기간을 함께 알려줘.",
+      "observedAt": "2026-12-07T02:16:06.245636Z",
+      "appCompletionMs": 3642,
+      "observedFirstBodyMs": 3651,
+      "driverElapsedMs": 4333,
+      "answer": "**SIS 카메라 최소 설치 높이**\n\n### 1)기본성능평가 방법\n\n- <표 28>기본성능평가 수행을 위한 공용도로 요구사항\n\n- 구 분 공용도로 요구사항\n\n- ․ 시스템 검지영역 확인 시 외부요인(가로수, 도로표지 등)으로 평가영역이 손실되지\n\n- 않아야 함\n\n- 도로 ․ 직진,좌회전, 우회전, 유턴이 모두 가능한 교차로여야 함\n\n- 인프라 ․ 카메라 설치 높이는 최소 4.5m이상이여야 함\n\n- ․ 공사,사고, 차단 등이 없이 차량이 정상 주행 중인 교차로여야 함\n\n- ․ 다양한 차종(소형, 대형,버스 등)이 통행하는 교차로여야 함\n\n- ․ 평가구간에 정지한 차량을 육안으로 확인할 수 있는 화각으로 설치하여야 함\n\n- 기반 ․ 장비 설치를 위한 현장구조물(폴대, 갠트리 등)이 있어야 함\n\n- 인프라 ․ 평가데이터 전송을 위한 네트워크 설비가 있어야 함\n\n- ․ 전원공급을 위한 설비가 있어야 함\n\n**기본성능평가 수행 기간을 함께 알려줘**\n\n### 1)기본성능평가 방법\n\n- ○ 기본성능평가는 3일 동안 매일 일출(기상청 예보기준의 전후 **30분**), 주간(일출 **30분** 후-일몰 **30분** 전),일몰(기상청 예보기준의 전후 **30분**),야간(일몰 **30분** 후-일출 **30분** 전) 각각에 대하여 20주기 이상 동안 수행한다.",
+      "status": "answered",
+      "sources": [
+        {
+          "documentId": "its_sis_performance_2023",
+          "page": 6,
+          "label": "스마트교차로 성능평가 기준 · 6쪽"
+        }
+      ],
+      "resolvedQuestion": "SIS 카메라 최소 설치 높이 그리고 기본성능평가 수행 기간을 함께 알려줘.",
+      "validatedNetworks": 0,
+      "modelReadyPhase": "READY",
+      "networks": [
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": true,
+          "ethernet": false,
+          "vpn": false
+        },
+        {
+          "internet": false,
+          "validated": true,
+          "active": false,
+          "wifi": false,
+          "cellular": false,
+          "ethernet": false,
+          "vpn": false
+        }
+      ],
+      "generationCalled": true,
+      "nativeMetrics": {
+        "backend": "NPU · Hexagon",
+        "initializationMs": 2,
+        "nativeFirstTextMs": 582,
+        "generationMs": 2199,
+        "inputTokens": 711,
+        "outputTokens": 52,
+        "contextTokens": 4096,
+        "modelId": "exaone-4.0-1.2b-q4-k-m",
+        "reusedEngine": true,
+        "fallbackReason": "",
+        "outputLimitReached": false
+      },
+      "processPssBeforeKb": 574243,
+      "processPssAfterKb": 452991,
+      "thermalStatus": 2,
+      "category": "compound",
+      "expectedPageGroups": [
+        [
+          6
+        ]
+      ],
+      "requiredGroups": [
+        [
+          "4.5"
+        ],
+        [
+          "3일"
+        ]
+      ],
+      "pagePass": true,
+      "missingRequiredGroups": [],
+      "contentPass": true,
+      "rubricPass": true,
+      "pdfCheck": {
+        "opened": true,
+        "documentId": "its_sis_performance_2023",
+        "page": 6,
+        "driverOpenMs": 553
+      },
+      "searchMs": 1382,
+      "embeddingWorkMs": 464,
+      "retrievalMs": 918,
+      "firstBodyStateMs": 3628,
+      "answerMs": 3621,
+      "origin": "document-fallback"
+    }
+  ],
+  "fixtureSha256": "2fb47d8bf69aa80577dbef333cff66945dc30c14653e6cb2a6ee38f5224d65cf",
+  "corpusSha256": "29dae77fa035bcf1386f4f12c6b6eec6679ad76e60b82143cf93944b62d67e11",
+  "settings": {
+    "contextTokens": 4096,
+    "responseTokens": 2048,
+    "automaticAnswerLength": true
+  },
+  "validatedNetworksAtStart": 0,
+  "networkDefinition": "Validated networks with NET_CAPABILITY_INTERNET; IMS-only networks are excluded.",
+  "networksAtStart": [
+    {
+      "internet": false,
+      "validated": true,
+      "active": false,
+      "wifi": false,
+      "cellular": true,
+      "ethernet": false,
+      "vpn": false
+    },
+    {
+      "internet": false,
+      "validated": true,
+      "active": false,
+      "wifi": false,
+      "cellular": false,
+      "ethernet": false,
+      "vpn": false
+    }
+  ],
+  "completed": 5,
+  "activeCase": "sis17",
+  "activeRepeat": 1,
+  "historyRestored": true,
+  "settingsUnchanged": true,
+  "finishedAt": "2026-12-07T02:16:08.030971Z",
+  "validatedNetworksAtEnd": 0
+}

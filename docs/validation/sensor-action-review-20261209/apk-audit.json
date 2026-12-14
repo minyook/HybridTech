@@ -1,0 +1,42 @@
+[
+  {
+    "role": "worker",
+    "applicationId": "com.minyook.sllm2",
+    "path": "tmp\\sensor-action-review-20261209\\worker-debug.apk",
+    "bytes": 220399390,
+    "sha256": "42ec158ad5e5be719b4e1bd2a2c900a6d6961c9a024dce879ec5b00b9e3b3281",
+    "checks": {
+      "data/SensorUrgentActions": true,
+      "data/SensorAnswerPipeline": true,
+      "model/ModelStandbyPolicy": true,
+      "data/SensorSafetyLanguage": true,
+      "rejectedGenerationUi": true,
+      "jni": true,
+      "hexagon": true,
+      "opencl": true,
+      "onnx": true
+    },
+    "signatureVerified": true,
+    "certificateSha256": "1f0702b54e9ede30e833c2732a20590c55b5664b7955a8b644c295035a2152b9"
+  },
+  {
+    "role": "supervisor",
+    "applicationId": "com.minyook.sllm2.supervisor",
+    "path": "tmp\\sensor-action-review-20261209\\supervisor.apk",
+    "bytes": 221520750,
+    "sha256": "c73d72d9e309c46fd45624ff9bf7dfbcbbdaf82df448d3da9cf3811e78d14294",
+    "checks": {
+      "data/SensorUrgentActions": true,
+      "data/SensorAnswerPipeline": true,
+      "model/ModelStandbyPolicy": true,
+      "data/SensorSafetyLanguage": true,
+      "rejectedGenerationUi": true,
+      "jni": true,
+      "hexagon": true,
+      "opencl": true,
+      "onnx": true
+    },
+    "signatureVerified": true,
+    "certificateSha256": "1f0702b54e9ede30e833c2732a20590c55b5664b7955a8b644c295035a2152b9"
+  }
+]

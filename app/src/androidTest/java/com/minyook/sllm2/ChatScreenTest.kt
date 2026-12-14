@@ -5,6 +5,7 @@
  */
 package com.minyook.sllm2
 
+import android.os.SystemClock
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
@@ -155,8 +156,10 @@ class ChatScreenTest {
     @Test fun sourceAndCopyUseTheOriginalFullAnswerAfterBlockSplitting() {
         var opened = 0L
         val text = "**확인 조건**\n\n- 장비와 연결된 사용 조건"
-        ui.value=ui.value.copy(messages=listOf(answer.copy(text=text,pending=false,sourceIds=listOf(27),sourceLabels=mapOf(27L to "안전 가이드 · 27쪽"))),isAnswering=false)
+        ui.value=ui.value.copy(messages=listOf(answer.copy(text="[답변]\n$text",pending=false,sourceIds=listOf(27),sourceLabels=mapOf(27L to "안전 가이드 · 27쪽"))),isAnswering=false)
         show(actions(openSource={opened=it}))
+        compose.onNodeWithText("[답변]").assertDoesNotExist()
+        compose.onNodeWithText("문서 근거 답변").assertDoesNotExist()
         compose.onNodeWithText("안전 가이드 · 27쪽").performClick()
         compose.runOnIdle { assertEquals(27L,opened) }
         compose.onNodeWithTag("copyAnswer:answer").performScrollTo().performClick()
@@ -168,9 +171,70 @@ class ChatScreenTest {
     @Test fun generalKnowledgeIsLabelledWithoutInventedDocumentSources() {
         ui.value=ui.value.copy(messages=listOf(answer.copy(text=GeneralKnowledgeAnswer.finish("## RAG\n\n문서 검색을 연결하는 방식입니다.","RAG가 뭐야?"),pending=false)),isAnswering=false)
         show()
-        compose.onNodeWithTag("chatRow:answer:header").performScrollTo()
-        compose.onNodeWithText("일반 지식 답변").assertIsDisplayed()
+        compose.onNodeWithText("일반 지식 안내", substring=true).assertIsDisplayed()
         compose.onNodeWithText("참조한 문서").assertDoesNotExist()
+    }
+
+    @Test fun generalAnswerShowsProgressDuringStreamingAndTotalTimeAfterCompletion() {
+        val searching = ChatMessageUi(
+            text = "",
+            fromWorker = false,
+            pending = true,
+            startedAtElapsedRealtime = SystemClock.elapsedRealtime() - 1_000L,
+        )
+        ui.value = ui.value.copy(messages = listOf(ui.value.messages.first(), searching))
+        show()
+        compose.onNodeWithText("문서 검색 중").assertIsDisplayed()
+        compose.onNodeWithText("경과", substring = true).assertIsDisplayed()
+
+        val generating = searching.copy(progress = AnswerProgress.GENERATING_GENERAL)
+        compose.runOnIdle { ui.value = ui.value.copy(messages = listOf(ui.value.messages.first(), generating)) }
+        compose.onNodeWithText("일반 지식 답변 생성 중").assertIsDisplayed()
+        compose.onNodeWithText("문서 검색 중").assertDoesNotExist()
+
+        val streaming = generating.copy(text = "일반 지식으로 작성한 초안이에요.")
+        compose.runOnIdle { ui.value = ui.value.copy(messages = listOf(ui.value.messages.first(), streaming)) }
+        compose.onNodeWithText(streaming.text).assertIsDisplayed()
+        compose.onNodeWithText("일반 지식 답변 생성 중").assertIsDisplayed()
+        compose.onNodeWithText("경과", substring = true).assertIsDisplayed()
+
+        val finished = streaming.copy(pending = false, progress = null, completedInMillis = 5_678L)
+        compose.runOnIdle {
+            ui.value = ui.value.copy(messages = listOf(ui.value.messages.first(), finished), isAnswering = false)
+        }
+        compose.onNodeWithText("일반 지식 답변 생성 중").assertDoesNotExist()
+        compose.onNodeWithText("경과", substring = true).assertDoesNotExist()
+        compose.onNodeWithText("5.6초 소요").assertIsDisplayed()
+    }
+
+    @Test fun documentAnswerStreamsWithProgressAndShowsItsSourceAfterCompletion() {
+        val pending = ChatMessageUi(
+            text = "", fromWorker = false, pending = true,
+            progress = AnswerProgress.GENERATING_DOCUMENT, animateAnswer = true,
+        )
+        ui.value = ui.value.copy(messages = listOf(ui.value.messages.first(), pending))
+        show()
+        compose.onNodeWithText("문서 답변 생성 중").assertIsDisplayed()
+
+        val first = "전원을 연결한 뒤 표시등을 확인합니다."
+        compose.runOnIdle {
+            ui.value = ui.value.copy(messages = listOf(ui.value.messages.first(), pending.copy(text = first)))
+        }
+        compose.onNodeWithText(first).assertIsDisplayed()
+        compose.onNodeWithText("문서 답변 생성 중").assertIsDisplayed()
+        compose.onNodeWithTag("copyAnswer:${pending.id}").assertDoesNotExist()
+
+        val complete = pending.copy(
+            text = "$first\n\n이상 소음이 계속되면 시험을 중단합니다.",
+            pending = false, progress = null, completedInMillis = 8_200L,
+            sourceIds = listOf(27L), sourceLabels = mapOf(27L to "안전 가이드 · 27쪽"),
+        )
+        compose.runOnIdle {
+            ui.value = ui.value.copy(messages = listOf(ui.value.messages.first(), complete), isAnswering = false)
+        }
+        compose.onNodeWithText("문서 답변 생성 중").assertDoesNotExist()
+        compose.onNodeWithText("안전 가이드 · 27쪽").assertIsDisplayed()
+        compose.onNodeWithText("8.2초 소요").assertIsDisplayed()
     }
     @Test fun legacyTopicSuggestionsNeverRenderSelectionControls() {
         val options = listOf(com.minyook.sllm2.data.SearchSuggestion("측정 위치", "산소 측정 위치"), com.minyook.sllm2.data.SearchSuggestion("측정 시기", "산소 측정 시기"))

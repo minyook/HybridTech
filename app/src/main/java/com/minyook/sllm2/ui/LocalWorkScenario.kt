@@ -75,6 +75,8 @@ internal val scenarioInspectionItems = listOf(
 internal interface WorkScenarioStore {
     fun read(): List<ScenarioOrder>
     fun advance(order: ScenarioOrder, type: String, payload: JSONObject): ScenarioOrder
+    fun create(name: String, site: String, location: String, task: String): ScenarioOrder =
+        throw UnsupportedOperationException()
 }
 
 internal class LocalWorkScenario(context: Context, preferencesName: String = "field_guard_worker_work") : WorkScenarioStore {
@@ -89,7 +91,7 @@ internal class LocalWorkScenario(context: Context, preferencesName: String = "fi
         check(preferences.edit().putString("orders", JSONArray(orders.map(ScenarioOrder::toJson)).toString()).commit())
     }
 
-    fun create(name: String, site: String, location: String, task: String): ScenarioOrder = synchronized(lock) {
+    override fun create(name: String, site: String, location: String, task: String): ScenarioOrder = synchronized(lock) {
         require(listOf(name, site, location, task).all(String::isNotBlank)) { "작업자, 현장, 위치, 작업 내용을 입력해 주세요." }
         val order = ScenarioOrder(UUID.randomUUID().toString(), 0, site, location, task, name)
         save(listOf(order) + read())
@@ -122,6 +124,21 @@ internal fun ScenarioOrder.transition(view: WorkView, action: String, payload: J
         require(it.isNotEmpty()) { "기록 내용을 입력해 주세요." }
     }
     val (updated, message) = when (action) {
+        "sensor-event" -> {
+            requireView(WorkView.WORKER)
+            val eventId = input("eventId")
+            require(eventId.matches(Regex("[A-Za-z0-9-]{1,64}")))
+            require(input("deviceId").matches(Regex("[A-Za-z0-9._-]{1,48}")))
+            val marker = "[센싱:$eventId]"
+            if (events.any { it.first == "sensor-event" && it.second.startsWith(marker) }) return this
+            requireStatus(WorkStatus.ENTERED, WorkStatus.SUPPORTING, WorkStatus.ALARM, WorkStatus.EVACUATED, WorkStatus.EXITED, WorkStatus.CLOSED)
+            val level = input("level")
+            require(level in setOf("WITHIN", "ATTENTION", "UNKNOWN", "WARNING", "DANGER", "CRITICAL"))
+            val summary = input("summary").take(1600)
+            val danger = level in setOf("DANGER", "CRITICAL") && (fieldActive || status == WorkStatus.ALARM)
+            copy(status = if (danger) WorkStatus.ALARM else status,
+                reason = if (danger) summary else reason) to "$marker $summary"
+        }
         "save-inspection" -> {
             requireView(WorkView.SUPERVISOR)
             requireStatus(WorkStatus.REQUESTED, WorkStatus.REVIEWING)
@@ -164,7 +181,7 @@ internal fun ScenarioOrder.transition(view: WorkView, action: String, payload: J
         "start-ai" -> {
             requireView(WorkView.WORKER)
             requireStatus(WorkStatus.ENTERED)
-            copy(status = WorkStatus.SUPPORTING) to "작업자가 문서 지원 화면을 열었어요."
+            copy(status = WorkStatus.SUPPORTING) to "작업자가 현장 모니터링과 문서 지원을 시작했어요."
         }
         "report-danger" -> {
             requireStatus(WorkStatus.ENTERED, WorkStatus.SUPPORTING)

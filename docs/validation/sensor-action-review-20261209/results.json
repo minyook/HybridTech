@@ -1,0 +1,60 @@
+{
+  "build": "SUCCESSFUL",
+  "unit": {
+    "tests": 258,
+    "skipped": 11,
+    "failures": 0,
+    "errors": 0,
+    "passed": 247
+  },
+  "lint": {
+    "Fatal": 0,
+    "Error": 0,
+    "Warning": 42
+  },
+  "selectedSuites": {
+    "com.minyook.sllm2.data.SensorAnswerPipelineTest": {
+      "tests": 21,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    "com.minyook.sllm2.data.SensorRagRetrievalTest": {
+      "tests": 1,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    "com.minyook.sllm2.data.SensorUrgentActionsTest": {
+      "tests": 4,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    "com.minyook.sllm2.model.EngineReusePolicyTest": {
+      "tests": 5,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    "com.minyook.sllm2.model.ModelStandbyPolicyTest": {
+      "tests": 4,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    }
+  },
+  "deviceValidation": "Not run: APK-only per user.",
+  "reportedCase": {
+    "source": "user",
+    "preset": "복합 위험",
+    "approxSeconds": [
+      2,
+      3
+    ],
+    "latencyMetric": "unknown",
+    "acceptedModelAnswer": false,
+    "rawGeneratedText": "not available"
+  },
+  "limitations": "Prompt effectiveness on EXAONE, actual accepted response time and UI remain unverified on device."
+}

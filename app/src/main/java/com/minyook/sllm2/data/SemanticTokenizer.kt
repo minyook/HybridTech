@@ -3,16 +3,19 @@
  */
 package com.minyook.sllm2.data
 
-import org.json.JSONObject
+import com.google.gson.stream.JsonReader
+import java.io.Reader
+import java.io.StringReader
 
 /** Exact BPE for the pinned EmbeddingGemma tokenizer. No Korean stemming or
  * approximation is used here. Parity is checked against Transformers.js. */
-internal class SemanticTokenizer(json: String) {
-    private val root = JSONObject(json)
-    private val model = root.getJSONObject("model")
-    private val vocab = model.getJSONObject("vocab").let { data -> data.keys().asSequence().associateWith { data.getInt(it) } }
-    private val ranks = model.getJSONArray("merges").let { data -> (0 until data.length()).associate { i -> val pair = data.getJSONArray(i); (pair.getString(0) + "\u0000" + pair.getString(1)) to i } }
-    private val specials = root.getJSONArray("added_tokens").let { rows -> (0 until rows.length()).associate { val row=rows.getJSONObject(it);row.getString("content") to row.getInt("id") } }
+internal class SemanticTokenizer private constructor(tables: Tables) {
+    constructor(json: String) : this(StringReader(json))
+    constructor(input: Reader) : this(readTables(input))
+
+    private val vocab = tables.vocab
+    private val ranks = tables.ranks
+    private val specials = tables.specials
     private val specialPattern = Regex(specials.keys.sortedByDescending{it.length}.joinToString("|"){Regex.escape(it)})
     fun encode(text: String): LongArray {
         require(text.length <= 2000) { "질문이 너무 길어요. 확인할 조건별로 나누어 주세요." }
@@ -37,5 +40,73 @@ internal class SemanticTokenizer(json: String) {
         ordinary(text.substring(offset));ids.add(1L)
         require(ids.size <= 256) { "질문이 길어 의미 검색을 생략했어요. 확인할 내용을 나누어 주세요." }
         return ids.toLongArray()
+    }
+
+    private class Tables(
+        val vocab: Map<String, Int>,
+        val ranks: Map<String, Int>,
+        val specials: Map<String, Int>,
+    )
+
+    private companion object {
+        fun readTables(input: Reader): Tables {
+            val reader = JsonReader(input)
+            val vocab = HashMap<String, Int>()
+            val ranks = HashMap<String, Int>()
+            val specials = HashMap<String, Int>()
+            reader.beginObject()
+            while (reader.hasNext()) {
+                when (reader.nextName()) {
+                    "model" -> {
+                        reader.beginObject()
+                        while (reader.hasNext()) {
+                            when (reader.nextName()) {
+                                "vocab" -> {
+                                    reader.beginObject()
+                                    while (reader.hasNext()) vocab[reader.nextName()] = reader.nextInt()
+                                    reader.endObject()
+                                }
+                                "merges" -> {
+                                    reader.beginArray()
+                                    var rank = 0
+                                    while (reader.hasNext()) {
+                                        reader.beginArray()
+                                        val first = reader.nextString()
+                                        val second = reader.nextString()
+                                        reader.endArray()
+                                        ranks["$first\u0000$second"] = rank++
+                                    }
+                                    reader.endArray()
+                                }
+                                else -> reader.skipValue()
+                            }
+                        }
+                        reader.endObject()
+                    }
+                    "added_tokens" -> {
+                        reader.beginArray()
+                        while (reader.hasNext()) {
+                            var token: String? = null
+                            var id: Int? = null
+                            reader.beginObject()
+                            while (reader.hasNext()) {
+                                when (reader.nextName()) {
+                                    "content" -> token = reader.nextString()
+                                    "id" -> id = reader.nextInt()
+                                    else -> reader.skipValue()
+                                }
+                            }
+                            reader.endObject()
+                            specials[requireNotNull(token)] = requireNotNull(id)
+                        }
+                        reader.endArray()
+                    }
+                    else -> reader.skipValue()
+                }
+            }
+            reader.endObject()
+            require(vocab.isNotEmpty() && ranks.isNotEmpty() && specials.isNotEmpty()) { "Incomplete EmbeddingGemma tokenizer tables" }
+            return Tables(vocab, ranks, specials)
+        }
     }
 }

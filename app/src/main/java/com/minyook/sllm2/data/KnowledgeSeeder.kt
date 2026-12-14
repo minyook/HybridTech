@@ -28,6 +28,7 @@ class KnowledgeSeeder(private val context: Context) {
         if (prefs.getInt(KEY_VERSION, -1) == version && box.count() > 0) return box.count().toInt()
 
         val chunks = root.getJSONArray("chunks")
+        val existing = box.all.associateBy { Triple(it.documentId, it.pageNumber, it.chunkIndex) }
         val entities = ArrayList<KnowledgeChunk>(chunks.length())
         for (index in 0 until chunks.length()) {
             val item = chunks.getJSONObject(index)
@@ -35,6 +36,7 @@ class KnowledgeSeeder(private val context: Context) {
             val body = item.getString("body")
             val searchable = "$heading $body".lowercase()
             entities += KnowledgeChunk(
+                id = existing[Triple(item.getString("documentId"), item.getInt("pageNumber"), item.getInt("chunkIndex"))]?.id ?: 0L,
                 documentId = item.getString("documentId"),
                 documentTitle = item.getString("documentTitle"),
                 sourceKind = item.getString("sourceKind"),
@@ -48,7 +50,9 @@ class KnowledgeSeeder(private val context: Context) {
         }
 
         ObjectBoxStore.store.runInTx {
-            box.removeAll()
+            val addresses = entities.mapTo(mutableSetOf()) { Triple(it.documentId, it.pageNumber, it.chunkIndex) }
+            val obsolete = existing.filterKeys { it !in addresses }.values.map { it.id }.toLongArray()
+            if (obsolete.isNotEmpty()) box.remove(*obsolete)
             box.put(entities)
         }
         prefs.edit().putInt(KEY_VERSION, version).commit()

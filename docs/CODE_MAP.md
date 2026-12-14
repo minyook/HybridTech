@@ -1,22 +1,26 @@
 # 전체 코드 지도
 
+2026-12-08 후속: 교수님 방향의 직접 입력 시연은 [센싱 상황 시연](SENSOR_TRIAL.md)을 참고합니다. `SensorTrialInput`이 입력·단위·누락을, `SensorRagEvidence`가 실제 검색과 근거 확보를, `SensorAnswerPipeline`이 공통 검색·생성·계측을, `SensorDecision`이 프롬프트·내용 검사를, `SensorTrialPanel`이 입력·결과 UI를 맡습니다. 수동 입력과 실제 센싱 설명, 현재 상황 질문이 같은 RAG·EXAONE 경로를 사용합니다.
+
 기준: 2026-11-10. README의 현재 구조 설명과 함께 읽는 파일별 탐색 목록입니다.
+
+2026-12-08 추가된 센싱 시나리오는 [센싱 시연 구조·실행 안내](SENSOR_SCENARIO_DEMO.md)를 참고합니다. 주요 경로는 `GasMonitoringService → WifiMeterServer.onReading → GasMonitorController → GasRiskPolicy → GasMonitoringHub`입니다. `GasAlarmAnnouncer`가 즉시 알림·음성을, `SensorWorkRelay`가 같은 폰의 `LocalWorkScenario`에 기록을, `SensorExplanation/FieldGuardViewModel`이 EXAONE 설명과 현재 상황 질문을, `SensorNumberGuard`가 생성 수치의 가스·단위·조건 대조를, `GasRiskPanel`이 판정·출처·기록 표시를 맡습니다. 감독관은 서명 권한 ContentProvider로 같은 기록에 접근합니다. Android의 작업 서버 경로는 제거했습니다.
 
 직접 관리하는 소스·스크립트·리소스·설정·테스트 **314개 파일**의 역할을 정리했습니다. 각 링크는 저장소 루트의 실제 파일로 연결됩니다. 정적 데이터(JSON/PDF/모델)의 위치와 형식은 [README의 저장 경계](../README.md#data-storage)를 참고합니다.
 
 ## 읽는 순서
 
-1. Android는 `SllmApplication → MainActivity → FieldGuardActions → FieldGuardViewModel`에서 시작합니다.
-2. 질문은 `ConversationContext → KnowledgeRepository → QuestionSearchCoordinator → HybridRetrieval → DocumentAnswerPlan`으로 이어집니다.
-3. 생성이 필요한 분기만 `LocalModelRuntime`으로 가고 일반/문서 보충 검사를 거쳐 상태·기록·음성에 전달합니다.
-4. AP는 `GasMonitoringService → WifiMeterServer/Registry → WifiApHub/GasReadingStore`, 업무는 `NativeWorkPage → API → store → work`로 별도 처리합니다.
+1. 작업자 앱은 `SllmApplication → MainActivity → FieldGuardActions → FieldGuardViewModel`에서 시작합니다.
+2. ViewModel이 `ConversationContext`로 대화 문맥을 구성한 뒤 `QuestionAnswerPipeline`에 요청을 넘깁니다. 파이프라인이 `KnowledgeRepository → QuestionSearchCoordinator → HybridRetrieval → DocumentAnswerPlan`을 호출합니다.
+3. 생성이 필요한 답변은 `LocalModelRuntime`을 거칩니다. 검증된 중간 본문은 채팅에 표시되고, 최종 본문과 출처는 ViewModel에서 저장해 복사와 음성 읽기에도 전달합니다.
+4. 가스는 `GasMonitoringService → WifiMeterServer/Registry → WifiApHub/GasReadingStore`로 처리합니다. 작업자와 감독관 화면은 `WorkScenarioState`를 통해 같은 `WorkScenarioStore` 계약을 사용합니다.
 
 ## 주석을 읽는 방법
 
 - 파일의 **소스 안내**는 역할과 직접 연결 모듈을 설명합니다. import 목록은 의존관계이며 호출 순서 전체와 같지는 않습니다.
 - KDoc/함수 주석은 주요 처리 단계·반환 계약·예외/자원 수명을 설명합니다. 단순 표시 컴포넌트는 상태와 콜백의 전달 관계로 읽습니다.
 - 테스트 주석은 대표 검사 이름과 실행 진입점을 보여줍니다. mock·fixture 검사와 실제 모델/기기/무선 검사를 구분합니다.
-- 표의 보존 웹 코드는 현재 Android 실행 경로와 별도입니다. 작업 API와 업무 WebView의 의존성은 유지됩니다.
+- 하단의 웹 관련 항목과 파일 수는 과거 스냅샷입니다. 현재 실행 구조는 위의 Android 진입점과 [README](../README.md)를 참고합니다.
 
 ## 파일 목록
 
@@ -57,6 +61,7 @@
 | [app/src/main/java/com/minyook/sllm2/data/OfflineHashEmbedding.kt](../app/src/main/java/com/minyook/sllm2/data/OfflineHashEmbedding.kt) | 기존 엔티티 적재용 결정적 384차원 해시 벡터. 현재 질문의 신경망 의미 검색은 SemanticEncoder의 별도 768차원 경로다. |
 | [app/src/main/java/com/minyook/sllm2/data/QuestionAnswerVerifier.kt](../app/src/main/java/com/minyook/sllm2/data/QuestionAnswerVerifier.kt) | 기존 답변 경로의 제한된 모순 검사와 회귀 대상. 현재 ViewModel의 일반/보충 검증기는 다른 객체이므로 호출 범위를 구분한다. |
 | [app/src/main/java/com/minyook/sllm2/data/QuestionEvidencePlanner.kt](../app/src/main/java/com/minyook/sllm2/data/QuestionEvidencePlanner.kt) | FocusedRetriever의 주제 분리·페이지 순위를 노출하는 기존 어댑터. 현재 전체 검색 진입점은 QuestionSearchCoordinator다. |
+| [app/src/main/java/com/minyook/sllm2/data/QuestionAnswerPipeline.kt](../app/src/main/java/com/minyook/sllm2/data/QuestionAnswerPipeline.kt) | 검색, 답변 분기, EXAONE 스트리밍, 최종 검증을 한 요청 단위로 조정한다. 진행 단계와 본문을 ViewModel에 전달한다. |
 | [app/src/main/java/com/minyook/sllm2/data/QuestionFocus.kt](../app/src/main/java/com/minyook/sllm2/data/QuestionFocus.kt) | 장비 대상과 수량·용도·차이 등 요청 속성을 분리한다. 후속 질문 복원·장비 검색·일반 생성이 공유한다. |
 | [app/src/main/java/com/minyook/sllm2/data/QuestionSearchCoordinator.kt](../app/src/main/java/com/minyook/sllm2/data/QuestionSearchCoordinator.kt) | 대화 의도·복합 질문·빠른 경로·질문 벡터 생성을 조정한다. 오류/모호성/근거 미확인을 구분해 ViewModel 분기를 결정한다. |
 | [app/src/main/java/com/minyook/sllm2/data/QuestionUnderstanding.kt](../app/src/main/java/com/minyook/sllm2/data/QuestionUnderstanding.kt) | 구어체를 검색용 질의로 정규화한다. 사용자의 화면/기록 원문과 검색 표현을 분리한다. |
@@ -82,21 +87,21 @@
 | [app/src/main/java/com/minyook/sllm2/model/ModelState.kt](../app/src/main/java/com/minyook/sllm2/model/ModelState.kt) | 기기 자원 정보·모델 파일 위치·설치 상태 저장 계약. READY는 엔진 적재가 아닌 파일 저장 상태다. |
 | [app/src/main/java/com/minyook/sllm2/ui/AnswerProgressTimer.kt](../app/src/main/java/com/minyook/sllm2/ui/AnswerProgressTimer.kt) | 화면에 보이는 pending 답변의 경과 시간을 단조 시계로 갱신한다. 전체 추론 상태를 매초 다시 기록하지 않는다. |
 | [app/src/main/java/com/minyook/sllm2/ui/ChatTimeline.kt](../app/src/main/java/com/minyook/sllm2/ui/ChatTimeline.kt) | 질문/헤더/본문/푸터를 안정 키의 lazy 항목으로 나누고 본문 파싱을 캐시한다. WorkspaceChat이 사용한다. |
-| [app/src/main/java/com/minyook/sllm2/ui/FieldGuardViewModel.kt](../app/src/main/java/com/minyook/sllm2/ui/FieldGuardViewModel.kt) | 화면 이벤트를 문맥·검색·생성·기록·다운로드·AP로 조정하고 Compose용 StateFlow를 제공한다. |
+| [app/src/main/java/com/minyook/sllm2/ui/FieldGuardActions.kt](../app/src/main/java/com/minyook/sllm2/ui/FieldGuardActions.kt) | 화면에서 Activity로 전달하는 사용자 이벤트 계약이다. |
+| [app/src/main/java/com/minyook/sllm2/ui/FieldGuardUiState.kt](../app/src/main/java/com/minyook/sllm2/ui/FieldGuardUiState.kt) | Compose가 읽는 화면 상태와 진행 중인 답변의 데이터 구조다. |
+| [app/src/main/java/com/minyook/sllm2/ui/FieldGuardViewModel.kt](../app/src/main/java/com/minyook/sllm2/ui/FieldGuardViewModel.kt) | 화면 상태, 대화 저장, 검색·모델 자원 수명과 다운로드를 조정한다. |
 | [app/src/main/java/com/minyook/sllm2/ui/FieldWorkspaceUi.kt](../app/src/main/java/com/minyook/sllm2/ui/FieldWorkspaceUi.kt) | 홈·사이드바·문서/설정 등의 공통 화면 구성. 상태는 읽고 기능 명령은 FieldGuardActions로 전달한다. |
-| [app/src/main/java/com/minyook/sllm2/ui/HybridTechApp.kt](../app/src/main/java/com/minyook/sllm2/ui/HybridTechApp.kt) | FieldGuardActions 계약과 별도 UI 구현을 보유한다. 실제 MainActivity의 화면 루트는 TossFieldGuardApp이다. |
-| [app/src/main/java/com/minyook/sllm2/ui/HybridTechTheme.kt](../app/src/main/java/com/minyook/sllm2/ui/HybridTechTheme.kt) | Compose 테마/색상 정의. 이 파일을 쓰는 화면과 실제 TossFieldGuardApp의 별도 테마 적용을 구분한다. |
 | [app/src/main/java/com/minyook/sllm2/ui/MarkdownBlocks.kt](../app/src/main/java/com/minyook/sllm2/ui/MarkdownBlocks.kt) | Markdown을 블록/목록/인라인 표시 모델로 파싱하는 순수 함수. ChatTimeline과 MarkdownText가 사용한다. |
 | [app/src/main/java/com/minyook/sllm2/ui/MarkdownText.kt](../app/src/main/java/com/minyook/sllm2/ui/MarkdownText.kt) | 파싱된 Markdown의 텍스트·표·코드·목록을 Compose로 표시한다. 넓은 표의 가로 스크롤도 이 계층에서 처리한다. |
-| [app/src/main/java/com/minyook/sllm2/ui/NativeWorkPage.kt](../app/src/main/java/com/minyook/sllm2/ui/NativeWorkPage.kt) | 작업 점검/감독관 인증만 같은 origin의 WebView로 연결한다. 업무 권한과 승인은 서버가 검증한다. |
+| [app/src/main/java/com/minyook/sllm2/ui/NativeWorkPage.kt](../app/src/main/java/com/minyook/sllm2/ui/NativeWorkPage.kt) | 작업자 요청과 감독관 점검 화면을 Compose로 그린다. 작업 상태와 기록 갱신은 WorkScenarioState에 맡긴다. |
 | [app/src/main/java/com/minyook/sllm2/ui/SourceDocumentFormatter.kt](../app/src/main/java/com/minyook/sllm2/ui/SourceDocumentFormatter.kt) | 추출한 PDF 텍스트에 표시용 문단 경계만 추가한다. 원문 단어·수치·DB 본문은 재작성하지 않는다. |
 | [app/src/main/java/com/minyook/sllm2/ui/SourcePdfPage.kt](../app/src/main/java/com/minyook/sllm2/ui/SourcePdfPage.kt) | 선택한 문서/쪽의 PDF 렌더 상태를 화면에 반영한다. 원본 Bitmap은 SourcePdfRepository에서 요청한다. |
 | [app/src/main/java/com/minyook/sllm2/ui/StreamingTextReveal.kt](../app/src/main/java/com/minyook/sllm2/ui/StreamingTextReveal.kt) | 검증된 생성 접두부를 프레임별 작은 묶음으로 표시한다. 원문/기록과 모델 출력 한도는 바꾸지 않는다. |
 | [app/src/main/java/com/minyook/sllm2/ui/TossFieldGuardApp.kt](../app/src/main/java/com/minyook/sllm2/ui/TossFieldGuardApp.kt) | 실제 앱 화면 셸. 목적지·뒤로 가기·반응형 메뉴·키보드/시스템 여백을 조정해 기능 화면으로 연결한다. |
 | [app/src/main/java/com/minyook/sllm2/ui/VoiceConversationController.kt](../app/src/main/java/com/minyook/sllm2/ui/VoiceConversationController.kt) | 로컬 STT/TTS와 순수 음성 상태 머신을 연결한다. 인식된 질문은 공통 ViewModel 경로로 넘긴다. |
 | [app/src/main/java/com/minyook/sllm2/ui/VoiceConversationLoop.kt](../app/src/main/java/com/minyook/sllm2/ui/VoiceConversationLoop.kt) | 듣기·답변·읽기·재시도 상태 전이와 시도 ID를 관리한다. OS API는 Port 구현에 맡겨 JVM에서 검증 가능하다. |
-| [app/src/main/java/com/minyook/sllm2/ui/WebDesignTokens.kt](../app/src/main/java/com/minyook/sllm2/ui/WebDesignTokens.kt) | 웹 기준 스타일에서 동기화한 Android 색상·치수·아이콘 리소스 매핑. Workspace 화면 구성요소가 참조한다. |
-| [app/src/main/java/com/minyook/sllm2/ui/WorkServerAddress.kt](../app/src/main/java/com/minyook/sllm2/ui/WorkServerAddress.kt) | 서버 origin과 같은 출처 탐색 조건을 검증한다. 저장/진입 주소 검사이며 감독관 권한 검사는 아니다. |
+| [app/src/main/java/com/minyook/sllm2/ui/WorkspaceDesign.kt](../app/src/main/java/com/minyook/sllm2/ui/WorkspaceDesign.kt) | Android 공통 화면의 색상, 치수, 아이콘을 정의한다. |
+| [app/src/main/java/com/minyook/sllm2/ui/WorkScenarioState.kt](../app/src/main/java/com/minyook/sllm2/ui/WorkScenarioState.kt) | 작업 상태와 승인·기록 갱신을 관리하고 로컬·ContentProvider·서버 구현을 같은 저장소 계약으로 사용한다. |
 | [app/src/main/java/com/minyook/sllm2/ui/WorkspaceComponents.kt](../app/src/main/java/com/minyook/sllm2/ui/WorkspaceComponents.kt) | 화면 폭 규칙·버튼·필드·카드·아이콘의 공통 Compose 구성요소. 도메인 처리는 호출자가 전달한 콜백으로 연결한다. |
 | [app/src/main/java/com/minyook/sllm2/ui/WorkspaceScreens.kt](../app/src/main/java/com/minyook/sllm2/ui/WorkspaceScreens.kt) | 채팅·음성 대화 목록과 문서/기록 화면을 구성한다. 입력/출처 이벤트는 actions로 넘기고 목록 따라가기는 표시 상태로 관리한다. |
 
@@ -145,7 +150,6 @@
 | [app/src/main/res/xml/backup_rules.xml](../app/src/main/res/xml/backup_rules.xml) | 앱 백업에 포함/제외할 파일 경계. 모델·인증 자료의 복원을 데이터 수명과 함께 확인한다. |
 | [app/src/main/res/xml/data_extraction_rules.xml](../app/src/main/res/xml/data_extraction_rules.xml) | Android 데이터 추출/전송의 백업 제외 계약. Manifest의 참조와 함께 유지한다. |
 | [app/src/main/res/xml/gas_widget_info.xml](../app/src/main/res/xml/gas_widget_info.xml) | 시스템에 등록하는 가스 홈 위젯 크기·갱신·레이아웃 메타데이터. |
-| [app/src/main/res/xml/work_network_security.xml](../app/src/main/res/xml/work_network_security.xml) | 작업 서버 WebView의 네트워크 보안/개발 loopback 연결 정책. |
 
 ### Android JVM 검사
 
@@ -194,7 +198,7 @@
 | --- | --- |
 | [app/src/androidTest/java/com/minyook/sllm2/AndroidQuestionLatencyEvaluationTest.kt](../app/src/androidTest/java/com/minyook/sllm2/AndroidQuestionLatencyEvaluationTest.kt) | 단말 검색/답변의 문항별 처리 지연을 검증하는 Android 계측 검사다. |
 | [app/src/androidTest/java/com/minyook/sllm2/ChatScreenTest.kt](../app/src/androidTest/java/com/minyook/sllm2/ChatScreenTest.kt) | 실제 Compose 목록·표시 프레임·키보드 크기 변화·복사/출처을 검증하는 Android 계측 검사다. |
-| [app/src/androidTest/java/com/minyook/sllm2/ComposeNavigationTest.kt](../app/src/androidTest/java/com/minyook/sllm2/ComposeNavigationTest.kt) | 별도 UI 구현의 화면 이동·콜백을 검증하는 Android 계측 검사다. |
+| [app/src/androidTest/java/com/minyook/sllm2/InferenceSettingsPersistenceTest.kt](../app/src/androidTest/java/com/minyook/sllm2/InferenceSettingsPersistenceTest.kt) | 저장한 추론 설정을 새 설정 저장소 인스턴스가 복원하는지 검사한다. 화면 이동과 AP 버튼은 TossNavigationTest에서 검증한다. |
 | [app/src/androidTest/java/com/minyook/sllm2/ExampleInstrumentedTest.kt](../app/src/androidTest/java/com/minyook/sllm2/ExampleInstrumentedTest.kt) | 대상 앱 패키지와 Android 계측 실행을 검증하는 Android 계측 검사다. |
 | [app/src/androidTest/java/com/minyook/sllm2/GasTopicSearchTest.kt](../app/src/androidTest/java/com/minyook/sllm2/GasTopicSearchTest.kt) | 단말 단일 가스 주제별 실제 검색을 검증하는 Android 계측 검사다. |
 | [app/src/androidTest/java/com/minyook/sllm2/NativeAnswerEvaluationTest.kt](../app/src/androidTest/java/com/minyook/sllm2/NativeAnswerEvaluationTest.kt) | 단말의 실제 문서 검색/답변 기준을 검증하는 Android 계측 검사다. |
@@ -207,7 +211,9 @@
 | [app/src/androidTest/java/com/minyook/sllm2/WorkspaceDesignTest.kt](../app/src/androidTest/java/com/minyook/sllm2/WorkspaceDesignTest.kt) | 제품 공통 화면의 배치/반응형·콜백을 검증하는 Android 계측 검사다. |
 | [app/src/androidTest/java/com/minyook/sllm2/data/SourcePdfRepositoryTest.kt](../app/src/androidTest/java/com/minyook/sllm2/data/SourcePdfRepositoryTest.kt) | Android PdfRenderer·판본·쪽 렌더을 검증하는 Android 계측 검사다. |
 
-### 작업 서버
+### 이전 작업 서버 도구
+
+아래 도구는 기존 기록과 개발용으로 남겨 두었으며 현재 Android의 한 휴대폰 시연에서는 사용하지 않습니다.
 
 | 파일 | 역할 |
 | --- | --- |

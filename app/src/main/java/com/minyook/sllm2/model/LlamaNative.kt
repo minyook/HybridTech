@@ -4,6 +4,9 @@ import androidx.annotation.Keep
 
 @Keep
 internal object LlamaNative {
+    // The native format controls syntax only. It never selects the risk level or supplies an answer.
+    const val SENSOR_DECISION_FORMAT = -1
+    const val SENSOR_ACTION_FORMAT = -2
     init {
         System.loadLibrary("fieldguard_llama")
     }
@@ -14,7 +17,7 @@ internal object LlamaNative {
     ): Long
     external fun close(handle: Long)
     external fun generate(
-        handle: Long, prompt: ByteArray, outputLimit: Int, stream: LlamaStream, numberedItems: Int,
+        handle: Long, prompt: ByteArray, outputLimit: Int, stream: LlamaStream, outputFormat: Int,
     ): LongArray?
 }
 

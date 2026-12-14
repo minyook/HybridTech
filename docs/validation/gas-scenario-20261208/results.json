@@ -1,0 +1,248 @@
+{
+  "date": "2026-12-08",
+  "workspace": "C:\\Users\\limmi\\AndroidStudioProjects\\Sllm2",
+  "scope": "AP/TCP sensing, document-bound risk evaluation and eight-stage demonstration workflow",
+  "buildSuccessful": true,
+  "jvm": {
+    "tests": 223,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 4,
+    "passed": 219
+  },
+  "conditionalSkips": [
+    {
+      "class": "com.minyook.sllm2.data.ConversationRetrievalEvaluationTest",
+      "test": "chainedQuestionsAndScreenshotRepairUseTheRealDocumentIndex"
+    },
+    {
+      "class": "com.minyook.sllm2.data.LiveQuestionEvaluationTest",
+      "test": "evaluateOriginal150WithProductionCoordinatorAndRealQueryEmbeddings"
+    },
+    {
+      "class": "com.minyook.sllm2.data.LiveQuestionEvaluationTest",
+      "test": "evaluateAdditionalExpressionsWithRealQueryEmbeddings"
+    },
+    {
+      "class": "com.minyook.sllm2.data.LiveQuestionEvaluationTest",
+      "test": "originalSupervisorQuestionDoesNotOfferTopicChoicesWithRealEmbeddings"
+    }
+  ],
+  "targetedTests": [
+    {
+      "class": "com.minyook.sllm2.gas.GasRiskPolicyTest",
+      "test": "optionalCo2IsValidatedWithoutBreakingExistingFourChannelFrames",
+      "seconds": 0.004,
+      "passed": true
+    },
+    {
+      "class": "com.minyook.sllm2.gas.GasRiskPolicyTest",
+      "test": "extractsBoundsAndActualPdfSourcesFromBundledDocuments",
+      "seconds": 0.04,
+      "passed": true
+    },
+    {
+      "class": "com.minyook.sllm2.gas.GasRiskPolicyTest",
+      "test": "boundedHistoryDoesNotEvictTheLastUnacknowledgedDangerForADevice",
+      "seconds": 0.046,
+      "passed": true
+    },
+    {
+      "class": "com.minyook.sllm2.gas.GasRiskPolicyTest",
+      "test": "missingDocumentRuleFailsRatherThanUsingHardCodedFallback",
+      "seconds": 0.009,
+      "passed": true
+    },
+    {
+      "class": "com.minyook.sllm2.gas.GasRiskPolicyTest",
+      "test": "demoWarningsAreExplicitAndDoNotChangeRealMeterDocumentLimits",
+      "seconds": 0.023,
+      "passed": true
+    },
+    {
+      "class": "com.minyook.sllm2.gas.GasRiskPolicyTest",
+      "test": "missingAndStaleReadingsAreNeverWithinButDangerIsRetainedOverMissingChannels",
+      "seconds": 0.018,
+      "passed": true
+    },
+    {
+      "class": "com.minyook.sllm2.gas.GasRiskPolicyTest",
+      "test": "explanationCannotChangeNumericValuesOrIssueWorkClearance",
+      "seconds": 0.02,
+      "passed": true
+    },
+    {
+      "class": "com.minyook.sllm2.gas.GasRiskPolicyTest",
+      "test": "exactBoundariesAndCombinedGasHazards",
+      "seconds": 0.032,
+      "passed": true
+    },
+    {
+      "class": "com.minyook.sllm2.gas.GasRiskPolicyTest",
+      "test": "liveSituationQuestionsUseTheMeasuredSnapshotAndDoNotInventMissingMeasurements",
+      "seconds": 0.022,
+      "passed": true
+    },
+    {
+      "class": "com.minyook.sllm2.gas.GasRiskPolicyTest",
+      "test": "repeatedValuesWithinBandDoNotRepeatEventsAndRecoveryKeepsPriorEventImmutable",
+      "seconds": 0.022,
+      "passed": true
+    },
+    {
+      "class": "com.minyook.sllm2.gas.WifiMeterServerTest",
+      "test": "heartbeatMeasuresRoundTripWithoutMakingOldSampleCurrent",
+      "seconds": 5.01,
+      "passed": true
+    },
+    {
+      "class": "com.minyook.sllm2.gas.WifiMeterServerTest",
+      "test": "serverStopClosesPeersReleasesPortAndMarksDisconnected",
+      "seconds": 0.003,
+      "passed": true
+    },
+    {
+      "class": "com.minyook.sllm2.gas.WifiMeterServerTest",
+      "test": "everyAcceptedFrameReachesEvaluatorIncludingOneFrameDangerBeforeRecovery",
+      "seconds": 0.017,
+      "passed": true
+    },
+    {
+      "class": "com.minyook.sllm2.gas.WifiMeterServerTest",
+      "test": "splitAndCoalescedFramesWorkButMalformedFrameClosesSocket",
+      "seconds": 0.004,
+      "passed": true
+    },
+    {
+      "class": "com.minyook.sllm2.gas.WifiMeterServerTest",
+      "test": "tenConcurrentSendersKeepTheirOwnValuesAndSequence",
+      "seconds": 0.08,
+      "passed": true
+    },
+    {
+      "class": "com.minyook.sllm2.gas.WifiMeterServerTest",
+      "test": "rejectsWrongTokenAndDuplicateDeviceIdWithoutReplacingOwner",
+      "seconds": 0.006,
+      "passed": true
+    },
+    {
+      "class": "com.minyook.sllm2.gas.WifiMeterStressTest",
+      "test": "actualNodeSenderReconnectsAfterReceiverRestart",
+      "seconds": 10.686,
+      "passed": true
+    },
+    {
+      "class": "com.minyook.sllm2.gas.WifiMeterStressTest",
+      "test": "actualNodeSenderWithSixteenConcurrentIdentities",
+      "seconds": 15.639,
+      "passed": true
+    },
+    {
+      "class": "com.minyook.sllm2.gas.WifiMeterStressTest",
+      "test": "oversizedAndInvalidUtf8ClientsDoNotBreakHealthyPeer",
+      "seconds": 0.007,
+      "passed": true
+    },
+    {
+      "class": "com.minyook.sllm2.gas.WifiMeterStressTest",
+      "test": "repeatedReconnectsResetReadingsAndBoundDeviceHistory",
+      "seconds": 0.648,
+      "passed": true
+    },
+    {
+      "class": "com.minyook.sllm2.gas.WifiMeterStressTest",
+      "test": "seventeenthConnectionIsRejectedAndReleasedSlotCanBeUsed",
+      "seconds": 0.016,
+      "passed": true
+    },
+    {
+      "class": "com.minyook.sllm2.gas.WifiMeterStressTest",
+      "test": "noPongCannotKeepOldMeasurementsCurrentAndSocketEventuallyCloses",
+      "seconds": 15.004,
+      "passed": true
+    },
+    {
+      "class": "com.minyook.sllm2.gas.WifiMeterStressTest",
+      "test": "silentHandshakeExpiresWithoutRegisteringADevice",
+      "seconds": 5.005,
+      "passed": true
+    },
+    {
+      "class": "com.minyook.sllm2.ui.SensorWorkScenarioTest",
+      "test": "eightStagesFlowFromRequestToApprovalMonitoringAlarmEvacuationAndClosure",
+      "seconds": 0.004,
+      "passed": true
+    },
+    {
+      "class": "com.minyook.sllm2.ui.SensorWorkScenarioTest",
+      "test": "workerCannotApproveAndSensorEventsCannotBypassApprovalOrConfirmEvacuation",
+      "seconds": 0.003,
+      "passed": true
+    }
+  ],
+  "node": {
+    "tests": 3,
+    "passed": 3,
+    "failed": 0,
+    "coverage": [
+      "actual HTTP worker/supervisor API and role/CSRF session path",
+      "eight-stage domain workflow and sensor idempotency",
+      "actual TCP arbitrary-data sender with test marking"
+    ]
+  },
+  "lint": {
+    "Warning": 43
+  },
+  "apk": [
+    {
+      "variant": "debug",
+      "applicationId": "com.minyook.sllm2",
+      "versionCode": 2,
+      "path": "C:\\Users\\limmi\\AndroidStudioProjects\\Sllm2\\app\\build\\outputs\\apk\\debug\\app-debug.apk",
+      "frozenCopy": "C:\\Users\\limmi\\AndroidStudioProjects\\Sllm2\\tmp\\gas-demo-20261208\\worker-debug.apk",
+      "bytes": 220212767,
+      "sha256": "4b07eccb432628f5f85a8f607dc60c57231bddf66a1b5a04df8a333b90f937b2",
+      "signatureVerified": true
+    },
+    {
+      "variant": "supervisor",
+      "applicationId": "com.minyook.sllm2.supervisor",
+      "versionCode": 2,
+      "path": "C:\\Users\\limmi\\AndroidStudioProjects\\Sllm2\\app\\build\\outputs\\apk\\supervisor\\app-supervisor.apk",
+      "frozenCopy": "C:\\Users\\limmi\\AndroidStudioProjects\\Sllm2\\tmp\\gas-demo-20261208\\supervisor.apk",
+      "bytes": 221999342,
+      "sha256": "475218b08bd799ad8ae51ab8853359a71d0b66d06a3a536e84d13b14a39b0fb7",
+      "signatureVerified": true
+    }
+  ],
+  "apksUseSameSigningCertificate": true,
+  "fixture": {
+    "path": "datasets/gas-demo/scenario.json",
+    "sha256": "dbdb8e4a05a07903a7cc41b4cfc75b0879d153ef512e3f56ff6769a88c39b260"
+  },
+  "documentsSha256": "29dae77fa035bcf1386f4f12c6b6eec6679ad76e60b82143cf93944b62d67e11",
+  "androidUiTests": {
+    "class": "com.minyook.sllm2.GasScenarioUiTest",
+    "compiled": true,
+    "executed": false
+  },
+  "physicalDevice": {
+    "connected": false,
+    "installedThisBuild": false,
+    "testedWirelessAp": false,
+    "testedLockedScreenTts": false,
+    "testedExaoneSensorExplanations": false,
+    "testedTabletDelivery": false
+  },
+  "notImplemented": [
+    "validated 1-2 minute future-concentration prediction",
+    "automatic physical evacuation/route tracking",
+    "supervisor background push"
+  ],
+  "notes": [
+    "Real TCP/HTTP tests use PC loopback, not an Android AP radio.",
+    "Danger criteria are extracted from bundled source text; demo early-warning bands are explicitly separate and apply only to test:true.",
+    "Current situation questions use measured snapshots; EXAONE provides a separate validated explanation.",
+    "No commit or push performed; pre-existing workspace edits were preserved."
+  ]
+}
