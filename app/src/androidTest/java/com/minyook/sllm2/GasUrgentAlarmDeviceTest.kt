@@ -106,6 +106,11 @@ class GasUrgentAlarmDeviceTest {
                 waitFor("Nonurgent simulator started") { GasAlarmDemoHub.state.value.running }
                 showInstalledWidget()
                 for ((preset, expected) in listOf("위험" to GasRiskLevel.DANGER, "긴급" to GasRiskLevel.CRITICAL)) {
+                    // A shade left open by the launcher/user suppresses heads-up presentation.
+                    // Establish the same visible home-screen condition before each escalation.
+                    shell("cmd statusbar collapse")
+                    shell("input keyevent KEYCODE_HOME")
+                    Thread.sleep(800)
                     GasAlarmDemoService.send(context, SensorTrialInput.presets.getValue(preset))
                     waitFor("${expected.label} must be active") {
                         GasAlarmHub.state.value.active.values.any { a -> a.level == expected }
@@ -122,11 +127,20 @@ class GasUrgentAlarmDeviceTest {
                         .put("channelImportance", channel.importance).put("ongoing", notification.notification.flags and Notification.FLAG_ONGOING_EVENT != 0)
                     cases.put(row)
                     assertTrue("Heads-up requires a high-importance channel", channel.importance >= NotificationManager.IMPORTANCE_HIGH)
-                    Thread.sleep(900)
-                    row.put("systemUiPopupText", visibleTexts { it == "com.android.systemui" }
-                        .filter { text -> "시연" in text || expected.label in text || "대피" in text }.joinToString("\n"))
+                    var popupText = ""
+                    val popupDeadline = SystemClock.elapsedRealtime() + 3_500
+                    while (!popupText.contains(expected.displayLabel) && SystemClock.elapsedRealtime() < popupDeadline) {
+                        popupText = visibleTexts { it == "com.android.systemui" }
+                            .filter { text -> "시연" in text || expected.label in text || "대피" in text }.joinToString("\n")
+                        if (!popupText.contains(expected.displayLabel)) Thread.sleep(50)
+                    }
+                    row.put("systemUiPopupText", popupText)
                     screenshot("stage-${expected.stage}-heads-up")
                     save("stage-${expected.stage}-foreground")
+                    if (args.getString("requireHeadsUp") == "1") {
+                        assertTrue("Visible SystemUI popup must display ${expected.displayLabel}: $popupText",
+                            popupText.contains(expected.displayLabel))
+                    }
                     val cycleTimes = JSONArray()
                     var previous = -1
                     val started = SystemClock.elapsedRealtime()

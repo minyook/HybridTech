@@ -9,7 +9,7 @@
 - 계측 검사 APK: `app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk`.
 - 기존 앱을 삭제하지 않고 같은 서명의 APK를 업데이트 설치하면 모델·대화·작업 기록을 유지한다.
 - 즉시 경보에는 EXAONE 준비가 필요 없다. 모델 설명을 보여주려면 설정에서 모델 다운로드·준비를 마친다.
-- 이번 작업 시점에는 Android 폰도 연결되지 않아 PC 검사와 APK 빌드를 진행했다. 실제 알림·진동·잠금 화면·홈 위젯, 새 설명 경로의 실제 모델 품질·응답 시간은 별도 미검증이다. [최신 검사 결과](validation/hardware-free-20261214/README.md)
+- PC 검사 뒤 S24 Ultra에서 4·5단계 실제 팝업·홈 위젯·반복 경보·해소 정지를 확인했다. 각 30초 AOD/비대화 상태에서도 소리·음성·진동이 반복됐다. 잠금 화면은 아이콘만 표시돼 단계 문구 검사는 실패했다. 새 모델 설명 비교도 완료 9회에서 중단됐으며 개선을 확인하지 못했다. [최신 실기기 결과와 남은 문제](validation/phone-20261214/README.md) · [PC 검사·APK 기록](validation/hardware-free-20261214/README.md)
 
 ## 앱 하나로 가스 알림과 설명 보여주기
 
@@ -43,7 +43,7 @@ $adb = Join-Path $env:LOCALAPPDATA 'Android/Sdk/platform-tools/adb.exe'
 $phone = '<확인한 Android 기기 식별자>'
 & $adb -s $phone install -r app/build/outputs/apk/debug/app-debug.apk
 & $adb -s $phone install -r -t app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
-& $adb -s $phone shell am instrument -w -r -e class com.minyook.sllm2.GasUrgentAlarmDeviceTest -e runUrgentAlarm 1 -e requireHomeWidget 1 com.minyook.sllm2.test/androidx.test.runner.AndroidJUnitRunner
+& $adb -s $phone shell am instrument -w -r -e class com.minyook.sllm2.GasUrgentAlarmDeviceTest -e runUrgentAlarm 1 -e requireHomeWidget 1 -e requireHeadsUp 1 com.minyook.sllm2.test/androidx.test.runner.AndroidJUnitRunner
 ```
 
 다음 검사는 소리·진동을 발생시키고 폰을 잠근다. 처음에는 화면을 켜고 잠금을 풀어 둔다. 잠금 화면 문구를 검사하려면 PIN·패턴·암호가 설정돼 있어야 하고 생체인증으로 먼저 잠금이 풀리지 않게 관찰한다.
@@ -52,7 +52,7 @@ $phone = '<확인한 Android 기기 식별자>'
 & $adb -s $phone shell am instrument -w -r -e class com.minyook.sllm2.GasScreenOffAlarmDeviceTest -e runScreenOffAlarm 1 -e screenOffMs 30000 -e requireLockText 1 com.minyook.sllm2.test/androidx.test.runner.AndroidJUnitRunner
 ```
 
-화면 검사 결과는 앱 내부 `files/validation-screen-off-alarm/`에 저장한다. 개인정보가 담길 수 있는 전체 잠금·홈 화면 캡처는 Git에 올리지 않는다. 소리·진동은 사용자 음량·채널·기기 설정의 영향을 받으며 검사가 이를 강제로 변경하지 않는다.
+화면 검사 결과는 앱 내부 `files/validation-screen-off-alarm/`에 저장한다. 개인정보가 담길 수 있는 전체 잠금·홈 화면 캡처는 Git에 올리지 않는다. 소리·진동은 사용자 음량·채널·기기 설정의 영향을 받으며 검사가 이를 강제로 변경하지 않는다. 잠금 알림이 아이콘 최소 표시인 경우 단계 문구 검사는 실패할 수 있다. `requireLockText` 없이 실행하면 경보 유지·키가드만 끝까지 확인할 수 있지만 문구 검사 통과를 뜻하지 않는다. 전원 키를 눌러도 AOD/DOZE일 수 있어 비대화 상태를 완전 디스플레이 OFF와 같다고 설명하지 않는다.
 
 ## 두 생성 방식 비교
 
@@ -64,7 +64,7 @@ $phone = '<확인한 Android 기기 식별자>'
 
 결과는 앱 내부 `files/validation-grounded-comparison/results.json`에 저장한다. 독립 판정과 확정 사실 설명을 분리하고 거절·대체 안내도 모두 기록한다. 종료 조건은 확정 사실 설명의 기존 검증 통과이며, 독립 판정의 채택률은 별도로 확인한다. `OK`/`FAILURES`와 JSON을 함께 확인한다. ADB 종료 코드만으로 통과를 판단하지 않는다.
 
-첫 조치·전체 시간, 입력/출력 토큰, 실제 백엔드, 초기화·엔진 재사용, 대체 안내 비율을 비교한다. 이 검증기 채택률만으로 의미 정확도 전체를 보장하지 않으므로 원문과 생성문을 사람이 대조한다. 확정 사실을 줘도 수치 오류가 남는다면 수치 비교 문장은 규칙으로 고정하고 모델에는 문서 조치 근거 요약을 맡기는 후속안을 평가한다. 현재 이 후속안의 추가 모델 호출은 넣지 않았다.
+첫 조치·전체 시간, 입력/출력 토큰, 실제 백엔드, 초기화·엔진 재사용, 대체 안내 비율을 비교한다. 이 검증기 채택률만으로 의미 정확도 전체를 보장하지 않으므로 원문과 생성문을 사람이 대조한다. 2026-12-14 실기기 비교에서는 새 경로의 약 2분 출력 한도 도달과 거절을 확인해 9/36회에서 중단했다. 수치 비교 문장은 규칙으로 고정하고 모델에는 문서 조치 근거 요약을 맡기는 후속안을 평가할 필요가 있다. 현재 이 후속안의 추가 모델 호출은 넣지 않았다.
 
 ## 작업 요청부터 종료까지 보여주기
 
